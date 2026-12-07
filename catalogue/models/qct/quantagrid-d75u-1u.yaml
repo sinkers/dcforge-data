@@ -1,0 +1,127 @@
+# sd-dc/equipment@0.2 model file. QCT figures from qct.io product pages/press (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: qct-quantagrid-d75u-1u
+category: it.gpu_server
+vendor: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75U-1U
+family: QuantaGrid
+part_numbers: []
+aliases: []
+platform: gb300-nvl72
+cooling_variant: dlc
+form: 1U compute tray in NVL72 rack
+status: shipping
+announced: '2025-05-19'
+description: '1U fully liquid-cooled GB300 NVL72 compute tray: 4 Blackwell Ultra GPUs + 2 Grace CPUs, 4x ConnectX-8 SuperNIC 800G, 1x BlueField-3;
+  18 per rack.'
+lod: 0
+public: true
+confidence: not_published
+ru: 1
+mount: rack
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - pr-cx25
+  note: no QCT tray dimensions published
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - pr-cx25
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - pr-cx25
+  basis: busbar-fed from NVL72 rack power shelves; not published by QCT
+cooling:
+  method: dlc
+  airflow: front-to-rear
+  liquid_fraction: null
+gpus:
+  model: B300 (GB300 superchip)
+  count: 4
+  hbm_gb: null
+  tdp_w: null
+ports:
+- group: east-west
+  count: 4
+  speed_gbps: 800
+  connector: null
+  nic: ConnectX-8 SuperNIC
+  fabric_role: compute
+- group: north-south
+  count: 1
+  speed_gbps: null
+  connector: null
+  nic: BlueField-3
+  fabric_role: converged
+compute:
+  cpu:
+    model: NVIDIA Grace
+    count: 2
+  gpu_interconnect:
+    kind: NVLink 5
+    bandwidth_gbps: 1800
+  nics:
+  - model: ConnectX-8 SuperNIC
+    count: 4
+    ports_each: 1
+    speed_gbps: 800
+  dpus:
+  - model: BlueField-3
+    count: 1
+thermal:
+  src:
+  - pr-cx25
+  conf: published
+  cooling_method: dlc
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src:
+      - pr-cx25
+    flow_lpm:
+      nominal:
+        v: null
+        conf: not_published
+        src:
+        - pr-cx25
+    connectors: []
+geometry:
+  cad:
+  - format: STEP
+    url: https://www.qct.io/Download/index
+    access: none
+    note: no QCT product page, drawings or CAD found 2026-12-06
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pr-cx25
+sources:
+- key: pr-cx25
+  kind: press
+  title: QCT Brings Extensive Line-up of NVIDIA-Accelerated Infrastructure to COMPUTEX 2025
+  url: https://www.qct.io/Press-Releases/index/PR/Server/QCT-Brings-Extensive-Line-up-of-NVIDIA-Accelerated-Infrastructure-to-COMPUTEX-2025/3/0
+  version: null
+  date: '2025-05-19'
+  accessed: '2026-12-06'
+  public: true
+- key: aipod
+  kind: other
+  title: QCT AI POD solution page
+  url: https://go.qct.io/qct-ai-pod/
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true

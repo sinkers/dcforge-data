@@ -1,0 +1,296 @@
+schema: sd-dc/equipment@0.2
+id: cisco-ucs-c885a-m8
+category: it.gpu_server
+vendor: Cisco
+model: UCS C885A M8 Rack Server (H200)
+family: Cisco UCS C-Series (dense GPU)
+part_numbers: []
+aliases:
+- C885A M8
+- H models (H11-H13, H20-H28)
+platform: hgx-h200
+cooling_variant: air
+form: 8U chassis
+status: shipping
+announced: 2024-12-02
+description: 'Air-cooled dense GPU server (released Dec 2024): 2x AMD EPYC 9004/9005, 24 DDR5 RDIMMs, 8x NVIDIA H100/H200 SXM ("H" models) or
+  AMD MI300X/MI350X OAM ("M" models; MI350X end-of-sale announced Aug 2026). Up to 8 east-west NICs (ConnectX-7, BlueField-3 B3140H or AMD Pollara
+  400), up to 2 north-south (BlueField-3 B3220 or CX-7), OCP 3.0 2x10GBase-T, 2 M.2 boot + up to 16 U.2 NVMe. Six 54 V 3000 W PSUs (4+2) for the
+  GPU tray plus two 12 V 2700 W CRPS (1+1) for the CPU tray (EU SKUs as listed); about 12.5 kW (14.5 kW with MI350X). Rear: HGX tray, CPU tray,
+  PSUs. Front: bezel, power/UID buttons, 2 USB 2.0. OpenBMC-based BMC on DC-SCM.'
+lod: 100
+public: true
+confidence: published
+ru: 8
+mount: rack
+envelope_mm:
+  w: 447
+  d: 800
+  h: 353
+depth_mm: 800
+weight_kg: 120
+power:
+  nameplate_kw:
+    v: 12.5
+    conf: published
+    src:
+    - c885a-hig-spec
+    note: '''approximately 12.5 kW'' (14.5 kW for MI350X models)'
+  basis: install guide Server Specifications
+  psu:
+    count: 8
+    rating_w: 3000
+    redundancy: 6x 3000 W 54 V (4+2) + 2x 2700 W 12 V (1+1)
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: H200 SXM (alt H100 SXM)
+  count: 8
+  hbm_gb: 141
+  tdp_w: null
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 400
+  connector: OSFP/QSFP112 per NIC
+  nic: ConnectX-7 or BlueField-3 B3140H
+  fabric_role: compute
+- group: north-south
+  count: 2
+  speed_gbps: 200
+  connector: QSFP112
+  nic: BlueField-3 B3220 or ConnectX-7
+  fabric_role: converged
+- group: management
+  count: 2
+  speed_gbps: 10
+  connector: RJ45
+  nic: OCP 3.0 SFF x8 2x10GbE
+  fabric_role: management
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - c885a-hig-spec
+  conf: published
+  body:
+    w_mm: 447
+    d_mm: 800
+    h_mm: 353
+  weight:
+    net_kg: 120
+    lift: 2-3 people or lift
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: Cisco L-shelf slide rail kit, toolless, 645 mm slide, 150 kg working load (shipped with server)
+      part_number: null
+      type: sliding
+    note: '''Supported Rack Range: 645~917 mm'' (rail table); four-post EIA-310-D rack'
+electrical:
+  src:
+  - c885a-hig-spec
+  conf: published
+  max_system_w: 12500
+  psu:
+    count: 8
+    rating_w: 3000
+    rating_by_input:
+    - input: 200-240 Vac, 54 V GPU PSU x6
+      w: 3000
+    - input: 200-240 Vac, 12 V CRPS CPU-tray PSU x2
+      w: 2700
+    efficiency: 80 PLUS Titanium
+    redundancy: 4+2 (54 V) and 1+1 (12 V)
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - c885a-hig-spec
+      note: inlet/cord type not stated in install guide; 16 A per PSU suggests C20
+    max_input_a: 16
+    protective_device: rated not greater than 240 V, 16 A
+    per_psu_draw_w:
+      at_max:
+        v: 3125
+        conf: derived
+        note: 12.5 kW / 4 active 54 V PSUs (ignores the 12 V CPU-tray PSUs)
+thermal:
+  src:
+  - c885a-hig-spec
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  inlet_c:
+    min: 5
+    max: 35
+  inlet_derating: 1 C per 304.8 m to 3048 m
+  humidity: 8-90 % RH
+  acoustics:
+    v: null
+    conf: not_published
+    src:
+    - c885a-hig-spec
+  fans:
+    count: 16
+    hot_swap: true
+    note: 12x 80x105 mm N+1 system fans + 4x 6056 SSD fans
+compute:
+  cpu:
+    model: AMD EPYC 9004 / 9005
+    count: 2
+  memory:
+    dimm_slots: 24
+    type: DDR5 RDIMM 96/128 GB
+  gpu_interconnect:
+    kind: NVLink 4 (HGX H200)
+    bandwidth_gbps: 900
+  storage:
+    os: 2x 1.92 TB M.2 NVMe
+    bays:
+    - form: 2.5in U.2 NVMe
+      count: 16
+  pcie_slots:
+  - form: HHHL
+    count: 8
+  - form: FHHL
+    count: 5
+  - form: OCP 3.0 SFF
+    count: 2
+management:
+  src:
+  - c885a-hig-install
+  conf: published
+  bmc:
+    type: OpenBMC-based host BMC on DC-SCM
+    redfish:
+      supported: true
+      note: Cisco publishes an OpenBMC configuration guide (rel 1.2) for C885A; install guide mentions Redfish only for the SuperNIC BMC
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    default_credentials:
+      v: fixed-default
+      conf: published
+      src:
+      - c885a-hig-install
+      note: factory default user 'root' with a published default password; strong password must be set at first login; DHCP enabled by default
+  buttons:
+  - 'front: power with power/fault LED, UID with LED'
+  leds:
+  - power/fault, ID, 54 V PSU input/output, 12 V PSU, NIC link, 4-digit seven-segment POST code display (rear)
+faces:
+  front:
+    src:
+    - c885a-hig-overview
+    inventory:
+    - kind: other
+      label: front bezel
+      count: 1
+      callout: '1'
+    - kind: button
+      label: power button with power/fault LED
+      count: 1
+      callout: '2'
+    - kind: button
+      label: UID button with LED
+      count: 1
+      callout: '3'
+    - kind: usb
+      label: USB 2.0
+      count: 2
+      callout: 4, 5
+    - kind: other
+      label: thermal sensor
+      count: 1
+      callout: '6'
+    figure:
+      src: c885a-hig-overview
+      ref: Figure 1 front view
+      url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c885A/install/b_c885a-m8-server-hig/m_overview.html
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - c885a-hig-overview
+    inventory:
+    - kind: module_bay
+      label: HGBB (GPU) tray
+      count: 1
+      callout: '1'
+    - kind: module_bay
+      label: CPU tray
+      count: 1
+      callout: '2'
+    - kind: psu
+      label: redundant PSUs (6x 54 V + 2x 12 V)
+      count: 8
+      callout: '3'
+    - kind: display
+      label: seven-segment POST code LEDs
+      count: 1
+    figure:
+      src: c885a-hig-overview
+      ref: Figure 2 rear view; Figure 7 rear LEDs
+      url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c885A/install/b_c885a-m8-server-hig/m_overview.html
+      orthographic: true
+      labelled: true
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  drawings:
+  - title: Front / rear labelled
+    src: c885a-hig-overview
+    ref: Figures 1, 2, 6, 7
+    orthographic: true
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+sources:
+- key: c885a-hig-spec
+  kind: install_guide
+  title: 'Cisco UCS C885A M8 Server Installation and Service Guide: Server Specifications'
+  url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c885A/install/b_c885a-m8-server-hig/m_server-specifications.html
+  date: 2026-11-26
+  accessed: 2026-12-06
+  public: true
+- key: c885a-hig-overview
+  kind: install_guide
+  title: 'Cisco UCS C885A M8 HIG: Overview'
+  url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c885A/install/b_c885a-m8-server-hig/m_overview.html
+  date: 2026-11-26
+  accessed: 2026-12-06
+  public: true
+- key: c885a-hig-install
+  kind: install_guide
+  title: 'Cisco UCS C885A M8 HIG: Installing the Server'
+  url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c885A/install/b_c885a-m8-server-hig/m_installing-the-server.html
+  date: 2026-11-26
+  accessed: 2026-12-06
+  public: true
+- key: c885a-og
+  kind: other
+  title: Cisco UCS C885A M8 Ordering Guide
+  url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/release/notes/M8_gpu-server-guide.html
+  accessed: 2026-12-06
+  public: true
+  note: current PIDs listed are MI350X (M352-M356); H-model PIDs not in this page

@@ -1,0 +1,84 @@
+{
+ "id": "generic-blanking-panel-2u",
+ "spec": "catalogue/models3d/specs/generic-blanking-panel-2u.yaml",
+ "model_file": null,
+ "vendor": null,
+ "model": "Blanking panel, 2U (tool-less, 19in)",
+ "category": null,
+ "ru": null,
+ "W": 482.6,
+ "D": 15.0,
+ "H": 88.6,
+ "faces": {
+  "front": {
+   "method": "published-dimension",
+   "tol_mm": 1,
+   "figure": null,
+   "src": null,
+   "conf": null,
+   "note": null,
+   "features": [
+    {
+     "id": "fix-left",
+     "kind": "latch",
+     "label": "Fixing (left, centre hole)",
+     "x_mm": 8.75,
+     "y_mm": 44.3,
+     "w_mm": 7.0,
+     "h_mm": 7.0,
+     "shape": "round",
+     "tol_mm": 1,
+     "method": "published-dimension"
+    },
+    {
+     "id": "fix-right",
+     "kind": "latch",
+     "label": "Fixing (right, centre hole)",
+     "x_mm": 473.85,
+     "y_mm": 44.3,
+     "w_mm": 7.0,
+     "h_mm": 7.0,
+     "shape": "round",
+     "tol_mm": 1,
+     "method": "published-dimension"
+    }
+   ],
+   "zones": []
+  }
+ },
+ "lod": 200,
+ "lod_note": "Generic: 482.6 x 88.6 mm EIA-310 panel, 3 mm plate with a 15 mm return; snap-in fixing positions at the EIA hole pitch.",
+ "tolerance_mm": 1.0,
+ "tolerance_min_mm": 1.0,
+ "method": [
+  "published-dimension"
+ ],
+ "sources": [
+  {
+   "key": "eia-310",
+   "kind": "other",
+   "title": "EIA/ECA-310-E: 19 in panel 482.6 mm, 2U panel 88.11 mm, hole pitch 465.1 mm",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "spec_sources": [
+  "eia-310"
+ ],
+ "aliases": [
+  "blank-2u"
+ ],
+ "chassis": "box",
+ "chassis_params": {},
+ "assembly": null,
+ "colour": [
+  0.12,
+  0.12,
+  0.13,
+  1
+ ],
+ "notes": null,
+ "estimated": true,
+ "warnings": [],
+ "flange_setback_mm": 3,
+ "mount": null
+}

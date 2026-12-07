@@ -1,0 +1,1873 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-dgx-b200
+category: it.gpu_server
+vendor: NVIDIA
+model: DGX B200
+family: DGX
+part_numbers: []
+aliases:
+- DGX B200 (1,440 GB)
+platform: hgx-b200
+cooling_variant: air
+form: 10U chassis
+status: shipping
+announced: 2024-03-18
+description: 'NVIDIA''s own 10U air-cooled 8-GPU system: 8x B200 SXM (1,440 GB HBM3e total), 2x NVSwitch (NVLink 5), 2x Intel Xeon Platinum 8570
+  (56 cores), 2 TB DDR5 (32 DIMMs, upgradable to 4 TB), 8x ConnectX-7 400G single-port cards on two network modules exposed as 4 twin-port OSFP
+  cages at the rear, 2x BlueField-3 dual-port DPUs, 6x 3.3 kW PSUs (5+1), 14.3 kW max. Front: 20 fan modules, 8 U.2 NVMe, power/UID/fault. Rear:
+  GPU tray, motherboard tray with all I/O, 6 PSUs with locking C19/C20 cords.'
+lod: 100
+public: true
+confidence: published
+ru: 10
+mount: rack
+envelope_mm:
+  w: 482.3
+  d: 897.1
+  h: 444
+depth_mm: 897.1
+weight_kg: 142.4
+power:
+  nameplate_kw: 14.3
+  typical_kw: null
+  basis: 'vendor max system power (user guide Power Specifications: 14.3 kW max)'
+  psu:
+    count: 6
+    rating_w: 3300
+    redundancy: 5+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B200 SXM
+  count: 8
+  hbm_gb: 180
+  tdp_w: 1000
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 400
+  connector: OSFP (4 twin-port cages)
+  nic: ConnectX-7
+  fabric_role: compute
+- group: north-south
+  count: 4
+  speed_gbps: 400
+  connector: QSFP112
+  nic: BlueField-3 (2 dual-port)
+  fabric_role: converged
+- group: mgmt-inband
+  count: 2
+  speed_gbps: 100
+  connector: QSFP28
+  nic: 100 GbE NIC slot 3 (optional)
+  fabric_role: inband
+- group: host-mgmt
+  count: 1
+  speed_gbps: 10
+  connector: RJ45
+  fabric_role: inband
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - b200-ug
+  conf: published
+  body:
+    w_mm:
+      v: 447.1
+      conf: derived
+      src:
+      - nv-dgxb200-ug-intro
+      note: from figure scale, see poc/dgx_b200_measurements.py
+    d_mm: 897.1
+    h_mm: 444
+  overall:
+    w_mm: 482.3
+    d_mm: 897.1
+    h_mm: 444
+  dims_note: 'user guide: height 17.5 in (444 mm), width 19 in (482.3 mm) max, depth 35.3 in (897.1 mm) max; whether depth includes bezel/handles
+    not stated'
+  weight:
+    net_kg: 142.4
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - b200-ug
+    lift: lift required (service manual safety section); 313.9 lb max
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: DGX B200 rack mount kit (shelf type, front-and-rear post, square or round holes)
+      part_number:
+        v: null
+        conf: not_published
+        src:
+        - b200-sm
+      type: shelf
+      adjust_mm:
+        min: 737
+        max: 889
+        note: 29-35 in between posts per service manual 19.1 (vendor rounds to 0.74-0.9 m)
+    post_spacing_mm:
+      min: 737
+      max: 889
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - b200-sm
+    mount_note: kit acts as a shelf; system does not slide once installed; all components serviceable from front or rear
+electrical:
+  src:
+  - b200-ug
+  conf: published
+  max_system_w: 14300
+  typical_system_w:
+    v: null
+    conf: not_published
+    src:
+    - b200-ug
+  heat_output_btu_h: 48794
+  psu:
+    count: 6
+    rating_w: 3300
+    rating_by_input:
+    - input: 200-240 Vac, 16 A, 50-60 Hz
+      w: 3300
+    efficiency:
+      v: null
+      conf: not_published
+      src:
+      - b200-ug
+    redundancy: 5+1
+    redundancy_note: '1 cord removed: no effect (1,000 W/GPU); 2 or 3 removed: BMC alert, GPU max 800 W; 4 removed: system shuts down. Boots only
+      with >= 3 PSUs; < 3 only BMC.'
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet: iec-60320-c20
+    cord_connector: C19
+    inlets_per_psu: 1
+    max_input_a: 16
+    per_psu_draw_w:
+      at_max:
+        v: 2383
+        conf: derived
+        note: 14300 W / 6 PSUs sharing (balanced distribution per guide) = 2383 W; with one PSU lost 14300/5 = 2860 W
+  power_cords_supplied: 6x locking power cords C19/C20, 250 VAC 20 A, 1200 mm, twist-lock at PSU side, clip lock at PDU side
+thermal:
+  src:
+  - b200-ug
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_cfm:
+    max: 1550
+    note: user guide Environmental Specifications 'Airflow 1,550 CFM'
+  inlet_c:
+    min: 10
+    max: 35
+  humidity: 20-80 % RH non-condensing
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - b200-ug
+    note: no ASHRAE class named; 10-35 C operating
+  heat_to_air_w:
+    v: 14300
+    conf: derived
+    note: 48,794 BTU/hr / 3.412 = 14,300 W
+  acoustics:
+    v: null
+    conf: not_published
+    src:
+    - b200-ug
+  fans:
+    count: 20
+    hot_swap: true
+    location: front
+compute:
+  src:
+  - b200-ug
+  conf: published
+  cpu:
+    model: Intel Xeon Platinum 8570
+    count: 2
+    cores_each: 56
+    clock: 2.1/4 GHz base/max boost
+    tdp_w: null
+  memory:
+    dimm_slots: 32
+    default_gb: 2048
+    max_gb: 4096
+    type: DDR5 RDIMM
+  gpu_interconnect:
+    kind: NVLink 5
+    switch: 2x 5th-gen NVSwitch
+    aggregate_tbps: 14.4
+  storage:
+    os: 2x 1.92 TB M.2 NVMe RAID 1
+    data: 8x 3.84 TB U.2 NVMe SED RAID 0
+    bays:
+    - form: U.2
+      count: 8
+      face: front
+  nics:
+  - model: ConnectX-7 single-port
+    count: 8
+    ports_each: 1
+    speed_gbps: 400
+    connector: OSFP (2 cards per twin-port OSFP cage via internal DensiLink cables)
+    form: network module (2 trays of 4)
+  dpus:
+  - model: BlueField-3 dual-port
+    count: 2
+    ports_each: 2
+    speed_gbps: 400
+    connector: QSFP112
+    note: slots 1 and 2; NIC mode default; P1 IB default, P2 Ethernet default
+  other_nics:
+  - model: dual-port 100 GbE NIC (optional)
+    slot: 3
+  - model: on-board 10 GbE RJ45
+    name: eno3
+management:
+  src:
+  - b200-ug
+  - b200-bmc
+  - b200-redfish
+  - b200-fb
+  conf: published
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - b200-ug
+    firmware: NVIDIA DGX BMC (web UI, KVM, virtual media)
+    redfish:
+      supported: true
+      note: enabled by default in BMC and BIOS (Redfish APIs Support page)
+    ipmi: true
+    snmp: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    shared_nic: false
+    default_credentials: set-at-first-boot
+    credential_note: DGX OS first-boot wizard creates the administrative user for system, BMC and GRUB; BMC password must be 13-20 characters.
+      No per-unit printed password documented in the user guide.
+    credential_label: null
+  buttons:
+  - front power button/status LED
+  - front UID button/LED
+  - rear power button
+  - rear UID button/LED
+  - rear BMC reset button
+  leds:
+  - front fault LED (amber)
+  - BMC RJ45 speed/activity LEDs
+  - rear 4-digit 7-segment POST code display
+  front_panel_display: null
+faces:
+  front:
+    src:
+    - nv-dgxb200-ug-intro
+    conf: derived
+    method: scaled-figure
+    inventory:
+    - kind: fan
+      label: Fan modules
+      count: 20
+    - kind: drive_bay
+      label: 3.84 TB U.2 NVMe SED
+      count: 8
+    - kind: usb
+      label: USB
+      count: 2
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: other
+      label: Ambient temperature sensor
+      count: 1
+    - kind: button
+      label: Power button / status LED
+      count: 1
+    - kind: button
+      label: UID button / LED
+      count: 1
+    - kind: led
+      label: Fault LED
+      count: 1
+    - kind: other
+      label: Rack attachment screws
+      count: 8
+    figure:
+      src: nv-dgxb200-ug-intro
+      ref: Front Panel, With the Bezel Removed
+      url: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-front-view.png
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 0.9683
+        y: 0.9561
+      scale_ref: rack ears 467 px = 482.3 mm overall width; body 424.5 px = 444 mm height
+      check: body width 448.2 mm here vs 447.1 mm from the rear figure (+1.1 mm); sx/sy differ 1.3 %
+    tol_mm: 3
+    zones:
+    - id: z-fans
+      kind: fan_zone
+      label: Fan wall (20 modules)
+      x_mm: 223.6
+      y_mm: 263.0
+      w_mm: 447.2
+      h_mm: 361.9
+    - id: z-io
+      kind: drive_zone
+      label: U.2 bays and front I/O
+      x_mm: 223.6
+      y_mm: 25.6
+      w_mm: 447.2
+      h_mm: 39.7
+    features:
+    - id: fan1
+      kind: fan
+      label: Fan module 1
+      x_mm: 44.7
+      y_mm: 398.8
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan2
+      kind: fan
+      label: Fan module 2
+      x_mm: 134.2
+      y_mm: 398.8
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan3
+      kind: fan
+      label: Fan module 3
+      x_mm: 223.6
+      y_mm: 398.8
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan4
+      kind: fan
+      label: Fan module 4
+      x_mm: 313.0
+      y_mm: 398.8
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan5
+      kind: fan
+      label: Fan module 5
+      x_mm: 402.5
+      y_mm: 398.8
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan6
+      kind: fan
+      label: Fan module 6
+      x_mm: 44.7
+      y_mm: 308.3
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan7
+      kind: fan
+      label: Fan module 7
+      x_mm: 134.2
+      y_mm: 308.3
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan8
+      kind: fan
+      label: Fan module 8
+      x_mm: 223.6
+      y_mm: 308.3
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan9
+      kind: fan
+      label: Fan module 9
+      x_mm: 313.0
+      y_mm: 308.3
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan10
+      kind: fan
+      label: Fan module 10
+      x_mm: 402.5
+      y_mm: 308.3
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan11
+      kind: fan
+      label: Fan module 11
+      x_mm: 44.7
+      y_mm: 217.8
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan12
+      kind: fan
+      label: Fan module 12
+      x_mm: 134.2
+      y_mm: 217.8
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan13
+      kind: fan
+      label: Fan module 13
+      x_mm: 223.6
+      y_mm: 217.8
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan14
+      kind: fan
+      label: Fan module 14
+      x_mm: 313.0
+      y_mm: 217.8
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan15
+      kind: fan
+      label: Fan module 15
+      x_mm: 402.5
+      y_mm: 217.8
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan16
+      kind: fan
+      label: Fan module 16
+      x_mm: 44.7
+      y_mm: 127.3
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan17
+      kind: fan
+      label: Fan module 17
+      x_mm: 134.2
+      y_mm: 127.3
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan18
+      kind: fan
+      label: Fan module 18
+      x_mm: 223.6
+      y_mm: 127.3
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan19
+      kind: fan
+      label: Fan module 19
+      x_mm: 313.0
+      y_mm: 127.3
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: fan20
+      kind: fan
+      label: Fan module 20
+      x_mm: 402.5
+      y_mm: 127.3
+      w_mm: 87.4
+      h_mm: 88.4
+      tol_mm: 4
+      note: numbering left-to-right, top-to-bottom assumed; NVIDIA's own fan numbering not in the figure
+    - id: bay0
+      kind: drive_bay
+      label: U.2 NVMe 0
+      x_mm: 52.7
+      y_mm: 34.7
+      w_mm: 68.0
+      h_mm: 15.5
+      tol_mm: 3
+      note: bay numbering order not shown in the figure; column-major assumed
+    - id: bay1
+      kind: drive_bay
+      label: U.2 NVMe 1
+      x_mm: 52.7
+      y_mm: 18.1
+      w_mm: 68.0
+      h_mm: 15.5
+      tol_mm: 3
+      note: bay numbering order not shown in the figure; column-major assumed
+    - id: bay2
+      kind: drive_bay
+      label: U.2 NVMe 2
+      x_mm: 137.4
+      y_mm: 34.7
+      w_mm: 68.0
+      h_mm: 15.5
+      tol_mm: 3
+      note: bay numbering order not shown in the figure; column-major assumed
+    - id: bay3
+      kind: drive_bay
+      label: U.2 NVMe 3
+      x_mm: 137.4
+      y_mm: 18.1
+      w_mm: 68.0
+      h_mm: 15.5
+      tol_mm: 3
+      note: bay numbering order not shown in the figure; column-major assumed
+    - id: bay4
+      kind: drive_bay
+      label: U.2 NVMe 4
+      x_mm: 311.4
+      y_mm: 34.7
+      w_mm: 68.0
+      h_mm: 15.5
+      tol_mm: 3
+      note: bay numbering order not shown in the figure; column-major assumed
+    - id: bay5
+      kind: drive_bay
+      label: U.2 NVMe 5
+      x_mm: 311.4
+      y_mm: 18.1
+      w_mm: 68.0
+      h_mm: 15.5
+      tol_mm: 3
+      note: bay numbering order not shown in the figure; column-major assumed
+    - id: bay6
+      kind: drive_bay
+      label: U.2 NVMe 6
+      x_mm: 391.9
+      y_mm: 34.7
+      w_mm: 68.0
+      h_mm: 15.5
+      tol_mm: 3
+      note: bay numbering order not shown in the figure; column-major assumed
+    - id: bay7
+      kind: drive_bay
+      label: U.2 NVMe 7
+      x_mm: 391.9
+      y_mm: 18.1
+      w_mm: 68.0
+      h_mm: 15.5
+      tol_mm: 3
+      note: bay numbering order not shown in the figure; column-major assumed
+    - id: usb-f1
+      kind: usb
+      label: USB (front) 1
+      x_mm: 189.7
+      y_mm: 16.5
+      w_mm: 13.4
+      h_mm: 5.5
+      tol_mm: 3
+    - id: usb-f2
+      kind: usb
+      label: USB (front) 2
+      x_mm: 207.9
+      y_mm: 16.5
+      w_mm: 13.4
+      h_mm: 5.5
+      tol_mm: 3
+    - id: temp
+      kind: other
+      label: Ambient temperature sensor
+      x_mm: 225.9
+      y_mm: 14.4
+      w_mm: 4.0
+      h_mm: 2.0
+      tol_mm: 3
+    - id: vga-f
+      kind: video
+      label: VGA (front)
+      x_mm: 249.9
+      y_mm: 17.3
+      w_mm: 19.6
+      h_mm: 9.0
+      tol_mm: 3
+    - id: pwr
+      kind: button
+      label: Power button / status LED
+      x_mm: 456.8
+      y_mm: 368.7
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      colour: green
+      tol_mm: 3
+      on_ear: true
+    - id: uid
+      kind: button
+      label: UID button / LED
+      x_mm: 456.8
+      y_mm: 347.8
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      colour: blue
+      tol_mm: 3
+      on_ear: true
+    - id: fault
+      kind: led
+      label: Fault LED
+      x_mm: 456.8
+      y_mm: 327.6
+      w_mm: 6.0
+      h_mm: 6.0
+      shape: round
+      colour: amber
+      tol_mm: 3
+      on_ear: true
+    - id: rack-screw1
+      kind: other
+      label: Rack attachment screw
+      x_mm: -8.8
+      y_mm: 407.4
+      w_mm: 11.0
+      h_mm: 11.0
+      shape: round
+      tol_mm: 3
+      on_ear: true
+    - id: rack-screw2
+      kind: other
+      label: Rack attachment screw
+      x_mm: -8.8
+      y_mm: 289.2
+      w_mm: 11.0
+      h_mm: 11.0
+      shape: round
+      tol_mm: 3
+      on_ear: true
+    - id: rack-screw3
+      kind: other
+      label: Rack attachment screw
+      x_mm: -8.8
+      y_mm: 153.2
+      w_mm: 11.0
+      h_mm: 11.0
+      shape: round
+      tol_mm: 3
+      on_ear: true
+    - id: rack-screw4
+      kind: other
+      label: Rack attachment screw
+      x_mm: -8.8
+      y_mm: 35.0
+      w_mm: 11.0
+      h_mm: 11.0
+      shape: round
+      tol_mm: 3
+      on_ear: true
+    - id: rack-screw5
+      kind: other
+      label: Rack attachment screw
+      x_mm: 456.8
+      y_mm: 407.4
+      w_mm: 11.0
+      h_mm: 11.0
+      shape: round
+      tol_mm: 3
+      on_ear: true
+    - id: rack-screw6
+      kind: other
+      label: Rack attachment screw
+      x_mm: 456.8
+      y_mm: 289.2
+      w_mm: 11.0
+      h_mm: 11.0
+      shape: round
+      tol_mm: 3
+      on_ear: true
+    - id: rack-screw7
+      kind: other
+      label: Rack attachment screw
+      x_mm: 456.8
+      y_mm: 153.2
+      w_mm: 11.0
+      h_mm: 11.0
+      shape: round
+      tol_mm: 3
+      on_ear: true
+    - id: rack-screw8
+      kind: other
+      label: Rack attachment screw
+      x_mm: 456.8
+      y_mm: 35.0
+      w_mm: 11.0
+      h_mm: 11.0
+      shape: round
+      tol_mm: 3
+      on_ear: true
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -8.88
+      y_mm: 222.0
+      w_mm: 17.75
+      h_mm: 444.0
+      tol_mm: 2
+      note: '[x -16.4..0.1 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 455.98
+      y_mm: 222.0
+      w_mm: 17.75
+      h_mm: 444.0
+      tol_mm: 2
+      note: '[x 447.1..464.6 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    figure_inventory:
+      src: b200-ug
+      ref: Front Panel Connections and Controls - With the Bezel Removed
+      url: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-front-view.png
+      orthographic: true
+      labelled: true
+      note: 'text callouts, no numbers, no dimensions; bezel view: _images/dgx-b200-with-bezel.png'
+    src_3d: catalogue/models3d/specs/nvidia-dgx-b200.yaml
+  rear:
+    src:
+    - nv-dgxb200-ug-intro
+    conf: derived
+    method: scaled-figure
+    inventory:
+    - kind: module_bay
+      label: GPU tray
+      count: 1
+    - kind: module_bay
+      label: Motherboard tray
+      count: 1
+    - kind: psu
+      label: 3.3 kW power supplies (C20 inlet each)
+      count: 6
+    - kind: label
+      label: Pull-out tab with system serial number
+      count: 1
+    - kind: port
+      label: OSFP twin-port cages (OSFP1-4, 2x ConnectX-7 each)
+      count: 4
+    - kind: pcie_slot
+      label: Slot 1 BlueField-3 DPU + remote mgmt network interface (RJ45)
+      count: 1
+    - kind: pcie_slot
+      label: Slot 2 BlueField-3 DPU
+      count: 1
+    - kind: pcie_slot
+      label: Slot 3 100 GbE NIC
+      count: 1
+    - kind: pcie_slot
+      label: Slot 4 M.2 PCIe carrier (2x 1.92 TB boot)
+      count: 1
+    - kind: usb
+      label: USB
+      count: 2
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: port
+      label: BMC 1 GbE RJ45
+      count: 1
+    - kind: port
+      label: LAN 10 GbE RJ45 (host OS mgmt)
+      count: 1
+    - kind: button
+      label: UID push button and LED
+      count: 1
+    - kind: button
+      label: Power button
+      count: 1
+    - kind: button
+      label: BMC reset button
+      count: 1
+    - kind: display
+      label: 4-digit 7-segment LED code display
+      count: 1
+    - kind: serial
+      label: Serial I/O port (DB9)
+      count: 1
+    figure:
+      src: nv-dgxb200-ug-intro
+      ref: Rear Panel Modules + Motherboard Connections and Controls
+      url: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-rear-panel-modules.png
+      url_detail: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-port-view.png
+      orthographic: true
+      labelled: true
+      px_per_mm: 0.9595
+      detail_px_per_mm: 1.753
+      scale_ref: body height 426 px = 444 mm (published); detail figure registered by cross-correlation r = 0.903
+      check: OSFP pitch in pair 24.2 mm (expected 23-25); VGA shell 17.1 mm (DE-15 16.9 mm); PSU pitch 72.1 mm x 6 = 433 mm of 447 mm body
+    tol_mm: 2.5
+    zones:
+    - id: z-gpu-tray
+      kind: zone
+      label: GPU tray (honeycomb exhaust)
+      x_mm: 223.1
+      y_mm: 290.2
+      w_mm: 446.1
+      h_mm: 305.3
+    - id: z-mb-tray
+      kind: io_zone
+      label: Motherboard tray (I/O)
+      x_mm: 223.1
+      y_mm: 92.2
+      w_mm: 446.1
+      h_mm: 90.7
+    - id: z-psu
+      kind: psu_zone
+      label: Power supply bay (6x 3.3 kW)
+      x_mm: 223.1
+      y_mm: 22.4
+      w_mm: 446.1
+      h_mm: 44.8
+    features:
+    - id: psu1
+      kind: psu
+      label: PSU 1 (3.3 kW)
+      x_mm: 40.6
+      y_mm: 22.4
+      w_mm: 72.0
+      h_mm: 41.0
+      tol_mm: 2.5
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 1
+    - id: psu1-inlet
+      kind: power_inlet
+      label: PSU 1 inlet (C20)
+      x_mm: 42.7
+      y_mm: 27.1
+      w_mm: 34.0
+      h_mm: 26.0
+      port: PSU0
+      tol_mm: 2.5
+    - id: psu1-led-a
+      kind: led
+      label: PSU 1 LED (upper)
+      x_mm: 15.3
+      y_mm: 36.5
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu1-led-b
+      kind: led
+      label: PSU 1 LED (lower)
+      x_mm: 15.3
+      y_mm: 30.2
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu1-latch
+      kind: latch
+      label: PSU 1 release latch
+      x_mm: 75.4
+      y_mm: 24.3
+      w_mm: 5.0
+      h_mm: 14.0
+      tol_mm: 3
+    - id: psu2
+      kind: psu
+      label: PSU 2 (3.3 kW)
+      x_mm: 112.6
+      y_mm: 22.4
+      w_mm: 72.0
+      h_mm: 41.0
+      tol_mm: 2.5
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 2
+    - id: psu2-inlet
+      kind: power_inlet
+      label: PSU 2 inlet (C20)
+      x_mm: 114.6
+      y_mm: 27.1
+      w_mm: 34.0
+      h_mm: 26.0
+      port: PSU1
+      tol_mm: 2.5
+    - id: psu2-led-a
+      kind: led
+      label: PSU 2 LED (upper)
+      x_mm: 87.2
+      y_mm: 36.5
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu2-led-b
+      kind: led
+      label: PSU 2 LED (lower)
+      x_mm: 87.2
+      y_mm: 30.2
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu2-latch
+      kind: latch
+      label: PSU 2 release latch
+      x_mm: 147.3
+      y_mm: 24.3
+      w_mm: 5.0
+      h_mm: 14.0
+      tol_mm: 3
+    - id: psu3
+      kind: psu
+      label: PSU 3 (3.3 kW)
+      x_mm: 184.5
+      y_mm: 22.4
+      w_mm: 72.0
+      h_mm: 41.0
+      tol_mm: 2.5
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 3
+    - id: psu3-inlet
+      kind: power_inlet
+      label: PSU 3 inlet (C20)
+      x_mm: 186.6
+      y_mm: 27.1
+      w_mm: 34.0
+      h_mm: 26.0
+      port: PSU2
+      tol_mm: 2.5
+    - id: psu3-led-a
+      kind: led
+      label: PSU 3 LED (upper)
+      x_mm: 159.1
+      y_mm: 36.5
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu3-led-b
+      kind: led
+      label: PSU 3 LED (lower)
+      x_mm: 159.1
+      y_mm: 30.2
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu3-latch
+      kind: latch
+      label: PSU 3 release latch
+      x_mm: 219.2
+      y_mm: 24.3
+      w_mm: 5.0
+      h_mm: 14.0
+      tol_mm: 3
+    - id: psu4
+      kind: psu
+      label: PSU 4 (3.3 kW)
+      x_mm: 256.9
+      y_mm: 22.4
+      w_mm: 72.0
+      h_mm: 41.0
+      tol_mm: 2.5
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 4
+    - id: psu4-inlet
+      kind: power_inlet
+      label: PSU 4 inlet (C20)
+      x_mm: 259.0
+      y_mm: 27.1
+      w_mm: 34.0
+      h_mm: 26.0
+      port: PSU3
+      tol_mm: 2.5
+    - id: psu4-led-a
+      kind: led
+      label: PSU 4 LED (upper)
+      x_mm: 231.6
+      y_mm: 36.5
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu4-led-b
+      kind: led
+      label: PSU 4 LED (lower)
+      x_mm: 231.6
+      y_mm: 30.2
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu4-latch
+      kind: latch
+      label: PSU 4 release latch
+      x_mm: 291.6
+      y_mm: 24.3
+      w_mm: 5.0
+      h_mm: 14.0
+      tol_mm: 3
+    - id: psu5
+      kind: psu
+      label: PSU 5 (3.3 kW)
+      x_mm: 329.3
+      y_mm: 22.4
+      w_mm: 72.0
+      h_mm: 41.0
+      tol_mm: 2.5
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 5
+    - id: psu5-inlet
+      kind: power_inlet
+      label: PSU 5 inlet (C20)
+      x_mm: 331.4
+      y_mm: 27.1
+      w_mm: 34.0
+      h_mm: 26.0
+      port: PSU4
+      tol_mm: 2.5
+    - id: psu5-led-a
+      kind: led
+      label: PSU 5 LED (upper)
+      x_mm: 304.0
+      y_mm: 36.5
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu5-led-b
+      kind: led
+      label: PSU 5 LED (lower)
+      x_mm: 304.0
+      y_mm: 30.2
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu5-latch
+      kind: latch
+      label: PSU 5 release latch
+      x_mm: 364.0
+      y_mm: 24.3
+      w_mm: 5.0
+      h_mm: 14.0
+      tol_mm: 3
+    - id: psu6
+      kind: psu
+      label: PSU 6 (3.3 kW)
+      x_mm: 401.5
+      y_mm: 22.4
+      w_mm: 72.0
+      h_mm: 41.0
+      tol_mm: 2.5
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 6
+    - id: psu6-inlet
+      kind: power_inlet
+      label: PSU 6 inlet (C20)
+      x_mm: 403.5
+      y_mm: 27.1
+      w_mm: 34.0
+      h_mm: 26.0
+      port: PSU5
+      tol_mm: 2.5
+    - id: psu6-led-a
+      kind: led
+      label: PSU 6 LED (upper)
+      x_mm: 376.1
+      y_mm: 36.5
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu6-led-b
+      kind: led
+      label: PSU 6 LED (lower)
+      x_mm: 376.1
+      y_mm: 30.2
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      tol_mm: 3
+    - id: psu6-latch
+      kind: latch
+      label: PSU 6 release latch
+      x_mm: 436.2
+      y_mm: 24.3
+      w_mm: 5.0
+      h_mm: 14.0
+      tol_mm: 3
+    - id: serial-tab
+      kind: label
+      label: Pull-out tab with system serial number
+      x_mm: 8.3
+      y_mm: 8.3
+      w_mm: 8.0
+      h_mm: 8.0
+      tol_mm: 4
+    - id: gpu-tray-screw1
+      kind: latch
+      label: GPU tray captive screw 1
+      x_mm: 208.4
+      y_mm: 165.7
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      tol_mm: 3
+      note: 'highlighted (yellow ring) in F2; function inferred: GPU tray retention'
+    - id: gpu-tray-screw2
+      kind: latch
+      label: GPU tray captive screw 2
+      x_mm: 230.3
+      y_mm: 165.7
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      tol_mm: 3
+      note: 'highlighted (yellow ring) in F2; function inferred: GPU tray retention'
+    - id: s3-p2
+      kind: port
+      label: Slot 3 NIC port 2 (QSFP, 100GbE)
+      x_mm: 61.8
+      y_mm: 122.0
+      w_mm: 18.3
+      h_mm: 8.0
+      connector: QSFP
+      port: ens6f1
+      tol_mm: 2.5
+    - id: s3-p1
+      kind: port
+      label: Slot 3 NIC port 1 (QSFP, 100GbE)
+      x_mm: 83.8
+      y_mm: 122.1
+      w_mm: 18.3
+      h_mm: 8.0
+      connector: QSFP
+      port: ens6f0
+      tol_mm: 2.5
+    - id: s1-p2
+      kind: port
+      label: Slot 1 BlueField-3 port 2 (QSFP112)
+      x_mm: 62.0
+      y_mm: 100.3
+      w_mm: 18.3
+      h_mm: 8.0
+      connector: QSFP
+      port: bf0p1
+      tol_mm: 2.5
+    - id: s1-p1
+      kind: port
+      label: Slot 1 BlueField-3 port 1 (QSFP112)
+      x_mm: 84.1
+      y_mm: 100.4
+      w_mm: 18.3
+      h_mm: 8.0
+      connector: QSFP
+      port: bf0p0
+      tol_mm: 2.5
+    - id: s1-oob
+      kind: port
+      label: Slot 1 BlueField-3 OOB 1GbE RJ45 (remote management)
+      x_mm: 120.9
+      y_mm: 99.3
+      w_mm: 17.1
+      h_mm: 11.4
+      connector: RJ45
+      port: bf0-oob
+      tol_mm: 2.5
+    - id: s2-p2
+      kind: port
+      label: Slot 2 BlueField-3 port 2 (QSFP112)
+      x_mm: 323.6
+      y_mm: 100.3
+      w_mm: 18.3
+      h_mm: 8.0
+      connector: QSFP
+      port: bf1p1
+      tol_mm: 2.5
+    - id: s2-p1
+      kind: port
+      label: Slot 2 BlueField-3 port 1 (QSFP112)
+      x_mm: 346.3
+      y_mm: 100.4
+      w_mm: 18.3
+      h_mm: 8.0
+      connector: QSFP
+      port: bf1p0
+      tol_mm: 2.5
+    - id: s2-oob
+      kind: port
+      label: Slot 2 BlueField-3 OOB 1GbE RJ45
+      x_mm: 381.0
+      y_mm: 99.0
+      w_mm: 17.1
+      h_mm: 11.4
+      connector: RJ45
+      port: bf1-oob
+      tol_mm: 2.5
+    - id: osfp1
+      kind: port
+      label: OSFP1 (2x 400G CX-7, P1/P2)
+      x_mm: 183.9
+      y_mm: 98.2
+      w_mm: 23.4
+      h_mm: 10.3
+      connector: OSFP
+      tol_mm: 2.5
+    - id: osfp2
+      kind: port
+      label: OSFP2 (2x 400G CX-7, P1/P2)
+      x_mm: 208.1
+      y_mm: 98.2
+      w_mm: 23.4
+      h_mm: 10.3
+      connector: OSFP
+      tol_mm: 2.5
+    - id: osfp3
+      kind: port
+      label: OSFP3 (2x 400G CX-7, P1/P2)
+      x_mm: 233.8
+      y_mm: 98.2
+      w_mm: 23.4
+      h_mm: 10.3
+      connector: OSFP
+      tol_mm: 2.5
+    - id: osfp4
+      kind: port
+      label: OSFP4 (2x 400G CX-7, P1/P2)
+      x_mm: 258.3
+      y_mm: 98.2
+      w_mm: 23.4
+      h_mm: 10.3
+      connector: OSFP
+      tol_mm: 2.5
+    - id: bmc
+      kind: port
+      label: BMC 1GbE RJ45 (remote system management)
+      x_mm: 171.0
+      y_mm: 66.3
+      w_mm: 14.8
+      h_mm: 12.5
+      connector: RJ45
+      port: bmc
+      tol_mm: 2.5
+    - id: lan
+      kind: port
+      label: LAN 10GbE RJ45 (remote host OS management)
+      x_mm: 192.1
+      y_mm: 65.8
+      w_mm: 16.0
+      h_mm: 12.0
+      connector: RJ45
+      port: eno3
+      tol_mm: 2.5
+    - id: usb-r1
+      kind: usb
+      label: USB (rear) 1
+      x_mm: 60.7
+      y_mm: 65.0
+      w_mm: 12.5
+      h_mm: 5.1
+      tol_mm: 2.5
+    - id: usb-r2
+      kind: usb
+      label: USB (rear) 2
+      x_mm: 80.7
+      y_mm: 64.9
+      w_mm: 12.5
+      h_mm: 5.1
+      tol_mm: 2.5
+    - id: vga-r
+      kind: video
+      label: VGA (rear)
+      x_mm: 113.4
+      y_mm: 64.3
+      w_mm: 17.1
+      h_mm: 9.7
+      tol_mm: 2.5
+    - id: com
+      kind: serial
+      label: Serial I/O port (DB-9)
+      x_mm: 350.4
+      y_mm: 63.9
+      w_mm: 16.5
+      h_mm: 9.7
+      port: con0
+      tol_mm: 2.5
+    - id: uid-r
+      kind: button
+      label: UID push button and LED
+      x_mm: 209.1
+      y_mm: 63.6
+      w_mm: 4.6
+      h_mm: 4.6
+      shape: round
+      colour: blue
+      tol_mm: 2.5
+    - id: pwr-r
+      kind: button
+      label: Power button
+      x_mm: 231.5
+      y_mm: 63.2
+      w_mm: 4.6
+      h_mm: 4.6
+      shape: round
+      colour: green
+      tol_mm: 2.5
+    - id: bmc-reset
+      kind: button
+      label: BMC reset button
+      x_mm: 241.0
+      y_mm: 63.2
+      w_mm: 4.0
+      h_mm: 4.0
+      shape: round
+      colour: red
+      tol_mm: 2.5
+    - id: code-display
+      kind: display
+      label: 4-digit 7-segment POST code display
+      x_mm: 262.9
+      y_mm: 67.1
+      w_mm: 34.8
+      h_mm: 16.5
+      tol_mm: 2.5
+    - id: mb-screw-l
+      kind: latch
+      label: Motherboard tray captive screw (left)
+      x_mm: 210.6
+      y_mm: 75.0
+      w_mm: 6.8
+      h_mm: 6.8
+      shape: round
+      tol_mm: 2.5
+    - id: mb-screw-r
+      kind: latch
+      label: Motherboard tray captive screw (right)
+      x_mm: 233.8
+      y_mm: 76.0
+      w_mm: 6.8
+      h_mm: 6.8
+      shape: round
+      tol_mm: 2.5
+    - id: slot1-screw
+      kind: latch
+      label: Slot 1/3 carrier thumbscrew (+1)
+      x_mm: 149.2
+      y_mm: 100.7
+      w_mm: 5.7
+      h_mm: 5.7
+      shape: round
+      tol_mm: 2.5
+    - id: slot3-screw
+      kind: latch
+      label: Slot 1/3 carrier thumbscrew (+3)
+      x_mm: 149.2
+      y_mm: 125.4
+      w_mm: 5.7
+      h_mm: 5.7
+      shape: round
+      tol_mm: 2.5
+    - id: slot2-screw
+      kind: latch
+      label: Slot 2/4 carrier thumbscrew (+2)
+      x_mm: 411.7
+      y_mm: 100.7
+      w_mm: 5.7
+      h_mm: 5.7
+      shape: round
+      tol_mm: 2.5
+    - id: slot4-screw
+      kind: latch
+      label: Slot 2/4 carrier thumbscrew (+4)
+      x_mm: 411.7
+      y_mm: 125.4
+      w_mm: 5.7
+      h_mm: 5.7
+      shape: round
+      tol_mm: 2.5
+    - id: slot4-m2
+      kind: module_bay
+      label: 'Slot 4: M.2 carrier (2x 1.92 TB NVMe boot)'
+      x_mm: 344.2
+      y_mm: 121.6
+      w_mm: 102.7
+      h_mm: 13.1
+      tol_mm: 2.5
+    figure_inventory:
+      src: b200-ug
+      ref: Rear Panel Modules; Motherboard Connections and Controls / Network Ports
+      url: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-rear-panel-modules.png
+      orthographic: true
+      labelled: true
+      note: 'motherboard tray close-up with every port labelled: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-port-view.png
+        (orthographic, labelled, no dimensions)'
+    src_3d: catalogue/models3d/specs/nvidia-dgx-b200.yaml
+interfaces:
+- name: ib0
+  label: OSFP1P1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-7
+    slot: CX0
+    pci: dc:00.0
+  rail: 7
+  face: rear
+  os_names:
+    ubuntu-doca: ibp220s0
+    ethernet: enp220s0np0
+    rdma: mlx5_15
+  feature: rear.osfp1
+- name: ib1
+  label: OSFP1P2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-7
+    slot: CX1
+    pci: 9a:00.0
+  rail: 4
+  face: rear
+  os_names:
+    ubuntu-doca: ibp154s0
+    ethernet: enp154s0np0
+    rdma: mlx5_10
+  feature: rear.osfp1
+- name: ib2
+  label: OSFP2P1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-7
+    slot: CX2
+    pci: ce:00.0
+  rail: 6
+  face: rear
+  os_names:
+    ubuntu-doca: ibp206s0
+    ethernet: enp206s0np0
+    rdma: mlx5_14
+  feature: rear.osfp2
+- name: ib3
+  label: OSFP2P2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-7
+    slot: CX3
+    pci: c0:00.0
+  rail: 5
+  face: rear
+  os_names:
+    ubuntu-doca: ibp192s0
+    ethernet: enp192s0np0
+    rdma: mlx5_13
+  feature: rear.osfp2
+- name: ib4
+  label: OSFP3P1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-7
+    slot: CX2
+    pci: 4f:00.0
+  rail: 2
+  face: rear
+  os_names:
+    ubuntu-doca: ibp79s0
+    ethernet: enp79s0np0
+    rdma: mlx5_8
+  feature: rear.osfp3
+- name: ib5
+  label: OSFP3P2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-7
+    slot: CX3
+    pci: '40:00.0'
+  rail: 1
+  face: rear
+  os_names:
+    ubuntu-doca: ibp64s0
+    ethernet: enp64s0np0
+    rdma: mlx5_7
+  feature: rear.osfp3
+- name: ib6
+  label: OSFP4P1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-7
+    slot: CX0
+    pci: 5e:00.0
+  rail: 3
+  face: rear
+  os_names:
+    ubuntu-doca: ibp94s0
+    ethernet: enp94s0np0
+    rdma: mlx5_9
+  feature: rear.osfp4
+- name: ib7
+  label: OSFP4P2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-7
+    slot: CX1
+    pci: '18:00.0'
+  rail: 0
+  face: rear
+  os_names:
+    ubuntu-doca: ibp24s0
+    ethernet: enp24s0np0
+    rdma: mlx5_4
+  feature: rear.osfp4
+- name: bf0p0
+  label: Slot1 P1
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-storage
+  speed_gbps: 400
+  nic:
+    model: BlueField-3
+    slot: '1'
+    pci: aa:00.0
+  face: rear
+  os_names:
+    ubuntu-doca: ibp170s0f0
+    ethernet: enp170s0f0np0
+    rdma: mlx5_11
+  feature: rear.s1-p1
+- name: bf0p1
+  label: Slot1 P2
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  nic:
+    model: BlueField-3
+    slot: '1'
+    pci: aa:00.1
+  face: rear
+  os_names:
+    ubuntu-doca: enp170s0f1np1
+    infiniband: ibp170s0f1
+    rdma: mlx5_12
+  feature: rear.s1-p2
+- name: bf1p0
+  label: Slot2 P1
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-storage
+  speed_gbps: 400
+  nic:
+    model: BlueField-3
+    slot: '2'
+    pci: '29:00.0'
+  face: rear
+  os_names:
+    ubuntu-doca: ibp41s0f0
+    ethernet: enp41s0f0np0
+    rdma: mlx5_5
+  feature: rear.s2-p1
+- name: bf1p1
+  label: Slot2 P2
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  nic:
+    model: BlueField-3
+    slot: '2'
+    pci: '29:00.1'
+  face: rear
+  os_names:
+    ubuntu-doca: enp41s0f1np1
+    infiniband: ibp41s0f1
+    rdma: mlx5_6
+  feature: rear.s2-p2
+- name: ens6f0
+  label: Slot3 P1
+  type: 100gbase-x-qsfp28
+  group: mgmt-inband
+  class: en-frontend
+  speed_gbps: 100
+  nic:
+    model: 100 GbE NIC (optional)
+    slot: '3'
+    pci: '82:00.0'
+  face: rear
+  os_names:
+    rdma: irdma0
+  feature: rear.s3-p1
+- name: ens6f1
+  label: Slot3 P2
+  type: 100gbase-x-qsfp28
+  group: mgmt-inband
+  class: en-frontend
+  speed_gbps: 100
+  nic:
+    model: 100 GbE NIC (optional)
+    slot: '3'
+    pci: '82:00.1'
+  face: rear
+  os_names:
+    rdma: irdma1
+  feature: rear.s3-p2
+- name: eno3
+  label: LAN
+  type: 10gbase-t
+  group: host-mgmt
+  class: en-frontend
+  speed_gbps: 10
+  face: rear
+  note: on-board, pci 0b:00.0
+  feature: rear.lan
+- name: bmc
+  label: BMC
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  speed_gbps: 1
+  mgmt_only: true
+  face: rear
+  feature: rear.bmc
+- name: bf0-oob
+  label: Slot 1 BF-3 OOB 1GbE
+  type: 1000base-t
+  group: bmc
+  class: dpu-oob
+  mgmt_only: true
+  speed_gbps: 1
+  face: rear
+  feature: rear.s1-oob
+  note: BlueField-3 out-of-band management port (RJ45), per the figure callout for Slot 1; DPU-mode only use
+- name: bf1-oob
+  label: Slot 2 BF-3 OOB 1GbE
+  type: 1000base-t
+  group: bmc
+  class: dpu-oob
+  mgmt_only: true
+  speed_gbps: 1
+  face: rear
+  feature: rear.s2-oob
+  note: BlueField-3 out-of-band management port (RJ45), per the figure callout for Slot 1; DPU-mode only use
+power_ports:
+- name: PSU0
+  label: PSU 0 (leftmost as seen from rear - order not confirmed)
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 2383
+  face: rear
+  feature: rear.psu1-inlet
+- name: PSU1
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 2383
+  face: rear
+  feature: rear.psu2-inlet
+- name: PSU2
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 2383
+  face: rear
+  feature: rear.psu3-inlet
+- name: PSU3
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 2383
+  face: rear
+  feature: rear.psu4-inlet
+- name: PSU4
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 2383
+  face: rear
+  feature: rear.psu5-inlet
+- name: PSU5
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 2383
+  face: rear
+  feature: rear.psu6-inlet
+power_ports_note: names follow the BMC/nvsm naming PSU0..PSU5 (service manual); allocated = 14.3 kW / 6
+console_ports:
+- name: con0
+  type: de-9
+  label: Serial I/O (COM)
+  face: rear
+  feature: rear.com
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: no STEP/CAD download found on docs.nvidia.com or nvidia.com DGX pages (checked 2026-12-06); web search budget ran out before a wider
+      search
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: none found
+  viewer: []
+  drawings:
+  - title: Front, bezel removed
+    src: b200-ug
+    ref: Front Panel Connections and Controls
+    url: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-front-view.png
+    orthographic: true
+    labelled: true
+  - title: Rear panel modules
+    src: b200-ug
+    ref: Rear Panel Modules
+    url: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-rear-panel-modules.png
+    orthographic: true
+    labelled: true
+  - title: Motherboard tray I/O (rear)
+    src: b200-ug
+    ref: Motherboard Connections and Controls
+    url: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-port-view.png
+    orthographic: true
+    labelled: true
+  - title: Motherboard tray components
+    src: b200-ug
+    ref: Motherboard Tray Components
+    url: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-mb-tray-comp.png
+    orthographic: null
+    labelled: true
+  - title: Network modules
+    src: b200-ug
+    ref: Network Modules
+    url: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-network-modules.jpg
+    orthographic: null
+    labelled: true
+  photos:
+  - face: front
+    url: https://docs.nvidia.com/dgx/dgxb200-user-guide/_images/dgx-b200-with-bezel.png
+    orthographic: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: null
+  support: NVIDIA Enterprise Support (contract); enterprisesupport@nvidia.com
+compliance:
+  src:
+  - b200-compliance
+  conf: published
+  certifications:
+  - FCC Class A
+  - cTUVus (TUV Rheinland NRTL)
+  - ISED CAN ICES(A)
+  - CE
+  - RCM (Australia/NZ)
+  - Brazil
+  - VCCI Class A
+  - KC
+  - China
+  - BSMI Taiwan
+  - EAC
+  - Israel
+  - BIS India
+  - South Africa
+  nvidia_certified: null
+sources:
+- key: b200-ug
+  kind: user_guide
+  title: NVIDIA DGX B200 System User Guide - Introduction to NVIDIA DGX B200 Systems
+  url: https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html
+  version: null
+  date: 2026-10-17
+  accessed: 2026-12-06
+  public: true
+- key: b200-sm
+  kind: service_guide
+  title: NVIDIA DGX B200 Service Manual (PDF), ch. 19 Rack Mount Kit Replacement
+  url: https://docs.nvidia.com/dgx/dgxb200-service-manual/dgxb200-service-manual.pdf
+  version: null
+  date: 2026-09-13
+  accessed: 2026-12-06
+  public: true
+- key: b200-bmc
+  kind: user_guide
+  title: DGX B200 User Guide - Using the BMC
+  url: https://docs.nvidia.com/dgx/dgxb200-user-guide/bmc.html
+  accessed: 2026-12-06
+  public: true
+- key: b200-redfish
+  kind: user_guide
+  title: DGX B200 User Guide - Redfish APIs Support
+  url: https://docs.nvidia.com/dgx/dgxb200-user-guide/redfish-api-supp.html
+  accessed: 2026-12-06
+  public: true
+- key: b200-fb
+  kind: user_guide
+  title: DGX B200 User Guide - First Boot Setup
+  url: https://docs.nvidia.com/dgx/dgxb200-user-guide/first-boot-setup.html
+  accessed: 2026-12-06
+  public: true
+- key: b200-compliance
+  kind: user_guide
+  title: DGX B200 User Guide - Compliance
+  url: https://docs.nvidia.com/dgx/dgxb200-user-guide/compliance.html
+  accessed: 2026-12-06
+  public: true
+- key: nv-dgxb200-ug-intro
+  kind: user_guide
+  title: 'NVIDIA DGX B200 User Guide: Introduction to the NVIDIA DGX B200 System (front panel, rear panel modules, motherboard connections figures)'
+  url: https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html
+  accessed: '2026-12-06'
+  public: true

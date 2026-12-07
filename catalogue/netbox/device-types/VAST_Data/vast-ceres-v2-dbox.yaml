@@ -1,0 +1,19 @@
+---
+manufacturer: VAST Data
+model: Ceres V2 DBox (DF-30xxV2)
+slug: vast-ceres-v2-dbox
+part_number: DF-3015V2
+u_height: 1
+is_full_depth: true
+airflow: front-to-rear
+weight: 29.5
+weight_unit: kg
+comments: 'VAST Ceres V2 data enclosure (DBox): 1U, 2 active/active DTrays each with
+  a BlueField-3 (B3 E-series, 16 Arm cores) DPU card, 22x E1.L QLC flash + 8x U.2
+  SCM, 4x 200GbE / NDR200 QSFP112 total, 2x 1600 W PSUs. Capacity SKUs: DF-3015V2
+  (338 TB flash / 6.4 TB SCM), DF-3030V2 (675 / 12), DF-3060V2 (1352 / 12), DF-30120V2
+  (2703 / 25.6).
+
+
+  Sources: https://docs.vastdata.com/reference/docs/clone-dbox-df-30xxxv2-ceres-datasheet,
+  https://docs.vastdata.com/reference/docs/ceres-dbox-port-information-ethernet'

@@ -1,0 +1,434 @@
+schema: sd-dc/equipment@0.2
+id: lenovo-thinksystem-sr780a-v3
+category: it.gpu_server
+vendor: Lenovo
+model: ThinkSystem SR780a V3
+family: ThinkSystem V3 (Neptune)
+part_numbers:
+- 7DJ5CTO1WW
+aliases:
+- SR780a V3
+- 7DJ5
+platform: hgx-b200
+cooling_variant: dlc
+form: 5U chassis
+status: shipping
+announced: null
+description: 'Direct-water-cooled (6th Gen Lenovo Neptune) 5U HGX server: 2x 5th Gen Intel Xeon Scalable, 32 DDR5 RDIMM slots, eight NVIDIA B200
+  1000 W SXM6 (or H100 700 W SXM5) GPUs. Four independent water loops (CPUs, front 4 GPUs, rear 4 GPUs, NVLink switches) remove up to 75 % of
+  heat; the rest is air-cooled by 6 internal + 5 rear fans. Front: 8x PCIe 5.0 x16 FHHL GPU Direct NIC slots, 8x 2.5in NVMe, USB, Mini DP. Rear:
+  up to 3 FHHL slots (or 1 slot + 4x 2.5in NVMe), 2x USB, VGA, XCC2 RJ45, 8 PSUs (2600 W or 3200 W, N+N, C20), water hose entry points connecting
+  to Lenovo Neptune 38- or 45-port rack manifolds at the rack rear. Requires W45 water, min 12 l/min per chassis (B200).'
+lod: 100
+public: true
+confidence: derived
+ru: 5
+mount: rack
+envelope_mm:
+  w: 447
+  d: 942
+  h: 219
+depth_mm: 942
+weight_kg:
+  v: 92
+  conf: published
+  src:
+  - lp1980
+  note: with B200; 90 kg with H100
+power:
+  nameplate_kw:
+    v: 12.8
+    conf: derived
+    src:
+    - lp1980
+    note: 'upper bound with 3200 W PSUs N+N: 4 x 3200 = 12.8 kW (10.4 kW with 2600 W PSUs). Vendor max not published.'
+  typical_kw:
+    v: null
+    conf: not_published
+    src:
+    - lp1980
+  basis: derived PSU-capacity bound
+  psu:
+    count: 8
+    rating_w: 3200
+    redundancy: N+N
+cooling:
+  method: dlc
+  airflow: front-to-rear
+  liquid_fraction: 0.75
+  heat_to_air_fraction: 0.25
+gpus:
+  model: B200 SXM6 (alt H100 SXM5)
+  count: 8
+  hbm_gb: 180
+  tdp_w: 1000
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 400
+  connector: adapter-dependent (OSFP/QSFP112)
+  nic: 8 front GPU Direct slots
+  fabric_role: compute
+- group: north-south
+  count: 2
+  speed_gbps: 200
+  connector: QSFP112
+  nic: BlueField-3 B3220 (rear)
+  fabric_role: converged
+- group: management
+  count: 2
+  speed_gbps: 25
+  connector: SFP28
+  nic: ConnectX-6 Lx (rear)
+  fabric_role: management
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - lp1980
+  conf: published
+  body:
+    w_mm: 447
+    d_mm: 942
+    h_mm: 219
+  overall:
+    w_mm: 483
+    d_mm:
+      v: 981
+      conf: derived
+      note: Ze 54 + Zc 927
+    h_mm: 219
+  depth_breakdown:
+    behind_flange_mm: 910
+    front_of_flange_mm: 33
+    handles_mm:
+      v: 17
+      conf: derived
+      note: Zc 927 - Zb 910
+  depth_note: 'Table 30: Xa 483, Xb 435 (rail mating), Xc 447, Ya 219, Za 863, Zb 910, Zc 927, Zd 33, Ze 54. Water hoses at rear not included.'
+  weight:
+    net_kg: 92
+    max_config_kg: 92
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - lp1980
+    lift: four detachable lift handles included
+  shipping:
+    w_mm: 600
+    d_mm: 1200
+    h_mm: 740
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: ThinkSystem SR780a V3 Rail Kit (full-out ball-bearing slide
+      toolless): null
+      part_number: CTO only (feature C2P8)
+      type: sliding
+      adjust_mm:
+        min: 644
+        max: 861
+    post_spacing_mm:
+      min: 644
+      max: 861
+    flange_setback_mm:
+      v: 33
+      conf: derived
+      note: Zd
+    cable_mgmt_arm: not supported
+    max_per_rack: 9 in 48U; 8 in 42U without in-rack CDU; 7 in 42U with in-rack CDU (safety limits)
+    note: rail length 917 mm; in-rack maintenance yes; supported racks Lenovo 42U/48U Heavy Duty (7D6D, 7D6E, 1410) with two 0U manifold mounting
+      points at rear
+electrical:
+  src:
+  - lp1980
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - lp1980
+  psu:
+    count: 8
+    rating_w: 3200
+    rating_by_input:
+    - input: 200-240 Vac, 2600 W PSU 4P57A72667
+      w: 2600
+    - input: 200-240 Vac, 3200 W PSU 4P57A89417
+      w: 3200
+    - input: 100-127 Vac
+      w: null
+      note: not supported
+    efficiency: 80 PLUS Titanium
+    redundancy: N+N
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet: iec-60320-c20
+    cord_connector: C19
+    max_input_a: 13.2
+    input_current_note: '2600 W: 13.2 A @200 V; 3200 W current not tabulated in LP1980'
+    per_psu_draw_w:
+      at_max:
+        v: 1600
+        conf: derived
+        note: 12.8 kW / 8
+thermal:
+  src:
+  - lp1980
+  conf: published
+  cooling_method: dlc
+  airflow: front-to-rear
+  airflow_cfm:
+    v: null
+    conf: not_published
+    src:
+    - lp1980
+  inlet_c:
+    min: 10
+    max: 35
+  inlet_note: keep ambient <= 30 C with BlueField-3 B3220 in slot 9
+  ashrae_class: A2
+  acoustics:
+    v: null
+    conf: not_published
+    src:
+    - lp1980
+  fans:
+    count: 11
+    redundancy: N+1 rotor
+    hot_swap: true
+    location: internal and rear
+    note: 6x internal 60 mm (21k rpm) + 5x rear 80 mm + 1 per PSU (28.5k rpm)
+  liquid:
+    coolant: treated water (Lenovo Neptune standards LP2018)
+    coolant_spec: fill with clean (<100 CFU/ml) demineralised / RO / DI / distilled water, 50 micron in-line filter, anti-biological and anti-corrosion
+      treatment
+    flow_lpm:
+      min: 12
+      basis: minimum per chassis with B200; 10 l/min with H100/H200
+    supply_c:
+      max: 45
+    ashrae_liquid_class: W45
+    max_pressure_kpa:
+      v: 440
+      conf: derived
+      note: 4.4 bar published
+    pressure_drop_kpa:
+      v: null
+      conf: not_published
+      src:
+      - lp1980
+    heat_to_liquid_pct:
+      v: 75
+      note: '''up to 75%'' of server heat'
+    loops: 4
+    connectors:
+    - id: lq-rear
+      type: quick-disconnect hoses to Neptune rack manifold drops (coupling type not published)
+      count: 8
+      location: rear
+      note: '4 loops; manifold figure: 4 drops per server on each manifold (inlets left, outlets right)'
+    rack_manifold: ThinkSystem Neptune 38-Port Rack Manifold 4XF7A90061 or 45-Port (C9J5); CDU hoses 1in EPDM 1.3 m (4XF7A90234) / 2.3 m (4XF7A90235)
+      with Eaton FD83 couplings
+    cooled_components:
+    - CPU
+    - GPU
+    - NVSwitch
+compute:
+  cpu:
+    model: 5th Gen Intel Xeon Scalable
+    count: 2
+    tdp_w: 350
+    cooling: liquid
+  memory:
+    dimm_slots: 32
+    max_gb: 4096
+    type: DDR5-5600 RDIMM
+  gpu_interconnect:
+    kind: NVLink 5 (HGX B200)
+    bandwidth_gbps: 1800
+  storage:
+    os: 2x internal M.2 NVMe, VROC
+    bays:
+    - form: 2.5in NVMe
+      count: 8
+      face: front
+    - form: 2.5in NVMe
+      count: 4
+      face: rear
+      note: replaces one rear slot
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 8
+    face: front
+  - gen: 5
+    lanes: 16/8
+    form: FHHL
+    count: 3
+    face: rear
+management:
+  src:
+  - lp1980
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: XClarity Controller 2 (XCC2)
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    default_credentials:
+      v: fixed-default
+      conf: published
+      src:
+      - xcc-login
+      note: USERID / PASSW0RD (zero)
+  front_panel_display: pull-out LCD diagnostics panel; info tab
+faces:
+  front:
+    src:
+    - lp1980
+    inventory:
+    - kind: video
+      label: Mini DisplayPort
+      count: 1
+    - kind: usb
+      label: USB 2.0 + USB 3 (5 Gb/s)
+      count: 2
+    - kind: drive_bay
+      label: hot-swap NVMe 2.5in
+      count: 8
+    - kind: display
+      label: pull-out diagnostics panel
+      count: 1
+    - kind: label
+      label: info tab
+      count: 1
+    - kind: pcie_slot
+      label: PCIe 5.0 x16 slots for networking
+      count: 8
+    figure:
+      src: lp1980
+      ref: Figure 2. Front view of the ThinkSystem SR780a V3 (p.6)
+      url: https://lenovopress.lenovo.com/lp1980.pdf
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - lp1980
+    inventory:
+    - kind: pcie_slot
+      label: PCIe 5.0 slots
+      count: 2
+    - kind: pcie_slot
+      label: PCIe 5.0 x16 slot or 4x 2.5in HS drive bays
+      count: 1
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: usb
+      label: USB 3 (5 Gb/s)
+      count: 2
+    - kind: port
+      label: Remote mgmt RJ45
+      count: 1
+    - kind: psu
+      label: hot-swap power supplies
+      count: 8
+    - kind: fan
+      label: hot-swap rear fans
+      count: 5
+    - kind: liquid_connector
+      label: water hose entry points
+      count: 2
+      note: figure shows hoses removed; two entry apertures at left and right of the fan row
+    figure:
+      src: lp1980
+      ref: Figure 3. Rear view (water hoses removed) and Figure 4 (drive-bay variant), p.7; Figure 11 water manifold connections
+      url: https://lenovopress.lenovo.com/lp1980.pdf
+      orthographic: true
+      labelled: true
+power_ports:
+- name: PSU1
+  type: iec-60320-c20
+  face: rear
+- name: PSU2
+  type: iec-60320-c20
+  face: rear
+- name: PSU3
+  type: iec-60320-c20
+  face: rear
+- name: PSU4
+  type: iec-60320-c20
+  face: rear
+- name: PSU5
+  type: iec-60320-c20
+  face: rear
+- name: PSU6
+  type: iec-60320-c20
+  face: rear
+- name: PSU7
+  type: iec-60320-c20
+  face: rear
+- name: PSU8
+  type: iec-60320-c20
+  face: rear
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  viewer:
+  - kind: 3D viewer
+    url: https://lenovopress.lenovo.com/servers/thinksystem-v3/sr780a-v3
+    note: Lenovo Press 3D tour listed for family
+  drawings:
+  - title: Front / rear labelled views
+    src: lp1980
+    ref: Figures 2-4
+    orthographic: true
+    labelled: true
+  - title: Enclosure dimensions
+    src: lp1980
+    ref: Figure 10 + Table 30
+    orthographic: true
+    labelled: true
+  - title: Water manifold connections in rack (isometric)
+    src: lp1980
+    ref: Figure 11
+    orthographic: false
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: 3-year (7DJ5), 9x5 NBD; water quality must be maintained for warranty on water-bearing parts
+sources:
+- key: lp1980
+  kind: product_guide
+  title: Lenovo ThinkSystem SR780a V3 Server Product Guide (LP1980)
+  url: https://lenovopress.lenovo.com/lp1980
+  version: LP1980
+  date: null
+  accessed: 2026-12-06
+  public: true
+- key: xcc-login
+  kind: user_guide
+  title: 'Lenovo XClarity Controller user guide: Logging in'
+  url: https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm
+  accessed: 2026-12-06
+  public: true

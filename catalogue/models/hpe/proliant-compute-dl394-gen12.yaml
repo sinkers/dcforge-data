@@ -1,0 +1,70 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: hpe-proliant-compute-dl394-gen12
+category: it.server.cpu
+vendor: HPE
+model: ProLiant Compute DL394 Gen12
+family: ProLiant
+part_numbers: []
+aliases: []
+platform: vera-cpu
+cooling_variant: air
+form: 2U
+status: announced
+announced: 2026-05
+description: 2U air-cooled server with NVIDIA Vera C2 processor (88 cores / 176 threads per socket), up to 3 TB LPDDR5X SOCAMM (1.5 TB per socket), EDSFF
+  storage, up to two double-wide GPUs, iLO 7 and Compute Ops Management. HPE positions it for agentic AI.
+lod: 0
+public: true
+confidence: published
+ru: 2
+mount: rack
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - hpe-dl394
+    note: QuickSpecs not found
+  basis: not published
+cooling:
+  method: air
+gpus:
+  model: double-wide PCIe GPU (optional)
+  count: 2
+compute:
+  src:
+  - hpe-dl394
+  conf: published
+  cpu:
+    model: NVIDIA Vera C2
+    count: 2
+  memory:
+    max_gb: 3000
+    type: LPDDR5X SOCAMM ECC
+  storage:
+    data: EDSFF
+management:
+  bmc:
+    type: null
+    firmware: iLO 7
+    redfish:
+      supported: true
+workload_roles:
+- agent-sandbox
+- tool-execution
+- data-processing
+sources:
+- key: hpe-dl394
+  kind: product_page
+  title: HPE ProLiant Compute DL394 Gen12 product page (technical specifications tab)
+  url: https://www.hpe.com/us/en/compute/hpe-proliant-compute/dl394-gen12.html
+  accessed: '2026-12-07'
+  public: true
+- key: hpe-dl394-pr
+  kind: press
+  title: HPE introduces CPU server with NVIDIA Vera CPU, purpose-built for agentic AI
+  date: 2026-05
+  url: https://www.hpe.com/us/en/newsroom/press-release/2026/05/hpe-introduces-cpu-server-with-nvidia-vera-cpu-purpose-built-for-agentic-ai.html
+  accessed: '2026-12-07'
+  public: true

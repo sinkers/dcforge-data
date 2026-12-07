@@ -1,0 +1,900 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-sn4700
+category: it.network.switch.ethernet
+vendor: NVIDIA
+model: Spectrum-3 SN4700
+family: Spectrum-3 SN4000
+part_numbers:
+- 920-9N301-00FB-0C0
+- 920-9N301-00RB-0C0
+aliases:
+- MSN4700-WS2FC
+- MSN4700-WS2RC
+platform: none
+cooling_variant: air
+form: 1U switch
+status: shipping
+announced: null
+description: '1U Spectrum-3 Ethernet switch (12.8 Tb/s): 32x 400GbE QSFP-DD (split 64x 200G / 128x 100G and below), 2 hot-swap AC PSUs (1+1),
+  6 fans (N+1), P2C (00FB) or C2P (00RB) airflow, x86 4-core, Cumulus Linux (also Onyx / SONiC). Used as storage / in-band management leaf in
+  DGX/HGX RAs.'
+lod: 100
+public: true
+confidence: estimate
+ru: 1
+mount: rack
+envelope_mm:
+  w: 428
+  d: 568.5
+  h: 44
+depth_mm: 568.5
+weight_kg: 11.6
+power:
+  nameplate_kw: 0.63
+  typical_kw: 0.63
+  basis: 'ESTIMATE: only typical passive (ATIS) 630 W is published and PSU rating is not; nameplate set to typical as a placeholder - replace
+    with quoted max'
+  psu:
+    count: 2
+    rating_w: null
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+ports:
+- group: north-south
+  count: 32
+  speed_gbps: 400
+  connector: QSFP-DD
+  fabric_role: storage
+- group: mgmt
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: console
+  count: 1
+  speed_gbps: null
+  connector: RJ45 RS-232
+  fabric_role: console
+roles:
+- en-storage-leaf
+- en-inband-mgmt
+physical:
+  src:
+  - sn4k-um
+  conf: published
+  body:
+    w_mm: 428
+    d_mm: 568.5
+    h_mm: 44
+  weight:
+    net_kg:
+      v: 11.6
+      note: datasheet 11.7 kg
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: Static rack installation kit for 1U/2U systems, 4 posts
+      part_number: 930-9NRKT-00JN-000 (MTEF-KIT-J)
+      type: fixed
+      adjust_mm:
+        min: 430
+        max: 800
+    rack_depth_min_mm: 430
+    post_spacing_mm:
+      min: 430
+      max: 800
+    note: short racks 430-580 mm and standard 580-800 mm use different part positions; 8 cage nuts
+electrical:
+  src:
+  - sn4k-um
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - sn4k-um
+    - sn4k-ds
+  typical_system_w:
+    v: 630
+    note: typical passive (ATIS)
+  psu:
+    count: 2
+    rating_w:
+      v: null
+      conf: not_published
+      src:
+      - sn4k-um
+      note: SN4700 PSU not listed in replacement parts
+    redundancy: 1+1
+    hot_swap: true
+    input_v:
+      min: 100
+      max: 240
+      kind: ac
+    rating_by_input:
+    - input: 100 Vac 15 A / 110 Vac 15 A / 120 Vac 12 A / 200-240 Vac 10 A
+      w: null
+    inlet:
+      v: iec-60320-c16
+      conf: derived
+      src:
+      - sn4k-um
+      note: supplied cords are C14-to-C15 (2x 250V 10A EU, 2x 110V 15A UL per PSU kit); NetBox community type says C14
+    cord_connector: C15 (PSU end) / C14 (PDU end)
+    per_psu_draw_w:
+      at_typical:
+        v: 315
+        conf: derived
+        src:
+        - sn4k-um
+        note: 630 W / 2
+  power_cords_supplied: true
+thermal:
+  src:
+  - sn4k-um
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_note: 00RB/-WS2RC = C2P (front-to-rear with front = ports); 00FB/-WS2FC = P2C (rear-to-front)
+  inlet_c:
+    min: 0
+    max: 35
+  humidity: 10-85 % RH
+  altitude_m_max: 3050
+  fans:
+    count: 6
+    redundancy: N+1
+    hot_swap: true
+    part_number: 930-9BFAN-00JB-000 (C2P) / 930-9BFAN-00IX-000 (P2C), 40x40 mm
+compute:
+  cpu:
+    model: Intel x86 2.2 GHz quad core
+    count: 1
+  memory:
+    max_gb: 16
+  storage:
+    os: 60 GB SSD
+  switch_asic:
+    model: Spectrum-3
+  throughput_tbps: 12.8
+management:
+  src:
+  - sn4k-um
+  conf: published
+  nos:
+  - Cumulus Linux
+  - Onyx
+  - SONiC
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - sn4k-um
+    port:
+      interface: eth0
+      face: front
+  usb: micro USB / USB front
+  buttons:
+  - reset
+  leds:
+  - system
+  - fan
+  - PSU
+  - UID
+  - port
+faces:
+  front:
+    src:
+    - sn4k-um
+    inventory:
+    - kind: port
+      label: QSFP-DD 1-32
+      count: 32
+    - kind: port
+      label: MGT RJ45
+      count: 1
+    - kind: serial
+      label: Console RJ45
+      count: 1
+    - kind: usb
+      label: USB
+      count: 1
+    figure:
+      src: sn4k-um
+      ref: Introduction, SN4700 front view
+      url: https://networking-docs.nvidia.com/sn4000hw/introduction
+      orthographic: true
+      labelled: false
+  rear:
+    src:
+    - sn4k-um
+    inventory:
+    - kind: psu
+      label: PSU
+      count: 2
+    - kind: fan
+      label: fans
+      count: 6
+    figure:
+      src: sn4k-um
+      ref: Introduction, SN4700 rear view
+      url: https://networking-docs.nvidia.com/sn4000hw/introduction
+      orthographic: true
+      labelled: false
+interfaces:
+- name: swp1
+  label: QSFP-DD 1
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp1
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp1s0
+    - swp1s1
+    - swp1s2
+    - swp1s3
+  note: Cumulus swp1..swp32 (NetBox community SN4700 type; NVIDIA HW manual does not list names)
+- name: swp2
+  label: QSFP-DD 2
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp2
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp2s0
+    - swp2s1
+    - swp2s2
+    - swp2s3
+- name: swp3
+  label: QSFP-DD 3
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp3
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp3s0
+    - swp3s1
+    - swp3s2
+    - swp3s3
+- name: swp4
+  label: QSFP-DD 4
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp4
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp4s0
+    - swp4s1
+    - swp4s2
+    - swp4s3
+- name: swp5
+  label: QSFP-DD 5
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp5
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp5s0
+    - swp5s1
+    - swp5s2
+    - swp5s3
+- name: swp6
+  label: QSFP-DD 6
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp6
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp6s0
+    - swp6s1
+    - swp6s2
+    - swp6s3
+- name: swp7
+  label: QSFP-DD 7
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp7
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp7s0
+    - swp7s1
+    - swp7s2
+    - swp7s3
+- name: swp8
+  label: QSFP-DD 8
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp8
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp8s0
+    - swp8s1
+    - swp8s2
+    - swp8s3
+- name: swp9
+  label: QSFP-DD 9
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp9
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp9s0
+    - swp9s1
+    - swp9s2
+    - swp9s3
+- name: swp10
+  label: QSFP-DD 10
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp10
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp10s0
+    - swp10s1
+    - swp10s2
+    - swp10s3
+- name: swp11
+  label: QSFP-DD 11
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp11
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp11s0
+    - swp11s1
+    - swp11s2
+    - swp11s3
+- name: swp12
+  label: QSFP-DD 12
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp12
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp12s0
+    - swp12s1
+    - swp12s2
+    - swp12s3
+- name: swp13
+  label: QSFP-DD 13
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp13
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp13s0
+    - swp13s1
+    - swp13s2
+    - swp13s3
+- name: swp14
+  label: QSFP-DD 14
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp14
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp14s0
+    - swp14s1
+    - swp14s2
+    - swp14s3
+- name: swp15
+  label: QSFP-DD 15
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp15
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp15s0
+    - swp15s1
+    - swp15s2
+    - swp15s3
+- name: swp16
+  label: QSFP-DD 16
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp16
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp16s0
+    - swp16s1
+    - swp16s2
+    - swp16s3
+- name: swp17
+  label: QSFP-DD 17
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp17
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp17s0
+    - swp17s1
+    - swp17s2
+    - swp17s3
+- name: swp18
+  label: QSFP-DD 18
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp18
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp18s0
+    - swp18s1
+    - swp18s2
+    - swp18s3
+- name: swp19
+  label: QSFP-DD 19
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp19
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp19s0
+    - swp19s1
+    - swp19s2
+    - swp19s3
+- name: swp20
+  label: QSFP-DD 20
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp20
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp20s0
+    - swp20s1
+    - swp20s2
+    - swp20s3
+- name: swp21
+  label: QSFP-DD 21
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp21
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp21s0
+    - swp21s1
+    - swp21s2
+    - swp21s3
+- name: swp22
+  label: QSFP-DD 22
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp22
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp22s0
+    - swp22s1
+    - swp22s2
+    - swp22s3
+- name: swp23
+  label: QSFP-DD 23
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp23
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp23s0
+    - swp23s1
+    - swp23s2
+    - swp23s3
+- name: swp24
+  label: QSFP-DD 24
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp24
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp24s0
+    - swp24s1
+    - swp24s2
+    - swp24s3
+- name: swp25
+  label: QSFP-DD 25
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp25
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp25s0
+    - swp25s1
+    - swp25s2
+    - swp25s3
+- name: swp26
+  label: QSFP-DD 26
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp26
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp26s0
+    - swp26s1
+    - swp26s2
+    - swp26s3
+- name: swp27
+  label: QSFP-DD 27
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp27
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp27s0
+    - swp27s1
+    - swp27s2
+    - swp27s3
+- name: swp28
+  label: QSFP-DD 28
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp28
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp28s0
+    - swp28s1
+    - swp28s2
+    - swp28s3
+- name: swp29
+  label: QSFP-DD 29
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp29
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp29s0
+    - swp29s1
+    - swp29s2
+    - swp29s3
+- name: swp30
+  label: QSFP-DD 30
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp30
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp30s0
+    - swp30s1
+    - swp30s2
+    - swp30s3
+- name: swp31
+  label: QSFP-DD 31
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp31
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp31s0
+    - swp31s1
+    - swp31s2
+    - swp31s3
+- name: swp32
+  label: QSFP-DD 32
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp32
+    sonic: null
+  breakout:
+    max: 4
+    child_names:
+    - swp32s0
+    - swp32s1
+    - swp32s2
+    - swp32s3
+- name: eth0
+  label: MGT
+  type: 1000base-t
+  group: mgmt
+  class: oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+power_ports:
+- name: PSU1
+  label: PSU 1
+  type: iec-60320-c16
+  allocated_draw_w: 315
+  face: rear
+- name: PSU2
+  label: PSU 2
+  type: iec-60320-c16
+  allocated_draw_w: 315
+  face: rear
+console_ports:
+- name: con0
+  type: rj-45
+  label: Console
+  face: front
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: on-request
+    note: No STEP/CAD, Revit/BIM or 3D viewer for NVIDIA switches found on networking-docs.nvidia.com, the product page or the datasheet (checked
+      2026-12-06); NVIDIA networking mechanical drawings/3D models are only via the NVIDIA sales/partner channel (NVOnline / enterprise support
+      portal); web search was unavailable to this agent, so a partner-portal offering is unverified
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: none found (BIMobject / vendor pages not searchable this session)
+  viewer: []
+  drawings:
+  - title: Front/rear views
+    src: sn4k-um
+    ref: Introduction
+    orthographic: true
+    labelled: false
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - sn4k-ds
+  support: minimum 1 year Enterprise Business-Standard Support required (sn4k-ds)
+compliance:
+  certifications:
+  - CB
+  - cTUVus
+  - CE
+  - CU
+  - S-Mark
+  - FCC
+  - VCCI
+  - ICES
+  - RCM
+  - BSMI
+  - KCC
+  - CCC
+  - RoHS
+sources:
+- key: sn4k-um
+  kind: user_guide
+  title: NVIDIA Spectrum-3 SN4000 1U and 2U Switch Systems Hardware User Manual
+  url: https://networking-docs.nvidia.com/sn4000hw/
+  version: null
+  date: '2026-11-21'
+  accessed: '2026-12-06'
+  public: true
+- key: sn4k-ds
+  kind: datasheet
+  title: NVIDIA Spectrum SN4000 Series Switches datasheet
+  url: https://dam-cdn.nvd.orangelogic.com/AssetLink/eh625536ihi2w3e4jswh3e0ea7575m56.pdf
+  version: '4087100'
+  date: 2025-07
+  accessed: '2026-12-06'
+  public: true
+- key: netbox-lib
+  kind: other
+  title: netbox-community/devicetype-library (community device types)
+  url: https://github.com/netbox-community/devicetype-library/tree/master/device-types/Nvidia
+  version: master
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: community-maintained, not NVIDIA; used only to cross-check Cumulus interface names

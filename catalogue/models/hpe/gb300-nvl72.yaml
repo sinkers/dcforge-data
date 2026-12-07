@@ -1,0 +1,66 @@
+schema: sd-dc/equipment@0.2
+id: hpe-gb300-nvl72
+category: it.rack.nvl
+vendor: HPE
+model: NVIDIA GB300 NVL72 by HPE
+family: NVIDIA NVL system
+part_numbers: []
+aliases: [HPE GB300 NVL72]
+platform: gb300-nvl72
+cooling_variant: hybrid
+form: 48U rack-scale system (NVIDIA MGX rack)
+status: shipping
+announced: 2025-12-01
+description: >-
+  HPE build of the NVIDIA GB300 NVL72 rack: 18 compute trays (2 Grace + 4 Blackwell Ultra each), 9 NVLink switch
+  trays, 8 power shelves of 6x 5.5 kW on a DC bus bar, direct liquid cooling to an HPE XDU1350 in-row CDU (1.3 MW, up
+  to 8 racks). Added by stream F (rack weight) for its published fully loaded weight.
+lod: 100
+public: true
+confidence: published
+ru: 48
+mount: floor
+envelope_mm: {w: 600, d: 1068, h: 2495}
+depth_mm: 1068
+weight_kg: {v: 1496.9, conf: published, src: [hpe-gb300-qs], note: "QuickSpecs 'Fully Loaded (with PGW): 3300 lbs' = 1496.9 kg; PGW = propylene glycol water, i.e. an operating (wet) weight. No dry figure published."}
+power:
+  nameplate_kw: {v: 155, conf: published, src: [hpe-gb300-qs], note: "'TDP 132 kW nominal with an EDPp ... approximately 155 kW'; HPE suggests busways sized for 192 kW EDPp"}
+  typical_kw: {v: 132, conf: published, src: [hpe-gb300-qs], note: TDP nominal}
+  basis: vendor rack TDP and EDPp
+  psu: {count: 48, rating_w: 5500, redundancy: "8 shelves x 6 PSU"}
+cooling: {method: hybrid, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: B300 (GB300 Superchip), count: 72, hbm_gb: 288, tdp_w: null}
+physical:
+  src: [hpe-gb300-qs]
+  conf: published
+  body: {w_mm: 600, d_mm: 1068, h_mm: 2495}
+  dims_note: "QuickSpecs 'Rack 2495 mm (H) x 600 mm (W) x 1068 mm (L)'; 2495 mm is taller than NVIDIA's 2236 mm MGX rack drawing (HPE likely includes top cable/manifold hardware or casters); not explained in the document"
+  weight:
+    net_kg: {v: null, conf: not_published, src: [hpe-gb300-qs]}
+    operating_kg: {v: 1496.9, conf: published, note: "3300 lb 'Fully Loaded (with PGW)'"}
+    basis: "Weight (approximate) - Fully Loaded (with PGW): 3300 lbs (QuickSpecs v2 p.5, System Unit Specifications)"
+  floor_load:
+    footprint_mm: {w: 600, d: 1068}
+    footprint_m2: 0.641
+    distributed_kg_m2: {v: 2336, conf: derived, note: "1496.9 kg / (0.600 x 1.068 m) = 2336 kg/m2 (22.9 kPa) over the rack footprint only, no aisle share"}
+    supports: {count: 4, kind: caster+leveller, conf: estimate, note: "not stated by HPE; MGX rack has casters and levelling feet"}
+    point_load_kg: {v: 499, conf: derived, note: "1496.9 / 3 (NVIDIA DG-11301-001 Table 17 convention: one of four feet off the floor); /4 = 374 kg"}
+    required_floor_kg_m2: {v: null, conf: not_published, src: [hpe-gb300-qs]}
+    seismic: {v: null, conf: not_published, src: [hpe-gb300-qs]}
+electrical:
+  src: [hpe-gb300-qs]
+  conf: published
+  max_system_w: 155000
+  typical_system_w: 132000
+  power_shelf: {item: nvidia-nvl72-power-shelf-33kw, count: 8}
+  feed: "each power shelf fed by a power whip, IEC 60309 5-wire 560P6W"
+thermal:
+  src: [hpe-gb300-qs]
+  conf: published
+  cooling_method: hybrid
+  airflow: front-to-rear
+  liquid:
+    coolant: {v: PG25, conf: estimate, note: "QuickSpecs weight basis says 'PGW' (propylene glycol water); concentration not stated"}
+    cdu: "HPE XDU1350 in-row CDU, 1.3 MW, up to 8 racks; top or bottom feed secondary"
+sources:
+  - {key: hpe-gb300-qs, kind: product_guide, title: "NVIDIA GB300 NVL72 by HPE QuickSpecs (a50009244enw)", url: "https://www.hpe.com/us/en/collaterals/collateral.a50009244enw.html", version: "Version 2", date: 2026-05-04, accessed: 2026-12-07, public: true, note: "hpe.com timed out to automated fetch (all hpe.com/psnow URLs); read from a reseller mirror of the same PDF (https://serverswitch.ir/quickspecs/NVIDIA%20GB300%20NVL72%20by%20HPE.pdf, 8 pages, version history v1 01-Dec-2025, v2 04-May-2026), page 5 'System Unit Specifications'"}

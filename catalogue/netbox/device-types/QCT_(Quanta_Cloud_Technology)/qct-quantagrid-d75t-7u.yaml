@@ -1,0 +1,17 @@
+---
+manufacturer: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75T-7U
+slug: qct-quantagrid-d75t-7u
+u_height: 7
+is_full_depth: true
+airflow: front-to-rear
+weight: 123.0
+weight_unit: kg
+comments: '7U air-cooled 8-GPU server on dual AMD EPYC 9005; GPU option 2 = HGX H200
+  SXM5 8-GPU (option 1 = AMD Instinct MI325X UBB 2.0). 24 DDR5-6400 DIMMs, 18x 2.5in
+  NVMe, 2 FHHL + 8 HHHL Gen5 slots, 6x 4000 W PSUs 4+2. This file records the HGX
+  H200 configuration.
+
+
+  Sources: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-D75T-7U,
+  https://www.qct.io/Download/index'

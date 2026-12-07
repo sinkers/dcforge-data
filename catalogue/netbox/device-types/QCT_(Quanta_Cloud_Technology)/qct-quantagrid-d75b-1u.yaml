@@ -1,0 +1,14 @@
+---
+manufacturer: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75B-1U
+slug: qct-quantagrid-d75b-1u
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+comments: '1U liquid-cooled GB200 NVL72 compute tray, 2x GB200 superchips (2 Grace
+  + 4 Blackwell GPUs); 18 per QCT GB200 NVL72 rack. The 2024 QCT white paper calls
+  it D75B-2U.
+
+
+  Sources: https://www.qct.io/Press-Releases/index/PR/Server/QCT-Announces-First-Shipment-of-its-NVIDIA-GB200-NVL72-System/3/0,
+  https://go.qct.io/wp-content/uploads/2025/03/QCT-GenAI-Solutions_QCT-POD-with-NVIDIA-GB200-NVL72-–-Powering-the-Future-of-Large-Language-Models.pdf'

@@ -1,0 +1,112 @@
+# sd-dc/equipment@0.2 - NVIDIA ConnectX-7 MCX75310AAS-NEAT (single-port OSFP 400G). Written by research agent nvidia-net 2026-12-06. See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: nvidia-connectx7-mcx75310aas-neat
+category: it.network.nic
+vendor: NVIDIA
+model: ConnectX-7 MCX75310AAS-NEAT (single-port OSFP 400G)
+family: ConnectX-7
+part_numbers: [900-9X766-003N-SQ0, 900-9X766-003N-SR0]
+aliases: [MCX75310AAS-NEAT, MCX75310AAC-NEAT]
+platform: none
+cooling_variant: air
+form: HHHL PCIe card
+status: shipping
+announced: null
+description: ConnectX-7 HCA, HHHL PCIe card, single OSFP (riding heatsink cage) NDR 400 Gb/s InfiniBand (default) or 400GbE, PCIe Gen5 x16. 900-9X766-003N-SQ0
+  = MCX75310AAS-NEAT (secure boot, no crypto), -SR0 = MCX75310AAC-NEAT (crypto). The east-west NIC of HGX H100/H200/B200 OEM servers (8 per node);
+  DGX H100/H200/B200 integrate equivalent single-port OSFP ConnectX-7 on internal modules that are not separately orderable. Sister part MCX75310AAS-HEAT
+  (900-9X766-003N-ST0) is NDR200 200G.
+lod: 0
+public: true
+confidence: published
+ru: 0
+mount: card
+envelope_mm: {w: 68.9, d: 167.65, h: null}
+depth_mm: 167.65
+weight_kg: null
+power: {nameplate_kw: 0.0259, typical_kw: 0.0249, basis: 'cx7-um: typical power with passive cables, PCIe Gen5 x16: AAS 24.9 W, AAC 25.9 W; max
+    not public (NVOnline)', psu: null}
+cooling: {method: air, airflow: passive, liquid_fraction: null}
+ports:
+- {group: east-west, count: 1, speed_gbps: 400, connector: OSFP (RHS), fabric_role: compute}
+physical:
+  src: [cx7-um]
+  conf: published
+  card: {height_mm: 68.9, length_mm: 167.65, form_factor: HHHL PCIe card, slot_width: single-slot}
+  bracket: tall bracket shipped
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src: [cx7-um]
+electrical:
+  src: [cx7-um]
+  conf: published
+  typical_system_w: {v: 24.9, note: 'AAS-NEAT typical, passive cables, Gen5 x16; AAC-NEAT 25.9 W'}
+  max_system_w:
+    v: null
+    conf: not_published
+    src: [cx7-um]
+    note: NVOnline product specifications
+  voltage: 12 V, 3.3 V aux (max aux current 100 mA)
+thermal:
+  src: [cx7-um]
+  conf: published
+  cooling_method: air
+  airflow: passive
+  airflow_note: passive heatsink, relies on server airflow; required LFM is in the NVOnline product specifications (not public)
+  inlet_c: {min: 0, max: 55}
+  humidity: 10-85 % RH operating
+  altitude_m_max: 3050
+compute:
+  host_interface: PCIe Gen5 x16 (32 GT/s), Gen4/3 compatible
+  nics:
+  - {model: ConnectX-7, count: 1, ports_each: 1, speed_gbps: 400, connector: OSFP, form: HHHL}
+  protocols: InfiniBand NDR/NDR200/HDR/HDR100/EDR/FDR/SDR; Ethernet 400/200/100/50/40/10/1G
+management:
+  src: [cx7-um]
+  conf: published
+  bmc: {type: none (host BMC via NC-SI / SMBus), port: null}
+  secure_boot: true
+faces:
+  rear:
+    src: [cx7-um]
+    inventory:
+    - {kind: port, label: OSFP, count: 1}
+    - {kind: led, label: port LEDs, count: 1}
+    figure: {src: cx7-um, ref: Supported Interfaces, url: 'https://networking-docs.nvidia.com/connectx7hw/supported-interfaces', orthographic: true,
+      labelled: true}
+interfaces:
+- name: ib0
+  label: OSFP
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  face: rear
+  nic: {model: ConnectX-7 MCX75310AAS-NEAT}
+  os_names: {ubuntu-doca: mlx5_0 / ib0}
+  note: host names depend on slot enumeration
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - {format: STEP, url: null, access: on-request, note: no public 3D model for NVIDIA adapter cards found on networking-docs.nvidia.com (2026-12-06);
+      mechanical drawings via NVOnline/partner channel}
+  bim: []
+  viewer: []
+  photos: []
+  drawings:
+  - {title: Card layout with interface callouts, src: cx7-um, ref: Supported Interfaces, orthographic: true, labelled: true}
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: [cx7-um]
+compliance:
+  certifications: [CB, cTUVus, CE, FCC, VCCI, ICES, RCM, KC, RoHS]
+sources:
+- {key: cx7-um, kind: user_guide, title: NVIDIA ConnectX-7 Adapter Cards User Manual, url: 'https://networking-docs.nvidia.com/connectx7hw/',
+  version: null, date: null, accessed: '2026-12-06', public: true}

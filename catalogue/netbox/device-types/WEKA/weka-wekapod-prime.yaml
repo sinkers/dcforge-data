@@ -1,0 +1,17 @@
+---
+manufacturer: WEKA
+model: WEKApod Prime
+slug: weka-wekapod-prime
+u_height: 2
+is_full_depth: false
+airflow: front-to-rear
+comments: 'WEKApod Prime: WEKA-designed custom 2U chassis (2U, 4 servers) with PCIe
+  Gen6 internal fabric and cable-based backplane-free drive interconnect, 56 NVMe
+  slots (QLC / TLC), 12.8 PB raw per 2U; price-performance; 4 failure domains per
+  2U. Data network NVIDIA ConnectX-8/9, NDR / 800GbE. Ships factory-installed (Ubuntu,
+  NeuralMesh, iDRAC pre-set). 56U rack: 358.5 PB raw / 302.2 PB usable / 906.5 PB
+  effective. WEKA publishes no dimensions, weight, power, PSU or port counts.
+
+
+  Sources: https://www.weka.io/resources/datasheet/wekapod-next-generation-ai-storage-appliances/,
+  https://www.weka.io/product/wekapod/'

@@ -1,0 +1,46 @@
+---
+manufacturer: ASUS
+model: ESC N8-E11
+slug: asus-esc-n8-e11
+u_height: 7
+is_full_depth: true
+airflow: front-to-rear
+weight: 99.0
+weight_unit: kg
+comments: '7U air-cooled NVIDIA HGX H100 8-GPU server (H100 SKU; the H200 SKU is ESC
+  N8-E11V) with dual 4th/5th Gen Intel Xeon Scalable, 32 DDR5-4400 DIMMs, 12 PCIe
+  slots (8 LP NIC behind PCIe switches), 10x 2.5in bays, ASMB11-iKVM, 6x 3000 W PSUs
+  4+2. Same chassis, dimensions and weight as ESC N8-E11V.
+
+
+  Sources: https://dlcdnets.asus.com/pub/ASUS/server/ESCN8-E11/Manual/E26027_ESC_N8-E11_E11V_UM_V3_WEB.pdf'
+interfaces:
+- name: lan1
+  label: LAN 1
+  type: 10gbase-t
+- name: lan2
+  label: LAN 2
+  type: 10gbase-t
+- name: bmc
+  label: DM port
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU2
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU3
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU4
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU5
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU6
+  type: iec-60320-c20
+  maximum_draw: 3000

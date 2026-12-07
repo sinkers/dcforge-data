@@ -1,0 +1,18 @@
+---
+manufacturer: DDN
+model: AI400X3M
+slug: ddn-ai400x3m
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+weight: 44.0
+weight_unit: kg
+comments: 'DDN AI400X3M: 2U EXAScaler (Lustre) parallel-filesystem appliance with
+  active/active controllers, 24x 2.5in dual-port PCIe Gen5 NVMe (120/250/500 TB usable
+  options), host ports 4x XDR/400GbE OSFP or 8x NDR200/200GbE QSFP112, 190 GB/s read
+  / 110 GB/s write / 8M IOPS per appliance. Validated in NVIDIA DGX SuperPOD and NCP
+  reference designs. AI400X3M-MDS metadata variant (19 billion inodes). Two redundant
+  C20 PSUs; power draw not published.
+
+
+  Sources: https://www.ddn.com/download/ai400x3m-datasheet/, https://www.ddn.com/products/ai400x3m/'

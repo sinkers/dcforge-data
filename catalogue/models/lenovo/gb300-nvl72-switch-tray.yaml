@@ -1,0 +1,62 @@
+schema: sd-dc/equipment@0.2
+id: lenovo-gb300-nvl72-switch-tray
+category: it.network.switch.nvlink
+vendor: Lenovo
+model: Lenovo NVIDIA GB300 NVL Switch Tray
+family: Lenovo Rack Scale AI
+part_numbers: [7DJYCTO3WW]
+aliases: ["7DJY", "feature C63C"]
+platform: gb300-nvl72
+cooling_variant: dlc
+form: 1U NVLink switch tray in NVL72 MGX rack
+status: shipping
+description: >-
+  1U water-cooled NVLink switch tray (non-scalable NVL72, no front OSFP). 50 V busbar input; COMe management module;
+  DisplayPort, 1x USB, 2x RJ45 1 GbE. Operating water 2-50 C (W45), air 5-40 C (A3).
+lod: 100
+public: true
+confidence: estimate
+ru: 1
+mount: rack
+envelope_mm: {w: 438, d: 770, h: 43.6}
+depth_mm: 770
+weight_kg: 17
+power:
+  nameplate_kw: {v: null, conf: not_published, src: [lp2357]}
+  basis: "not published"
+cooling: {method: dlc, airflow: front-to-rear, liquid_fraction: null}
+ports:
+  - {group: oob, count: 2, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+physical:
+  src: [lp2357]
+  conf: published
+  body: {w_mm: 438, d_mm: 770, h_mm: 43.6, note: "770 mm in physical spec section; 766 mm in spec table"}
+  weight: {net_kg: 17}
+electrical:
+  src: [lp2357]
+  conf: published
+  busbar: {voltage_v: 50, kind: NVL, note: "47.5-51.5 V"}
+thermal:
+  src: [lp2357]
+  conf: published
+  cooling_method: dlc
+  inlet_c: {min: 5, max: 40}
+  ashrae_class: A3
+  liquid: {supply_c: {min: 2, max: 50}, ashrae_liquid_class: W45, connectors: [{id: lq-rear, type: "UQDB04 (manifold QD type)", location: rear}]}
+management:
+  src: [lp2357]
+  conf: published
+  bmc: {type: COMe module, redfish: {supported: null}}
+  leds: ["system error, identification, status, system power"]
+faces:
+  front:
+    src: [lp2357]
+    inventory:
+      - {kind: port, label: "RJ45 1GbE", count: 2}
+      - {kind: usb, label: USB, count: 1}
+      - {kind: video, label: DisplayPort, count: 1}
+    figure: {src: lp2357, ref: "Figure 7. Front view of the NVLink Switch Tray (p.8)", url: "https://lenovopress.lenovo.com/lp2357.pdf", orthographic: true, labelled: true}
+geometry:
+  cad: [{format: STEP, url: null, access: none}]
+sources:
+  - {key: lp2357, kind: product_guide, title: "Lenovo NVIDIA GB300 NVL72 Rack Scale AI Product Guide (LP2357)", url: "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai", version: LP2357, accessed: 2026-12-06, public: true}

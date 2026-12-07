@@ -1,0 +1,21 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-nvlink6-switch-tray
+category: it.network.switch.nvlink
+vendor: NVIDIA
+model: NVLink 6 switch tray (Vera Rubin NVL72)
+platform: vr-nvl72
+cooling_variant: dlc
+form: switch tray in the VR NVL72 rack (height not published)
+status: announced
+description: NVLink 6 switch tray of the Vera Rubin NVL72 rack (4 NVSwitch ASICs, 288 ports, NVOS), nine per rack, as the NVIDIA VR NVL72 RA describes it. Added by stream A so the rack can be drawn; only RA facts.
+lod: 0
+public: true
+confidence: published
+ru: {v: null, conf: not_published, src: [nv-vr-ra-sys], note: "tray height not published; the generator draws 1U (estimate)"}
+weight_kg: {v: null, conf: not_published, src: [nv-vr-ra-sys]}
+power: {nameplate_kw: {v: null, conf: not_published, src: [nv-vr-ra-sys]}, basis: "rack figure only (227 kW TDP)"}
+ports:
+- {group: nvlink, count: 288, speed_gbps: null, connector: rear blind-mate (NVLink spine), fabric_role: scale-up}
+- {group: bmc, count: 3, speed_gbps: 1, connector: RJ45, fabric_role: oob, note: "RA: 27 OOB from 9 switch trays (3 each)"}
+sources:
+- {key: nv-vr-ra-sys, kind: ra_doc, title: "NVIDIA RA, Vera Rubin NVL72 AI Factory (system hardware)", url: "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/", accessed: '2026-12-07', public: true}

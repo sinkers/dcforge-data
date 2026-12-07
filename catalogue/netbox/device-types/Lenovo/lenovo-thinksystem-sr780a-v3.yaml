@@ -1,0 +1,39 @@
+---
+manufacturer: Lenovo
+model: ThinkSystem SR780a V3
+slug: lenovo-thinksystem-sr780a-v3
+part_number: 7DJ5CTO1WW
+u_height: 5
+is_full_depth: true
+airflow: front-to-rear
+weight: 92.0
+weight_unit: kg
+comments: 'Direct-water-cooled (6th Gen Lenovo Neptune) 5U HGX server: 2x 5th Gen
+  Intel Xeon Scalable, 32 DDR5 RDIMM slots, eight NVIDIA B200 1000 W SXM6 (or H100
+  700 W SXM5) GPUs. Four independent water loops (CPUs, front 4 GPUs, rear 4 GPUs,
+  NVLink switches) remove up to 75 % of heat; the rest is air-cooled by 6 internal
+  + 5 rear fans. Front: 8x PCIe 5.0 x16 FHHL GPU Direct NIC slots, 8x 2.5in NVMe,
+  USB, Mini DP. Rear: up to 3 FHHL slots (or 1 slot + 4x 2.5in NVMe), 2x USB, VGA,
+  XCC2 RJ45, 8 PSUs (2600 W or 3200 W, N+N, C20), water hose entry points connecting
+  to Lenovo Neptune 38- or 45-port rack manifolds at the rack rear. Requires W45 water,
+  min 12 l/min per chassis (B200).
+
+
+  Sources: https://lenovopress.lenovo.com/lp1980, https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm'
+power-ports:
+- name: PSU1
+  type: iec-60320-c20
+- name: PSU2
+  type: iec-60320-c20
+- name: PSU3
+  type: iec-60320-c20
+- name: PSU4
+  type: iec-60320-c20
+- name: PSU5
+  type: iec-60320-c20
+- name: PSU6
+  type: iec-60320-c20
+- name: PSU7
+  type: iec-60320-c20
+- name: PSU8
+  type: iec-60320-c20

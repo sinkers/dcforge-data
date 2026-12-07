@@ -1,0 +1,790 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-gb300-compute-tray
+category: it.gpu_server
+vendor: NVIDIA
+model: DGX GB300 compute tray
+family: DGX
+part_numbers: []
+aliases:
+- GB300 NVL72 compute node
+platform: gb300-nvl72
+cooling_variant: hybrid
+form: 1RU compute tray in NVL72 rack (19in RU pitch)
+status: shipping
+announced: 2025-03-18
+description: '1RU tray of the DGX GB300 NVL72 rack: 2 Grace CPUs + 4 Blackwell Ultra GPUs; 4x ConnectX-8 single-port 800G OSFP; ONE BlueField-3
+  dual-port (right bay; left bay holds two of the cluster OSFPs) - the user guide table still says ''2x BlueField-3'' but its GB300 interface
+  table, figure and the product page (18x BF3 per rack) show one; 4x E1.S, 1x M.2 boot, BMC + HMC; liquid-cooled GPUs/CPUs, blind-mate NVLink,
+  bus bar and liquid at the rear.'
+lod: 0
+public: true
+confidence: not_published
+ru: 1
+mount: rack
+envelope_mm:
+  w: null
+  d: null
+  h: null
+depth_mm:
+  v: null
+  conf: not_published
+  src:
+  - gb-ug
+weight_kg:
+  v: 29
+  conf: estimate
+  src:
+  - lp2357-w
+  - asus-um-w
+  note: 'NVIDIA publishes none. Other-vendor builds of the GB300 tray: Lenovo 29 kg (LP2357 p.12), ASUS XA NMB3N-E1 28 kg net / 32 kg gross
+    (UM V6 1.2.1). For rack weight use the rack-scale figure (nvidia-dgx-gb300-nvl72), never 18 x tray.'
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - gb-ug
+  basis: NVIDIA publishes rack power only (~120 kW)
+  psu:
+    count: 0
+    rating_w: null
+    redundancy: rack bus bar from power shelves
+cooling:
+  method: hybrid
+  airflow: front-to-rear
+  liquid_fraction: null
+gpus:
+  model: B300 (GB300 Superchip, Blackwell Ultra)
+  count: 4
+  hbm_gb: null
+  tdp_w: null
+ports:
+- group: east-west
+  count: 4
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8
+  fabric_role: compute
+- group: north-south
+  count: 2
+  speed_gbps: 400
+  connector: QSFP112
+  nic: BlueField-3 (1 dual-port)
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: dpu-oob
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: host-mgmt
+  count: 1
+  speed_gbps: 10
+  connector: RJ45
+  fabric_role: inband
+physical:
+  src:
+  - gb-ug
+  conf: published
+  body:
+    w_mm: null
+    d_mm: null
+    h_mm: null
+  dims_note: 1RU; tray dimensions and weight not published in the DGX user guide or SuperPOD RA; OCP MGX tray spec not checked
+  rack:
+    standard: MGX rack
+    rail_kit:
+      name: in-rack tray rails (part of MGX/NVL rack)
+      type: sliding
+electrical:
+  src:
+  - gb-ug
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - gb-ug
+  busbar:
+    voltage_v:
+      v: 50.5
+      note: nominal 50-51 V DC rack bus bar
+    kind: NVL
+    clip: rear blind-mate bus bar connector
+  psu:
+    count: 0
+thermal:
+  src:
+  - gb-ug
+  conf: published
+  cooling_method: hybrid
+  airflow: front-to-rear
+  fans:
+    count: null
+    location: internal
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src:
+      - gb-ug
+    cooled_components:
+    - GPU
+    - CPU
+    connectors:
+    - id: lq
+      type:
+        v: null
+        conf: not_published
+        src:
+        - gb-ug
+      location: rear
+      note: blind-mate to rack manifold
+compute:
+  src:
+  - gb-ug
+  - nv-gb300
+  conf: published
+  cpu:
+    model: NVIDIA Grace
+    count: 2
+  memory:
+    type: LPDDR5X
+  gpu_interconnect:
+    kind: NVLink 5 via rear blind-mate connectors to cable cartridges; NVLink-C2C 900 GB/s CPU-GPU
+  storage:
+    os: 1x 1.92 TB M.2 NVMe
+    data: 4x 3.84 TB E1.S NVMe RAID 0
+    bays:
+    - form: E1.S
+      count: 4
+      face: front
+  nics:
+  - model: ConnectX-8 single-port
+    count: 4
+    ports_each: 1
+    speed_gbps: 800
+    connector: OSFP
+  dpus:
+  - model: BlueField-3 dual-port
+    count: 1
+    ports_each: 2
+    connector: QSFP112
+management:
+  src:
+  - gb-ug
+  conf: published
+  bmc:
+    type: BMC + HMC (Host Management Controller)
+    firmware: OpenBMC
+    redfish:
+      supported: true
+      note: user guide 6.4.1 Redfish commands for compute tray (power, BMC/HMC reset, firmware, accounts, SOL)
+    port:
+      interface: bmc
+      face: front
+      speed: 1000base-t
+    default_credentials: fixed-default
+    credential_note: after BMC factory reset username/password admin/admin; change forced at first login (6.4.1.10). Redfish examples use root:openBmc.
+  buttons:
+  - power
+  - UID (icons on front I/O module, from figure)
+faces:
+  front:
+    src:
+    - gb-ug
+    inventory:
+    - kind: port
+      label: Cluster networking OSFP (ConnectX-8), left bay
+      count: 2
+    - kind: port
+      label: Cluster networking OSFP (ConnectX-8), right bay
+      count: 2
+    - kind: port
+      label: BlueField-3 QSFP (storage / mgmt networking), right bay
+      count: 2
+    - kind: port
+      label: BlueField-3 BMC RJ45
+      count: 1
+    - kind: port
+      label: In-band 10GbE Ethernet RJ45 (LAN)
+      count: 1
+    - kind: drive_bay
+      label: E1.S NVMe cache
+      count: 4
+    - kind: port
+      label: BMC management RJ45
+      count: 1
+    - kind: usb
+      label: USB
+      count: 1
+    - kind: video
+      label: DisplayPort (mini)
+      count: 1
+    - kind: serial
+      label: Console
+      count: 1
+    - kind: label
+      label: Pull tab
+      count: 1
+    figure:
+      ref: Fig. 12 DGX GB300 Compute Tray - Front view
+      url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-compute-tray-front-gb300.png
+      px_per_mm:
+        x: 2.3482
+        y: 2.3624
+      scale_ref: body width 438 mm (Lenovo LP2357) = 1028.5 px (x 93.5-1122, ears excluded); height 103 px
+      check: height 103 px = 43.85 mm vs 43.6 published (+0.25 mm, sx/sy 0.6 %); OSFP cage 24.4 mm (module 22.58, cage 23-24); BMC RJ45 16.3 mm
+        (jack 15-16)
+      source:
+        key: nv-gb-ug-fig
+        title: NVIDIA DGX GB Rack Scale Systems User Guide, Fig. 12 DGX GB300 Compute Tray - Front view
+        url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-compute-tray-front-gb300.png
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: scaled-figure
+    tol_mm: 2.5
+    src_3d: catalogue/models3d/specs/nvidia-gb300-compute-tray.yaml
+    zones:
+    - id: z-left-bay
+      kind: io_zone
+      label: Left I/O bay (CX-8 OSFP x2, 10GbE)
+      x_mm: 69
+      y_mm: 21.8
+      w_mm: 138
+      h_mm: 43.6
+    - id: z-e1s
+      kind: drive_zone
+      label: E1.S bays
+      x_mm: 204.5
+      y_mm: 22.3
+      w_mm: 128
+      h_mm: 36
+    - id: z-mgmt
+      kind: io_zone
+      label: Front I/O module (BMC, USB, DP, console)
+      x_mm: 287
+      y_mm: 21.8
+      w_mm: 34
+      h_mm: 43.6
+    - id: z-right-bay
+      kind: io_zone
+      label: Right I/O bay (BlueField-3, CX-8 OSFP x2)
+      x_mm: 372
+      y_mm: 21.8
+      w_mm: 132
+      h_mm: 43.6
+    features:
+    - id: osfp-l1
+      kind: port
+      label: Left Bay OSFP P3 (CX-8 800G)
+      x_mm: 29.9
+      y_mm: 11.2
+      w_mm: 24.4
+      h_mm: 11.3
+      connector: osfp
+      port: ib0
+      tol_mm: 2.5
+    - id: osfp-l2
+      kind: port
+      label: Left Bay OSFP P4 (CX-8 800G)
+      x_mm: 75.7
+      y_mm: 11.2
+      w_mm: 24.4
+      h_mm: 11.3
+      connector: osfp
+      port: ib1
+      tol_mm: 2.5
+    - id: lan
+      kind: port
+      label: In-band 10GbE (LAN)
+      x_mm: 112.8
+      y_mm: 11.3
+      w_mm: 18.4
+      h_mm: 12.4
+      connector: rj45
+      port: enP5p9s0
+      tol_mm: 2.5
+    - id: bmc
+      kind: port
+      label: BMC management 1GbE
+      x_mm: 278.5
+      y_mm: 23.9
+      w_mm: 16.3
+      h_mm: 11.3
+      connector: rj45
+      port: bmc
+      tol_mm: 2.5
+    - id: usb
+      kind: usb
+      label: USB
+      x_mm: 278.5
+      y_mm: 12.6
+      w_mm: 16.3
+      h_mm: 8.5
+      connector: usb-a
+      tol_mm: 2.5
+    - id: console
+      kind: serial
+      label: Console (small port, icon only)
+      x_mm: 293.8
+      y_mm: 28.1
+      w_mm: 8.5
+      h_mm: 2.8
+      tol_mm: 2.5
+      note: UG callout groups BMC, USB, DisplayPort and console; upper small port assigned to console by elimination
+    - id: dp
+      kind: video
+      label: DisplayPort (mini)
+      x_mm: 293.8
+      y_mm: 11.2
+      w_mm: 8.5
+      h_mm: 5.6
+      connector: mini-dp
+      tol_mm: 2.5
+      note: display icon under the port
+    - id: led-nvl
+      kind: led
+      label: NVL status LED
+      x_mm: 293.5
+      y_mm: 23.9
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      tol_mm: 2.5
+    - id: led-fault
+      kind: led
+      label: Fault/attention LED
+      x_mm: 293.5
+      y_mm: 19.7
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      colour: amber
+      tol_mm: 2.5
+    - id: btn-1
+      kind: button
+      label: Front button 1 (power icon)
+      x_mm: 273.2
+      y_mm: 35.2
+      w_mm: 3.4
+      h_mm: 3.4
+      shape: round
+      tol_mm: 2.5
+    - id: btn-2
+      kind: button
+      label: Front button 2
+      x_mm: 283.5
+      y_mm: 35.2
+      w_mm: 3.4
+      h_mm: 3.4
+      shape: round
+      tol_mm: 2.5
+    - id: btn-3
+      kind: button
+      label: Front button 3
+      x_mm: 293.5
+      y_mm: 35.2
+      w_mm: 3.4
+      h_mm: 3.4
+      shape: round
+      tol_mm: 2.5
+    - id: pull-tab
+      kind: label
+      label: Pull tab
+      x_mm: 301.2
+      y_mm: 19.0
+      w_mm: 2.1
+      h_mm: 21.2
+      tol_mm: 2.5
+    - id: bf3-bmc
+      kind: port
+      label: BlueField-3 BMC RJ45
+      x_mm: 339.2
+      y_mm: 33.4
+      w_mm: 18.4
+      h_mm: 12.0
+      connector: rj45
+      port: bf1-bmc
+      tol_mm: 2.5
+    - id: bf3-p1
+      kind: port
+      label: Right Bay BF3 P1 (QSFP112)
+      x_mm: 375.6
+      y_mm: 32.4
+      w_mm: 20.3
+      h_mm: 9.9
+      connector: qsfp112
+      port: bf1p1
+      tol_mm: 2.5
+    - id: bf3-p2
+      kind: port
+      label: Right Bay BF3 P2 (QSFP112)
+      x_mm: 397.5
+      y_mm: 32.4
+      w_mm: 19.6
+      h_mm: 9.9
+      connector: qsfp112
+      port: bf1p2
+      tol_mm: 2.5
+    - id: osfp-r1
+      kind: port
+      label: Right Bay OSFP P3 (CX-8 800G)
+      x_mm: 333.5
+      y_mm: 11.2
+      w_mm: 24.1
+      h_mm: 11.3
+      connector: osfp
+      port: ib2
+      tol_mm: 2.5
+    - id: osfp-r2
+      kind: port
+      label: Right Bay OSFP P4 (CX-8 800G)
+      x_mm: 379.1
+      y_mm: 11.2
+      w_mm: 23.7
+      h_mm: 11.3
+      connector: osfp
+      port: ib3
+      tol_mm: 2.5
+    - id: e1s-1
+      kind: drive_bay
+      label: E1.S bay 1
+      x_mm: 149.4
+      y_mm: 22.3
+      w_mm: 14.9
+      h_mm: 34.3
+      tol_mm: 2.5
+      note: '8 carrier slots in the figure; UG: 4x E1.S populated - which slots are populated not stated'
+    - id: e1s-2
+      kind: drive_bay
+      label: E1.S bay 2
+      x_mm: 165.0
+      y_mm: 22.3
+      w_mm: 14.9
+      h_mm: 34.3
+      tol_mm: 2.5
+      note: '8 carrier slots in the figure; UG: 4x E1.S populated - which slots are populated not stated'
+    - id: e1s-3
+      kind: drive_bay
+      label: E1.S bay 3
+      x_mm: 180.6
+      y_mm: 22.3
+      w_mm: 14.9
+      h_mm: 34.3
+      tol_mm: 2.5
+      note: '8 carrier slots in the figure; UG: 4x E1.S populated - which slots are populated not stated'
+    - id: e1s-4
+      kind: drive_bay
+      label: E1.S bay 4
+      x_mm: 196.2
+      y_mm: 22.3
+      w_mm: 14.9
+      h_mm: 34.3
+      tol_mm: 2.5
+      note: '8 carrier slots in the figure; UG: 4x E1.S populated - which slots are populated not stated'
+    - id: e1s-5
+      kind: drive_bay
+      label: E1.S bay 5
+      x_mm: 213.1
+      y_mm: 22.3
+      w_mm: 14.9
+      h_mm: 34.3
+      tol_mm: 2.5
+      note: '8 carrier slots in the figure; UG: 4x E1.S populated - which slots are populated not stated'
+    - id: e1s-6
+      kind: drive_bay
+      label: E1.S bay 6
+      x_mm: 228.75
+      y_mm: 22.3
+      w_mm: 14.9
+      h_mm: 34.3
+      tol_mm: 2.5
+      note: '8 carrier slots in the figure; UG: 4x E1.S populated - which slots are populated not stated'
+    - id: e1s-7
+      kind: drive_bay
+      label: E1.S bay 7
+      x_mm: 244.4
+      y_mm: 22.3
+      w_mm: 14.9
+      h_mm: 34.3
+      tol_mm: 2.5
+      note: '8 carrier slots in the figure; UG: 4x E1.S populated - which slots are populated not stated'
+    - id: e1s-8
+      kind: drive_bay
+      label: E1.S bay 8
+      x_mm: 260.05
+      y_mm: 22.3
+      w_mm: 14.9
+      h_mm: 34.3
+      tol_mm: 2.5
+      note: '8 carrier slots in the figure; UG: 4x E1.S populated - which slots are populated not stated'
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -11.15
+      y_mm: 21.8
+      w_mm: 22.3
+      h_mm: 43.6
+      z_mm: 3.0
+      tol_mm: 3
+      note: '[x -36.5..0.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 449.15
+      y_mm: 21.8
+      w_mm: 22.3
+      h_mm: 43.6
+      z_mm: 3.0
+      tol_mm: 3
+      note: '[x 438.0..474.5 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+  rear:
+    src:
+    - gb-ug
+    inventory:
+    - kind: other
+      label: NVLink blind-mate connectors to cable cartridges
+      count: null
+    - kind: power_inlet
+      label: Bus bar connector
+      count: 1
+    - kind: liquid_connector
+      label: Blind-mate liquid connectors
+      count: null
+    figure:
+      ref: LP2357 Figure 4 Rear view of the GB300 Compute Tray (p.7)
+      url: https://lenovopress.lenovo.com/lp2357.pdf
+      px_per_mm:
+        x: 2.7466
+        y: 2.8211
+      scale_ref: body width 438 mm = 1203 px (x 22-1225); height 43.6 mm = 123 px
+      check: sx/sy differ 2.7 % (rendered view); busbar clip 217.7 mm vs W/2 219 (-1.3); NVLink pairs centre 217.3-217.8; Lenovo vs NVIDIA front
+        features agree <= 3 mm, so this figure of the Lenovo-built NVIDIA reference tray is used for the NVIDIA tray (tol 5)
+      source:
+        key: lp2357
+        title: Lenovo NVIDIA GB300 NVL72 Rack Scale AI Product Guide (LP2357), Fig. 3/4 and Physical specifications
+        url: https://lenovopress.lenovo.com/lp2357.pdf
+        accessed: '2026-12-07'
+        kind: product_guide
+    method: scaled-figure
+    tol_mm: 5
+    src_3d: catalogue/models3d/specs/nvidia-gb300-compute-tray.yaml
+    zones:
+    - id: z-nvlink
+      kind: io_zone
+      label: NVLink blind-mate connector field
+      x_mm: 218
+      y_mm: 23.2
+      w_mm: 362
+      h_mm: 31
+    features:
+    - id: lq-supply
+      kind: liquid_connector
+      label: Liquid QD in (supply)
+      x_mm: 420.2
+      y_mm: 27.8
+      w_mm: 21.8
+      h_mm: 19.5
+      shape: round
+      z_mm: 33
+      connector: uqd04
+      tol_mm: 5
+      note: Lenovo labels it 'QD in, water inlet', UQDB04; right as seen from the rear; proud 33 mm (799 - 766 mm)
+    - id: lq-return
+      kind: liquid_connector
+      label: Liquid QD out (return)
+      x_mm: 16.9
+      y_mm: 27.1
+      w_mm: 20.8
+      h_mm: 19.5
+      shape: round
+      z_mm: 33
+      connector: uqd04
+      tol_mm: 5
+      note: Lenovo labels it 'QD out, water outlet', UQDB04
+    - id: busbar-clip
+      kind: other
+      label: Bus bar clip (50 V DC)
+      x_mm: 217.7
+      y_mm: 25.5
+      w_mm: 25.9
+      h_mm: 33.0
+      colour: '#c08030'
+      port: busbar
+      tol_mm: 5
+    - id: nvlink-1
+      kind: port
+      label: NVLink blind-mate connector 1
+      x_mm: 73.5
+      y_mm: 23.2
+      w_mm: 63.7
+      h_mm: 30.5
+      tol_mm: 5
+    - id: nvlink-2
+      kind: port
+      label: NVLink blind-mate connector 2
+      x_mm: 147.3
+      y_mm: 23.2
+      w_mm: 64.1
+      h_mm: 30.5
+      tol_mm: 5
+    - id: nvlink-3
+      kind: port
+      label: NVLink blind-mate connector 3
+      x_mm: 287.3
+      y_mm: 23.2
+      w_mm: 64.4
+      h_mm: 30.5
+      tol_mm: 5
+    - id: nvlink-4
+      kind: port
+      label: NVLink blind-mate connector 4
+      x_mm: 362.1
+      y_mm: 23.2
+      w_mm: 64.8
+      h_mm: 30.5
+      tol_mm: 5
+interfaces:
+- name: ib0
+  label: Left Bay OSFP P3
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+    pci: '00:03:00.0'
+  face: front
+  os_names:
+    ubuntu-doca: ibp3s0
+    rdma: mlx5_0
+- name: ib1
+  label: Left Bay OSFP P4
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+    pci: '02:03:00.0'
+  face: front
+  os_names:
+    ubuntu-doca: ibP2p3s0
+    rdma: mlx5_1
+- name: ib2
+  label: Right Bay OSFP P3
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+    pci: '10:03:00.0'
+  face: front
+  os_names:
+    ubuntu-doca: ibP16p3s0
+    rdma: mlx5_2
+- name: ib3
+  label: Right Bay OSFP P4
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+    pci: '12:03:00.0'
+  face: front
+  os_names:
+    ubuntu-doca: ibP18p3s0
+    rdma: mlx5_3
+- name: bf1p1
+  label: Right Bay BF3 P1
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-storage
+  face: front
+  nic:
+    model: BlueField-3
+    pci: '16:03:00.0'
+  os_names:
+    ubuntu-doca: enP22p3s0f0np0
+    rdma: mlx5_4
+- name: bf1p2
+  label: Right Bay BF3 P2
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-frontend
+  face: front
+  nic:
+    model: BlueField-3
+    pci: '16:03:00.1'
+  os_names:
+    ubuntu-doca: enP22p3s0f1np1
+    rdma: mlx5_5
+- name: bf1-bmc
+  label: BF3 RJ45
+  type: 1000base-t
+  group: dpu-oob
+  class: dpu-oob
+  mgmt_only: true
+  face: front
+- name: enP5p9s0
+  label: LAN
+  type: 10gbase-t
+  group: host-mgmt
+  class: en-frontend
+  face: front
+  note: pci 05:09:00.0
+- name: bmc
+  label: BMC
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  mgmt_only: true
+  face: front
+power_ports:
+- name: busbar
+  label: rear bus bar connector
+  type: busbar-clip-nvl
+  face: rear
+liquid_ports: []
+geometry:
+  cad:
+  - format: OCP MGX tray spec drawings
+    url: null
+    access: registration
+    note: OCP MGX tray contribution covers GB200; GB300 tray drawings not found
+  drawings:
+  - title: Front view
+    src: gb-ug
+    ref: Fig. 12
+    url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-compute-tray-front-gb300.png
+    orthographic: true
+    labelled: true
+  - title: Top view
+    src: gb-ug
+    ref: Fig. 10
+    url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-compute-tray-top-gb300.png
+    orthographic: null
+    labelled: true
+sources:
+- {key: lp2357-w, kind: product_guide, title: "Lenovo NVIDIA GB300 NVL72 Rack Scale AI Product Guide (LP2357)", url: "https://lenovopress.lenovo.com/lp2357.pdf", date: 2026-08-30, accessed: 2026-12-07, public: true, note: "p.12 compute tray 29 kg, p.13 switch tray 17 kg, p.36 power shelf 448 x 718.5 x 43.6 mm no weight"}
+- {key: asus-um-w, kind: user_guide, title: "ASUS XA GB721-E2 48RU Server Rack User Guide E28914 V6", url: "https://dlcdnets.asus.com/pub/ASUS/server/XA%20GB721-E2/Manual/E28914_XA_GB721-E2_UM_V6_WEB.pdf", date: 2026-11, accessed: 2026-12-07, public: true, note: "PDF p.15 1.2.1 XA NMB3N-E1 tray Net 28 kg / Gross 32 kg"}
+- key: gb-ug
+  kind: user_guide
+  title: NVIDIA DGX GB Rack Scale Systems User Guide (PDF; 1.2 Compute Trays, 2.3-2.4 network ports/names, 6.4.1 Redfish)
+  url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf
+  date: 2026-09-17
+  accessed: 2026-12-06
+  public: true
+- key: nv-gb300
+  kind: product_page
+  title: NVIDIA DGX GB300 product page
+  url: https://www.nvidia.com/en-us/data-center/dgx-gb300/
+  accessed: 2026-12-06
+  public: true

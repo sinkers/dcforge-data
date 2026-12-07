@@ -1,0 +1,28 @@
+id: nvidia-nvl72-busbar
+title: "NVL72 / MGX rack DC bus bar (1400 A, 50 V)"
+lod: 200
+lod_note: >-
+  Vertical bus bar at the rear centre of the tray opening. Cross-section and length are estimates (no NVIDIA
+  drawing); the per-U clip engagement zones are tied to the measured tray clip (LP2357 Fig. 4: 25.9 x 33 mm,
+  centre 25.5 mm above the tray bottom, on the tray centre line).
+estimated: true
+mount: 0U-rear-vertical
+body: {w_mm: 50, d_mm: 60, h_mm: 2133.6, note: "estimate (tol 15 mm on w/d): must fit the 76 mm gap between the tray NVLink connectors 2 and 3 (LP2357 Fig. 4: 179-255 mm) and carry 1400 A (HotChips 2025 Norton) as a +/- pair; length = 48 U x 44.45 mm (U1 bottom to U48 top)"}
+sources:
+- {key: hc25-norton, kind: other, title: "HotChips 2025 tutorial, Case Study: NVIDIA GB200/300 (Norton): MGX rack, 1400A bus bar, rear view", url: "https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf", accessed: "2026-12-07"}
+- {key: nv-gb-ug-rear, kind: user_guide, title: "NVIDIA DGX GB user guide Fig. 3 rack rear exploded view (power bus bar)", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-rack-rear.png", accessed: "2026-12-07"}
+- {key: lp2357, kind: product_guide, title: "Lenovo LP2357 Fig. 4 tray rear (busbar clip)", url: "https://lenovopress.lenovo.com/lp2357.pdf", accessed: "2026-12-07"}
+faces:
+  front:
+    method: estimate
+    tol_mm: 15
+    note: "front = face toward the rack rear door (item placed rotated 180 deg so its rear faces the trays)"
+    zones:
+    - {id: z-bar, kind: zone, label: "Bus bar cover (rear-door side)", x_mm: 25, y_mm: 1066.8, w_mm: 50, h_mm: 2133.6}
+  rear:
+    method: estimate
+    tol_mm: 10
+    note: "rear = face toward the trays/shelves. Clip zone n centre y = (n-1) x 44.45 + 25.5 mm, meeting a 1U tray in U n when placed at u: 1. Power shelves (1U) are assumed to land on the same column."
+    arrays:
+    - {id: "clip-u{n}", label: "Clip engagement zone U{n}", kind: other, n: 48, start: 1, x0: 25, y0: 25.5, dx: 0, dy: 44.45,
+       w_mm: 26, h_mm: 33, conf: estimate, tol_mm: 10, note: "tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed"}

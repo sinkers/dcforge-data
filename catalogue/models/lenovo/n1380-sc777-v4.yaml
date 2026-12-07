@@ -1,0 +1,255 @@
+schema: sd-dc/equipment@0.2
+id: lenovo-n1380-sc777-v4
+category: it.gpu_server
+vendor: Lenovo
+model: ThinkSystem N1380 Neptune Enclosure with 8x SC777 V4
+family: ThinkSystem Neptune (N1380)
+part_numbers:
+- 7DDHCTOLWW
+- 7DMP
+- 7DKA
+aliases:
+- N1380 + SC777 V4
+- GB200 NVL4 Neptune
+platform: gb200-nvl4
+cooling_variant: dlc
+form: 13U enclosure, 8 vertical 1-slot GB200 NVL4 trays
+status: shipping
+description: 'Lenovo ThinkSystem N1380 13U Neptune enclosure (7DDH) fully populated with eight vertically mounted SC777 V4 trays (NVIDIA GB200
+  NVL4: 2x Grace + 4x B200 186 GB per tray, so 64 GPUs per enclosure), rear water-cooled 15 kW 3-phase power conversion stations (2-4, N+1 with
+  oversubscription) feeding a 48 V busbar midplane, SMM3 enclosure manager. Essentially 100 % liquid heat capture possible (typ. ~95 % at 45 C
+  water, 30 C room). Up to three enclosures per 42U/48U rack. Water S45 (W45) 2-45 C; 69.6 l/min per full enclosure at 45 C.'
+lod: 100
+public: true
+confidence: published
+ru: 13
+mount: rack
+envelope_mm:
+  w: 540
+  d: 1302
+  h: 572
+depth_mm: 1302
+weight_kg: 470
+power:
+  nameplate_kw:
+    v: 54
+    conf: published
+    src:
+    - lp2048
+    note: chassis DC capacity with 4 PCS (3+1 policy, OVS); 45 kW if a PCS fails without throttling
+  typical_kw:
+    v: null
+    conf: not_published
+    src:
+    - lp2048
+  basis: PCS capacity table (Table 19), DC
+  psu:
+    count: 4
+    rating_w: 15000
+    redundancy: N+1 with oversubscription (2, 3 or 4 PCS)
+cooling:
+  method: dlc
+  airflow: passive
+  liquid_fraction: 0.95
+  heat_to_air_fraction: 0.05
+gpus:
+  model: B200 (GB200 NVL4)
+  count: 32
+  hbm_gb: 186
+  tdp_w: null
+  note: 8 trays x 4 GPUs = 32
+ports:
+- group: east-west
+  count: null
+  speed_gbps: 800
+  connector: 'per tray: up to 6x PCIe 5.0 x16 LP slots (e.g. ConnectX-8 / ConnectX-7)'
+  fabric_role: compute
+- group: frontend
+  count: 16
+  speed_gbps: 25
+  connector: SFP28
+  nic: ConnectX-6 Lx onboard, 2 per tray
+  fabric_role: converged
+- group: bmc
+  count: 8
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+  note: one XCC3 port per tray; SMM3 has 2 rear RJ45 with daisy-chain
+contains:
+- item: lenovo-sc777-v4
+  qty: 8
+  note: vertical trays, front
+physical:
+  src:
+  - lp2048
+  conf: published
+  body:
+    w_mm: 540
+    d_mm: 1302
+    h_mm: 572
+  weight:
+    net_kg: 470
+    max_config_kg: 470
+    empty_kg: 94
+    note: 470 kg = 4 PCS + 8 SC777 V4; empty with midplane and cables 94 kg
+  rack:
+    standard: EIA-310 19in
+    max_per_rack: 3 per 42U or 48U rack
+    note: rail details in LP2048 not transcribed
+electrical:
+  src:
+  - lp2048
+  conf: published
+  max_system_w:
+    v: 54000
+    note: DC capacity, 4 PCS 3+1
+  psu:
+    count: 4
+    rating_w: 15000
+    part_numbers:
+    - 4P57A82022 ThinkSystem N1380 Neptune 15kW 3-Phase 380-480V Titanium PCS
+    efficiency: 80 PLUS Titanium
+    redundancy: N+1 (1+1 18 kW, 2+1 36 kW, 3+1 54 kW DC; degraded 15/30/45 kW)
+    hot_swap: true
+    input_v:
+      min: 380
+      max: 480
+      kind: ac
+    phase: 3ph WYE
+    inlet: Harting Han-ECO 10B
+    cord_connector: 'custom cable for direct DC attachment: 1 dedicated (32 A) or 1 shared (63 A) per power module'
+    max_input_a: 30
+  busbar:
+    voltage_v: 48
+    kind: N1380 midplane
+thermal:
+  src:
+  - lp2048
+  conf: published
+  cooling_method: dlc
+  airflow: passive
+  inlet_c:
+    min: 5
+    max: 40
+  ashrae_class: A3
+  humidity: 8-85 % RH, dew point 24 C max
+  liquid:
+    coolant: treated de-ionised / demineralised water (<100 CFU/ml, 50 micron filter, biocide + inhibitor) per LP2018
+    flow_lpm:
+      nominal: 69.6
+      basis: '45 C: 7.0 l/min per tray + 3.4 l/min per PCS (8 trays + 4 PCS); 40 C: 6.0 + 2.8; 32 C: 4.8 + 2.2; 27 C: 4.4 + 2.0'
+    supply_c:
+      min: 2
+      max: 45
+    ashrae_liquid_class: W45
+    pressure_drop_kpa:
+      v: 93
+      at_flow_lpm: 69.6
+      note: 0.93 bar, 8 trays + 4 PCS at S45 (Table 28)
+    heat_to_liquid_pct:
+      v: 95
+      note: '''essentially 100%'' possible; ''typically around 95%'' at 45 C water, 30 C room'
+    connectors:
+    - id: lq-rack
+      type: rack supply hoses to CDU (blind-mate QuickConnects internally); coupling type not stated in extract
+      location: rear
+    cooled_components:
+    - CPU
+    - GPU
+    - memory
+    - drives
+    - adapters
+    - PCS
+management:
+  src:
+  - lp2048
+  conf: published
+  bmc:
+    type: SMM3 (enclosure) + XCC3 AST2600 per tray
+    redfish:
+      supported: true
+    port:
+      interface: smm
+      face: rear
+      speed: 1000base-t
+    default_credentials:
+      v: fixed-default
+      conf: published
+      src:
+      - xcc-login
+      note: XCC3 USERID / PASSW0RD (zero) on trays; SMM3 default not checked
+faces:
+  front:
+    src:
+    - lp2048
+    inventory:
+    - kind: module_bay
+      label: SC777 V4 trays (vertical)
+      count: 8
+    figure:
+      src: lp2048
+      ref: Figure 4. Front view of the N1380 enclosure
+      url: https://lenovopress.lenovo.com/lp2048.pdf
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - lp2048
+    inventory:
+    - kind: psu
+      label: water-cooled power conversion stations
+      count: 4
+    - kind: module_bay
+      label: SMM3
+      count: 1
+    - kind: port
+      label: SMM3 RJ45
+      count: 2
+    - kind: liquid_connector
+      label: water inlet/outlet
+      count: 2
+    figure:
+      src: lp2048
+      ref: Figure 5. Rear view of the N1380 enclosure (water hoses removed)
+      url: https://lenovopress.lenovo.com/lp2048.pdf
+      orthographic: true
+      labelled: true
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  viewer:
+  - kind: 3D viewer
+    url: https://lenovopress.lenovo.com/lp2047-3d-tour-thinksystem-sc777-v4
+  drawings:
+  - title: N1380 front / rear
+    src: lp2048
+    ref: Figures 4, 5
+    orthographic: true
+    labelled: true
+  - title: Water connections, hose lengths by rack position
+    src: lp2048
+    ref: Figures 11, 12
+    orthographic: false
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: trays 3-year (7DMP) or 5-year warranty-ready (7DKA); enclosure 3-year (7DDH)
+sources:
+- key: lp2048
+  kind: product_guide
+  title: Lenovo ThinkSystem SC777 V4 Neptune Server Product Guide (LP2048)
+  url: https://lenovopress.lenovo.com/lp2048-thinksystem-sc777-v4
+  version: LP2048
+  accessed: 2026-12-07
+  public: true
+- key: xcc-login
+  kind: user_guide
+  title: 'Lenovo XClarity Controller user guide: Logging in'
+  url: https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm
+  accessed: 2026-12-06
+  public: true

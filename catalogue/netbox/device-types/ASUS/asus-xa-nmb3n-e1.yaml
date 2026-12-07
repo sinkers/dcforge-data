@@ -1,0 +1,44 @@
+---
+manufacturer: ASUS
+model: XA NMB3N-E1
+slug: asus-xa-nmb3n-e1
+u_height: 1
+is_full_depth: true
+airflow: front-to-rear
+weight: 28.0
+weight_unit: kg
+comments: '1U liquid-cooled compute tray of the ASUS XA GB721-E2 GB300 NVL72 rack:
+  2 NVIDIA GB300 Grace Blackwell Ultra superchips (480 GB LPDDR5X + 576 GB HBM3e each),
+  4 ConnectX-8 800G OSFP ports and 1 BlueField-3 B3240 DPU at the front, 8 E1.S NVMe
+  bays, 1 M.2, 50 V busbar input, rear liquid inlet/outlet and 4 NVLink connectors.
+
+
+  Sources: https://dlcdnets.asus.com/pub/ASUS/server/XA%20GB721-E2/Manual/E28914_XA_GB721-E2_UM_V6_WEB.pdf'
+interfaces:
+- name: ib0
+  label: OSFP 1
+  type: 800gbase-x-osfp
+- name: ib1
+  label: OSFP 2
+  type: 800gbase-x-osfp
+- name: ib2
+  label: OSFP 3
+  type: 800gbase-x-osfp
+- name: ib3
+  label: OSFP 4
+  type: 800gbase-x-osfp
+- name: pxe0
+  label: 1G PXE
+  type: 1000base-t
+- name: bmc
+  label: DM port
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: busbar
+  label: Busbar clip
+  type:
+    v: null
+    conf: not_published
+    src:
+    - um

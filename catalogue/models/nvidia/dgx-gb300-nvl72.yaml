@@ -1,0 +1,435 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-dgx-gb300-nvl72
+category: it.rack.nvl
+vendor: NVIDIA
+model: DGX GB300 NVL72 (rack)
+family: DGX
+part_numbers: []
+aliases:
+- DGX GB300
+- DGX GB300 rack system
+platform: gb300-nvl72
+cooling_variant: hybrid
+form: 48RU MGX rack (NVIDIA NVL rack), 600 mm wide
+status: shipping
+announced: 2025-03-18
+description: 'NVIDIA DGX GB300 rack-scale system: one 72-GPU Blackwell Ultra NVLink domain in one MGX rack. 18x 1RU compute trays (each 2 Grace
+  CPUs + 4 Blackwell Ultra GPUs, 4x ConnectX-8 800G OSFP, 1x BlueField-3 dual-port), 9x 1RU NVLink switch trays, 2x management ToR switches, 8
+  power shelves (4 top, 4 bottom per Fig. 2) on a DC bus bar, blind-mate liquid manifolds at the rear. NVIDIA''s user guide gives ''approximately
+  120 kW'' for DGX GB rack systems without a GB300-specific figure.'
+lod: 100
+public: true
+confidence: estimate
+ru: 48
+mount: floor
+envelope_mm:
+  w: 600
+  d: 1068
+  h: 2236
+depth_mm: 1068
+weight_kg:
+  v: 1580
+  conf: estimate
+  src:
+  - lnv-ug
+  - asus-um
+  - hpe-gb300-qs
+  note: 'NVIDIA publishes no GB300 rack weight (DGX GB user guide 2026-09-17, SuperPOD RAs, DG design guides checked 2026-12-07). Whole-rack
+    figures for builds of the same NVIDIA MGX reference rack (600 x 1068 mm): Lenovo ~1,580 kg (dry, ships without water), ASUS ~1,600 kg net
+    (dry), HPE 3,300 lb = 1,497 kg fully loaded with PG25 (wet); Dell IR9048 (750 x 1200 mm rack) 1,590 kg wet. Lenovo figure used. Use this
+    rack weight, not a sum of tray weights.'
+power:
+  nameplate_kw:
+    v: 120
+    conf: estimate
+    note: user guide 1.4 'approximately 120kW' is written for DGX GB rack systems generally (GB200 and GB300); no GB300-specific rack power published
+  typical_kw: null
+  basis: generic DGX GB rack figure; GB300 not separately published
+  psu:
+    count: 48
+    rating_w: 5500
+    redundancy: N+N per user guide; N per SuperPOD RA (vendor documents disagree)
+cooling:
+  method: hybrid
+  airflow: front-to-rear
+  liquid_fraction: null
+gpus:
+  model: B300 (GB300 Superchip, Blackwell Ultra)
+  count: 72
+  hbm_gb:
+    v: 278
+    conf: derived
+    note: 20 TB / 72 = 278 GB (product page rounds; per-GPU 288 GB in other NVIDIA material not checked here)
+  tdp_w: null
+ports:
+- group: east-west
+  count: 72
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8
+  fabric_role: compute
+- group: north-south
+  count: 36
+  speed_gbps: 200
+  connector: QSFP112
+  nic: BlueField-3 (18 dual-port)
+  fabric_role: converged
+- group: bmc
+  count: 18
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+contains:
+- item: nvidia-gb300-compute-tray
+  qty: 18
+  u: null
+  note: 1RU each; 10 above and 8 below the switch trays (user guide Fig. 1)
+- item: nvidia-nvlink-switch-tray
+  qty: 9
+  u: null
+  note: 1RU each, mid-rack
+- item: nvidia-nvl72-power-shelf-33kw
+  qty: 8
+  u: null
+  note: 4 at top (below ToRs), 4 at bottom
+- item: management ToR Ethernet switch (model per SuperPOD RA, e.g. NVIDIA Spectrum SN2201)
+  qty: 2
+  u: null
+  note: top of rack
+- item: nvidia-nvl72-busbar
+  qty: 1
+  note: rear, vertical
+- item: nvidia-nvl72-rack-manifold
+  qty: 2
+  note: rear, supply/return blind-mate manifolds with hoses at the bottom
+- item: NVLink passive copper cable cartridges (spine)
+  qty: null
+  note: rear
+contains_note: 'U positions are not published as numbers; order top-to-bottom from user guide Fig. 1: 2x ToR, 4x power shelf, 10x compute, 9x
+  NVLink switch, 8x compute, 4x power shelf, blank, seismic base'
+physical:
+  src:
+  - hc2025
+  conf: published
+  body:
+    w_mm: 600
+    d_mm: 1068
+    h_mm: 2236
+  dims_note: 'NVIDIA Hot Chips 2025 tutorial ''Case Study: NVIDIA GB200/300'' (MGX rack, 19in RU pitch): 600 mm wide, 1068 mm deep, 2236 mm high;
+    ''extension frame'' 132 mm and 2234 mm also shown on the drawing; 48RU. Not in the DGX user guide.'
+  overall:
+    w_mm: 600
+    d_mm:
+      v: 1200
+      conf: derived
+      note: 1068 + 132 mm extension frame, if fitted - interpretation of the drawing
+    h_mm: 2236
+  weight:
+    net_kg:
+      v: 1580
+      conf: estimate
+      src:
+      - lnv-ug
+      note: other-vendor figure for the same reference rack, see weight_kg; NVIDIA none
+    operating_kg:
+      v: 1620
+      conf: estimate
+      note: '1580 dry + ~40 kg coolant (coolant_l estimate x 1.024 kg/l). Range of published whole-rack figures 1,497 (HPE, wet) to 1,600 (ASUS,
+        dry); plan the floor on ASUS 1,600 + 40 = 1,640 kg if the vendor is not fixed.'
+    shipping_kg:
+      v: 1900
+      conf: estimate
+      src:
+      - asus-um
+      note: ASUS XA GB721-E2 crated gross ~1,900 kg; NVIDIA none
+    rack_empty_kg:
+      v: 185
+      conf: estimate
+      src:
+      - lp2357
+      note: Lenovo 48U MGX rack 185 kg; Vertiv MGX v1.1 rack frame net 180 kg (vertiv-mgx)
+    coolant_l:
+      v: 40
+      conf: estimate
+      note: 'no vendor or NVIDIA coolant volume found (all rack vendors and OCP MGX 1.2 checked). Engineering estimate ~1 l per tray cold-plate
+        loop x 27 trays + 2 rear manifolds (~2.1 m of ~50 mm bore, ~4 l each) + hose tails: 30-50 l. Consistent with HPE wet (1,497) being no
+        heavier than Lenovo/ASUS dry (1,580-1,600): the coolant is tens of litres, not hundreds. Third-party 200 l (Introl) not used.'
+    coolant_kg:
+      v: 41
+      conf: estimate
+      note: 40 l x 1.024 kg/l (Clariant Antifrogen PG 25 density at 20 C)
+    components_kg:
+      v: {compute_tray: 29, nvlink_switch_tray: 17, mgmt_switch_sn2201: 11.39, busbar: 31, rack_empty: 185, power_shelf: null, manifold: null,
+        cable_cartridge: null}
+      conf: estimate
+      note: trays from Lenovo LP2357 (ASUS tray 28 kg net); busbar 31 kg OCP MGX spec 1.0/1.2 (published, typical); rest not published
+    basis: no NVIDIA figure; see weight_kg
+  floor_load:
+    footprint_mm: {w: 600, d: 1068}
+    footprint_m2: 0.641
+    distributed_kg_m2:
+      v: 2528
+      conf: derived
+      note: 1620 / (0.600 x 1.068) = 2528 kg/m2 (24.8 kPa) on the rack footprint; 2250 kg/m2 if the 1200 mm extension frame spreads it
+    supports: {count: 4, kind: caster+leveller, conf: estimate}
+    point_load_kg:
+      v: 540
+      conf: derived
+      note: 1620 / 3 (NVIDIA DG-11301-001 Table 17 convention, one foot unloaded); 405 kg at /4
+    required_floor_kg_m2:
+      v: null
+      conf: not_published
+      src:
+      - gb-ug
+    rack_rating_kg:
+      v: 1600
+      conf: published
+      src:
+      - vertiv-mgx
+      note: 'Vertiv MGX v1.1 rack frame static rating 1,600 kg (dynamic 1,400); Vertiv SmartIT for GB300 NVL72 3,500 lb (1,588 kg) static, 3,000
+        lb (1,361 kg) dynamic. A loaded GB300 rack sits at the frame''s static rating: roll it only dry and per the rack maker'
+    seismic: 'seismic base at the bottom of the rack (DGX GB user guide Fig. 1/2); OCP MGX 1.2 5.2.2 keeps the ORv3 rear hole pattern for seismic bracing'
+  rack:
+    standard: MGX rack
+    rack_note: NVIDIA MGX rack contributed to OCP (MGX Accelerated Computing Rack & Tray spec); 19in EIA RU pitch, 48RU; seismic bracing at base
+    floor_load_kg_m2:
+      v: 2528
+      conf: derived
+      note: see physical.floor_load
+electrical:
+  src:
+  - gb-ug
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - gb-ug
+    note: only the generic approximately 120 kW is published
+  typical_system_w:
+    v: 120000
+    conf: estimate
+    note: generic DGX GB statement
+  busbar:
+    voltage_v:
+      v: 50.5
+      note: nominal 50-51 V DC
+    kind: NVL
+    current_a:
+      v: 1400
+      src:
+      - hc2025
+  power_shelf:
+    item: nvidia-nvl72-power-shelf-33kw
+    count:
+      v: 8
+      note: 4+4 shown in Fig. 2; guide 1.4 text (6x 5.5 kW, 8 shelves) is not split by GB200/GB300
+    redundancy: N+N (user guide 1.4)
+  feed: power whips from a remote power panel energise the power shelves (AC input)
+thermal:
+  src:
+  - gb-ug
+  conf: published
+  cooling_method: hybrid
+  airflow: front-to-rear
+  inlet_c:
+    v: null
+    conf: not_published
+    src:
+    - gb-ug
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - gb-ug
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src:
+      - gb-ug
+    flow_lpm:
+      nominal:
+        v: null
+        conf: not_published
+        src:
+        - gb-ug
+    supply_c:
+      max:
+        v: null
+        conf: not_published
+        src:
+        - gb-ug
+    cooled_components:
+    - GPU
+    - CPU
+    connectors:
+    - id: lq-supply
+      location: rear bottom hoses from manifolds
+compute:
+  src:
+  - nv-gb300
+  - gb-ug
+  conf: published
+  cpu:
+    model: NVIDIA Grace
+    count: 36
+    cores_total: 2592
+  memory:
+    type: LPDDR5X
+    total_fast_memory_tb: 37
+  gpu_interconnect:
+    kind: NVLink 5
+    switch: 9x L1 NVLink switch trays
+  nics:
+  - model: ConnectX-8 single-port OSFP
+    count: 72
+    speed_gbps: 800
+  dpus:
+  - model: BlueField-3 dual-port
+    count: 18
+    speed_gbps: 200
+management:
+  src:
+  - gb-ug
+  conf: published
+  bmc:
+    redfish:
+      supported: true
+    default_credentials: fixed-default
+    credential_note: 'compute tray BMC: after factory reset admin/admin, forced change at first login (user guide 6.4.1.10)'
+faces:
+  front:
+    src:
+    - gb-ug
+    inventory:
+    - kind: other
+      label: Management ToR Ethernet switches
+      count: 2
+    - kind: module_bay
+      label: Power shelves
+      count: 8
+    - kind: module_bay
+      label: Compute trays (1RU)
+      count: 18
+    - kind: module_bay
+      label: NVLink switch trays (1RU)
+      count: 9
+    - kind: other
+      label: Seismic bracing
+      count: 1
+    figure:
+      src: gb-ug
+      ref: Fig. 2 DGX GB300 Rack Configuration - front view of four 72-GPU racks
+      url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-rack-configuration-gb300.png
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - gb-ug
+    inventory:
+    - kind: other
+      label: Power bus bar
+      count: 1
+    - kind: liquid_connector
+      label: Liquid cooling manifolds
+      count: 2
+    - kind: liquid_connector
+      label: Liquid cooling hoses (bottom)
+      count: 3
+      note: count read from exploded figure, not stated
+    - kind: other
+      label: NVLink cable cartridges
+      count: null
+    - kind: other
+      label: Rear bezel, bezel mounting braces, power cable management
+      count: null
+    figure:
+      src: gb-ug
+      ref: Fig. 4 DGX GB300 Rack Configuration - Rear view
+      url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-rack-rear-gb300.png
+      orthographic: null
+      labelled: true
+      note: not inspected
+geometry:
+  cad:
+  - format: USD (SimReady)
+    url: https://docs.omniverse.nvidia.com/dsx/latest/index.html
+    access: registration
+    note: Omniverse DSX Blueprint lists 'sample compute configurations ... GB200 and GB300 NVL72 designs' as SimReady assets; file names, licence
+      and LOD not confirmed; access assumed via GitHub/NGC
+  bim: []
+  drawings:
+  - title: Rack overview with dimensions (600 x 1068 x 2236 mm)
+    src: hc2025
+    ref: slide 'GB200/300 Rack Overview'
+    url: https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf
+    orthographic: null
+    labelled: true
+  - title: Front, 4 racks
+    src: gb-ug
+    ref: Fig. 2
+    url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-rack-configuration-gb300.png
+    orthographic: true
+    labelled: true
+  - title: Rear
+    src: gb-ug
+    ref: Fig. 4
+    url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-rack-rear-gb300.png
+    orthographic: null
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  support: three-year business-standard hardware and software support (DGX GB300 product page)
+compliance:
+  src:
+  - gb-ug
+  conf: published
+  certifications:
+  - FCC Class A
+  - cTUVus
+  - ISED
+  - CE
+  - RCM (Australia/NZ)
+  - Brazil
+  - VCCI
+  - KC
+  - China
+  - BSMI
+  - EAC
+  - Israel
+  - BIS India
+  - South Africa
+  - UKCA (Great Britain)
+sources:
+- {key: lnv-ug, kind: user_guide, title: "Lenovo NVIDIA GB300 NVL72 User Guide, Mechanical specifications", url: "https://pubs.lenovo.com/gb300-nvl72/gb300-nvl72_user_guide.pdf", version: "Second Edition", date: 2026-08, accessed: 2026-12-07, public: true, note: "PDF p.14; other-vendor build of the same NVIDIA MGX reference rack"}
+- {key: lp2357, kind: product_guide, title: "Lenovo NVIDIA GB300 NVL72 Rack Scale AI Product Guide (LP2357)", url: "https://lenovopress.lenovo.com/lp2357.pdf", date: 2026-08-30, accessed: 2026-12-07, public: true, note: "p.12-13 tray weights, p.36 rack 185 kg, p.24 coolant"}
+- {key: asus-um, kind: user_guide, title: "ASUS XA GB721-E2 48RU Server Rack User Guide (E28914)", url: "https://dlcdnets.asus.com/pub/ASUS/server/XA%20GB721-E2/Manual/E28914_XA_GB721-E2_UM_V6_WEB.pdf", version: "V6", date: 2026-11, accessed: 2026-12-07, public: true, note: "PDF p.12 rack net/gross, p.15 tray"}
+- {key: hpe-gb300-qs, kind: product_guide, title: "NVIDIA GB300 NVL72 by HPE QuickSpecs (a50009244enw) v2", url: "https://www.hpe.com/us/en/collaterals/collateral.a50009244enw.html", date: 2026-05-04, accessed: 2026-12-07, public: true, note: "p.5; hpe.com timed out, read from reseller mirror https://serverswitch.ir/quickspecs/NVIDIA%20GB300%20NVL72%20by%20HPE.pdf"}
+- {key: ocp-mgx12, kind: spec_sheet_pdf, title: "OCP MGX Accelerated Computing Rack and Trays Specification 1.2.0", url: "https://www.opencompute.org/wp-content/uploads/2026/10/MGX-Accelerated-Computing-Rack-and-Trays-Specification-1.2.0-Final.pdf", version: "1.2.0", date: 2026-10-06, accessed: 2026-12-07, public: true, note: "p.17 5.2 IT payload up to 4000 lb; p.37 6.3 busbar 31 kg; p.18 5.2.2 ORv3 rear seismic hole pattern; p.41 Table 4 PG25"}
+- {key: vertiv-mgx, kind: datasheet, title: "Vertiv Open Rack MGX data sheet SL-80496", url: "https://www.vertiv.com/49912c/globalassets/shared/vertiv-mgxrack_data-sheet_emea_english_sl-80496_rev0426.pdf", version: "Rev.01-10/26", date: 2026-10, accessed: 2026-12-07, public: true, note: "p.2 MGX v1.1 (GB200 NVL72) net 180 kg, static 1600 kg, dynamic 1400 kg; p.3 MGX v1.2 (Vera Rubin) static 1815 kg"}
+- {key: vertiv-smartit, kind: datasheet, title: "Vertiv SmartIT for NVIDIA GB300 NVL72 data sheet SL-80699", url: "https://www.vertiv.com/4a9fd7/globalassets/shared/vertiv-smartit-for-nvidia-gb300-nvl72_datasheet_englis_sl-80699.pdf", date: 2026-10, accessed: 2026-12-07, public: true, note: "p.1 load capacity 3,000 lb dynamic / 3,500 lb static"}
+- {key: nv-dcd-h100, kind: other, title: "NVIDIA DGX SuperPOD Data Center Design (DGX H100), DG-11301-001 v4", url: "https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf", date: 2023-05, accessed: 2026-12-07, public: true, note: "p.30 4.10 Static Weight and Point Load: typical cabinet 158 kg unloaded; Table 17 point load = total / 3"}
+- key: gb-ug
+  kind: user_guide
+  title: NVIDIA DGX GB Rack Scale Systems User Guide (PDF; ch.1 Hardware, 1.4 Power Shelves)
+  url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf
+  date: 2026-09-17
+  accessed: 2026-12-06
+  public: true
+  note: 'HTML: https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html'
+- key: hc2025
+  kind: other
+  title: 'Hot Chips 2025 tutorial, ''Case Study: NVIDIA GB200/300'' (NVIDIA, MGX rack and tray)'
+  url: https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf
+  date: 2025-08-24
+  accessed: 2026-12-06
+  public: true
+- key: nv-gb300
+  kind: product_page
+  title: NVIDIA DGX GB300 product page (specifications)
+  url: https://www.nvidia.com/en-us/data-center/dgx-gb300/
+  accessed: 2026-12-06
+  public: true

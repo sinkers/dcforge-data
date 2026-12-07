@@ -1,0 +1,45 @@
+id: nvidia-dgx-b300-dc
+category: it.gpu_server
+vendor: NVIDIA
+model: DGX B300 (DC busbar, MGX rack)
+description: As DGX B300 AC but powered from the MGX rack busbar (33 kW power shelves). 4 per 48U MGX rack in SP-B300-SX.
+ru: 10
+depth_mm: 897
+weight_kg: 123
+power:
+  nameplate_kw: 19.0
+  typical_kw: 14.5
+  basis: 'DCBP-B300 v1.0: DC version 14.5 kW, 19 kW peak'
+cooling:
+  method: air
+  airflow: front-to-rear
+  cfm: 1350
+gpus:
+  model: B300 SXM
+  count: 8
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8
+  fabric_role: compute
+- group: storage-inband
+  count: 4
+  speed_gbps: 400
+  connector: QSFP112
+  nic: BlueField-3 x2
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+confidence: published
+public: true
+sources:
+- key: nv-dcbp-b300
+  title: Data Center Best Practices with DGX B300 v1.0
+  url: https://docs.nvidia.com/dgx-pdf/data-center-best-practices-with-dgx-b300-v1.pdf
+  date: '2026-02-27'
+  public: true

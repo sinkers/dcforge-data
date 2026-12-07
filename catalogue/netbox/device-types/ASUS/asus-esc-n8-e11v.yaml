@@ -1,0 +1,50 @@
+---
+manufacturer: ASUS
+model: ESC N8-E11V
+slug: asus-esc-n8-e11v
+u_height: 7
+is_full_depth: true
+airflow: front-to-rear
+weight: 99.0
+weight_unit: kg
+comments: '7U air-cooled NVIDIA HGX H200 8-GPU server (the H200 SKU of the ESC N8-E11
+  family) with dual 4th/5th Gen Intel Xeon Scalable (350 W), 32 DDR5-4400 DIMMs, 8
+  LP Gen5 x16 NIC slots behind PCIe switches, 2 FHHL Gen5 x16 (DPU) + 1 Gen4 x8 RAID
+  slot, 8 front + 2 rear 2.5in bays, 2x dual-port 10GbE, ASMB11-iKVM. 6x 3000 W PSUs
+  4+2. The shared manual also shows a liquid-cooled SKU with D2C liquid-cooling module
+  slots at the rear that need a liquid-to-air CDU; not modelled separately (no distinct
+  SKU name found). Product page URL returned 404 on 2026-12-06, status taken from
+  support listing.
+
+
+  Sources: https://dlcdnets.asus.com/pub/ASUS/server/ESCN8-E11/Manual/E26027_ESC_N8-E11_E11V_UM_V3_WEB.pdf'
+interfaces:
+- name: lan1
+  label: LAN 1
+  type: 10gbase-t
+- name: lan2
+  label: LAN 2
+  type: 10gbase-t
+- name: bmc
+  label: DM port
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU2
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU3
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU4
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU5
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU6
+  type: iec-60320-c20
+  maximum_draw: 3000

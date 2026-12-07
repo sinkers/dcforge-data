@@ -1,0 +1,137 @@
+schema: sd-dc/equipment@0.2
+id: asus-esc-nm2n-e1
+category: it.gpu_server
+vendor: ASUS
+model: ESC NM2N-E1
+family: ASUS AI POD compute tray
+part_numbers: []
+aliases: []
+platform: gb200-nvl72
+cooling_variant: hybrid
+form: "1U compute tray in NVL72 rack (ESC NM2N721-E1)"
+status: shipping
+announced: null
+description: >-
+  1U liquid-cooled compute tray of the ASUS ESC NM2N721-E1 GB200 NVL72 rack: 2 NVIDIA GB200 Grace Blackwell
+  superchips (480 GB LPDDR5X + 384 GB HBM3e each), 4 ConnectX-7 400G OSFP ports and 2 BlueField-3 B3240 400G
+  DPUs at the front, 8 E1.S NVMe bays, 1 M.2, 48-54 V busbar input, rear liquid inlet/outlet and 4 NVLink
+  connectors.
+lod: 100
+public: true
+confidence: not_published
+
+ru: 1
+mount: rack
+envelope_mm: {w: 428, d: 766.6, h: 43.6}
+depth_mm: 766.6
+weight_kg: 28
+power:
+  nameplate_kw: {v: null, conf: not_published, src: [um]}
+  typical_kw: null
+  basis: "busbar-fed; ASUS publishes no tray power"
+cooling: {method: hybrid, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: "B200", count: 4, hbm_gb: 192, tdp_w: null, note: "2 superchips x 2 GPUs; UM gives 384 GB HBM3e per superchip"}
+ports:
+  - {group: east-west, count: 4, speed_gbps: 400, connector: OSFP, nic: ConnectX-7, fabric_role: compute}
+  - {group: north-south, count: 2, speed_gbps: 400, connector: null, nic: "BlueField-3 B3240 DPU card(s)", fabric_role: converged}
+  - {group: bmc, count: 1, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+  - {group: pxe, count: 1, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+
+physical:
+  src: [um]
+  conf: published
+  body: {w_mm: 428, d_mm: 766.6, h_mm: 43.6, note: "UM 1.2.1 'Dimensions 766.6mm x 428mm x 43.6mm (1RU)' read as D x W x H"}
+  weight: {net_kg: 28, shipping_kg: 32}
+  rack: {standard: MGX rack}
+electrical:
+  src: [um]
+  conf: published
+  max_system_w: {v: null, conf: not_published, src: [um]}
+  busbar: {voltage_v: 50, kind: NVL, clip: "busbar clip at rear centre", note: "48V-54V busbar via rack busbar"}
+thermal:
+  src: [um]
+  conf: published
+  cooling_method: hybrid
+  airflow: front-to-rear
+  inlet_c: {min: 10, max: 45}
+  humidity: "non-operating 20-90 % RH non-condensing"
+  ashrae_class: {v: null, conf: not_published, src: [um]}
+  fans: {count: null, location: internal}
+  liquid:
+    coolant: PG25
+    supply_c: {min: 25, max: 40}
+    flow_lpm: {nominal: {v: 6.44, note: "operating flow rate 6.44 LPM, PG25"}}
+    max_pressure_kpa: {v: 500, note: "5 bar (72 psi)"}
+    heat_to_liquid_pct: {v: null, conf: not_published, src: [um]}
+    connectors:
+      - {id: lq-supply, type: {v: null, conf: not_published, src: [um]}, location: rear, note: "Liquid cooling inlet (rear, right as seen from rear figure)"}
+      - {id: lq-return, type: {v: null, conf: not_published, src: [um]}, location: rear, note: "Liquid cooling outlet"}
+    cooled_components: [GPU, CPU]
+compute:
+  cpu: {model: "NVIDIA Grace (GB200 superchip)", count: 2}
+  memory: {max_gb: 960, type: LPDDR5X, note: "480 GB per superchip"}
+  gpu_interconnect: {kind: NVLink 5, switch: "external NVLink switch trays via 4 rear NVLink connectors"}
+  storage: {os: "1x M.2 Gen5 x4 (up to 22110)", data: "8x E1.S NVMe hot-swap", bays: [{form: E1.S, count: 8, face: front}]}
+  nics: [{model: ConnectX-7, count: 4, ports_each: 1, speed_gbps: 400, connector: OSFP, form: mezz}]
+  dpus: [{model: BlueField-3 B3240, count: 2, speed_gbps: 400}]
+management:
+  src: [um]
+  conf: published
+  bmc:
+    type: "ASMB11-iKVM (optional)"
+    redfish: {supported: true}
+    port: {interface: bmc, face: front, speed: 1000base-t}
+    default_credentials: {v: fixed-default, note: "UM 4.1: BMC console default sysadmin / superuser"}
+  buttons: ["Power switch w/ LED", "Location switch w/ LED", "Reset switch"]
+  leds: ["Message LED", "2x LAN LED", "NVLink LED", "8x E1.S LEDs"]
+faces:
+  front:
+    src: [um]
+    inventory:
+      - {kind: pcie_slot, label: "BlueField-3 card", count: 2}
+      - {kind: port, label: "OSFP 400G ports", count: 4, note: "2 left, 2 right"}
+      - {kind: drive_bay, label: "E1.S storage bays 1-8", count: 8}
+      - {kind: port, label: "1G PXE port", count: 1}
+      - {kind: port, label: "DM port (BMC)", count: 1}
+      - {kind: usb, label: "USB 5Gbps port", count: 1}
+      - {kind: button, label: "Location switch/LED", count: 1}
+      - {kind: button, label: "Power switch/LED", count: 1}
+      - {kind: button, label: "Reset switch", count: 1}
+      - {kind: port, label: "Debug port (micro USB)", count: 1}
+      - {kind: led, label: "NVLink LED", count: 1}
+      - {kind: led, label: "Message LED", count: 1}
+      - {kind: video, label: "Mini DisplayPort", count: 1}
+    figure: {src: um, ref: "1.2.3 Front view", url: "https://dlcdnets.asus.com/pub/ASUS/server/ESC%20NM2N721-E1/Manual/E28922_ESC_NM2N721-E1_UM_V2_WEB.pdf", orthographic: true, labelled: true}
+  rear:
+    src: [um]
+    inventory:
+      - {kind: liquid_connector, label: "Liquid cooling outlet", count: 1}
+      - {kind: liquid_connector, label: "Liquid cooling inlet", count: 1}
+      - {kind: port, label: "NVLink connectors", count: 4, note: "2 groups"}
+      - {kind: power_inlet, label: "Busbar clip", count: 1}
+    figure: {src: um, ref: "1.2.4 Rear view", url: "https://dlcdnets.asus.com/pub/ASUS/server/ESC%20NM2N721-E1/Manual/E28922_ESC_NM2N721-E1_UM_V2_WEB.pdf", orthographic: true, labelled: true}
+interfaces:
+  - {name: ib0, label: "OSFP 1", type: 400gbase-x-osfp, group: east-west, class: ib-compute, speed_gbps: 400, nic: {model: ConnectX-7}, face: front}
+  - {name: ib1, label: "OSFP 2", type: 400gbase-x-osfp, group: east-west, class: ib-compute, speed_gbps: 400, nic: {model: ConnectX-7}, face: front}
+  - {name: ib2, label: "OSFP 3", type: 400gbase-x-osfp, group: east-west, class: ib-compute, speed_gbps: 400, nic: {model: ConnectX-7}, face: front}
+  - {name: ib3, label: "OSFP 4", type: 400gbase-x-osfp, group: east-west, class: ib-compute, speed_gbps: 400, nic: {model: ConnectX-7}, face: front}
+  - {name: pxe0, label: "1G PXE", type: 1000base-t, group: pxe, class: en-frontend, speed_gbps: 1, face: front}
+  - {name: bmc, label: "DM port", type: 1000base-t, group: bmc, class: bmc, speed_gbps: 1, mgmt_only: true, face: front}
+power_ports:
+  - {name: busbar, type: {v: null, conf: not_published, src: [um]}, label: "Busbar clip", face: rear}
+liquid_ports:
+  - {name: supply, type: {v: null, conf: not_published, src: [um]}, direction: in, face: rear}
+  - {name: return, type: {v: null, conf: not_published, src: [um]}, direction: out, face: rear}
+geometry:
+  cad: [{format: STEP, url: null, access: none, note: "none found 2026-12-06"}]
+  bim: []
+  viewer: []
+  drawings: [{title: "Compute tray front and rear views", src: um, ref: "1.2.3, 1.2.4", orthographic: true, labelled: true}]
+  photos: []
+commercial:
+  list_price: {v: null, conf: not_published}
+compliance:
+  certifications: [BSMI, CE, CB, "FCC Class A"]
+  nvidia_certified: null
+sources:
+  - {key: um, kind: user_guide, title: "ESC NM2N721-E1 User Manual (English), section 1.2", url: "https://dlcdnets.asus.com/pub/ASUS/server/ESC%20NM2N721-E1/Manual/E28922_ESC_NM2N721-E1_UM_V2_WEB.pdf", version: "E28922 V2", date: 2026-11-12, accessed: 2026-12-06, public: true}

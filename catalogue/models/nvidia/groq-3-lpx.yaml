@@ -1,0 +1,117 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: nvidia-groq-3-lpx
+category: it.rack.lpx
+vendor: NVIDIA
+model: Groq 3 LPX (rack)
+family: Groq 3 LPX
+part_numbers: []
+aliases: []
+platform: groq3-lpx
+cooling_variant: dlc
+form: NVIDIA MGX ETL rack, liquid cooled
+status: shipping
+announced: '2026-03-16'
+description: 'Rack of 256 Groq 3 LPUs (LP30) with direct chip-to-chip links: 128 GB on-chip SRAM, 40 PB/s SRAM bandwidth, 640 TB/s scale-up, 12 TB DDR5.
+  Pairs with Vera Rubin NVL72: Rubin GPUs do prefill/context and attention, LPUs do latency-sensitive decode (FFN offload per token); NVIDIA also positions
+  it for agent safety/security models. ''In full production'' (NVIDIA blog 24 Aug 2026).'
+lod: 0
+public: true
+confidence: published
+ru:
+  v: null
+  conf: not_published
+  src:
+  - nv-lpx
+  - nv-lpx-blog
+  note: rack height not published
+mount: floor
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - nv-lpx
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - nv-lpx
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - nv-lpx
+    - nv-lpx-blog
+    - sr-lpx
+    note: no rack, tray or chip power published
+  basis: not published
+cooling:
+  method: dlc
+  note: fully liquid cooled, MGX (StorageReview)
+ports:
+- group: north-south
+  count: null
+  speed_gbps: 400
+  connector: null
+  nic: BlueField-4 DPU or ConnectX-9 per tray
+  fabric_role: converged
+  note: 'StorageReview: ''400Gb/s Ethernet on the front'' of each tray; count per rack not published'
+compute:
+  src:
+  - nv-lpx
+  conf: published
+  accelerator:
+    model: Groq 3 LPU (LP30)
+    count: 256
+    sram_mb_each: 500
+    sram_bw_tbs_each: 150
+    scaleup_tbs_each: 2.5
+  memory:
+    sram_gb: 128
+    ddr5_tb: 12
+  trays:
+    v: null
+    conf: not_published
+    src:
+    - sr-lpx
+    note: 'StorageReview body: 2U liquid-cooled tray with 16 LPUs + host CPU + BF4 or CX9 + 32 optical C2C links; its image caption: 1U tray with 8 LPUs
+      (conflict)'
+workload_roles:
+- decode
+- agent-safety-models
+sources:
+- key: nv-lpx
+  kind: product_page
+  title: NVIDIA Groq 3 LPX product page
+  url: https://nvidia.com/en-us/data-center/lpx
+  accessed: '2026-12-07'
+  public: true
+- key: nv-lpx-blog
+  kind: press
+  title: With Groq 3 LPX in Full Production, NVIDIA Extends Vera Rubin Inference for Agents (NVIDIA blog)
+  date: '2026-08-24'
+  url: https://blogs.nvidia.com/blog/vera-rubin-lpx-spectrum-x-nvlink-fusion/
+  accessed: '2026-12-07'
+  public: true
+- key: nv-gtc26-pr
+  kind: press
+  title: NVIDIA Vera Rubin Opens Agentic AI Frontier (press release, GTC 2026)
+  date: '2026-03-16'
+  url: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Vera-Rubin-Opens-Agentic-AI-Frontier/
+  accessed: '2026-12-07'
+  public: true
+- key: sr-lpx
+  kind: press
+  title: 'StorageReview: NVIDIA Groq 3 LPX enters full production, 3,400 tokens per second at 100K context, 256 LP30s per rack'
+  date: '2026-08-24'
+  url: https://storagereview.com/news/nvidia-groq-3-lpx-enters-full-production-3400-tokens-per-second-at-100k-context-256-lp30s-per-rack
+  accessed: '2026-12-07'
+  public: true
+- key: nv-gtcdc-pr
+  kind: press
+  title: NVIDIA and US Technology Leaders Make Agents Faster and Safer (GTC Washington D.C.)
+  date: '2026-12-01'
+  url: https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer
+  accessed: '2026-12-07'
+  public: true

@@ -1,0 +1,370 @@
+schema: sd-dc/equipment@0.2
+id: cisco-ucs-c880a-m8
+category: it.gpu_server
+vendor: Cisco
+model: UCS C880A M8 Rack Server
+family: Cisco UCS C-Series (dense GPU)
+part_numbers:
+- UCSC-880A-M8-B301
+- UCSC-880A-M8-B302
+- UCSC-880A-M8-B303
+- UCSC-880A-M8-B304
+- UCSC-880A-M8-B305
+- UCSC-880A-M8-B306
+- UCSC-880A-M8-B307
+- UCSC-880A-M8-B308
+aliases:
+- C880A M8
+- UCS-DGPUM8-MLB (major line bundle)
+platform: hgx-b300
+cooling_variant: air
+form: 10U chassis
+status: shipping
+announced: 2025-08-25
+description: '10RU air-cooled HGX B300 NVL8 server in fixed configurations: 2x Intel Xeon 6 (6776P or 6767P), 32 DDR5-6400 DIMMs (2-4 TB), 8x
+  integrated ConnectX-8 800G east-west, 4x PCIe Gen5 x16 FHHL north-south (2x ConnectX-7 2x200G, BlueField-3 B3220 or B3240), OCP 3.0 TFF Intel
+  X710-T2L 2x10GBase-T, up to 8 E1.S + 2 M.2 boot (HW RAID). FRONT: 12 PSU modules (top), GPU tray (OSFP at its bottom edge), CPU tray with risers,
+  E1.S, OCP and DC-SCM (BMC RJ45). REAR: 20 hot-swap fans and the AC-in units (12 inlets). 12x 3200 W 54 V PSUs N+N, system power up to 14.3 kW.'
+lod: 100
+public: true
+confidence: published
+ru: 10
+mount: rack
+envelope_mm:
+  w: 447
+  d: 800
+  h: 441
+depth_mm: 800
+weight_kg: 164
+power:
+  nameplate_kw: 14.3
+  typical_kw:
+    v: null
+    conf: not_published
+    src:
+    - c880a-ss
+  basis: spec sheet Table 1 'System Power Consumption up to 14.3KW'
+  psu:
+    count: 12
+    rating_w: 3200
+    redundancy: N+N (6+6)
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B300 SXM (HGX B300 NVL8)
+  count: 8
+  hbm_gb: 288
+  tdp_w: null
+  note: 2.3 TB total GPU memory
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8 (integrated)
+  fabric_role: compute
+- group: north-south
+  count: 4
+  speed_gbps: 200
+  connector: QSFP112
+  nic: 2x ConnectX-7 2x200G or 2x BlueField-3 B3220 (B3240 on B305/B306)
+  fabric_role: converged
+- group: management
+  count: 2
+  speed_gbps: 10
+  connector: RJ45
+  nic: OCP 3.0 TFF Intel X710-T2L
+  fabric_role: management
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: host-1g
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: management
+  note: 1GbE onboard NIC on DC-SCM
+physical:
+  src:
+  - c880a-ss
+  conf: published
+  body:
+    w_mm: 447
+    d_mm: 800
+    h_mm: 441
+  overall:
+    w_mm: null
+    d_mm: 904
+    h_mm: 441
+    note: 904 mm includes CPU sled ejector and fan handles
+  weight:
+    net_kg: 164
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: Ball Bearing Rail Kit for C880A M8
+      part_number: UCSAI-RAIL=
+      type: sliding
+electrical:
+  src:
+  - c880a-ss
+  conf: published
+  max_system_w: 14300
+  psu:
+    count: 12
+    rating_w: 3200
+    part_numbers:
+    - UCSAI-PSU-3200W (UCSAI M8 PSU 3200W 54V)
+    efficiency: Titanium
+    redundancy: N+N
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 277
+      kind: ac
+    phase: 1ph
+    inlet: iec-60320-c20
+    cord_connector: C19
+    inlet_note: rear AC-in units show 12 C20-style inlets (Figure 3); cord table lists C19-C20 and C19 line cords (and one C13/C14 jumper)
+    max_input_a: 16
+    per_psu_draw_w:
+      at_max:
+        v: 2383
+        conf: derived
+        note: 14.3 kW / 6 active (N+N, one feed lost); 1192 W with all 12 sharing
+thermal:
+  src:
+  - c880a-ss
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_cfm:
+    v: null
+    conf: not_published
+    src:
+    - c880a-ss
+  inlet_c:
+    min: 5
+    max: 35
+  inlet_derating: 1 C per 304.8 m to 3048 m; max 20 C/h
+  humidity: 5-85 % RH non-condensing
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - c880a-ss
+  acoustics:
+    v: null
+    conf: not_published
+    src:
+    - c880a-ss
+  fans:
+    count: 20
+    redundancy: N+1
+    hot_swap: true
+    location: rear
+compute:
+  cpu:
+    model: Intel Xeon 6776P (6767P on B308)
+    count: 2
+  memory:
+    dimm_slots: 32
+    max_gb: 4096
+    type: DDR5-6400 RDIMM
+  gpu_interconnect:
+    kind: NVLink 5 (HGX B300 NVL8)
+    bandwidth_gbps: 1800
+  storage:
+    os: 2x 960 GB M.2 SATA, Cisco boot-optimised HW RAID
+    bays:
+    - form: E1.S
+      count: 8
+      face: front
+  nics:
+  - model: ConnectX-8
+    count: 8
+    ports_each: 1
+    speed_gbps: 800
+    connector: OSFP
+    form: integrated
+  dpus:
+  - model: BlueField-3 B3220 (UCSAI-P-NC3220) or B3240
+    count: 2
+    ports_each: 2
+    speed_gbps: 200
+    connector: QSFP112
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 4
+    face: front
+  - gen: 5
+    lanes: 8
+    form: OCP 3.0 TFF
+    count: 1
+    face: front
+management:
+  src:
+  - c880a-ss
+  conf: published
+  bmc:
+    type: Host BMC on DC-SCM (UCSAI-880A-DCSCM)
+    redfish:
+      supported: null
+      note: spec sheet lists IPMI 2.0, KVM, watchdog; Redfish not stated in spec sheet
+    ipmi: true
+    port:
+      interface: bmc
+      face: front
+      speed: 1000base-t
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - c880a-ss
+      note: see C880A BMC guides; not checked
+  buttons:
+  - 'DC-SCM: power, ID, reset; front panel: power, ID'
+faces:
+  front:
+    src:
+    - c880a-ss
+    inventory:
+    - kind: psu
+      label: Power Supply Units
+      count: 12
+      callout: '1'
+    - kind: module_bay
+      label: GPU Tray
+      count: 1
+      callout: '2'
+      note: 8x OSFP along lower edge
+    - kind: module_bay
+      label: CPU Tray
+      count: 1
+      callout: '3'
+    - kind: pcie_slot
+      label: 2-slot riser cages
+      count: 2
+      note: Figure 4 callouts 1, 3
+    - kind: drive_bay
+      label: E1.S drives
+      count: 8
+      note: Figure 4 callout 2
+    - kind: drive_bay
+      label: M.2 with RAID controller
+      count: 2
+      note: callout 4
+    - kind: ocp_slot
+      label: OCP module
+      count: 1
+      note: callout 5
+    - kind: module_bay
+      label: DC-SCM
+      count: 1
+      note: power/ID/reset buttons, micro-USB debug, BMC RJ45, USB 3.2 A, mini DP, 1GbE RJ45 (Figure 5)
+    - kind: usb
+      label: USB 2.0
+      count: 2
+    figure:
+      src: c880a-ss
+      ref: Figure 2 front view; Figure 4 CPU tray; Figure 5 DC-SCM
+      url: https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-c880a-m8-rack-server-spec-sheet.pdf
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - c880a-ss
+    inventory:
+    - kind: fan
+      label: System Fans
+      count: 20
+      callout: '1'
+    - kind: power_inlet
+      label: AC In Units
+      count: 12
+      callout: '2'
+      note: 2 rows of 6
+    figure:
+      src: c880a-ss
+      ref: Figure 3 (captioned front view, is the rear)
+      url: https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-c880a-m8-rack-server-spec-sheet.pdf
+      orthographic: true
+      labelled: true
+power_ports:
+- name: PSU1
+  type: iec-60320-c20
+  face: rear
+- name: PSU2
+  type: iec-60320-c20
+  face: rear
+- name: PSU3
+  type: iec-60320-c20
+  face: rear
+- name: PSU4
+  type: iec-60320-c20
+  face: rear
+- name: PSU5
+  type: iec-60320-c20
+  face: rear
+- name: PSU6
+  type: iec-60320-c20
+  face: rear
+- name: PSU7
+  type: iec-60320-c20
+  face: rear
+- name: PSU8
+  type: iec-60320-c20
+  face: rear
+- name: PSU9
+  type: iec-60320-c20
+  face: rear
+- name: PSU10
+  type: iec-60320-c20
+  face: rear
+- name: PSU11
+  type: iec-60320-c20
+  face: rear
+- name: PSU12
+  type: iec-60320-c20
+  face: rear
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: no Cisco CAD download found
+  drawings:
+  - title: Front / rear / CPU tray / DC-SCM labelled
+    src: c880a-ss
+    ref: Figures 2-6
+    orthographic: true
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+sources:
+- key: c880a-ss
+  kind: spec_sheet_pdf
+  title: Cisco UCS C880A M8 Rack Server Spec Sheet
+  url: https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-c880a-m8-rack-server-spec-sheet.pdf
+  version: Rev A.6
+  date: 2026-10-16
+  accessed: 2026-12-06
+  public: true
+- key: c880a-hig
+  kind: install_guide
+  title: Cisco UCS C880A M8 Installation and Service Guide
+  url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c880Am8/install/b-c880a-m8-hig.html
+  date: 2026-07-09
+  accessed: 2026-12-06
+  public: true
+  note: not read in detail

@@ -1,0 +1,18 @@
+id: generic-blanking-panel-1u
+title: "Blanking panel, 1U (tool-less, 19in)"
+lod: 200
+lod_note: "Generic: 482.6 x 43.7 mm EIA-310 panel, 3 mm plate with a 15 mm return; snap-in fixing positions at the EIA hole pitch."
+estimated: true
+flange_setback_mm: 3
+aliases: [blank-1u]
+body: {w_mm: 482.6, d_mm: 15, h_mm: 43.7, note: "EIA-310: 1U panel height 43.66 mm (1.719 in); width 482.6 mm"}
+colour: [0.12, 0.12, 0.13, 1]
+sources:
+- {key: eia-310, kind: other, title: "EIA/ECA-310-E: 19 in panel 482.6 mm, 1U panel 43.66 mm, hole pitch 465.1 mm", accessed: "2026-12-07"}
+faces:
+  front:
+    method: published-dimension
+    tol_mm: 1
+    features:
+    - {id: fix-left, kind: latch, label: "Fixing (left, centre hole)", x_mm: 8.75, y_mm: 21.85, w_mm: 7, h_mm: 7, shape: round}
+    - {id: fix-right, kind: latch, label: "Fixing (right, centre hole)", x_mm: 473.85, y_mm: 21.85, w_mm: 7, h_mm: 7, shape: round}

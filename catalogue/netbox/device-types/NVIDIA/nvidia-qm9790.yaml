@@ -1,0 +1,223 @@
+---
+manufacturer: NVIDIA
+model: Quantum-2 QM9790
+slug: nvidia-qm9790
+part_number: 920-9B210-00FN-0D0
+u_height: 1
+is_full_depth: true
+airflow: front-to-rear
+weight: 14.8
+weight_unit: kg
+comments: '1U NDR InfiniBand switch, Quantum-2 ASIC (25.6 Tb/s): 64x 400 Gb/s NDR
+  on 32 OSFP cages (2 ports per cage; each splittable to 2x NDR200 -> 128x 200 Gb/s),
+  2 hot-swap 2000 W AC PSUs (1+1), 7 fans (6+1), P2C (-F, 920-...-00FN-) or C2P (-R,
+  920-...-00RN-) airflow. Externally managed (no CPU, no mgmt/console port): managed
+  in-band by UFM / MFT.
+
+
+  Sources: https://networking-docs.nvidia.com/qm97x0hw/, https://dam-cdn.nvd.orangelogic.com/AssetLink/mc366rv00iswoow1c8k3bc3ush2pdo11.pdf,
+  https://github.com/netbox-community/devicetype-library/tree/master/device-types/Nvidia'
+interfaces:
+- name: 1/1/1
+  label: OSFP 1 port 1
+  type: 400gbase-x-osfp
+- name: 1/1/2
+  label: OSFP 1 port 2
+  type: 400gbase-x-osfp
+- name: 1/2/1
+  label: OSFP 2 port 1
+  type: 400gbase-x-osfp
+- name: 1/2/2
+  label: OSFP 2 port 2
+  type: 400gbase-x-osfp
+- name: 1/3/1
+  label: OSFP 3 port 1
+  type: 400gbase-x-osfp
+- name: 1/3/2
+  label: OSFP 3 port 2
+  type: 400gbase-x-osfp
+- name: 1/4/1
+  label: OSFP 4 port 1
+  type: 400gbase-x-osfp
+- name: 1/4/2
+  label: OSFP 4 port 2
+  type: 400gbase-x-osfp
+- name: 1/5/1
+  label: OSFP 5 port 1
+  type: 400gbase-x-osfp
+- name: 1/5/2
+  label: OSFP 5 port 2
+  type: 400gbase-x-osfp
+- name: 1/6/1
+  label: OSFP 6 port 1
+  type: 400gbase-x-osfp
+- name: 1/6/2
+  label: OSFP 6 port 2
+  type: 400gbase-x-osfp
+- name: 1/7/1
+  label: OSFP 7 port 1
+  type: 400gbase-x-osfp
+- name: 1/7/2
+  label: OSFP 7 port 2
+  type: 400gbase-x-osfp
+- name: 1/8/1
+  label: OSFP 8 port 1
+  type: 400gbase-x-osfp
+- name: 1/8/2
+  label: OSFP 8 port 2
+  type: 400gbase-x-osfp
+- name: 1/9/1
+  label: OSFP 9 port 1
+  type: 400gbase-x-osfp
+- name: 1/9/2
+  label: OSFP 9 port 2
+  type: 400gbase-x-osfp
+- name: 1/10/1
+  label: OSFP 10 port 1
+  type: 400gbase-x-osfp
+- name: 1/10/2
+  label: OSFP 10 port 2
+  type: 400gbase-x-osfp
+- name: 1/11/1
+  label: OSFP 11 port 1
+  type: 400gbase-x-osfp
+- name: 1/11/2
+  label: OSFP 11 port 2
+  type: 400gbase-x-osfp
+- name: 1/12/1
+  label: OSFP 12 port 1
+  type: 400gbase-x-osfp
+- name: 1/12/2
+  label: OSFP 12 port 2
+  type: 400gbase-x-osfp
+- name: 1/13/1
+  label: OSFP 13 port 1
+  type: 400gbase-x-osfp
+- name: 1/13/2
+  label: OSFP 13 port 2
+  type: 400gbase-x-osfp
+- name: 1/14/1
+  label: OSFP 14 port 1
+  type: 400gbase-x-osfp
+- name: 1/14/2
+  label: OSFP 14 port 2
+  type: 400gbase-x-osfp
+- name: 1/15/1
+  label: OSFP 15 port 1
+  type: 400gbase-x-osfp
+- name: 1/15/2
+  label: OSFP 15 port 2
+  type: 400gbase-x-osfp
+- name: 1/16/1
+  label: OSFP 16 port 1
+  type: 400gbase-x-osfp
+- name: 1/16/2
+  label: OSFP 16 port 2
+  type: 400gbase-x-osfp
+- name: 1/17/1
+  label: OSFP 17 port 1
+  type: 400gbase-x-osfp
+- name: 1/17/2
+  label: OSFP 17 port 2
+  type: 400gbase-x-osfp
+- name: 1/18/1
+  label: OSFP 18 port 1
+  type: 400gbase-x-osfp
+- name: 1/18/2
+  label: OSFP 18 port 2
+  type: 400gbase-x-osfp
+- name: 1/19/1
+  label: OSFP 19 port 1
+  type: 400gbase-x-osfp
+- name: 1/19/2
+  label: OSFP 19 port 2
+  type: 400gbase-x-osfp
+- name: 1/20/1
+  label: OSFP 20 port 1
+  type: 400gbase-x-osfp
+- name: 1/20/2
+  label: OSFP 20 port 2
+  type: 400gbase-x-osfp
+- name: 1/21/1
+  label: OSFP 21 port 1
+  type: 400gbase-x-osfp
+- name: 1/21/2
+  label: OSFP 21 port 2
+  type: 400gbase-x-osfp
+- name: 1/22/1
+  label: OSFP 22 port 1
+  type: 400gbase-x-osfp
+- name: 1/22/2
+  label: OSFP 22 port 2
+  type: 400gbase-x-osfp
+- name: 1/23/1
+  label: OSFP 23 port 1
+  type: 400gbase-x-osfp
+- name: 1/23/2
+  label: OSFP 23 port 2
+  type: 400gbase-x-osfp
+- name: 1/24/1
+  label: OSFP 24 port 1
+  type: 400gbase-x-osfp
+- name: 1/24/2
+  label: OSFP 24 port 2
+  type: 400gbase-x-osfp
+- name: 1/25/1
+  label: OSFP 25 port 1
+  type: 400gbase-x-osfp
+- name: 1/25/2
+  label: OSFP 25 port 2
+  type: 400gbase-x-osfp
+- name: 1/26/1
+  label: OSFP 26 port 1
+  type: 400gbase-x-osfp
+- name: 1/26/2
+  label: OSFP 26 port 2
+  type: 400gbase-x-osfp
+- name: 1/27/1
+  label: OSFP 27 port 1
+  type: 400gbase-x-osfp
+- name: 1/27/2
+  label: OSFP 27 port 2
+  type: 400gbase-x-osfp
+- name: 1/28/1
+  label: OSFP 28 port 1
+  type: 400gbase-x-osfp
+- name: 1/28/2
+  label: OSFP 28 port 2
+  type: 400gbase-x-osfp
+- name: 1/29/1
+  label: OSFP 29 port 1
+  type: 400gbase-x-osfp
+- name: 1/29/2
+  label: OSFP 29 port 2
+  type: 400gbase-x-osfp
+- name: 1/30/1
+  label: OSFP 30 port 1
+  type: 400gbase-x-osfp
+- name: 1/30/2
+  label: OSFP 30 port 2
+  type: 400gbase-x-osfp
+- name: 1/31/1
+  label: OSFP 31 port 1
+  type: 400gbase-x-osfp
+- name: 1/31/2
+  label: OSFP 31 port 2
+  type: 400gbase-x-osfp
+- name: 1/32/1
+  label: OSFP 32 port 1
+  type: 400gbase-x-osfp
+- name: 1/32/2
+  label: OSFP 32 port 2
+  type: 400gbase-x-osfp
+power-ports:
+- name: PSU1
+  label: PS1
+  type: iec-60320-c16
+  maximum_draw: 2000
+  allocated_draw: 805
+- name: PSU2
+  label: PS2
+  type: iec-60320-c16
+  maximum_draw: 2000
+  allocated_draw: 805

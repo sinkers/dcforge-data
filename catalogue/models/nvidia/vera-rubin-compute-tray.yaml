@@ -1,0 +1,111 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: nvidia-vera-rubin-compute-tray
+category: it.gpu_server
+vendor: NVIDIA
+model: Vera Rubin NVL72 compute tray
+family: Vera Rubin
+part_numbers: []
+aliases: []
+platform: vr-nvl72
+cooling_variant: dlc
+form: compute tray in Vera Rubin NVL72 rack
+status: shipping
+announced: '2026-03-16'
+description: Two host processor motherboards, each one Vera Rubin Superchip (1 Vera CPU + 2 Rubin GPUs over NVLink-C2C). 4 ConnectX-9 modules (2 SuperNICs
+  each, 1.6 Tb/s per module), 1 BlueField-4 B4240V dual-port 400G DPU, boot SSD and 4 E1.S data-cache SSDs.
+lod: 0
+public: true
+confidence: published
+ru:
+  v: null
+  conf: not_published
+  src:
+  - nv-vr-ra-sys
+  note: tray height not stated in the RA
+mount: rack
+power:
+  nameplate_kw: null
+  basis: per-tray power not published; rack TDP 227 kW (RA)
+cooling:
+  method: dlc
+gpus:
+  model: Rubin
+  count: 4
+  hbm_gb: 288
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP (4 dual-port cages)
+  nic: ConnectX-9
+  fabric_role: compute
+  note: each GPU maps to 2 SuperNICs on separate cages, one link per plane; minimum 8 x 400GbE, recommended 8 x 800GbE
+- group: north-south
+  count: 2
+  speed_gbps: 400
+  connector: QSFP112
+  nic: BlueField-4 B4240V
+  fabric_role: converged
+- group: bmc
+  count: 2
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+  note: host BMC + DPU BMC
+compute:
+  src:
+  - nv-vr-ra-sys
+  - nv-vr-ra-appb
+  conf: published
+  cpu:
+    model: NVIDIA Vera (88 Olympus cores, 176 threads)
+    count: 2
+  memory:
+    max_gb: 3000
+    type: LPDDR5X
+    note: up to 1.5 TB per CPU (Appendix B)
+  storage:
+    os: 'System Hardware page: 1x E1.S boot SSD; Appendix B: 1x 2 TB Gen4 M.2 (pages disagree)'
+    data: 4x 8 TB E1.S data cache (one per ConnectX-9 module)
+  nics:
+  - model: ConnectX-9 SuperNIC
+    count: 8
+    speed_gbps: 800
+    form: 4 modules x 2
+  dpus:
+  - model: nvidia-bluefield-4-b4240v
+    count: 1
+    ports_each: 2
+    speed_gbps: 400
+    connector: QSFP112
+workload_roles:
+- training
+- prefill
+- decode
+- agentic-inference
+sources:
+- key: nv-vr-ra-sys
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: System Hardware'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-net
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Networking Hardware'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/networking-hardware
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-appb
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Appendix B, Compute Node Configurations'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/appendix-compute-node-configurations
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-logical
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Network Logical Architecture'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/network-logical-architecture
+  accessed: '2026-12-07'
+  public: true

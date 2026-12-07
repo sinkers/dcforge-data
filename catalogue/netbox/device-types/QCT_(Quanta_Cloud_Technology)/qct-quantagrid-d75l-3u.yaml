@@ -1,0 +1,16 @@
+---
+manufacturer: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75L-3U
+slug: qct-quantagrid-d75l-3u
+u_height: 3
+is_full_depth: true
+airflow: front-to-rear
+comments: '3U liquid-cooled HGX B300 8-GPU server for the 19in NVIDIA MGX 1.1 rack
+  (1400 A busbar, power shelves), up to 9 nodes / 72 GPUs per rack; dual Intel Xeon
+  6 (350 W), 8x onboard ConnectX-8 800G, up to 3 N-S NICs. Announced at Computex 2025
+  as D75L-2U.
+
+
+  Sources: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-D75L-3U,
+  https://www.qct.io/Download/index, https://www.qct.io/Press-Releases/index/PR/Server/QCT-Brings-Extensive-Line-up-of-NVIDIA-Accelerated-Infrastructure-to-COMPUTEX-2025/3/0,
+  https://go.qct.io/qct-ai-pod/'

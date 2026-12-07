@@ -1,0 +1,15 @@
+---
+manufacturer: Supermicro
+model: In-Row CDU 2.5 MW
+slug: supermicro-in-row-cdu-2p5mw
+part_number: LCS-SNRU-2K5421K1001
+u_height: 0
+is_full_depth: true
+weight: 1646.0
+weight_unit: kg
+comments: 'Liquid-to-liquid in-row coolant distribution unit, 2.5 MW, N+1 redundant
+  pumps, ATS and redundant PSUs, warm facility water up to 45 C, touchscreen/web UI,
+  Redfish, SNMP v2c, RESTful API, SuperCloud Composer.
+
+
+  Sources: https://www.supermicro.com/datasheet/datasheet_In_Row_CDU.pdf, https://www.supermicro.com/en/solutions/liquid-cooling'

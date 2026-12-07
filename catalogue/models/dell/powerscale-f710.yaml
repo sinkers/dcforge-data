@@ -1,0 +1,126 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: dell-powerscale-f710
+category: it.storage.node
+vendor: Dell
+model: PowerScale F710
+family: PowerScale (OneFS)
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 1U node, 10x 2.5in NVMe
+status: shipping
+announced: null
+description: 'Dell PowerScale F710: 1U OneFS scale-out node, 10x NVMe (3.84, 7.68, 15.36, 30.72 TB drives), up to 1200 TB raw; front-end 2x 100GbE
+  (or 2x 25GbE), back-end 2x 100GbE; 2x 1,400 W PSUs; max 769 W at 25 C / 887 W at 35 C; minimum 3 nodes per cluster. Per-node GB/s not published
+  on pages reached.'
+lod: 0
+public: true
+confidence: published
+ru: 1
+mount: rack
+envelope_mm:
+  w: 447
+  d: 823
+  h: 43
+depth_mm: 823
+weight_kg:
+  v: 22.5
+  conf: published
+  src:
+  - dell-f710-shop
+power:
+  nameplate_kw:
+    v: 0.887
+    conf: published
+    src:
+    - dell-f710-shop
+    note: max at 35 C; 769 W at 25 C
+  typical_kw: null
+  basis: Dell max power
+  psu:
+    count: 2
+    rating_w: 1400
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 1200
+    conf: published
+    src:
+    - dell-f710-shop
+    note: max
+  drive_configs:
+  - count: 10
+    tb: 3.84
+  - count: 10
+    tb: 7.68
+  - count: 10
+    tb: 15.36
+  - count: 10
+    tb: 30.72
+  usable_tb:
+    v: null
+    conf: not_published
+    src:
+    - dell-f710-shop
+    note: OneFS protection-policy dependent
+performance:
+  read_gbs:
+    v: null
+    conf: not_published
+    src:
+    - dell-f710-shop
+  write_gbs:
+    v: null
+    conf: not_published
+    src:
+    - dell-f710-shop
+  min_nodes:
+    v: 3
+    conf: published
+    src:
+    - dell-f710-shop
+  nvidia_cert:
+    v: Foundation, Enterprise, NCP, DGX SuperPOD
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 2
+  speed_gbps: 100
+  connector: QSFP28
+  fabric_role: storage
+  note: front-end 40/100GbE (alt 2x 10/25 SFP28)
+- group: backend
+  count: 2
+  speed_gbps: 100
+  connector: QSFP28
+  fabric_role: storage-backend
+  note: inter-node
+sources:
+- key: dell-f710-shop
+  kind: web
+  title: Dell PowerScale F710 product page tech specs
+  url: https://www.dell.com/en-us/shop/povw/powerscale-f710
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  note: spec-sheet PDF h18248 403
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

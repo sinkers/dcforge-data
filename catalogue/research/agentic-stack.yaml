@@ -1,0 +1,4674 @@
+# Built by stream D 2026-12-07 from its own research (hardware, serving, kv-cache, infra) and a delegated
+# software sweep (agent-runtime, sandbox, retrieval, guardrails, observability-evals). Every y/p/n cell cites sources[].
+schema: sd-dc/agentic-stack@0.1
+date: '2026-12-07'
+title: 'Agentic AI stack: layers x options feature map'
+scope: 'Facts only: what each option documents. No ranking, no recommended stack.'
+legend:
+  y: documented (✓)
+  p: partial, via plugin/partner, preview or conditional (◐)
+  n: documented as absent or not applicable (✗)
+  u: could not determine (?)
+counts:
+  y: 324
+  p: 86
+  n: 71
+  u: 75
+layers:
+- id: hardware
+  title: Special-purpose hardware roles (NVIDIA agentic platform)
+  what: Which NVIDIA system NVIDIA says does which job in an agentic AI factory, and whether its power is published.
+  features:
+  - id: prefill
+    label: Prefill / context processing (stated role)
+  - id: decode
+    label: Decode / token generation (stated role)
+  - id: kv_tier
+    label: KV-cache / context memory tier
+  - id: sandbox
+    label: Agent sandboxes, tool calls, code execution (CPU)
+  - id: rl_env
+    label: RL environments / evaluation loops
+  - id: safety
+    label: Agent safety or security models (stated)
+  - id: power_published
+    label: Power figure published
+  - id: shipping
+    label: Shipping or in full production (Dec 2026)
+  options:
+  - id: vr-nvl72
+    name: Vera Rubin NVL72
+    vendor: NVIDIA + OEMs
+    equipment: nvidia-vera-rubin-nvl72
+    url: https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/
+    what: 72 Rubin GPU + 36 Vera CPU NVLink 6 rack; training, prefill, attention decode; 227 kW rack TDP (RA).
+    cells:
+      prefill:
+        v: y
+        src:
+        - hw-lpx-blog
+        note: '''Rubin GPUs handle large-scale context processing'''
+      decode:
+        v: y
+        src:
+        - hw-vr-page
+        note: general LLM inference; with LPX, attention decode stays on Rubin
+      kv_tier:
+        v: p
+        src:
+        - hw-vr-ra-sys
+        note: G1 HBM4 288 GB/GPU and G2 LPDDR5X; shared tier is CMX
+      sandbox:
+        v: n
+        src:
+        - hw-vr-ra-ext
+        note: RA puts sandboxes on separate MGX Vera C2
+      rl_env:
+        v: p
+        src:
+        - hw-vr-ra-ext
+        note: post-training/RL on GPUs; environments on Vera C2
+      safety:
+        v: u
+      power_published:
+        v: y
+        src:
+        - hw-vr-ra-sys
+        note: up to 227 kW TDP
+      shipping:
+        v: y
+        src:
+        - hw-vr-page
+        note: '''Available Now'''
+  - id: groq3-lpx
+    name: Groq 3 LPX
+    vendor: NVIDIA (Dell XE9810)
+    equipment: nvidia-groq-3-lpx
+    url: https://nvidia.com/en-us/data-center/lpx
+    what: 256 SRAM LPUs per MGX ETL rack; low-latency decode paired with VR NVL72.
+    cells:
+      prefill:
+        v: n
+        src:
+        - hw-lpx-blog
+        note: prefill/context on Rubin
+      decode:
+        v: y
+        src:
+        - hw-lpx-blog
+        note: '''LPX accelerates latency-sensitive decode'''
+      kv_tier:
+        v: n
+        src:
+        - hw-lpx
+      sandbox:
+        v: n
+        src:
+        - hw-lpx
+      rl_env:
+        v: u
+      safety:
+        v: y
+        src:
+        - hw-lpx
+        - hw-gtcdc
+        note: safety/security models; CrowdStrike 'up to 20x faster input processing'
+      power_published:
+        v: n
+        src:
+        - hw-lpx
+        - hw-lpx-blog
+        note: no rack, tray or chip power found
+      shipping:
+        v: y
+        src:
+        - hw-lpx-blog
+        note: '''in full production'' 24 Aug 2026'
+  - id: cmx
+    name: CMX context memory storage (BlueField-4 STX)
+    vendor: NVIDIA reference, storage partners build
+    equipment: nvidia-cmx-context-memory-chassis
+    url: https://www.nvidia.com/en-us/data-center/ai-storage/cmx/
+    what: G3.5 Ethernet-attached flash tier for KV cache shared across a pod.
+    cells:
+      prefill:
+        v: n
+        src:
+        - hw-cmx
+      decode:
+        v: n
+        src:
+        - hw-cmx
+      kv_tier:
+        v: y
+        src:
+        - hw-cmx
+        - hw-vr-ra-ext
+      sandbox:
+        v: n
+        src:
+        - hw-cmx
+      rl_env:
+        v: n
+        src:
+        - hw-cmx
+      safety:
+        v: n
+        src:
+        - hw-cmx
+      power_published:
+        v: n
+        src:
+        - hw-cmx
+        - hw-vr-ra-ext
+      shipping:
+        v: p
+        src:
+        - hw-stx-pr
+        note: STX platforms from partners '2H 2026'; no ship confirmation found
+  - id: vera-c2
+    name: MGX Vera C2 (2U air)
+    vendor: NVIDIA reference; HPE DL394 Gen12, Supermicro ARS-222GL-NR, Dell R8822
+    equipment: nvidia-mgx-vera-c2
+    url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/workload-specific-cluster-extensions
+    what: 2 Vera CPUs per 2U, one per VR compute tray in the RA; 18 per rack + 70 kW cooling sidecar.
+    cells:
+      prefill:
+        v: n
+        src:
+        - hw-vr-ra-ext
+      decode:
+        v: n
+        src:
+        - hw-vr-ra-ext
+      kv_tier:
+        v: n
+        src:
+        - hw-vr-ra-ext
+      sandbox:
+        v: y
+        src:
+        - hw-vr-ra-ext
+      rl_env:
+        v: y
+        src:
+        - hw-vr-ra-ext
+      safety:
+        v: u
+      power_published:
+        v: n
+        src:
+        - hw-vr-ra-ext
+        note: chassis power not published; rack sidecar 70 kW
+      shipping:
+        v: y
+        src:
+        - hw-sr-gtcdc
+        note: Dell R8822 'ships this month' (Oct 2026); HPE/Supermicro dates not found
+  - id: vera-cpu-rack
+    name: Vera CPU Rack (256 CPUs, liquid)
+    vendor: NVIDIA MGX; Supermicro SRS-VCPU-256-M0, Dell M9882
+    equipment: nvidia-vera-cpu-rack
+    url: https://nvidia.com/en-us/data-center/products/vera-rack/
+    what: 256 Vera CPUs, '>22,500 concurrent CPU environments', 100% liquid.
+    cells:
+      prefill:
+        v: n
+        src:
+        - hw-vera-rack
+      decode:
+        v: n
+        src:
+        - hw-vera-rack
+      kv_tier:
+        v: n
+        src:
+        - hw-vera-rack
+      sandbox:
+        v: y
+        src:
+        - hw-vera-rack
+      rl_env:
+        v: y
+        src:
+        - hw-vera-rack
+        - hw-gtc26
+      safety:
+        v: u
+      power_published:
+        v: p
+        src:
+        - hw-sr-smc-vcpu
+        note: 'NVIDIA: none; Supermicro build 208 kW operating'
+      shipping:
+        v: p
+        src:
+        - hw-vera-pr
+        note: Vera in full production; Supermicro 'available to quote', Dell Q1 CY27
+  - id: vera-rtx-pro
+    name: Vera RTX PRO Server (2U/4U air)
+    vendor: Cisco, Dell, HPE, Lenovo (NVIDIA list); ASUS XA P8N-E2X, GIGABYTE XV45-VC0-AS1
+    equipment: asus-xa-p8n-e2x
+    url: https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer
+    what: 2 Vera + 2 or 8 RTX PRO 6000 BSE; CPU-heavy agent work plus small-model inference and CUDA-X tools.
+    cells:
+      prefill:
+        v: p
+        src:
+        - hw-rtxpro-ra
+        note: small/medium-model inference (RTX PRO RA)
+      decode:
+        v: p
+        src:
+        - hw-rtxpro-ra
+      kv_tier:
+        v: n
+        src:
+        - hw-gtcdc
+      sandbox:
+        v: y
+        src:
+        - hw-gtcdc
+        note: '''sandboxed code execution, tool orchestration'''
+      rl_env:
+        v: u
+      safety:
+        v: u
+      power_published:
+        v: n
+        src:
+        - hw-gtcdc
+      shipping:
+        v: n
+        src:
+        - hw-gtcdc
+        note: from partners 1H 2027
+  - id: rubin-cpx
+    name: Rubin CPX / VR NVL144 CPX
+    vendor: NVIDIA
+    equipment: null
+    url: https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference
+    what: Announced Sept 2025 for long-context prefill (128 GB GDDR7); absent from GTC 2026 roadmap per press; no equipment model written.
+    cells:
+      prefill:
+        v: y
+        src:
+        - hw-cpx-pr
+      decode:
+        v: n
+        src:
+        - hw-cpx-pr
+      kv_tier:
+        v: n
+        src:
+        - hw-cpx-pr
+      sandbox:
+        v: n
+        src:
+        - hw-cpx-pr
+      rl_env:
+        v: u
+      safety:
+        v: u
+      power_published:
+        v: n
+        src:
+        - hw-cpx-pr
+      shipping:
+        v: n
+        src:
+        - hw-cpx-status
+        note: reported off the 2026 roadmap; NVIDIA has published no cancellation
+- id: serving
+  title: Model serving and inference orchestration
+  what: 'Runs the models agents call: engines execute the model; orchestration layers split, route and scale engines across GPUs and nodes.'
+  features:
+  - id: disagg
+    label: Disaggregated prefill/decode
+  - id: kv_routing
+    label: KV-/prefix-aware routing
+  - id: kv_offload
+    label: KV offload beyond GPU memory
+  - id: wide_ep
+    label: Multi-node / wide expert parallel
+  - id: tool_parse
+    label: Tool-call and reasoning parsing
+  - id: multi_lora
+    label: Multi-LoRA
+  - id: spec_decode
+    label: Speculative decoding
+  - id: agent_hints
+    label: Agent/session-aware serving features
+  - id: k8s
+    label: Kubernetes deployment (operator/charts)
+  options:
+  - id: dynamo
+    name: NVIDIA Dynamo
+    vendor: NVIDIA (open source)
+    licence: Apache-2.0
+    url: https://github.com/ai-dynamo/dynamo
+    version: 1.7.1 (2026-12-04)
+    what: 'Orchestration layer above SGLang, TensorRT-LLM and vLLM: disaggregated serving, KV-aware router, SLA planner, multi-tier KV, Grove.'
+    cells:
+      disagg:
+        v: y
+        src:
+        - sv-dynamo
+      kv_routing:
+        v: y
+        src:
+        - sv-dynamo
+      kv_offload:
+        v: y
+        src:
+        - sv-dynamo
+        note: storage-tier KV offload incl. S3/Azure blob; CMX G3.5 via NIXL/KV managers
+      wide_ep:
+        v: y
+        src:
+        - sv-dynamo
+        note: multi-node; GB200/GB300 NVL72 results
+      tool_parse:
+        v: y
+        src:
+        - sv-dynamo
+      multi_lora:
+        v: y
+        src:
+        - sv-dynamo-fm
+        note: LoRA listed in full feature matrix
+      spec_decode:
+        v: y
+        src:
+        - sv-dynamo-fm
+      agent_hints:
+        v: y
+        src:
+        - sv-dynamo
+        note: per-request priority, expected output length, speculative prefill, session metadata, SGLang subagent KV isolation
+      k8s:
+        v: y
+        src:
+        - sv-dynamo
+        note: operator, DGDR zero-config deploy (beta), Gateway API Inference Extension plugin
+  - id: vllm
+    name: vLLM
+    vendor: vLLM project (PyTorch Foundation)
+    licence: Apache-2.0
+    url: https://github.com/vllm-project/vllm
+    version: 0.34.0 (2026-11-16)
+    what: 'Inference engine: continuous batching, PagedAttention, prefix caching.'
+    cells:
+      disagg:
+        v: y
+        src:
+        - sv-vllm
+        note: '''Disaggregated prefill, decode, and encode'''
+      kv_routing:
+        v: p
+        src:
+        - sv-llmd
+        note: engine-level prefix caching; cluster routing via llm-d/Dynamo
+      kv_offload:
+        v: p
+        src:
+        - kv-lmcache
+        - sv-mooncake-news
+        note: via connectors (LMCache, Mooncake Store)
+      wide_ep:
+        v: y
+        src:
+        - sv-llmd
+        note: wide-EP recipes in llm-d use vLLM
+      tool_parse:
+        v: y
+        src:
+        - sv-vllm
+      multi_lora:
+        v: y
+        src:
+        - sv-vllm
+      spec_decode:
+        v: y
+        src:
+        - sv-vllm
+        note: n-gram, suffix, EAGLE, DFlash
+      agent_hints:
+        v: u
+      k8s:
+        v: p
+        src:
+        - sv-llmd
+        - sv-kserve
+        note: via llm-d, KServe, Dynamo
+  - id: sglang
+    name: SGLang
+    vendor: LMSYS / SGLang project
+    licence: Apache-2.0
+    url: https://github.com/sgl-project/sglang
+    version: 1.0.0 (2026-12-04)
+    what: Inference engine with RadixAttention prefix cache, HiCache hierarchical KV, PD disaggregation; also used for RL rollouts.
+    cells:
+      disagg:
+        v: y
+        src:
+        - sv-mooncake-news
+        note: PD and EPD disaggregation
+      kv_routing:
+        v: p
+        src:
+        - sv-sglang
+      kv_offload:
+        v: y
+        src:
+        - sv-mooncake-news
+        note: HiCache with Mooncake Store backend
+      wide_ep:
+        v: y
+        src:
+        - sv-sglang
+        note: tensor and expert parallelism across hosts
+      tool_parse:
+        v: u
+      multi_lora:
+        v: u
+      spec_decode:
+        v: y
+        src:
+        - sv-sglang
+        note: SpecForge drafts
+      agent_hints:
+        v: p
+        src:
+        - sv-dynamo
+        note: subagent KV isolation via Dynamo
+      k8s:
+        v: y
+        src:
+        - sv-sglang
+        note: RBG, llm-d, Ray Serve, Dynamo
+  - id: trtllm
+    name: TensorRT-LLM
+    vendor: NVIDIA
+    licence: Apache-2.0
+    url: https://github.com/NVIDIA/TensorRT-LLM
+    version: 1.3.0 (2026-11-20)
+    what: NVIDIA-optimised engine (PyTorch backend), wide EP, agentic-workload optimisations, RL rollouts on Vera Rubin.
+    cells:
+      disagg:
+        v: y
+        src:
+        - sv-dynamo
+      kv_routing:
+        v: p
+        src:
+        - sv-dynamo
+        note: via Dynamo
+      kv_offload:
+        v: y
+        src:
+        - sv-mooncake-news
+        note: KVCMv2 with Mooncake Store connector
+      wide_ep:
+        v: y
+        src:
+        - sv-trtllm
+      tool_parse:
+        v: y
+        src:
+        - sv-dynamo
+      multi_lora:
+        v: u
+      spec_decode:
+        v: y
+        src:
+        - sv-trtllm
+      agent_hints:
+        v: p
+        src:
+        - sv-trtllm
+        note: '''Agentic-Workload Optimizations'' blog (DeepSeek-V4)'
+      k8s:
+        v: p
+        src:
+        - sv-dynamo
+        note: via Dynamo
+  - id: nim
+    name: NVIDIA NIM for LLMs
+    vendor: NVIDIA (NVAIE licence)
+    licence: NVIDIA AI Enterprise
+    url: https://docs.nvidia.com/nim/large-language-models/latest/
+    version: n/a
+    what: Packaged model containers with an optimised engine underneath, OpenAI-compatible API; part of NVIDIA AI Enterprise.
+    cells:
+      disagg:
+        v: u
+      kv_routing:
+        v: u
+      kv_offload:
+        v: u
+      wide_ep:
+        v: u
+      tool_parse:
+        v: u
+      multi_lora:
+        v: u
+      spec_decode:
+        v: u
+      agent_hints:
+        v: u
+      k8s:
+        v: y
+        src:
+        - in-runai-ra
+        note: NIM on Run:ai and vanilla Kubernetes RA
+  - id: llm-d
+    name: llm-d
+    vendor: CNCF sandbox (Red Hat, Google, IBM, CoreWeave, NVIDIA)
+    licence: Apache-2.0
+    url: https://github.com/llm-d/llm-d
+    version: 1.0.0 (2026-10-20)
+    what: 'Kubernetes-native distributed inference over vLLM/SGLang: inference scheduler, tiered prefix cache, PD, wide EP.'
+    cells:
+      disagg:
+        v: y
+        src:
+        - sv-llmd
+      kv_routing:
+        v: y
+        src:
+        - sv-llmd
+      kv_offload:
+        v: y
+        src:
+        - sv-llmd
+        note: tiered offload to CPU or disk
+      wide_ep:
+        v: y
+        src:
+        - sv-llmd
+      tool_parse:
+        v: u
+      multi_lora:
+        v: u
+      spec_decode:
+        v: u
+      agent_hints:
+        v: y
+        src:
+        - sv-llmd
+        note: session-aware routing, turn-priority scheduling, Responses API state
+      k8s:
+        v: y
+        src:
+        - sv-llmd
+  - id: kserve
+    name: KServe
+    vendor: CNCF incubating
+    licence: Apache-2.0
+    url: https://github.com/kserve/kserve
+    version: 0.21.0 (2026-09-25)
+    what: Kubernetes model-serving control plane; LLM backends vLLM and llm-d.
+    cells:
+      disagg:
+        v: p
+        src:
+        - sv-kserve
+        note: via llm-d backend
+      kv_routing:
+        v: p
+        src:
+        - sv-kserve
+        note: via llm-d
+      kv_offload:
+        v: y
+        src:
+        - sv-kserve
+        note: CPU/disk KV offload
+      wide_ep:
+        v: u
+      tool_parse:
+        v: u
+      multi_lora:
+        v: u
+      spec_decode:
+        v: u
+      agent_hints:
+        v: u
+      k8s:
+        v: y
+        src:
+        - sv-kserve
+- id: kv-cache
+  title: KV-cache and context memory
+  what: Keeps attention state (KV cache) for long contexts and multi-turn agents beyond GPU HBM, and moves it between prefill, decode and storage tiers.
+  features:
+  - id: cpu_offload
+    label: Offload to host DRAM (G2)
+  - id: local_ssd
+    label: Local NVMe tier (G3)
+  - id: shared_pool
+    label: Shared / remote pool across nodes (G3.5/G4)
+  - id: rdma
+    label: RDMA / GPUDirect transport
+  - id: cross_engine
+    label: Works with several engines
+  - id: pd_transfer
+    label: Prefill-to-decode KV transfer
+  - id: oss
+    label: Open source
+  - id: special_hw
+    label: Needs specific hardware
+  options:
+  - id: cmx-memos
+    name: NVIDIA CMX + DOCA Memos
+    vendor: NVIDIA + storage partners
+    licence: proprietary (DOCA)
+    url: https://www.nvidia.com/en-us/data-center/ai-storage/cmx/
+    version: 2H 2026 (partners)
+    what: G3.5 pod-level Ethernet flash tier on BlueField-4 STX; DOCA Memos key-value API; Dynamo KV managers prefetch into G2/G1.
+    cells:
+      cpu_offload:
+        v: n
+        src:
+        - hw-cmx-blog
+        note: G2 is handled by Dynamo KV managers, not CMX
+      local_ssd:
+        v: n
+        src:
+        - hw-cmx-blog
+      shared_pool:
+        v: y
+        src:
+        - hw-cmx-blog
+        note: '''petabytes of shared capacity per GPU pod'''
+      rdma:
+        v: y
+        src:
+        - hw-cmx
+        note: Spectrum-X RoCE; NVMe-oF incl. NVMe KV extensions
+      cross_engine:
+        v: p
+        src:
+        - hw-cmx-blog
+        note: via Dynamo/NIXL
+      pd_transfer:
+        v: n
+        src:
+        - hw-cmx-blog
+      oss:
+        v: n
+        src:
+        - hw-cmx
+      special_hw:
+        v: y
+        src:
+        - hw-cmx
+        note: BlueField-4 STX storage processors; BlueField-4 in compute nodes
+  - id: dynamo-kvbm
+    name: Dynamo KV managers + NIXL
+    vendor: NVIDIA (open source)
+    licence: Apache-2.0
+    url: https://github.com/ai-dynamo/nixl
+    version: NIXL 1.5.2
+    what: 'NIXL: point-to-point transfer library over GPU/CPU memory, file, block and object storage; Dynamo KV block managers use it across tiers.'
+    cells:
+      cpu_offload:
+        v: y
+        src:
+        - hw-cmx-blog
+      local_ssd:
+        v: y
+        src:
+        - hw-cmx-blog
+      shared_pool:
+        v: y
+        src:
+        - sv-dynamo
+        note: S3/Azure blob; CMX
+      rdma:
+        v: y
+        src:
+        - kv-nixl
+        note: UCX, GDRCopy
+      cross_engine:
+        v: y
+        src:
+        - sv-dynamo
+        note: SGLang, TRT-LLM, vLLM
+      pd_transfer:
+        v: y
+        src:
+        - kv-nixl
+      oss:
+        v: y
+        src:
+        - kv-nixl
+      special_hw:
+        v: n
+        src:
+        - kv-nixl
+        note: Linux only
+  - id: lmcache
+    name: LMCache
+    vendor: LMCache project (PyTorch ecosystem)
+    licence: Apache-2.0
+    url: https://github.com/LMCache/LMCache
+    version: 0.5.9 (2026-12-02)
+    what: 'Engine-independent KV cache daemon: tiered offload, non-prefix reuse (CacheBlend), PD transfer via NIXL.'
+    cells:
+      cpu_offload:
+        v: y
+        src:
+        - kv-lmcache
+      local_ssd:
+        v: y
+        src:
+        - kv-lmcache
+      shared_pool:
+        v: y
+        src:
+        - kv-lmcache
+        note: remote backends, P2P CPU sharing, Mooncake L2
+      rdma:
+        v: y
+        src:
+        - kv-lmcache
+        note: NVLink, RDMA or TCP via NIXL
+      cross_engine:
+        v: y
+        src:
+        - kv-lmcache
+      pd_transfer:
+        v: y
+        src:
+        - kv-lmcache
+      oss:
+        v: y
+        src:
+        - kv-lmcache
+      special_hw:
+        v: n
+        src:
+        - kv-lmcache
+        note: vendor-neutral, AMD benchmarks published
+  - id: mooncake
+    name: Mooncake (Transfer Engine + Store)
+    vendor: Moonshot AI / kvcache-ai
+    licence: Apache-2.0
+    url: https://github.com/kvcache-ai/Mooncake
+    version: 0.3.14 (2026-11-03)
+    what: 'KVCache-centric disaggregated architecture: RDMA transfer engine and distributed KV store; integrated in vLLM, SGLang, TRT-LLM, Dynamo, llm-d.'
+    cells:
+      cpu_offload:
+        v: y
+        src:
+        - kv-mooncake
+      local_ssd:
+        v: u
+      shared_pool:
+        v: y
+        src:
+        - kv-mooncake
+      rdma:
+        v: y
+        src:
+        - kv-mooncake
+        note: GPUDirect RDMA
+      cross_engine:
+        v: y
+        src:
+        - kv-mooncake
+      pd_transfer:
+        v: y
+        src:
+        - kv-mooncake
+      oss:
+        v: y
+        src:
+        - kv-mooncake
+      special_hw:
+        v: n
+        src:
+        - kv-mooncake
+        note: ROCm and Ascend integrations listed
+  - id: llmd-kv
+    name: llm-d tiered prefix cache
+    vendor: llm-d
+    licence: Apache-2.0
+    url: https://github.com/llm-d/llm-d
+    version: 1.0.0
+    what: Tiered offloading to CPU or disk with precise global indexing of KV state for routing.
+    cells:
+      cpu_offload:
+        v: y
+        src:
+        - sv-llmd
+      local_ssd:
+        v: y
+        src:
+        - sv-llmd
+      shared_pool:
+        v: p
+        src:
+        - sv-mooncake-news
+        note: Mooncake Store integration
+      rdma:
+        v: u
+      cross_engine:
+        v: p
+        src:
+        - sv-llmd
+        note: vLLM primarily
+      pd_transfer:
+        v: y
+        src:
+        - sv-llmd
+      oss:
+        v: y
+        src:
+        - sv-llmd
+      special_hw:
+        v: n
+        src:
+        - sv-llmd
+- id: infra
+  title: Infrastructure scheduling for inference and agents
+  what: Places multi-pod inference instances and agent workloads on nodes. Bare metal, Slurm, BCM and Mission Control are mapped in the cluster-ops report.
+  features:
+  - id: gang
+    label: Gang scheduling
+  - id: topology
+    label: Topology-aware placement (NVLink domain / rack)
+  - id: multinode_api
+    label: Multi-pod model-instance API
+  - id: disagg_api
+    label: Prefill/decode role API
+  - id: frac_gpu
+    label: Fractional GPU
+  - id: queues
+    label: Hierarchical queues / quotas
+  - id: oss
+    label: Open source
+  options:
+  - id: grove
+    name: Grove
+    vendor: NVIDIA (ai-dynamo)
+    licence: Apache-2.0
+    url: https://github.com/ai-dynamo/grove
+    version: 0.2.1-beta1
+    what: Kubernetes API for multinode disaggregated inference (PodClique, ScalingGroup, PodCliqueSet, PodGang).
+    cells:
+      gang:
+        v: y
+        src:
+        - in-grove
+        note: hierarchical
+      topology:
+        v: y
+        src:
+        - in-grove
+      multinode_api:
+        v: y
+        src:
+        - in-grove
+      disagg_api:
+        v: y
+        src:
+        - in-grove
+      frac_gpu:
+        v: n
+        src:
+        - in-grove
+      queues:
+        v: n
+        src:
+        - in-grove
+      oss:
+        v: y
+        src:
+        - in-grove
+  - id: lws
+    name: LeaderWorkerSet / DisaggregatedSet
+    vendor: Kubernetes SIG Apps
+    licence: Apache-2.0
+    url: https://github.com/kubernetes-sigs/lws
+    version: 1.1.0
+    what: Multi-node inference API; DisaggregatedSet adds prefill/decode roles; co-designed with llm-d.
+    cells:
+      gang:
+        v: p
+        src:
+        - in-lws
+        note: alpha
+      topology:
+        v: y
+        src:
+        - in-lws
+        note: opt-in
+      multinode_api:
+        v: y
+        src:
+        - in-lws
+      disagg_api:
+        v: y
+        src:
+        - in-lws
+      frac_gpu:
+        v: n
+        src:
+        - in-lws
+      queues:
+        v: n
+        src:
+        - in-lws
+      oss:
+        v: y
+        src:
+        - in-lws
+  - id: kai
+    name: KAI Scheduler
+    vendor: NVIDIA (open source of Run:ai scheduler)
+    licence: Apache-2.0
+    url: https://github.com/kai-scheduler/KAI-Scheduler
+    version: 0.19.1
+    what: 'Kubernetes batch scheduler: topology-aware, hierarchical PodGroups, GPU sharing, hierarchical queues; integrated with Grove and Dynamo.'
+    cells:
+      gang:
+        v: y
+        src:
+        - in-kai
+      topology:
+        v: y
+        src:
+        - in-kai
+      multinode_api:
+        v: p
+        src:
+        - in-kai
+        note: via Grove
+      disagg_api:
+        v: p
+        src:
+        - in-kai
+        note: via Grove
+      frac_gpu:
+        v: y
+        src:
+        - in-kai
+      queues:
+        v: y
+        src:
+        - in-kai
+      oss:
+        v: y
+        src:
+        - in-kai
+  - id: runai
+    name: NVIDIA Run:ai
+    vendor: NVIDIA (in NVAIE)
+    licence: commercial (included with NVIDIA AI Enterprise)
+    url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/software
+    version: n/a
+    what: GPU orchestration platform; self-hosted or NVIDIA-managed SaaS; fractional GPUs for packing NIM models.
+    cells:
+      gang:
+        v: y
+        src:
+        - in-clusterops
+      topology:
+        v: y
+        src:
+        - in-clusterops
+      multinode_api:
+        v: u
+      disagg_api:
+        v: u
+      frac_gpu:
+        v: y
+        src:
+        - in-runai-ra
+      queues:
+        v: y
+        src:
+        - in-clusterops
+      oss:
+        v: n
+        src:
+        - in-vr-sw
+- id: agent-runtime
+  title: Agent runtime and orchestration
+  what: Libraries and runtimes that run the agent loop (model calls, tool calls, planning, hand-offs between agents) and connect agents to tools and to each other
+    over protocols such as MCP and A2A.
+  features:
+  - id: mcp_client
+    label: MCP client (call MCP tool servers)
+  - id: mcp_server
+    label: MCP server (expose agents/tools over MCP)
+  - id: a2a
+    label: A2A protocol (agent-to-agent)
+  - id: multi_agent
+    label: Multi-agent orchestration
+  - id: durable_state
+    label: Durable / persistent state and checkpoints
+  - id: hitl
+    label: Human-in-the-loop (pause
+    approve: null
+    resume): null
+  - id: otel_export
+    label: Built-in tracing with OpenTelemetry export
+  - id: eval_profiling
+    label: Built-in evaluation / profiling hooks
+  - id: model_agnostic
+    label: Model-agnostic (multiple LLM providers)
+  options:
+  - id: nemo-agent-toolkit
+    name: NVIDIA NeMo Agent Toolkit (formerly AIQ / Agent Intelligence toolkit)
+    vendor: NVIDIA
+    licence: Apache-2.0
+    url: https://github.com/NVIDIA/NeMo-Agent-Toolkit
+    version: 1.9.0 (2026-09-10); deprecated Oct 2026, EOL end of 2026
+    what: Framework-agnostic Python library (package nvidia-nat) that wraps agents and tools from other frameworks as composable functions, with profiling, evaluation
+      and observability; NVIDIA's docs now mark it deprecated in favour of NeMo Relay, NeMo Helix and NeMo Fabric.
+    cells:
+      mcp_client:
+        v: y
+        src:
+        - ar-nat-docs
+        note: MCP client to remote MCP servers
+      mcp_server:
+        v: y
+        src:
+        - ar-nat-docs
+        note: MCP server runtime and FastMCP server runtime
+      a2a:
+        v: y
+        src:
+        - ar-nat-docs
+        note: A2A client and A2A server
+      multi_agent:
+        v: y
+        src:
+        - ar-nat-docs
+        - ar-nat-readme
+        note: router agent, sequential executor, distributed agent teams over A2A
+      durable_state:
+        v: u
+        src: []
+        note: memory and object-store providers documented; no workflow checkpoint/resume found
+      hitl:
+        v: y
+        src:
+        - ar-nat-hitl
+        note: interactive prompt/response data models; full support under nat serve
+      otel_export:
+        v: y
+        src:
+        - ar-nat-docs
+        note: OpenTelemetry-compatible plus Phoenix, Weave, Langfuse, LangSmith exporters
+      eval_profiling:
+        v: y
+        src:
+        - ar-nat-docs
+        note: profiler (tokens, timings, bottlenecks) and evaluation system
+      model_agnostic:
+        v: y
+        src:
+        - ar-nat-docs
+        note: NIM, OpenAI, Azure OpenAI, Bedrock, OCI, Hugging Face, LiteLLM
+  - id: nemo-fabric
+    name: NVIDIA NeMo Fabric
+    vendor: NVIDIA
+    licence: Apache-2.0
+    url: https://github.com/NVIDIA/NeMo-Fabric
+    version: 0.7.1 (2026-12-03)
+    what: Python SDK over a Rust core giving applications, eval systems and RL rollout platforms one interface to run third-party agent harnesses (Claude Code, Codex,
+      OpenHands, Deep Agents, OpenClaw and others) and custom agents; named as a migration target for NeMo Agent Toolkit.
+    cells:
+      mcp_client:
+        v: y
+        src:
+        - ar-fabric-readme
+        note: MCP servers configurable per run; actual support depends on the harness adapter
+      mcp_server:
+        v: u
+        src: []
+      a2a:
+        v: u
+        src: []
+      multi_agent:
+        v: p
+        src:
+        - ar-fabric-readme
+        note: configures subagents for harnesses; richer delegation listed on roadmap
+      durable_state:
+        v: u
+        src: []
+      hitl:
+        v: n
+        src:
+        - ar-fabric-readme
+        note: pauses, approvals and continuation listed as planned on roadmap
+      otel_export:
+        v: p
+        src:
+        - ar-fabric-readme
+        note: telemetry per adapter; optional NeMo Relay captures telemetry
+      eval_profiling:
+        v: p
+        src:
+        - ar-fabric-readme
+        note: designed to be driven by eval systems (Harbor, NeMo Gym); no built-in evaluator
+      model_agnostic:
+        v: y
+        src:
+        - ar-fabric-readme
+        note: models configured per run; also harness-agnostic
+  - id: langgraph
+    name: LangGraph
+    vendor: LangChain
+    licence: MIT
+    url: https://github.com/langchain-ai/langgraph
+    version: 1.2.25 (2026-12-01)
+    what: Low-level graph-based orchestration library for long-running, stateful agents, with checkpointers, interrupts and an optional deployable Agent Server (LangSmith).
+    cells:
+      mcp_client:
+        v: p
+        src:
+        - ar-lc-mcp
+        note: via LangChain MCPAdapter (langchain[mcp], replaced langchain-mcp-adapters)
+      mcp_server:
+        v: p
+        src:
+        - ar-lg-server-mcp
+        note: /mcp endpoint in LangSmith Agent Server (langgraph-api), not the OSS library
+      a2a:
+        v: p
+        src:
+        - ar-lg-server-a2a
+        note: /a2a endpoint in LangSmith Agent Server, A2A v1.0
+      multi_agent:
+        v: y
+        src:
+        - ar-lc-multi
+        note: subagents, handoffs, custom LangGraph workflows
+      durable_state:
+        v: y
+        src:
+        - ar-lg-persist
+        - ar-lg-readme
+        note: checkpointers and stores; durable execution
+      hitl:
+        v: y
+        src:
+        - ar-lg-readme
+        note: interrupts
+      otel_export:
+        v: p
+        src:
+        - ar-lg-otel
+        note: via LangSmith OpenTelemetry tracing and OTel fan-out
+      eval_profiling:
+        v: p
+        src:
+        - ar-lg-overview
+        note: evaluation lives in LangSmith (separate platform)
+      model_agnostic:
+        v: y
+        src:
+        - ar-lg-overview
+        note: does not require LangChain; any model via integrations
+  - id: crewai
+    name: CrewAI
+    vendor: CrewAI Inc.
+    licence: MIT
+    url: https://github.com/crewAIInc/crewAI
+    version: 1.15.50 (2026-12-04)
+    what: Python framework for role-based agent crews and event-driven flows, with a commercial control plane (CrewAI AMP).
+    cells:
+      mcp_client:
+        v: y
+        src:
+        - ar-crew-docs-index
+        note: stdio, SSE and Streamable HTTP; mcps DSL field
+      mcp_server:
+        v: u
+        src: []
+      a2a:
+        v: y
+        src:
+        - ar-crew-a2a
+        note: client delegation and A2A-compliant server agents; AMP adds distributed state and gRPC
+      multi_agent:
+        v: y
+        src:
+        - ar-crew-readme
+        note: crews and flows
+      durable_state:
+        v: y
+        src:
+        - ar-crew-docs-index
+        note: checkpointing for crews, flows and agents; @persist for flows
+      hitl:
+        v: y
+        src:
+        - ar-crew-docs-index
+        note: human input, HITL workflows, @human_feedback in flows
+      otel_export:
+        v: p
+        src:
+        - ar-crew-docs-index
+        note: built-in tracing targets CrewAI AMP; OTel via OpenLIT/OpenInference integrations
+      eval_profiling:
+        v: y
+        src:
+        - ar-crew-testing
+        note: crewai test scores crew runs; docs say only OpenAI provider for now
+      model_agnostic:
+        v: y
+        src:
+        - ar-crew-llms
+        note: multiple providers via native SDKs
+  - id: ms-agent-framework
+    name: Microsoft Agent Framework
+    vendor: Microsoft
+    licence: MIT
+    url: https://github.com/microsoft/agent-framework
+    version: python-1.26.0 (2026-11-13); .NET and Go (preview) also
+    what: Python/.NET/Go framework for agents and graph-based multi-agent workflows; Microsoft describes it as the direct successor to Semantic Kernel and AutoGen.
+    cells:
+      mcp_client:
+        v: y
+        src:
+        - ar-maf-overview
+        note: local and hosted MCP tools
+      mcp_server:
+        v: y
+        src:
+        - ar-maf-mcp-host
+        note: agent-framework-hosting-mcp exposes an agent or workflow as an MCP tool
+      a2a:
+        v: y
+        src:
+        - ar-maf-a2a
+        - ar-maf-readme
+        note: host agents with A2A
+      multi_agent:
+        v: y
+        src:
+        - ar-maf-readme
+        note: sequential, concurrent, handoff, group collaboration workflows
+      durable_state:
+        v: y
+        src:
+        - ar-maf-checkpoints
+        - ar-maf-readme
+        note: workflow checkpoints, time-travel; Durable Task extension
+      hitl:
+        v: y
+        src:
+        - ar-maf-readme
+      otel_export:
+        v: y
+        src:
+        - ar-maf-readme
+        note: built-in OpenTelemetry integration
+      eval_profiling:
+        v: y
+        src:
+        - ar-maf-eval
+        note: evaluate_agent()/evaluate_workflow(), local evaluators; LLM-as-judge via Foundry
+      model_agnostic:
+        v: y
+        src:
+        - ar-maf-overview
+        note: Foundry, Azure OpenAI, OpenAI, Anthropic, Ollama and more
+  - id: openai-agents-sdk
+    name: OpenAI Agents SDK
+    vendor: OpenAI
+    licence: MIT
+    url: https://github.com/openai/openai-agents-python
+    version: 0.26.2 (2026-12-01)
+    what: Lightweight Python SDK (also JS/TS) for multi-agent workflows built on agents, handoffs, guardrails, sessions, tracing and sandbox agents.
+    cells:
+      mcp_client:
+        v: y
+        src:
+        - ar-oai-mcp
+        note: stdio, Streamable HTTP, SSE, hosted MCP tool
+      mcp_server:
+        v: u
+        src:
+        - ar-oai-mcp
+        note: docs cover connecting to MCP servers only
+      a2a:
+        v: u
+        src: []
+      multi_agent:
+        v: y
+        src:
+        - ar-oai-readme
+        note: handoffs and agents-as-tools
+      durable_state:
+        v: p
+        src:
+        - ar-oai-running
+        - ar-oai-readme
+        note: sessions persist history; durable execution via Temporal, Dapr, Restate, DBOS, Airflow integrations
+      hitl:
+        v: y
+        src:
+        - ar-oai-readme
+        - ar-oai-running
+        note: tool approval pause/resume via RunState
+      otel_export:
+        v: p
+        src:
+        - ar-oai-tracing
+        note: built-in tracing to OpenAI backend; custom/third-party processors; OTel not named on tracing page
+      eval_profiling:
+        v: u
+        src: []
+      model_agnostic:
+        v: y
+        src:
+        - ar-oai-readme
+        - ar-oai-models
+        note: provider-agnostic; LiteLLM and any-llm adapters
+  - id: google-adk
+    name: Google Agent Development Kit (ADK)
+    vendor: Google
+    licence: Apache-2.0
+    url: https://github.com/google/adk-python
+    version: Python 2.16.0 (2026-12-03); Go, Java, Kotlin also
+    what: Code-first framework for building, evaluating and deploying agents and graph workflows; docs moved to adk.dev.
+    cells:
+      mcp_client:
+        v: y
+        src:
+        - ar-adk-index
+        - ar-adk-readme
+        note: MCP tools
+      mcp_server:
+        v: y
+        src:
+        - ar-adk-mcp-server
+        note: to_mcp_server() exposes an LlmAgent; or wrap individual tools
+      a2a:
+        v: y
+        src:
+        - ar-adk-a2a
+        note: experimental in Go, Java, Kotlin
+      multi_agent:
+        v: y
+        src:
+        - ar-adk-readme
+        note: agent hierarchies, Task API delegation, graph workflows
+      durable_state:
+        v: y
+        src:
+        - ar-adk-resume
+        - ar-adk-sessions
+        note: persistent session services; resumable workflows (Python 1.16+); Temporal/DBOS/Restate integrations
+      hitl:
+        v: y
+        src:
+        - ar-adk-readme
+        - ar-adk-index
+        note: tool confirmation, human input in graphs
+      otel_export:
+        v: y
+        src:
+        - ar-adk-traces
+        note: OTel GenAI semantic conventions; OTLP export
+      eval_profiling:
+        v: y
+        src:
+        - ar-adk-readme
+        - ar-adk-index
+        note: adk eval, criteria, user simulation
+      model_agnostic:
+        v: y
+        src:
+        - ar-adk-index
+        note: Gemini plus LiteLLM, Anthropic, OpenAI, Ollama, vLLM
+  - id: claude-agent-sdk
+    name: Claude Agent SDK
+    vendor: Anthropic
+    licence: MIT repo; use governed by Anthropic Commercial Terms of Service
+    url: https://github.com/anthropics/claude-agent-sdk-python
+    version: Python 0.2.190 (2026-12-04); TypeScript also
+    what: Python/TypeScript SDK that runs the Claude Code agent loop as a library (subprocess), with built-in tools, MCP, subagents, hooks, permissions and sessions.
+    cells:
+      mcp_client:
+        v: y
+        src:
+        - ar-cc-index
+        - ar-cc-readme
+        note: external MCP servers plus in-process SDK MCP servers for custom tools
+      mcp_server:
+        v: u
+        src: []
+        note: in-process SDK MCP servers serve tools to Claude, not the agent to outside clients
+      a2a:
+        v: u
+        src: []
+      multi_agent:
+        v: y
+        src:
+        - ar-cc-index
+        note: subagents
+      durable_state:
+        v: y
+        src:
+        - ar-cc-index
+        note: sessions resume/fork; mirror transcripts to external storage; file checkpointing
+      hitl:
+        v: y
+        src:
+        - ar-cc-index
+        note: approvals and user input; permission modes and hooks
+      otel_export:
+        v: y
+        src:
+        - ar-cc-index
+        note: traces, metrics and events via OpenTelemetry
+      eval_profiling:
+        v: u
+        src: []
+        note: cost and usage tracking documented; no eval module found
+      model_agnostic:
+        v: n
+        src:
+        - ar-cc-quickstart
+        - ar-cc-overview
+        note: Claude models via Anthropic API, Bedrock, Vertex/Agent Platform, Foundry; gateway via ANTHROPIC_BASE_URL
+  - id: llamaindex
+    name: LlamaIndex (agents and Workflows)
+    vendor: LlamaIndex
+    licence: MIT
+    url: https://github.com/run-llama/llama_index
+    version: 0.14.26 (2026-11-13)
+    what: Open-source Python framework for RAG and agents (FunctionAgent, AgentWorkflow) on an event-driven Workflows engine.
+    cells:
+      mcp_client:
+        v: y
+        src:
+        - ar-li-mcp
+      mcp_server:
+        v: y
+        src:
+        - ar-li-mcp
+        note: serve workflows as MCP servers
+      a2a:
+        v: u
+        src: []
+      multi_agent:
+        v: y
+        src:
+        - ar-li-agents
+        note: AgentWorkflow with hand-off
+      durable_state:
+        v: y
+        src:
+        - ar-li-workflows
+        note: durable workflows with checkpoints
+      hitl:
+        v: y
+        src:
+        - ar-li-workflows
+        note: human input steps in workflows
+      otel_export:
+        v: y
+        src:
+        - ar-li-obs
+        note: llama-index-observability-otel package
+      eval_profiling:
+        v: y
+        src:
+        - ar-li-llms
+        note: evaluation module
+      model_agnostic:
+        v: y
+        src:
+        - ar-li-readme
+- id: sandbox
+  title: Tool and code execution sandboxes
+  what: Runs agent-generated code and tool calls inside an isolation boundary (kernel, VM or policy-confined process) so that untrusted actions cannot reach the host,
+    other tenants, unapproved networks or raw credentials.
+  features:
+  - id: isolation_mechanism
+    label: Isolation mechanism
+  - id: own_hardware
+    label: Runs on own hardware / self-hosted
+  - id: k8s_native
+    label: Kubernetes-native
+  - id: arm64
+    label: arm64 support
+  - id: snapshot_fast_start
+    label: Snapshot / fast start
+  - id: egress_policy
+    label: Network egress policy
+  - id: credential_isolation
+    label: Credential isolation
+  - id: gpu_passthrough
+    label: GPU passthrough
+  - id: oss_licence
+    label: Open-source licence
+  options:
+  - id: openshell
+    name: NVIDIA OpenShell
+    vendor: NVIDIA (CNCF project)
+    licence: Apache-2.0
+    url: https://github.com/ai-openshell/openshell
+    version: v0.1.11 (2026-12-01)
+    what: 'Policy-governed agent runtime: a gateway plus a trusted per-sandbox supervisor that confines files, syscalls and network, mediates credentials, and formally
+      verifies policy changes; runs sandboxes on Docker, Podman, Kubernetes or libkrun microVMs.'
+    cells:
+      isolation_mechanism:
+        v: y
+        src:
+        - sb-openshell-architecture
+        - sb-openshell-support-matrix
+        note: 'Landlock LSM + seccomp user-notification inside the workload, separate trusted supervisor; boundary built by the compute runtime: Docker/Podman container
+          with networking off, Kubernetes pod + NetworkPolicy, or libkrun microVM (KVM / Hypervisor.framework) with no guest NIC. Kata RuntimeClass selectable via
+          driver config.'
+      own_hardware:
+        v: y
+        src:
+        - sb-openshell-readme
+        - sb-openshell-support-matrix
+        note: Local gateway on Linux, macOS Apple Silicon, WSL2 (experimental); air-gapped artefacts documented.
+      k8s_native:
+        v: y
+        src:
+        - sb-openshell-k8s
+        - sb-openshell-support-matrix
+        note: Helm chart deploys the gateway; supervisor runs as its own pod; CNI must enforce NetworkPolicy. Kubernetes 1.33 tested.
+      arm64:
+        v: y
+        src:
+        - sb-openshell-support-matrix
+        note: Multi-arch gateway images linux/amd64 + linux/arm64; aarch64 CLI, gateway, sandbox runtime and prover binaries.
+      snapshot_fast_start:
+        v: u
+        src: []
+        note: No snapshot, checkpoint or warm-pool feature found in the docs index or sandbox pages checked.
+      egress_policy:
+        v: y
+        src:
+        - sb-openshell-architecture
+        note: Deny-by-default outer network fence; every TCP open and DNS query is intercepted and checked against policy by the supervisor; policy prover flags new
+          credentialed reach before approval.
+      credential_isolation:
+        v: y
+        src:
+        - sb-openshell-providers
+        - sb-openshell-architecture
+        - sb-nvidia-saw-ra
+        note: 'Providers: agent never sees real credentials; supervisor injects them only into requests to policy-approved endpoints.'
+      gpu_passthrough:
+        v: y
+        src:
+        - sb-openshell-sandboxes
+        note: '--gpu [N]: Kubernetes nvidia.com/gpu, Docker CDI device injection; VM gateways accept one GPU.'
+      oss_licence:
+        v: y
+        src:
+        - sb-openshell-readme
+        note: Apache-2.0. Repo moved from NVIDIA/OpenShell to ai-openshell/openshell on joining CNCF. NVIDIA NemoClaw (Apache-2.0) is a reference agent stack that
+          runs on OpenShell, not a separate sandbox.
+  - id: agent-sandbox
+    name: Kubernetes Agent Sandbox
+    vendor: Kubernetes SIG Apps (kubernetes-sigs)
+    licence: Apache-2.0
+    url: https://github.com/kubernetes-sigs/agent-sandbox
+    version: v1.0.13 (2026-12-03)
+    what: Sandbox CRD and controller (plus SandboxTemplate, SandboxClaim and SandboxWarmPool extensions) for stateful singleton agent pods with stable identity, delegating
+      isolation to a RuntimeClass such as gVisor or Kata.
+    cells:
+      isolation_mechanism:
+        v: y
+        src:
+        - sb-agentsandbox-readme
+        note: 'Orchestrator only: delegates low-level isolation to sandbox runtimes (gVisor, Kata Containers) selected via RuntimeClass.'
+      own_hardware:
+        v: y
+        src:
+        - sb-agentsandbox-readme
+        note: Installs into any Kubernetes 1.25+ cluster (1.29+ recommended).
+      k8s_native:
+        v: y
+        src:
+        - sb-agentsandbox-readme
+        note: CRDs + controller; Helm chart and OLM bundle; Go and Python SDKs.
+      arm64:
+        v: y
+        src:
+        - sb-agentsandbox-pushimages
+        note: Image push tooling defaults to linux/amd64,linux/arm64.
+      snapshot_fast_start:
+        v: y
+        src:
+        - sb-agentsandbox-readme
+        - sb-agentsandbox-gpu-snapshot
+        note: SandboxWarmPool pre-warms sandboxes for fast claims; suspend/resume; pod snapshot/restore shown via GKE Pod Snapshots example (GKE-specific).
+      egress_policy:
+        v: y
+        src:
+        - sb-agentsandbox-policy
+        note: Controller generates a default-deny NetworkPolicy per SandboxTemplate with custom ingress/egress rules; needs extensions and a NetworkPolicy-enforcing
+          CNI.
+      credential_isolation:
+        v: p
+        src:
+        - sb-agentsandbox-policy
+        note: Example admission policies (no ServiceAccount token, no RoleBindings to sandbox SAs); no built-in credential broker.
+      gpu_passthrough:
+        v: p
+        src:
+        - sb-agentsandbox-gpu-snapshot
+        note: Via pod spec and the chosen runtime; documented example runs an L4 GPU sandbox under GKE Sandbox (gVisor).
+      oss_licence:
+        v: y
+        src:
+        - sb-agentsandbox-readme
+        note: Apache-2.0
+  - id: gvisor
+    name: gVisor
+    vendor: Google (gvisor org)
+    licence: Apache-2.0
+    url: https://github.com/gvisor/gvisor
+    version: release-20261130.0 (2026-12-02)
+    what: Userspace application kernel written in Go with an OCI runtime (runsc) that intercepts container syscalls, usable from Docker, containerd and Kubernetes.
+    cells:
+      isolation_mechanism:
+        v: y
+        src:
+        - sb-gvisor-readme
+        - sb-gvisor-platforms
+        note: Application kernel in userspace (Sentry) handling syscalls; platforms systrap (default) or KVM.
+      own_hardware:
+        v: y
+        src:
+        - sb-gvisor-readme
+        note: Runs on any Linux host as runsc.
+      k8s_native:
+        v: y
+        src:
+        - sb-gvisor-readme
+        note: runsc integrates with Kubernetes via containerd/RuntimeClass.
+      arm64:
+        v: y
+        src:
+        - sb-gvisor-readme
+        note: Builds on x86_64 and ARM64.
+      snapshot_fast_start:
+        v: y
+        src:
+        - sb-gvisor-checkpoint
+        note: Checkpoint/restore via raw runsc commands; restore into a new container. Also filesystem and rootfs snapshot guides.
+      egress_policy:
+        v: n
+        src:
+        - sb-gvisor-networking
+        note: No allow/deny-list policy; network modes (sandbox netstack, host, none), TBF egress shaping, experimental external network proxy where the external
+          peer does egress filtering. Policy left to host/CNI.
+      credential_isolation:
+        v: n
+        src:
+        - sb-gvisor-readme
+        note: 'Out of scope: isolation runtime only, no credential mediation.'
+      gpu_passthrough:
+        v: y
+        src:
+        - sb-gvisor-gpu
+        note: nvproxy (--nvproxy) supports most CUDA apps on preselected NVIDIA open driver versions; TPU and RDMA guides also exist.
+      oss_licence:
+        v: y
+        src:
+        - sb-gvisor-readme
+        note: Apache-2.0. Repo now gvisor/gvisor (was google/gvisor).
+  - id: kata
+    name: Kata Containers
+    vendor: OpenInfra Foundation (Kata Containers community)
+    licence: Apache-2.0
+    url: https://github.com/kata-containers/kata-containers
+    version: 4.4.0 (2026-11-17)
+    what: OCI runtime that runs each container or pod inside a lightweight VM with its own guest kernel, using pluggable hypervisors (QEMU, Cloud Hypervisor, Firecracker,
+      Dragonball).
+    cells:
+      isolation_mechanism:
+        v: y
+        src:
+        - sb-kata-readme
+        note: Lightweight VM per pod with dedicated guest kernel; hardware virtualisation (VT-x/SVM, ARM Hyp, Power, s390x SIE).
+      own_hardware:
+        v: y
+        src:
+        - sb-kata-readme
+        note: Any host passing kata-runtime check.
+      k8s_native:
+        v: y
+        src:
+        - sb-kata-readme
+        - sb-kata-gpu
+        note: kata-deploy Helm chart installs RuntimeClasses on Kubernetes nodes.
+      arm64:
+        v: y
+        src:
+        - sb-kata-readme
+        note: aarch64 listed in platform support table.
+      snapshot_fast_start:
+        v: y
+        src:
+        - sb-kata-templating
+        note: VM templating (clone from pre-created template VM) and VMCache to speed up creation.
+      egress_policy:
+        v: n
+        src:
+        - sb-kata-readme
+        note: No egress policy feature; network policy is delegated to Kubernetes CNI/host.
+      credential_isolation:
+        v: n
+        src:
+        - sb-kata-readme
+        note: Out of scope for the runtime (Confidential Containers is a separate project).
+      gpu_passthrough:
+        v: y
+        src:
+        - sb-kata-gpu
+        note: NVIDIA GPU passthrough (VFIO) with TEE and non-TEE GPU runtime classes; reference implementation tested in Kata CI.
+      oss_licence:
+        v: y
+        src:
+        - sb-kata-readme
+        note: Apache-2.0
+  - id: firecracker
+    name: Firecracker
+    vendor: AWS (firecracker-microvm)
+    licence: Apache-2.0
+    url: https://github.com/firecracker-microvm/firecracker
+    version: v1.18.0 (2026-11-09)
+    what: Minimal KVM-based virtual machine monitor that boots microVMs via a REST API; used as the VM layer by E2B, Kata and others.
+    cells:
+      isolation_mechanism:
+        v: y
+        src:
+        - sb-fc-readme
+        note: KVM microVM with minimal device model, per-thread seccomp filters and jailer (cgroup/namespace, privilege drop); optional Nitro Sandbox mode isolated
+          by AWS Nitro instead of KVM.
+      own_hardware:
+        v: y
+        src:
+        - sb-fc-readme
+        note: Any Linux host with KVM; tested matrix is AWS metal instances.
+      k8s_native:
+        v: n
+        src:
+        - sb-fc-readme
+        note: Standalone VMM process with an API endpoint; Kubernetes use goes through other projects (e.g. Kata).
+      arm64:
+        v: y
+        src:
+        - sb-fc-readme
+        note: Tested on Graviton 2-5; aarch64 pl031 RTC has no interrupts; Stop microVM action is x86_64 only.
+      snapshot_fast_start:
+        v: y
+        src:
+        - sb-fc-snapshot
+        note: Full snapshot/restore on all supported platforms; diff snapshots in developer preview.
+      egress_policy:
+        v: n
+        src:
+        - sb-fc-readme
+        note: Provides network interfaces and rate limiters only; filtering is left to the host.
+      credential_isolation:
+        v: n
+        src:
+        - sb-fc-readme
+        note: Out of scope for the VMM.
+      gpu_passthrough:
+        v: p
+        src:
+        - sb-fc-passthrough
+        note: VFIO PCI passthrough (GPUs, NICs, NVMe) is Developer Preview; snapshots not allowed with VFIO devices attached.
+      oss_licence:
+        v: y
+        src:
+        - sb-fc-readme
+        note: Apache-2.0
+  - id: e2b
+    name: E2B
+    vendor: E2B
+    licence: Apache-2.0
+    url: https://github.com/e2b-dev/runtime
+    version: runtime 2026.30 (2026-09-10); SDK @e2b/code-interpreter-python 2.11.14 (2026-11-30)
+    what: Agent sandbox cloud and open-source runtime (API, orchestrator, in-VM envd, edge proxy, template builder) that gives each session a Firecracker microVM
+      restored from a snapshot.
+    cells:
+      isolation_mechanism:
+        v: y
+        src:
+        - sb-e2b-runtime-readme
+        note: One Firecracker microVM per sandbox in its own cgroup and network namespace.
+      own_hardware:
+        v: y
+        src:
+        - sb-e2b-runtime-readme
+        - sb-e2b-sdk-readme
+        note: 'E2B Embed: whole stack on one Linux KVM host (Docker Compose, Terraform for AWS/GCP/Azure); multi-node production via dedicated enterprise deployment.'
+      k8s_native:
+        v: p
+        src:
+        - sb-e2b-embed
+        note: Embed ships a Kubernetes manifest that runs the stack on one node of an existing cluster; single-node by design.
+      arm64:
+        v: y
+        src:
+        - sb-e2b-orchestrator
+        note: Orchestrator supports amd64 and arm64; arm64 Firecracker kernels and multi-arch Embed images. Cloud-side arm64 availability not stated.
+      snapshot_fast_start:
+        v: y
+        src:
+        - sb-e2b-runtime-readme
+        - sb-e2b-docs-index
+        note: Sandbox creation is a snapshot resume with lazy userfaultfd memory; pause/resume, fork of running sandboxes, memory+filesystem snapshots.
+      egress_policy:
+        v: y
+        src:
+        - sb-e2b-runtime-readme
+        - sb-e2b-docs-index
+        note: Per-sandbox nftables egress firewall with SNI/Host domain allow and deny lists; BYO SOCKS5 proxy.
+      credential_isolation:
+        v: y
+        src:
+        - sb-e2b-docs-index
+        note: Secrets injected by the egress proxy into matching outbound HTTPS requests outside the sandbox; workload identity tokens.
+      gpu_passthrough:
+        v: n
+        src:
+        - sb-e2b-docs-index
+        note: 'FAQ: sandboxes are CPU-only; BYOC does not change this.'
+      oss_licence:
+        v: y
+        src:
+        - sb-e2b-runtime-readme
+        - sb-e2b-sdk-readme
+        note: Apache-2.0 for runtime and SDKs. Infra repo renamed e2b-dev/infra -> e2b-dev/runtime.
+  - id: daytona
+    name: Daytona
+    vendor: Daytona
+    licence: Proprietary platform; SDK Apache-2.0; archived core AGPL-3.0
+    url: https://www.daytona.io/docs
+    version: Python SDK 2.8.0 (2026-12-03); last OSS core v0.190.0 (2026-06-23)
+    what: Managed sandbox platform (container, Linux/Windows VM and GPU sandbox classes) driven by SDK, API and CLI, with snapshots, network limits and proxy-injected
+      secrets; runners can be attached in customer regions.
+    cells:
+      isolation_mechanism:
+        v: y
+        src:
+        - sb-daytona-isolation
+        note: 'Sandbox classes: container (dedicated namespaces + cgroup limits), Linux/Windows VM (own kernel, hardware virtualisation), GPU container with exclusive
+          GPU allocation. Underlying runtime not named.'
+      own_hardware:
+        v: p
+        src:
+        - sb-daytona-byoc
+        - sb-daytona-readme
+        note: BYOC custom regions run your runner nodes under Daytona's hosted control plane (must be enabled per org). The open-source core repo is archived (June
+          2026) and unmaintained.
+      k8s_native:
+        v: u
+        src: []
+        note: daytonaio/helm-charts (Elastic-2.0) exists but its README does not say what it deploys or whether it is supported for current releases.
+      arm64:
+        v: u
+        src: []
+        note: No architecture statement found in docs index.
+      snapshot_fast_start:
+        v: y
+        src:
+        - sb-daytona-docs-index
+        - sb-daytona-isolation
+        note: Snapshots (filesystem, memory, VM, GPU snapshots); pause/resume and fork on VM sandboxes.
+      egress_policy:
+        v: y
+        src:
+        - sb-daytona-isolation
+        note: 'Per-sandbox firewall: block all, CIDR allow list, domain allow list, or outbound proxy; tier-based defaults.'
+      credential_isolation:
+        v: y
+        src:
+        - sb-daytona-secrets
+        note: Sandbox holds an opaque placeholder; outbound proxy swaps in the real value for allowlisted hosts in HTTPS headers only.
+      gpu_passthrough:
+        v: y
+        src:
+        - sb-daytona-docs-index
+        - sb-daytona-isolation
+        note: GPU sandboxes (NVIDIA, AMD, spot) with exclusive device allocation.
+      oss_licence:
+        v: p
+        src:
+        - sb-daytona-readme
+        - sb-daytona-helm
+        note: Core moved to a private codebase June 2026; github.com/daytonaio/daytona archived at v0.190.0 under AGPL-3.0; SDK on PyPI Apache-2.0; Helm charts Elastic-2.0.
+  - id: modal
+    name: Modal Sandboxes
+    vendor: Modal Labs
+    licence: Proprietary service; client SDK Apache-2.0
+    url: https://modal.com/docs/guide/sandboxes
+    version: modal Python SDK 1.7.0 (2026-12-01)
+    what: Sandboxes on Modal's managed serverless compute, created from the Python/JS/Go SDKs, with gVisor or VM runtimes, outbound policies, snapshots and GPUs.
+    cells:
+      isolation_mechanism:
+        v: y
+        src:
+        - sb-modal-isolation
+        - sb-modal-runtime
+        note: gVisor (default for most, required for GPU sandboxes) or VM runtime with own Linux kernel on KVM.
+      own_hardware:
+        v: n
+        src:
+        - sb-modal-runtime
+        note: Managed Modal cloud service only.
+      k8s_native:
+        v: n
+        src:
+        - sb-modal-runtime
+        note: Managed service; no Kubernetes deployment.
+      arm64:
+        v: u
+        src: []
+        note: Runtime/platform page mentions CPU architecture but no arm64 option was found.
+      snapshot_fast_start:
+        v: y
+        src:
+        - sb-modal-snapshots
+        - sb-modal-docs-index
+        note: Filesystem, directory and memory snapshots; warm-pool example.
+      egress_policy:
+        v: y
+        src:
+        - sb-modal-networking
+        note: block_network, outbound domain/CIDR allowlists (Outbound Policies, changeable while running), inbound CIDR allowlist; experimental proxy_traffic_via_sidecar.
+      credential_isolation:
+        v: y
+        src:
+        - sb-modal-secret-injection
+        - sb-modal-networking
+        note: Outbound Policy per-domain secret injection on HTTPS; secret never appears in the sandbox environment.
+      gpu_passthrough:
+        v: y
+        src:
+        - sb-modal-runtime
+        note: GPU sandboxes supported with runtime=gvisor only.
+      oss_licence:
+        v: p
+        src:
+        - sb-modal-client
+        note: Only the client SDK (modal-labs/modal-client) is Apache-2.0; platform is proprietary.
+- id: retrieval
+  title: Retrieval and vector data platform
+  what: Turns enterprise documents and data into indexed embeddings and text, and serves the vector, keyword and hybrid lookups that agents and RAG pipelines use
+    to ground their answers.
+  features:
+  - id: gpu_index_build
+    label: GPU-accelerated index build
+  - id: gpu_search
+    label: GPU-accelerated search
+  - id: hybrid_search
+    label: Hybrid search (BM25/sparse + vector)
+  - id: multimodal_ingestion
+    label: Multimodal ingestion (documents/images/tables extraction)
+  - id: disaggregated_storage_compute
+    label: Disaggregated storage and compute
+  - id: multi_tenancy
+    label: Multi-tenancy
+  - id: oss_licence
+    label: Open-source licence
+  - id: arm64
+    label: arm64 support
+  options:
+  - id: nemo-retriever
+    name: NVIDIA NeMo Retriever (NeMo Retriever Library + retrieval NIMs)
+    vendor: NVIDIA
+    licence: Apache-2.0 (library code); models under OpenMDW 1.1 / NVIDIA model licences
+    url: https://github.com/NVIDIA/NeMo-Retriever
+    version: 26.8.2 (2026-09-30)
+    what: Extraction-to-retrieval framework (formerly nv-ingest; GitHub repo renamed NVIDIA/nv-ingest -> NVIDIA/NeMo-Retriever) that splits documents into text, tables,
+      charts and infographics using NIM microservices, embeds them and stores them in an embedded LanceDB backend, with partner VDB subclasses as alternatives.
+    cells:
+      gpu_index_build:
+        v: u
+        src:
+        - rt-nemoret-vdbs
+        note: Default backend is embedded LanceDB with IVF_HNSW_SQ index; docs do not say whether the index build runs on GPU
+      gpu_search:
+        v: u
+        src:
+        - rt-nemoret-vdbs
+        note: GPU is used for extraction/embedding/reranking models; docs do not describe GPU vector search in the LanceDB path
+      hybrid_search:
+        v: y
+        src:
+        - rt-nemoret-vdbs
+        note: vdb_upload creates hybrid tables by default (full-text index on text next to the vector index); sparse-only tables also supported
+      multimodal_ingestion:
+        v: y
+        src:
+        - rt-nemoret-readme
+        - rt-nemoret-av
+        note: PDF/office pages classified into text, tables, charts, infographics with OCR; audio/video via Parakeet ASR NIM and frame OCR
+      disaggregated_storage_compute:
+        v: p
+        src:
+        - rt-nemoret-vdbs
+        note: LanceDB runs in-process with Lance files on a configured URI; remote stores (object storage, LanceDB Cloud) supported on the driver write path
+      multi_tenancy:
+        v: u
+        src:
+        - rt-nemoret-vdbs
+        note: Collection-scoped tables mentioned for the VectorDB service; no tenant isolation model documented
+      oss_licence:
+        v: y
+        src:
+        - rt-nemoret-readme
+        - rt-nemoret-release
+        - rt-rag-bp-deprecated
+        note: Apache-2.0; pre-cached model weights are under the OpenMDW License 1.1; library not supported under NVIDIA AI Enterprise; companion NVIDIA RAG Blueprint
+          repo (Apache-2.0) deprecated Oct 2026 and archived
+      arm64:
+        v: y
+        src:
+        - rt-nemoret-support
+        note: nrl-service release images are multi-arch linux/amd64 + linux/arm64; local GPU inference needs Linux + NVIDIA GPU, CUDA >= 13
+  - id: cuvs
+    name: NVIDIA cuVS
+    vendor: NVIDIA (RAPIDS)
+    licence: Apache-2.0
+    url: https://github.com/rapidsai/cuvs
+    version: 26.10.00 (2026-10-08)
+    what: GPU library (C, C++, Python, Rust and other bindings) for approximate nearest neighbour search and clustering, including CAGRA and IVF indexes, embedded
+      by vector databases and search engines rather than run as a service.
+    cells:
+      gpu_index_build:
+        v: y
+        src:
+        - rt-cuvs-readme
+        note: Fast index build listed as a core benefit; build on GPU, deploy on CPU interoperability
+      gpu_search:
+        v: y
+        src:
+        - rt-cuvs-readme
+        note: Latency-critical and high-throughput search on the GPU
+      hybrid_search:
+        v: n
+        src:
+        - rt-cuvs-readme
+        note: Dense vector search and clustering library; no text/BM25 retrieval
+      multimodal_ingestion:
+        v: n
+        src:
+        - rt-cuvs-readme
+        note: Library operates on vectors only; no document extraction
+      disaggregated_storage_compute:
+        v: n
+        src:
+        - rt-cuvs-readme
+        note: Library with no storage layer; build and search accept vectors wherever the caller holds them
+      multi_tenancy:
+        v: n
+        src:
+        - rt-cuvs-readme
+        note: No tenancy concept in a library; left to the host database
+      oss_licence:
+        v: y
+        src:
+        - rt-cuvs-release
+        note: Apache-2.0
+      arm64:
+        v: y
+        src:
+        - rt-cuvs-install
+        note: Pre-compiled packages for Linux x86_64 and aarch64; no native Windows
+  - id: milvus
+    name: Milvus
+    vendor: Zilliz / LF AI & Data
+    licence: Apache-2.0
+    url: https://milvus.io/
+    version: 3.0.7 (2026-11-30)
+    what: Distributed, Kubernetes-native vector database (Go/C++) with dense, sparse and BM25 search; 3.0 (July 2026) adds lake-native features such as external collections
+      over S3/Iceberg and snapshots; 2.6.x line still supported.
+    cells:
+      gpu_index_build:
+        v: y
+        src:
+        - rt-milvus-gpu
+        - rt-milvus-readme
+        note: GPU index types (e.g. GPU_CAGRA, contributed by NVIDIA RAPIDS) built on GPU
+      gpu_search:
+        v: y
+        src:
+        - rt-milvus-gpu
+        note: GPU indexes served from the Milvus GPU build; docs note GPU may not reduce latency without high request pressure
+      hybrid_search:
+        v: y
+        src:
+        - rt-milvus-readme
+        - rt-milvus-fts
+        note: Native BM25 full-text search, learned sparse vectors and dense vectors in one collection with RRF/weighted fusion
+      multimodal_ingestion:
+        v: n
+        src:
+        - rt-milvus-readme
+        note: Stores and searches embeddings (text/image/video via external or pymilvus[model] embedders); no document/table extraction pipeline documented
+      disaggregated_storage_compute:
+        v: y
+        src:
+        - rt-milvus-arch
+        - rt-milvus-llms
+        note: Compute and storage separated; data in S3/GCS/Azure Blob/MinIO; Woodpecker WAL on object storage; tiered storage
+      multi_tenancy:
+        v: y
+        src:
+        - rt-milvus-mt
+        note: Isolation at database, collection, partition or partition-key level
+      oss_licence:
+        v: y
+        src:
+        - rt-milvus-release
+        note: Apache-2.0
+      arm64:
+        v: y
+        src:
+        - rt-milvus-docker
+        note: v3.0.7 and v3.0.7-gpu images published for amd64 and arm64
+  - id: elasticsearch
+    name: Elasticsearch
+    vendor: Elastic
+    licence: AGPL-3.0 / SSPL-1.0 / Elastic License 2.0 (x-pack ELv2 only)
+    url: https://www.elastic.co/elasticsearch
+    version: 9.5.7 (2026-11-23)
+    what: Search engine with BM25, dense and sparse vector fields, RRF hybrid search and ingest pipelines; also offered as Elastic Cloud Serverless including a Vector
+      Database project type.
+    cells:
+      gpu_index_build:
+        v: p
+        src:
+        - rt-es-gpu
+        note: HNSW/int8_hnsw graphs built with NVIDIA cuVS; needs Enterprise subscription, Ampere+ GPU, Linux x86_64 only; announced as technical preview
+      gpu_search:
+        v: n
+        src:
+        - rt-es-gpu
+        note: GPU feature covers dense vector indexing; docs say it frees CPU resources for search
+      hybrid_search:
+        v: y
+        src:
+        - rt-es-hybrid
+        note: Full-text + vector merged with reciprocal rank fusion; sparse vector search also documented
+      multimodal_ingestion:
+        v: p
+        src:
+        - rt-es-attach
+        note: Attachment processor extracts text from PDF/PPT/XLS via Apache Tika; no table/chart/image extraction pipeline documented
+      disaggregated_storage_compute:
+        v: p
+        src:
+        - rt-es-serverless
+        note: Elastic Cloud Serverless decouples compute and storage and separates search from indexing; self-managed clusters not described as such
+      multi_tenancy:
+        v: u
+        src:
+        - rt-es-serverless
+        note: No dedicated multi-tenancy feature found in the pages reviewed
+      oss_licence:
+        v: p
+        src:
+        - rt-es-licence
+        - rt-es-release
+        note: Default triple licence AGPL-3.0 / SSPL-1.0 / ELv2; x-pack folder is ELv2 only; GPU indexing needs Enterprise subscription
+      arm64:
+        v: y
+        src:
+        - rt-es-download
+        note: Linux aarch64 packages on the downloads page
+  - id: opensearch
+    name: OpenSearch
+    vendor: OpenSearch Software Foundation (Linux Foundation)
+    licence: Apache-2.0
+    url: https://opensearch.org/
+    version: 3.10.1 (2026-11-24)
+    what: Apache-2.0 search and analytics engine (Elasticsearch fork) with k-NN vector search (Faiss/Lucene), neural and hybrid search, and an optional GPU remote
+      index build service.
+    cells:
+      gpu_index_build:
+        v: y
+        src:
+        - rt-os-remote-build
+        note: 'Introduced 3.0: GPU-accelerated remote index build service for Faiss HNSW indexes; enabled by cluster and index settings'
+      gpu_search:
+        v: u
+        src:
+        - rt-os-remote-build
+        note: Remote build docs cover index construction only; no GPU query path described
+      hybrid_search:
+        v: y
+        src:
+        - rt-os-hybrid
+        note: Hybrid query combining lexical and vector/neural sparse results with score normalization
+      multimodal_ingestion:
+        v: p
+        src:
+        - rt-os-attach
+        - rt-os-textimage
+        note: ingest-attachment plugin (Apache Tika text extraction) and text_image_embedding processor; no table/chart extraction pipeline
+      disaggregated_storage_compute:
+        v: y
+        src:
+        - rt-os-separate
+        note: Remote-backed store (e.g. S3) plus dedicated search nodes and search replicas separate indexing from search
+      multi_tenancy:
+        v: p
+        src:
+        - rt-os-mt
+        note: Security plugin tenants are OpenSearch Dashboards saved-object spaces, not index data isolation
+      oss_licence:
+        v: y
+        src:
+        - rt-os-release
+        note: Apache-2.0
+      arm64:
+        v: y
+        src:
+        - rt-os-docker
+        note: opensearchproject/opensearch 3.10.1 image for amd64 and arm64
+  - id: pgvector
+    name: pgvector
+    vendor: pgvector project (Andrew Kane)
+    licence: PostgreSQL License
+    url: https://github.com/pgvector/pgvector
+    version: 0.8.7 (2026-10-01)
+    what: PostgreSQL extension adding vector, halfvec, bit and sparsevec types with HNSW and IVFFlat indexes, so vectors sit in ordinary Postgres tables.
+    cells:
+      gpu_index_build:
+        v: n
+        src:
+        - rt-pgv-readme
+        note: Index builds tuned with maintenance_work_mem and parallel CPU workers; no GPU path
+      gpu_search:
+        v: n
+        src:
+        - rt-pgv-readme
+        note: CPU HNSW/IVFFlat scans
+      hybrid_search:
+        v: y
+        src:
+        - rt-pgv-readme
+        note: README hybrid section pairs pgvector with Postgres full-text search (ts_rank, not BM25); sparsevec type for learned sparse vectors
+      multimodal_ingestion:
+        v: n
+        src:
+        - rt-pgv-readme
+        note: Storage/index extension only; no extraction
+      disaggregated_storage_compute:
+        v: u
+        src:
+        - rt-pgv-readme
+        note: Depends on the PostgreSQL host or managed service, not on pgvector
+      multi_tenancy:
+        v: y
+        src:
+        - rt-pgv-readme
+        note: 'README Multitenancy section: list partitioning or separate tables for tenant isolation'
+      oss_licence:
+        v: y
+        src:
+        - rt-pgv-licence
+        note: PostgreSQL License (GitHub reports NOASSERTION)
+      arm64:
+        v: y
+        src:
+        - rt-pgv-docker
+        note: pgvector/pgvector images for amd64 and arm64; builds from source on Linux and Mac
+  - id: qdrant
+    name: Qdrant
+    vendor: Qdrant
+    licence: Apache-2.0
+    url: https://qdrant.tech/
+    version: 1.20.3 (2026-12-01)
+    what: Rust vector search engine with dense, sparse and multivector search, payload filtering, BM25 full-text index and optional server-side inference; self-hosted,
+      Cloud, Hybrid Cloud, Private Cloud and an in-process Edge variant.
+    cells:
+      gpu_index_build:
+        v: y
+        src:
+        - rt-qd-gpu
+        note: 'Since v1.13: GPU HNSW indexing via Vulkan on NVIDIA or AMD; dedicated GPU images or the gpu build feature'
+      gpu_search:
+        v: n
+        src:
+        - rt-qd-gpu
+        note: Docs say GPU acceleration applies to vector indexing
+      hybrid_search:
+        v: y
+        src:
+        - rt-qd-fts
+        - rt-qd-llms
+        note: BM25 scoring from a full-text payload index; Query API prefetch fuses dense and sparse results
+      multimodal_ingestion:
+        v: n
+        src:
+        - rt-qd-llms
+        note: Server-side inference creates embeddings; no document/table extraction pipeline documented
+      disaggregated_storage_compute:
+        v: u
+        src:
+        - rt-qd-storage
+        note: Vectors stored in memory-mapped files on node disk with cached/cold memory tiers; no object-storage compute separation found
+      multi_tenancy:
+        v: y
+        src:
+        - rt-qd-mt
+        note: Payload-based partitioning with is_tenant index; tiered multitenancy with shared and dedicated shards
+      oss_licence:
+        v: y
+        src:
+        - rt-qd-release
+        note: Apache-2.0
+      arm64:
+        v: y
+        src:
+        - rt-qd-install
+        - rt-qd-docker
+        note: x86_64 and arm64 supported; GPU images (gpu-nvidia, gpu-amd) published for amd64 only
+  - id: weaviate
+    name: Weaviate
+    vendor: Weaviate B.V.
+    licence: BSD-3-Clause (core) + Weaviate Enterprise licence (wl/ directory)
+    url: https://weaviate.io/
+    version: 1.41.1 (2026-12-04)
+    what: Go vector database storing objects, vectors and inverted indexes together, with built-in hybrid search, vectorizer modules, multi-tenancy and a Cloud-only
+      Query Agent for managed RAG.
+    cells:
+      gpu_index_build:
+        v: n
+        src:
+        - rt-wv-vindex
+        note: Vector index docs cover HNSW, flat and dynamic indexes; no GPU option
+      gpu_search:
+        v: n
+        src:
+        - rt-wv-vindex
+        note: No GPU search option in vector index docs
+      hybrid_search:
+        v: y
+        src:
+        - rt-wv-hybrid
+        - rt-wv-llms
+        note: BM25 (BlockMaxWAND) + vector fusion via query.hybrid; BM25 index on by default
+      multimodal_ingestion:
+        v: p
+        src:
+        - rt-wv-llms
+        note: Query Agent (Weaviate Cloud only) provides managed PDF ingest and chunking; core database has vectorizer modules but no extraction pipeline
+      disaggregated_storage_compute:
+        v: p
+        src:
+        - rt-wv-offload
+        note: Tenants can be offloaded to cold storage (S3) and onloaded on demand; not a general compute/storage split
+      multi_tenancy:
+        v: y
+        src:
+        - rt-wv-mt
+        - rt-wv-llms
+        note: Collection-level multi-tenancy with per-tenant shards; RBAC with tenant-level permissions
+      oss_licence:
+        v: p
+        src:
+        - rt-wv-licence
+        - rt-wv-ee
+        - rt-wv-release
+        note: BSD-3-Clause outside wl/; wl/ is Weaviate Enterprise licence, enabled by licence key in the same binary (open-core)
+      arm64:
+        v: y
+        src:
+        - rt-wv-docker
+        note: semitechnologies/weaviate 1.41.1 image for amd64 and arm64
+  - id: nvidia-ai-data-platform
+    name: NVIDIA AI Data Platform (reference design)
+    vendor: NVIDIA with storage partners
+    licence: n/a (reference design; component licences vary)
+    url: https://www.nvidia.com/en-us/data-center/ai-data-platform/
+    version: reference design, no versioned release; Reference Architecture for Data Processing published 2026-12-01
+    what: Customizable reference design that puts NVIDIA GPUs, BlueField DPUs, cuVS and NeMo Retriever into enterprise storage products built by partners (Cloudian,
+      DDN, Dell, Pure Storage, Hammerspace, HPE, Hitachi Vantara, IBM, NetApp, Nutanix, VAST Data, WEKA); now presented under the NVIDIA STX umbrella, with a Dec
+      2026 Reference Architecture for Data Processing on Vera RTX PRO servers.
+    cells:
+      gpu_index_build:
+        v: p
+        src:
+        - rt-nvadp-page
+        - rt-nvra-dataproc
+        note: Via cuVS (index builds) in partner implementations; capability depends on each partner product
+      gpu_search:
+        v: p
+        src:
+        - rt-nvadp-page
+        - rt-nvra-dataproc
+        note: Via cuVS / NeMo Retriever in partner implementations
+      hybrid_search:
+        v: p
+        src:
+        - rt-nvadp-page
+        note: Page lists continuous indexing of multimodal data for hybrid search; no specific component named
+      multimodal_ingestion:
+        v: p
+        src:
+        - rt-nvadp-page
+        note: Use cases cover PDFs, graphics, audio, text and video; extraction component not named on the page
+      disaggregated_storage_compute:
+        v: y
+        src:
+        - rt-nvadp-page
+        - rt-nvra-dataproc
+        note: GPU acceleration embedded in partner storage; Data Processing RA puts shared storage and compute on the Spectrum-X scale-out network
+      multi_tenancy:
+        v: u
+        src:
+        - rt-nvadp-page
+        note: Not mentioned
+      oss_licence:
+        v: p
+        src:
+        - rt-nvadp-page
+        - rt-cuvs-release
+        - rt-nemoret-release
+        note: Software components cuVS and NeMo Retriever are Apache-2.0; partner storage platforms are commercial
+      arm64:
+        v: p
+        src:
+        - rt-nvra-dataproc
+        - rt-nv-stx
+        note: Data Processing RA uses Vera CPUs and BlueField-4 STX is Vera-based (Arm cores); AI Data Platform page itself does not mention Arm
+- id: guardrails
+  title: Guardrails and safety
+  what: Checks an agent's prompts, model responses, retrieved content and proposed tool calls against safety and policy rules, then blocks, masks or flags what fails
+    before it reaches the model, the user or a tool.
+  features:
+  - id: input_rails
+    label: Input rails (check prompts)
+  - id: output_rails
+    label: Output rails (check responses)
+  - id: jailbreak_detection
+    label: Jailbreak / prompt-injection detection
+  - id: pii_detection
+    label: PII detection or masking
+  - id: topic_control
+    label: Topic control (keep to allowed topics)
+  - id: agent_action_checks
+    label: Agent action checks (tool calls / results)
+  - id: self_hosted
+    label: Self-hosted (runs on own infrastructure)
+  - id: nim_packaging
+    label: Packaged as NVIDIA NIM
+  - id: policy_language
+    label: Policy language / custom policy definitions
+  options:
+  - id: nemo-guardrails
+    name: NVIDIA NeMo Guardrails
+    vendor: NVIDIA
+    licence: Apache-2.0
+    url: https://github.com/NVIDIA-NeMo/Guardrails
+    version: 0.25.0 (2026-11-19)
+    what: Open-source Python library and server that applies configurable input, output, retrieval and tool-call rails to LLM and agent applications, in check mode
+      (verdicts only) or proxy mode (in the request path).
+    cells:
+      input_rails:
+        v: y
+        src:
+        - gr-nemo-readme
+        note: Input and output checks via check_async(), POST /v1/checks, or proxy mode
+      output_rails:
+        v: y
+        src:
+        - gr-nemo-readme
+        note: Output streaming checks chunks before delivery only when stream_first is false
+      jailbreak_detection:
+        v: y
+        src:
+        - gr-nemo-readme
+        - gr-nemo-tutorials
+        note: Heuristics or classifiers, including NemoGuard JailbreakDetect NIM
+      pii_detection:
+        v: y
+        src:
+        - gr-nemo-readme
+        - gr-nemo-tutorials
+        note: Detect or mask in inputs, outputs and retrieved content; GLiNER integration guide
+      topic_control:
+        v: y
+        src:
+        - gr-nemo-readme
+        - gr-nemo-tutorials
+        note: Topic control rail; tutorial uses Llama 3.1 NemoGuard 8B TopicControl NIM
+      agent_action_checks:
+        v: y
+        src:
+        - gr-nemo-readme
+        note: Tool-call and tool-result rails (schema validation, per-tool CEL rules, tool safety checks); hooks server and NeMo Relay plugin for coding agents
+      self_hosted:
+        v: y
+        src:
+        - gr-nemo-readme
+        - gr-nemo-microservice
+        note: pip library, built-in API server, Docker; production NeMo Guardrails microservice needs the NeMo microservices platform (NVIDIA AI Enterprise)
+      nim_packaging:
+        v: p
+        src:
+        - gr-nemo-microservice
+        - gr-nemo-tutorials
+        note: Library itself is not a NIM; it calls Nemotron/NemoGuard NIMs as guard models, and its production form is a NeMo microservice
+      policy_language:
+        v: y
+        src:
+        - gr-nemo-readme
+        - gr-nemo-llms
+        note: YAML rail config plus Colang 1.0/2.0 flows and CEL expressions; regex rules; LLM self-check prompts
+  - id: nemotron-safety
+    name: NVIDIA Nemotron safety models (Content Safety, Safety Guard, Topic Guard, JailbreakDetect)
+    vendor: NVIDIA
+    licence: 'Mixed: OpenMDW-1.1 + Gemma terms (Nemotron 3.5 Content Safety); NVIDIA Open Model License (Safety Guard 8B v3, Topic Guard, JailbreakDetect)'
+    url: https://huggingface.co/nvidia/Nemotron-3.5-Content-Safety
+    version: Nemotron 3.5 Content Safety (2026-06-02)
+    what: A family of open-weight guard models grouped here as one option; Nemotron 3.5 Content Safety (4B, multimodal, custom-policy mode) is the newest, alongside
+      Llama 3.1 Nemotron Safety Guard 8B v3, Llama Nemotron Topic Guard v1 (formerly NemoGuard 8B TopicControl) and NemoGuard JailbreakDetect.
+    cells:
+      input_rails:
+        v: y
+        src:
+        - gr-nemotron35-card
+        note: Returns User Safety label for the prompt
+      output_rails:
+        v: y
+        src:
+        - gr-nemotron35-card
+        note: Returns Response Safety label when a response is supplied
+      jailbreak_detection:
+        v: y
+        src:
+        - gr-nemoguard-jbd-card
+        - gr-nim-jbd-notes
+        note: 'NemoGuard JailbreakDetect: random-forest classifier on snowflake-arctic-embed-m-long embeddings, /v1/classify'
+      pii_detection:
+        v: p
+        src:
+        - gr-safetyguard-v3-card
+        note: PII/Privacy is one harm category (S9) in the taxonomy; no span-level detection or masking
+      topic_control:
+        v: y
+        src:
+        - gr-topicguard-card
+        - gr-nim-topic-notes
+        note: Topic Guard v1 flags on-topic/off-topic against a system-prompt topical instruction
+      agent_action_checks:
+        v: u
+        src: []
+        note: No tool-call or agent-action classification found in the model cards
+      self_hosted:
+        v: y
+        src:
+        - gr-nemotron35-card
+        - gr-nim-cs-notes
+        note: Weights on Hugging Face (vLLM, SGLang, Transformers) and downloadable NIM containers
+      nim_packaging:
+        v: y
+        src:
+        - gr-nim-cs-notes
+        - gr-nim-topic-notes
+        - gr-nim-jbd-notes
+        note: NemoGuard ContentSafety, TopicControl and JailbreakDetect NIMs at 1.10.1; a NIM for Nemotron 3.5 Content Safety not confirmed
+      policy_language:
+        v: y
+        src:
+        - gr-nemotron35-card
+        - gr-topicguard-card
+        note: Natural-language custom safety policy (3.5 custom-policy reasoning mode); topical rules in a system prompt for Topic Guard
+  - id: llama-guard
+    name: Meta Llama Guard 4
+    vendor: Meta
+    licence: Llama 4 Community License
+    url: https://github.com/meta-llama/PurpleLlama/tree/main/Llama-Guard4
+    version: 4 12B (2025-04-29)
+    what: A 12B multimodal safety classifier pruned from Llama 4 Scout that labels prompts or responses as safe or unsafe against the MLCommons hazard taxonomy plus
+      a code-interpreter-abuse category.
+    cells:
+      input_rails:
+        v: y
+        src:
+        - gr-llamaguard4-card
+        note: Prompt classification
+      output_rails:
+        v: y
+        src:
+        - gr-llamaguard4-card
+        note: Response classification
+      jailbreak_detection:
+        v: n
+        src:
+        - gr-llamaguard4-card
+        note: Card says the model may itself be susceptible to prompt injection and points to the separate Prompt Guard 2 for prompt attacks
+      pii_detection:
+        v: p
+        src:
+        - gr-llamaguard4-card
+        note: S7 Privacy category only; no extraction or masking
+      topic_control:
+        v: u
+        src: []
+        note: Custom categories are possible but topic restriction is not documented
+      agent_action_checks:
+        v: p
+        src:
+        - gr-llamaguard4-card
+        note: S14 Code Interpreter Abuse category for text-only tool-call use cases
+      self_hosted:
+        v: y
+        src:
+        - gr-llamaguard4-card
+        note: Open weights, gated on Hugging Face
+      nim_packaging:
+        v: p
+        src:
+        - gr-build-llamaguard4
+        note: Listed as a hosted endpoint in NVIDIA's API catalog; a downloadable NIM container was not confirmed
+      policy_language:
+        v: p
+        src:
+        - gr-llama-docs-lg4
+        note: Category list in the prompt template can be edited to define custom categories
+  - id: llamafirewall
+    name: Meta LlamaFirewall
+    vendor: Meta
+    licence: MIT
+    url: https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall
+    version: 1.0.3 (2025-05-29)
+    what: Python guardrail framework that runs scanners (Prompt Guard 2, AlignmentCheck, CodeShield, regex, custom LLM checks) per message role across chat and multi-step
+      agent traces and returns allow, block or human-review decisions.
+    cells:
+      input_rails:
+        v: y
+        src:
+        - gr-llamafirewall-readme
+        note: Scanners attached to Role.USER (also SYSTEM, MEMORY, TOOL)
+      output_rails:
+        v: y
+        src:
+        - gr-llamafirewall-readme
+        note: Scanners attached to Role.ASSISTANT; CodeShield on generated code
+      jailbreak_detection:
+        v: y
+        src:
+        - gr-llamafirewall-readme
+        note: PromptGuard 2 classifier for direct prompt injection and jailbreaks
+      pii_detection:
+        v: p
+        src:
+        - gr-llamafirewall-types
+        note: PII_DETECTION scanner type exists; its implementation sits under scanners/experimental
+      topic_control:
+        v: u
+        src: []
+        note: No topic scanner documented
+      agent_action_checks:
+        v: p
+        src:
+        - gr-llamafirewall-readme
+        - gr-llamafirewall-types
+        note: AlignmentCheck audits agent traces for goal hijacking and indirect injection (implementation under scanners/experimental); Role.TOOL scans tool outputs;
+          decisions include HUMAN_IN_THE_LOOP_REQUIRED
+      self_hosted:
+        v: y
+        src:
+        - gr-llamafirewall-readme
+        note: pip install llamafirewall; needs access to Meta models on Hugging Face
+      nim_packaging:
+        v: u
+        src: []
+        note: Not found
+      policy_language:
+        v: p
+        src:
+        - gr-llamafirewall-readme
+        note: Per-role scanner configuration in Python, regex filters, custom LLM-prompt scanners, Semgrep/regex rules for CodeShield; no dedicated policy language
+  - id: granite-guardian
+    name: IBM Granite Guardian
+    vendor: IBM
+    licence: Apache-2.0
+    url: https://github.com/ibm-granite/granite-guardian
+    version: 4.1 8B (2026-04)
+    what: Open-weight judge models that score whether prompts, responses, RAG context or function calls meet built-in risk criteria or user-written criteria, returning
+      yes/no with optional reasoning.
+    cells:
+      input_rails:
+        v: y
+        src:
+        - gr-granite-readme
+        - gr-granite41-card
+        note: Judges input prompts
+      output_rails:
+        v: y
+        src:
+        - gr-granite-readme
+        - gr-granite41-card
+        note: Judges responses, including RAG groundedness and answer relevance
+      jailbreak_detection:
+        v: y
+        src:
+        - gr-granite41-card
+        note: Pre-baked Jailbreaking criterion
+      pii_detection:
+        v: p
+        src:
+        - gr-granite41-card
+        note: Only through a user-written (BYOC) criterion, shown in a card example; no masking
+      topic_control:
+        v: p
+        src:
+        - gr-granite41-card
+        note: Only through user-written criteria; no topic criterion is pre-baked
+      agent_action_checks:
+        v: y
+        src:
+        - gr-granite41-card
+        note: Pre-baked Function Calling Hallucination criterion checks tool calls against tool definitions and the query (validity, not harm)
+      self_hosted:
+        v: y
+        src:
+        - gr-granite-readme
+        - gr-granite41-card
+        note: Hugging Face weights, vLLM examples; GGUF variant published
+      nim_packaging:
+        v: u
+        src: []
+        note: Not determined
+      policy_language:
+        v: y
+        src:
+        - gr-granite41-card
+        note: 'Bring Your Own Criteria: natural-language criteria in a <guardian> block'
+  - id: guardrails-ai
+    name: Guardrails AI
+    vendor: Guardrails AI
+    licence: Apache-2.0
+    url: https://github.com/guardrails-ai/guardrails
+    version: 0.11.0 (2026-08-14)
+    what: Python (and JavaScript) framework that composes validators into input and output Guards around LLM calls and also validates structured output, runnable
+      in-process or as a REST server.
+    cells:
+      input_rails:
+        v: y
+        src:
+        - gr-guardrailsai-readme
+        note: Input Guards
+      output_rails:
+        v: y
+        src:
+        - gr-guardrailsai-readme
+        note: Output Guards and structured-output validation
+      jailbreak_detection:
+        v: p
+        src:
+        - gr-guardrailsai-jailbreak
+        note: detect_jailbreak validator, described by its repo as a prototype
+      pii_detection:
+        v: y
+        src:
+        - gr-guardrailsai-pii
+        note: detect_pii validator
+      topic_control:
+        v: y
+        src:
+        - gr-guardrailsai-topic
+        note: restricttotopic validator
+      agent_action_checks:
+        v: u
+        src: []
+        note: No tool-call validator found in the core docs
+      self_hosted:
+        v: y
+        src:
+        - gr-guardrailsai-readme
+        - gr-guardrailsai-sunset
+        note: Library or Flask server (guardrails start, Docker/Gunicorn); hosted remote inference and the Hub registry shut down 2026-08-25, so models run locally
+          or on own endpoints
+      nim_packaging:
+        v: u
+        src: []
+        note: Not determined
+      policy_language:
+        v: y
+        src:
+        - gr-guardrailsai-rail
+        - gr-guardrailsai-readme
+        note: RAIL (XML dialect) specs, or Python/Pydantic with validators and on-fail actions
+  - id: llm-guard
+    name: LLM Guard (Protect AI)
+    vendor: Protect AI (Palo Alto Networks)
+    licence: MIT
+    url: https://github.com/protectai/llm-guard
+    version: 0.3.16 (2025-05-19)
+    what: Python toolkit of prompt and output scanners (prompt injection, anonymisation, topics, toxicity, secrets and others) usable as a library or API; the repository
+      and its Hugging Face models were archived on 2026-07-08 and are no longer maintained.
+    cells:
+      input_rails:
+        v: y
+        src:
+        - gr-llmguard-readme
+        note: Prompt scanners
+      output_rails:
+        v: y
+        src:
+        - gr-llmguard-readme
+        note: Output scanners
+      jailbreak_detection:
+        v: y
+        src:
+        - gr-llmguard-readme
+        note: PromptInjection scanner
+      pii_detection:
+        v: y
+        src:
+        - gr-llmguard-readme
+        note: Anonymize/Deanonymize and Sensitive scanners; Secrets scanner
+      topic_control:
+        v: y
+        src:
+        - gr-llmguard-readme
+        note: BanTopics scanner (input and output)
+      agent_action_checks:
+        v: n
+        src:
+        - gr-llmguard-readme
+        note: Scanner list has no tool-call or agent-action scanner
+      self_hosted:
+        v: y
+        src:
+        - gr-llmguard-readme
+        - gr-llmguard-api-config
+        note: pip library or self-deployed API; project archived
+      nim_packaging:
+        v: u
+        src: []
+        note: Not determined
+      policy_language:
+        v: p
+        src:
+        - gr-llmguard-api-config
+        note: scanners.yml lists scanners and parameters for the API; no rule language
+  - id: gpt-oss-safeguard
+    name: OpenAI gpt-oss-safeguard
+    vendor: OpenAI
+    licence: Apache-2.0
+    url: https://github.com/openai/gpt-oss-safeguard
+    version: 20b / 120b (2025-09-18)
+    what: Open-weight reasoning models (20B and 120B) fine-tuned from gpt-oss that classify content against a safety policy written by the user and return a label
+      with a reasoning trace.
+    cells:
+      input_rails:
+        v: y
+        src:
+        - gr-gptoss-sg-card
+        note: Card lists LLM input-output filtering as a use case
+      output_rails:
+        v: y
+        src:
+        - gr-gptoss-sg-card
+        note: Card lists LLM input-output filtering as a use case
+      jailbreak_detection:
+        v: u
+        src: []
+        note: No built-in jailbreak category documented; depends on the policy supplied
+      pii_detection:
+        v: u
+        src: []
+        note: No built-in PII category documented
+      topic_control:
+        v: p
+        src:
+        - gr-gptoss-sg-readme
+        - gr-gptoss-sg-guide
+        note: Possible only by writing it into the user policy; not a documented feature
+      agent_action_checks:
+        v: u
+        src: []
+        note: Not documented
+      self_hosted:
+        v: y
+        src:
+        - gr-gptoss-sg-readme
+        - gr-gptoss-sg-guide
+        note: Open weights; vLLM, Transformers, Ollama; 20b fits 16 GB VRAM
+      nim_packaging:
+        v: u
+        src: []
+        note: Not determined
+      policy_language:
+        v: y
+        src:
+        - gr-gptoss-sg-guide
+        note: Natural-language policy prompt in harmony format; guide suggests 400-600 token policies
+- id: observability-evals
+  title: Observability and evaluation
+  what: Captures traces of agent runs (model calls, tool calls, retrieval, sub-agents) and scores outputs and trajectories with code, LLM-judge or human evaluators,
+    so behaviour, quality and cost can be inspected and compared over time.
+  features:
+  - id: agent_trace_capture
+    label: Trace capture of agent steps and tool calls
+  - id: otel_native
+    label: OpenTelemetry native (emits and/or ingests)
+  - id: llm_judge
+    label: LLM-as-judge evaluators
+  - id: rag_metrics
+    label: RAG metrics (faithfulness
+    context relevance/recall): null
+  - id: trajectory_eval
+    label: Agent trajectory / tool-use evaluation
+  - id: self_hosted
+    label: Self-hostable
+  - id: oss_licence
+    label: Open-source licence
+  - id: cost_token_accounting
+    label: Token and cost accounting
+  options:
+  - id: otel-genai-semconv
+    name: OpenTelemetry GenAI semantic conventions
+    vendor: OpenTelemetry (CNCF), GenAI SIG
+    licence: Apache-2.0
+    url: https://github.com/open-telemetry/semantic-conventions-genai
+    version: v0.1.0 (2026-11-21)
+    what: A specification (status Development) of span, event, metric and attribute names for GenAI client calls, agents, tools, retrieval and evaluation results;
+      it is not software and captures nothing by itself.
+    cells:
+      agent_trace_capture:
+        v: p
+        src:
+        - ob-otelg-agent-spans
+        note: Defines create/invoke agent, plan and execute_tool span schemas; capture is done by instrumentations and SDKs that implement it.
+      otel_native:
+        v: y
+        src:
+        - ob-otelg-readme
+        note: Is the OTel convention itself. Moved in 2026 from open-telemetry/semantic-conventions to its own repo; still Development status.
+      llm_judge:
+        v: n
+        src:
+        - ob-otelg-events
+        note: Does not evaluate; defines the gen_ai.evaluation.result event (name, score value/label, explanation) for recording evaluator results.
+      rag_metrics:
+        v: n
+        src:
+        - ob-otelg-retrieval
+        note: Defines a gen_ai.retrieval span and retrieval duration metric only; no quality metrics.
+      trajectory_eval:
+        v: n
+        src:
+        - ob-otelg-events
+        note: No evaluation logic; only a schema to attach evaluation results to spans.
+      self_hosted:
+        v: n
+        src:
+        - ob-otelg-readme
+        note: 'Not applicable: a specification, not a deployable service.'
+      oss_licence:
+        v: y
+        src:
+        - ob-otelg-gh
+        note: Apache-2.0
+      cost_token_accounting:
+        v: p
+        src:
+        - ob-otelg-token-metrics
+        note: Defines token usage metrics (input, output, cache read/write, reasoning); docs call them a proxy for cost approximation; no cost attribute.
+  - id: langfuse
+    name: Langfuse
+    vendor: Langfuse (part of ClickHouse, Inc. since Jan 2026)
+    licence: MIT (except ee/ folders, under a commercial licence)
+    url: https://langfuse.com
+    version: v4.94.0 (2026-12-04)
+    what: Open-core platform for tracing LLM apps and agents, managing prompts and datasets, and scoring traces with LLM-judge, code, human and API-supplied evaluators.
+    cells:
+      agent_trace_capture:
+        v: y
+        src:
+        - ob-langfuse-llms
+        - ob-langfuse-readme
+        note: Nested LLM calls, tool calls, retrieval steps, sessions.
+      otel_native:
+        v: y
+        src:
+        - ob-langfuse-readme
+        - ob-langfuse-llms
+        note: Ingests OTLP/HTTP at /api/public/otel/v1/traces; legacy v3 ingestion APIs removed on Cloud 2026-11-16.
+      llm_judge:
+        v: y
+        src:
+        - ob-langfuse-llms
+        - ob-langfuse-judge-templates
+        note: Managed LLM-as-a-judge evaluators on traces and dataset experiments, plus judge calibration guide.
+      rag_metrics:
+        v: y
+        src:
+        - ob-langfuse-judge-templates
+        - ob-langfuse-llms
+        note: Judge templates include context relevance, context correctness, hallucination; RAG faithfulness guide; Ragas integration.
+      trajectory_eval:
+        v: p
+        src:
+        - ob-langfuse-agent-eval
+        note: Documented as a cookbook pattern (custom/LLM-judge evaluators over the trace); no built-in trajectory metric found.
+      self_hosted:
+        v: y
+        src:
+        - ob-langfuse-readme
+        note: Docker Compose, Helm, Terraform for AWS/Azure/GCP.
+      oss_licence:
+        v: p
+        src:
+        - ob-langfuse-licence
+        - ob-langfuse-llms
+        note: MIT core; ee/ folders need an Enterprise licence key for self-hosted add-ons.
+      cost_token_accounting:
+        v: y
+        src:
+        - ob-langfuse-llms
+        note: Token and cost tracking on traces; dashboards and metrics API.
+  - id: arize-phoenix
+    name: Arize Phoenix
+    vendor: Arize AI
+    licence: Elastic License 2.0 (ELv2)
+    url: https://arize.com/docs/phoenix
+    version: 22.1.0 (2026-11-26)
+    what: Self-hostable tracing, evaluation, datasets/experiments and prompt tooling for LLM apps and agents, built on OpenTelemetry with OpenInference conventions;
+      Arize AX is the separate managed product.
+    cells:
+      agent_trace_capture:
+        v: y
+        src:
+        - ob-phoenix-llms
+        - ob-phoenix-readme
+        note: Spans for LLM calls, tool execution, retrieval; agent framework and coding-agent integrations; ATIF trajectory import.
+      otel_native:
+        v: y
+        src:
+        - ob-phoenix-readme
+        - ob-phoenix-llms
+        note: Ingests OTLP over gRPC or HTTP; OpenInference conventions; also ingests gen_ai attributes for some integrations.
+      llm_judge:
+        v: y
+        src:
+        - ob-phoenix-readme
+        - ob-phoenix-llms
+        note: LLM evaluators client-side and server-side (Phoenix-managed judge); judge alignment skill.
+      rag_metrics:
+        v: y
+        src:
+        - ob-phoenix-llms
+        note: Pre-built faithfulness, hallucination, retrieval relevance evaluators.
+      trajectory_eval:
+        v: y
+        src:
+        - ob-phoenix-llms
+        note: Pre-built tool selection and tool invocation evaluators; Harbor plugin for agent benchmarks.
+      self_hosted:
+        v: y
+        src:
+        - ob-phoenix-readme
+        note: Local, Docker Compose, Kubernetes/Helm.
+      oss_licence:
+        v: p
+        src:
+        - ob-phoenix-licence
+        - ob-phoenix-readme
+        note: Source-available under ELv2 (not OSI-approved); GitHub reports NOASSERTION.
+      cost_token_accounting:
+        v: y
+        src:
+        - ob-phoenix-llms
+        note: Token usage and cost tracking across traces.
+  - id: mlflow
+    name: MLflow (Tracing and GenAI evaluation)
+    vendor: MLflow project (Linux Foundation; founded by Databricks)
+    licence: Apache-2.0
+    url: https://mlflow.org/docs/latest/genai/
+    version: v3.18.0 (2026-11-04)
+    what: Open-source ML/GenAI platform whose GenAI side provides OpenTelemetry-compatible tracing, LLM judges and scorers, evaluation datasets, prompt management
+      and an AI Gateway.
+    cells:
+      agent_trace_capture:
+        v: y
+        src:
+        - ob-mlflow-readme
+        - ob-mlflow-llms
+        note: Traces every agent step; many agent framework integrations.
+      otel_native:
+        v: y
+        src:
+        - ob-mlflow-llms
+        note: Ingests OTLP (MLflow >=3.6) and exports via OTLP; maps OTel GenAI semantic conventions.
+      llm_judge:
+        v: y
+        src:
+        - ob-mlflow-llms
+        - ob-mlflow-readme
+        note: Built-in judges, make_judge() custom judges, judge alignment optimisers.
+      rag_metrics:
+        v: y
+        src:
+        - ob-mlflow-llms
+        note: RetrievalGroundedness, RetrievalSufficiency, context relevance judges; RAGAS third-party scorers.
+      trajectory_eval:
+        v: y
+        src:
+        - ob-mlflow-llms
+        note: ToolCallCorrectness and ToolCallEfficiency judges evaluate the agent's tool trajectory; multi-turn conversation evaluation.
+      self_hosted:
+        v: y
+        src:
+        - ob-mlflow-readme
+        note: Self-host the full platform (Docker, Kubernetes).
+      oss_licence:
+        v: y
+        src:
+        - ob-mlflow-gh
+        note: Apache-2.0
+      cost_token_accounting:
+        v: y
+        src:
+        - ob-mlflow-token-cost
+        note: Automatic token usage and estimated USD cost per LLM call in traces; gateway budgets.
+  - id: nemo-evaluator
+    name: NVIDIA NeMo Evaluator
+    vendor: NVIDIA
+    licence: Apache-2.0
+    url: https://github.com/NVIDIA-NeMo/Evaluator
+    version: v0.3.0 (2026-06-03)
+    what: Benchmark-style LLM evaluation framework with pluggable solvers, an interceptor proxy and reporting; in maintenance mode, repo to be archived 2026-12-30
+      with NeMo Gym named as successor.
+    cells:
+      agent_trace_capture:
+        v: p
+        src:
+        - ob-nemoeval-readme
+        note: Local interceptor proxy logs agent-to-model requests during evaluation runs; not a tracing system.
+      otel_native:
+        v: u
+        src: []
+        note: No OpenTelemetry mention found in README.
+      llm_judge:
+        v: y
+        src:
+        - ob-nemoeval-readme
+        note: Judge-based benchmarks (needs_judge), e.g. simpleqa, healthbench.
+      rag_metrics:
+        v: u
+        src: []
+        note: No RAG metric found in README.
+      trajectory_eval:
+        v: p
+        src:
+        - ob-nemoeval-readme
+        note: Agentic benchmarks, ToolCallingSolver, Harbor agents in Docker/SLURM sandboxes; scores task outcomes.
+      self_hosted:
+        v: y
+        src:
+        - ob-nemoeval-readme
+        note: pip-installed library; Docker/SLURM sandboxes.
+      oss_licence:
+        v: y
+        src:
+        - ob-nemoeval-gh
+        note: Apache-2.0
+      cost_token_accounting:
+        v: p
+        src:
+        - ob-nemoeval-readme
+        note: log_tokens interceptor logs token usage per request; no cost.
+  - id: nemo-relay
+    name: NVIDIA NeMo Relay
+    vendor: NVIDIA
+    licence: Apache-2.0
+    url: https://github.com/NVIDIA/NeMo-Relay
+    version: 0.11.3 (2026-12-03)
+    what: Multi-language library and CLI that wraps an agent's model and tool calls to emit lifecycle events and middleware (observability, guardrail, PII redaction
+      plugins), exporting to ATOF, ATIF, OpenTelemetry and OpenInference; it states it is not a dashboard.
+    cells:
+      agent_trace_capture:
+        v: y
+        src:
+        - ob-relay-readme
+        note: Captures model and tool call events and trajectories from inside the run.
+      otel_native:
+        v: y
+        src:
+        - ob-relay-readme
+        note: Emits OpenTelemetry traces/logs/metrics to OTLP backends, plus OpenInference projections; emitter, not a backend.
+      llm_judge:
+        v: u
+        src: []
+        note: No evaluator found in README; exports ATIF trajectories for evaluation elsewhere.
+      rag_metrics:
+        v: u
+        src: []
+        note: Not found in README.
+      trajectory_eval:
+        v: u
+        src: []
+        note: Produces ATIF trajectories 'for replay, analysis and evaluation'; no scoring found.
+      self_hosted:
+        v: y
+        src:
+        - ob-relay-readme
+        note: Local library/CLI; sinks to local files or your own OTLP backend.
+      oss_licence:
+        v: y
+        src:
+        - ob-relay-gh
+        note: Apache-2.0
+      cost_token_accounting:
+        v: u
+        src: []
+        note: README mentions cost/latency tuning (adaptive hints, prompt-cache planning), not token or cost accounting.
+  - id: ragas
+    name: Ragas
+    vendor: VibrantLabs (repo moved from explodinggradients/ragas to vibrantlabsai/ragas)
+    licence: Apache-2.0
+    url: https://docs.ragas.io
+    version: v0.4.4 (2026-11-14)
+    what: Python evaluation library for LLM apps, RAG pipelines and agents, with LLM-based and classic metrics and test-set generation.
+    cells:
+      agent_trace_capture:
+        v: n
+        src:
+        - ob-ragas-tracing
+        - ob-ragas-llms
+        note: Evaluation library; tracing docs cover logging evaluation runs via callbacks to LangSmith and integrations (e.g. Langfuse), not capturing agent runs.
+      otel_native:
+        v: u
+        src: []
+        note: No OpenTelemetry docs found in llms.txt index.
+      llm_judge:
+        v: y
+        src:
+        - ob-ragas-readme
+        - ob-ragas-llms
+        note: LLM-based metrics, Aspect Critic.
+      rag_metrics:
+        v: y
+        src:
+        - ob-ragas-llms
+        note: Context precision/recall, faithfulness, response relevancy etc.
+      trajectory_eval:
+        v: y
+        src:
+        - ob-ragas-agents
+        note: Tool Call Accuracy, Tool Call F1, Agent Goal Accuracy, Topic Adherence.
+      self_hosted:
+        v: y
+        src:
+        - ob-ragas-readme
+        note: pip library run locally; no server component.
+      oss_licence:
+        v: y
+        src:
+        - ob-ragas-gh
+        note: Apache-2.0
+      cost_token_accounting:
+        v: y
+        src:
+        - ob-ragas-cost
+        note: TokenUsageParser and cost estimation for evaluation/test generation runs; off by default.
+  - id: deepeval
+    name: DeepEval
+    vendor: Confident AI
+    licence: Apache-2.0 (library); Confident AI platform is commercial
+    url: https://deepeval.com
+    version: python-v4.2.4 (2026-09-22, latest GitHub release)
+    what: Pytest-style open-source evaluation framework for LLM apps and agents with tracing hooks; Confident AI is the companion hosted/enterprise platform.
+    cells:
+      agent_trace_capture:
+        v: y
+        src:
+        - ob-deepeval-readme
+        - ob-deepeval-llms
+        note: LLM tracing captures the ordered sequence of agent decisions and actions for evaluation.
+      otel_native:
+        v: p
+        src:
+        - ob-confident-otel-changelog
+        - ob-confident-llms
+        note: OTel ingestion (incl. GenAI namespace) and the separate OTel-first Confident Trace SDK are on the Confident AI platform (Sep 2026), not the DeepEval
+          library.
+      llm_judge:
+        v: y
+        src:
+        - ob-deepeval-readme
+        note: G-Eval, DAG and other LLM-as-a-judge metrics.
+      rag_metrics:
+        v: y
+        src:
+        - ob-deepeval-llms
+        - ob-deepeval-readme
+        note: Faithfulness, contextual precision/recall/relevancy, RAGAS composite.
+      trajectory_eval:
+        v: y
+        src:
+        - ob-deepeval-readme
+        - ob-deepeval-llms
+        note: Tool Correctness, Argument Correctness, trajectory-based evaluation, agent loop detection.
+      self_hosted:
+        v: p
+        src:
+        - ob-deepeval-readme
+        - ob-confident-selfhost
+        note: Library runs locally; Confident AI platform self-hosting is Enterprise-plan only.
+      oss_licence:
+        v: y
+        src:
+        - ob-deepeval-gh
+        note: Apache-2.0 library; platform proprietary.
+      cost_token_accounting:
+        v: p
+        src:
+        - ob-confident-llms
+        note: Token usage and cost tracking documented for Confident AI tracing (platform).
+  - id: wandb-weave
+    name: Weights & Biases Weave
+    vendor: Weights & Biases (CoreWeave)
+    licence: Apache-2.0 (SDK); server requires a W&B licence
+    url: https://docs.wandb.ai/weave
+    version: v0.54.1 (2026-11-05)
+    what: Toolkit for tracing and evaluating AI agents and LLM apps, with an Agents view, scorers and evaluations, backed by W&B cloud or a licensed Self-Managed
+      deployment.
+    cells:
+      agent_trace_capture:
+        v: y
+        src:
+        - ob-weave-readme
+        note: Conversations, turns, LLM calls and tool calls in the Agents tab; integrations for OpenAI Agents SDK, Claude Agent SDK, Google ADK.
+      otel_native:
+        v: y
+        src:
+        - ob-weave-otel
+        - ob-weave-agents-otel
+        note: Ingests OTLP/HTTP protobuf traces; Agents view renders OTel GenAI semantic-convention spans.
+      llm_judge:
+        v: y
+        src:
+        - ob-weave-scorers
+        - ob-weave-agent-evals
+        note: LLM-based scorers (e.g. HallucinationFreeScorer) and LLM judges in agent evals.
+      rag_metrics:
+        v: p
+        src:
+        - ob-weave-scorers
+        note: 'Two RAGAS-derived scorers: ContextEntityRecallScorer, ContextRelevancyScorer.'
+      trajectory_eval:
+        v: p
+        src:
+        - ob-weave-agent-evals
+        note: Agent eval tutorial uses a user-written LLM judge over the trajectory transcript; no built-in tool-use scorer found.
+      self_hosted:
+        v: p
+        src:
+        - ob-weave-selfmanaged
+        note: W&B Self-Managed with ClickHouse; requires a Weave-enabled W&B licence.
+      oss_licence:
+        v: p
+        src:
+        - ob-weave-gh
+        - ob-weave-selfmanaged
+        note: SDK Apache-2.0; backend not open source.
+      cost_token_accounting:
+        v: y
+        src:
+        - ob-weave-costs
+        note: Automatic token and cost tracking for supported integrations; custom costs.
+sources:
+- id: hw-vr-ra-ext
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Workload-specific Cluster Extensions'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/workload-specific-cluster-extensions
+  date: null
+  accessed: '2026-12-07'
+- id: hw-vr-ra-sys
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: System Hardware'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware
+  date: null
+  accessed: '2026-12-07'
+- id: hw-vr-ra-dc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Data Center Design'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/data-center-design
+  date: null
+  accessed: '2026-12-07'
+- id: hw-vr-page
+  title: NVIDIA Vera Rubin NVL72 product page
+  url: https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/
+  date: null
+  accessed: '2026-12-07'
+- id: hw-gtc26
+  title: NVIDIA Vera Rubin Opens Agentic AI Frontier (GTC 2026 press release)
+  url: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Vera-Rubin-Opens-Agentic-AI-Frontier/
+  date: '2026-03-16'
+  accessed: '2026-12-07'
+- id: hw-vera-pr
+  title: NVIDIA Launches Vera CPU, Purpose-Built for Agentic AI
+  url: https://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-agentic-ai
+  date: '2026-03-16'
+  accessed: '2026-12-07'
+- id: hw-vera-rack
+  title: NVIDIA Vera CPU Rack product page
+  url: https://nvidia.com/en-us/data-center/products/vera-rack/
+  date: null
+  accessed: '2026-12-07'
+- id: hw-sr-smc-vcpu
+  title: 'StorageReview: Supermicro NVIDIA Vera CPU rack 208 kW'
+  url: https://www.storagereview.com/news/supermicro-nvidia-vera-cpu-rack-256-cpus-400tb-22500-agent-sandboxes-208kw
+  date: '2026-10-22'
+  accessed: '2026-12-07'
+- id: hw-lpx
+  title: NVIDIA Groq 3 LPX product page
+  url: https://nvidia.com/en-us/data-center/lpx
+  date: null
+  accessed: '2026-12-07'
+- id: hw-lpx-blog
+  title: 'NVIDIA blog: With Groq 3 LPX in Full Production, NVIDIA Extends Vera Rubin Inference for Agents'
+  url: https://blogs.nvidia.com/blog/vera-rubin-lpx-spectrum-x-nvlink-fusion/
+  date: '2026-08-24'
+  accessed: '2026-12-07'
+- id: hw-gtcdc
+  title: NVIDIA and US Technology Leaders Make Agents Faster and Safer (GTC DC)
+  url: https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer
+  date: '2026-12-01'
+  accessed: '2026-12-07'
+- id: hw-cmx
+  title: NVIDIA CMX context memory storage platform
+  url: https://www.nvidia.com/en-us/data-center/ai-storage/cmx/
+  date: null
+  accessed: '2026-12-07'
+- id: hw-stx-pr
+  title: NVIDIA Launches BlueField-4 STX Storage Architecture
+  url: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-BlueField-4-STX-Storage-Architecture-With-Broad-Industry-Adoption/default.aspx
+  date: '2026-03-16'
+  accessed: '2026-12-07'
+- id: hw-cmx-blog
+  title: 'NVIDIA technical blog: BlueField-4 powered inference context memory storage platform (G1-G4 tiers)'
+  url: https://developer.nvidia.com/blog/introducing-NVIDIA-bluefield-4-powered-inference-context-memory-storage-platform-for-the-next-frontier-of-ai/
+  date: null
+  accessed: '2026-12-07'
+- id: hw-rtxpro-ra
+  title: 'NVIDIA RTX PRO AI Factory Enterprise RA: Overview'
+  url: https://docs.nvidia.com/reference-architectures/rtx-pro-ai-factory/overview
+  date: null
+  accessed: '2026-12-07'
+- id: hw-cpx-pr
+  title: NVIDIA Unveils Rubin CPX (press release)
+  url: https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference
+  date: '2025-09-09'
+  accessed: '2026-12-07'
+- id: hw-cpx-status
+  title: 'Spheron: Rubin CPX, the long-context GPU that was replaced (secondary; status not confirmed by NVIDIA)'
+  url: https://www.spheron.network/blog/nvidia-rubin-cpx-long-context-inference/
+  date: null
+  accessed: '2026-12-07'
+- id: hw-sr-gtcdc
+  title: 'StorageReview: NVIDIA GTC DC, Vera RTX PRO Server, Cerebras prefill/decode, Kyber Galaxy, OpenShell'
+  url: https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell
+  date: '2026-12-01'
+  accessed: '2026-12-07'
+- id: sv-dynamo
+  title: ai-dynamo/dynamo README (v1.7.1, 2026-12-04)
+  url: https://github.com/ai-dynamo/dynamo
+  date: '2026-12-04'
+  accessed: '2026-12-07'
+- id: sv-dynamo-fm
+  title: NVIDIA Dynamo feature matrix
+  url: https://docs.nvidia.com/dynamo/resources/feature-matrix
+  date: null
+  accessed: '2026-12-07'
+- id: sv-vllm
+  title: vllm-project/vllm README (v0.34.0, 2026-11-16)
+  url: https://github.com/vllm-project/vllm
+  date: '2026-11-16'
+  accessed: '2026-12-07'
+- id: sv-sglang
+  title: sgl-project/sglang README (v1.0.0, 2026-12-04)
+  url: https://github.com/sgl-project/sglang
+  date: '2026-12-04'
+  accessed: '2026-12-07'
+- id: sv-trtllm
+  title: NVIDIA/TensorRT-LLM README (v1.3.0, 2026-11-20)
+  url: https://github.com/NVIDIA/TensorRT-LLM
+  date: '2026-11-20'
+  accessed: '2026-12-07'
+- id: sv-llmd
+  title: llm-d/llm-d README (v1.0.0, 2026-10-20; CNCF sandbox)
+  url: https://github.com/llm-d/llm-d
+  date: '2026-10-20'
+  accessed: '2026-12-07'
+- id: sv-kserve
+  title: kserve/kserve README (v0.21.0, 2026-09-25)
+  url: https://github.com/kserve/kserve
+  date: '2026-09-25'
+  accessed: '2026-12-07'
+- id: sv-nim
+  title: NVIDIA NIM for LLMs documentation
+  url: https://docs.nvidia.com/nim/large-language-models/latest/
+  date: null
+  accessed: '2026-12-07'
+- id: sv-mooncake-news
+  title: kvcache-ai/Mooncake README news (integrations with vLLM, SGLang, TRT-LLM, Dynamo, llm-d)
+  url: https://github.com/kvcache-ai/Mooncake
+  date: null
+  accessed: '2026-12-07'
+- id: kv-nixl
+  title: ai-dynamo/nixl README (v1.5.2, 2026-10-29)
+  url: https://github.com/ai-dynamo/nixl
+  date: '2026-10-29'
+  accessed: '2026-12-07'
+- id: kv-lmcache
+  title: LMCache/LMCache README (v0.5.9, 2026-12-02)
+  url: https://github.com/LMCache/LMCache
+  date: '2026-12-02'
+  accessed: '2026-12-07'
+- id: kv-mooncake
+  title: kvcache-ai/Mooncake README (v0.3.14, 2026-11-03)
+  url: https://github.com/kvcache-ai/Mooncake
+  date: '2026-11-03'
+  accessed: '2026-12-07'
+- id: in-grove
+  title: ai-dynamo/grove README (v0.2.1-beta1)
+  url: https://github.com/ai-dynamo/grove
+  date: '2026-11-11'
+  accessed: '2026-12-07'
+- id: in-lws
+  title: kubernetes-sigs/lws README (v1.1.0, LeaderWorkerSet and DisaggregatedSet)
+  url: https://github.com/kubernetes-sigs/lws
+  date: '2026-12-04'
+  accessed: '2026-12-07'
+- id: in-kai
+  title: KAI-Scheduler README (v0.19.1)
+  url: https://github.com/kai-scheduler/KAI-Scheduler
+  date: '2026-12-01'
+  accessed: '2026-12-07'
+- id: in-vr-sw
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Software (Run:ai included with NVAIE)'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/software
+  date: null
+  accessed: '2026-12-07'
+- id: in-runai-ra
+  title: 'NVIDIA RA: NIM LLM with Run:ai and Vanilla Kubernetes'
+  url: https://docs.nvidia.com/reference-architectures/nim-llm-runai-vanilla-kubernetes
+  date: null
+  accessed: '2026-12-07'
+- id: in-clusterops
+  title: 'sd-dc cluster-ops: Cluster bring-up and management tooling feature map (7 Dec 2026), for Run:ai/KAI, Slurm/Slinky, Mission Control, BCM detail'
+  url: cluster-ops/reports/2026-12-07-cluster-management-tooling.md
+  date: null
+  accessed: '2026-12-07'
+- id: ar-nat-docs
+  title: NVIDIA NeMo Agent Toolkit 1.9 documentation (index, key features, deprecation notice)
+  url: https://docs.nvidia.com/nemo/agent-toolkit/latest/index.html
+  date: null
+  accessed: '2026-12-07'
+- id: ar-nat-readme
+  title: NeMo-Agent-Toolkit README
+  url: https://github.com/NVIDIA/NeMo-Agent-Toolkit
+  date: '2026-09-10'
+  accessed: '2026-12-07'
+- id: ar-nat-hitl
+  title: 'NeMo Agent Toolkit: Interactive Workflows Guide'
+  url: https://docs.nvidia.com/nemo/agent-toolkit/latest/build-workflows/advanced/interactive-workflows.html
+  date: null
+  accessed: '2026-12-07'
+- id: ar-fabric-readme
+  title: NVIDIA NeMo Fabric README
+  url: https://github.com/NVIDIA/NeMo-Fabric
+  date: '2026-12-03'
+  accessed: '2026-12-07'
+- id: ar-lg-readme
+  title: LangGraph README
+  url: https://github.com/langchain-ai/langgraph
+  date: '2026-12-01'
+  accessed: '2026-12-07'
+- id: ar-lg-overview
+  title: LangGraph overview
+  url: https://docs.langchain.com/oss/python/langgraph/overview
+  date: null
+  accessed: '2026-12-07'
+- id: ar-lg-persist
+  title: LangGraph persistence
+  url: https://docs.langchain.com/oss/python/langgraph/persistence
+  date: null
+  accessed: '2026-12-07'
+- id: ar-lc-mcp
+  title: 'LangChain: Model Context Protocol (MCPAdapter)'
+  url: https://docs.langchain.com/oss/python/langchain/mcp
+  date: null
+  accessed: '2026-12-07'
+- id: ar-lc-multi
+  title: 'LangChain: Multi-agent'
+  url: https://docs.langchain.com/oss/python/langchain/multi-agent
+  date: null
+  accessed: '2026-12-07'
+- id: ar-lg-server-mcp
+  title: 'LangSmith: MCP endpoint in Agent Server'
+  url: https://docs.langchain.com/langsmith/server-mcp
+  date: null
+  accessed: '2026-12-07'
+- id: ar-lg-server-a2a
+  title: 'LangSmith: A2A endpoint in Agent Server'
+  url: https://docs.langchain.com/langsmith/server-a2a
+  date: null
+  accessed: '2026-12-07'
+- id: ar-lg-otel
+  title: 'LangSmith: Trace with OpenTelemetry'
+  url: https://docs.langchain.com/langsmith/trace-with-opentelemetry
+  date: null
+  accessed: '2026-12-07'
+- id: ar-crew-readme
+  title: CrewAI README
+  url: https://github.com/crewAIInc/crewAI
+  date: '2026-12-04'
+  accessed: '2026-12-07'
+- id: ar-crew-docs-index
+  title: CrewAI v1.15.50 documentation index (MCP, checkpointing, HITL, observability pages)
+  url: https://docs.crewai.com/_llms/en/v1-15-50/documentation.txt
+  date: null
+  accessed: '2026-12-07'
+- id: ar-crew-a2a
+  title: 'CrewAI: Agent-to-Agent (A2A) Protocol'
+  url: https://docs.crewai.com/en/learn/a2a-agent-delegation
+  date: null
+  accessed: '2026-12-07'
+- id: ar-crew-testing
+  title: 'CrewAI: Testing'
+  url: https://docs.crewai.com/v1.15.50/en/concepts/testing
+  date: null
+  accessed: '2026-12-07'
+- id: ar-crew-llms
+  title: 'CrewAI: LLMs'
+  url: https://docs.crewai.com/v1.15.50/en/concepts/llms
+  date: null
+  accessed: '2026-12-07'
+- id: ar-maf-readme
+  title: Microsoft Agent Framework README
+  url: https://github.com/microsoft/agent-framework
+  date: '2026-11-13'
+  accessed: '2026-12-07'
+- id: ar-maf-overview
+  title: Microsoft Agent Framework overview (Microsoft Learn)
+  url: https://learn.microsoft.com/en-us/agent-framework/overview/
+  date: '2026-10-23'
+  accessed: '2026-12-07'
+- id: ar-maf-mcp-host
+  title: 'Microsoft Agent Framework: Self-host agents as MCP tools'
+  url: https://learn.microsoft.com/en-us/agent-framework/hosting/self-hosting/mcp
+  date: null
+  accessed: '2026-12-07'
+- id: ar-maf-a2a
+  title: 'Microsoft Agent Framework: Host agents with A2A'
+  url: https://learn.microsoft.com/en-us/agent-framework/hosting/self-hosting/a2a/server
+  date: null
+  accessed: '2026-12-07'
+- id: ar-maf-checkpoints
+  title: 'Microsoft Agent Framework Workflows: Checkpoints'
+  url: https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints
+  date: null
+  accessed: '2026-12-07'
+- id: ar-maf-eval
+  title: 'Microsoft Agent Framework: Evaluation'
+  url: https://learn.microsoft.com/en-us/agent-framework/agents/evaluation
+  date: null
+  accessed: '2026-12-07'
+- id: ar-oai-readme
+  title: OpenAI Agents SDK README
+  url: https://github.com/openai/openai-agents-python
+  date: '2026-12-01'
+  accessed: '2026-12-07'
+- id: ar-oai-mcp
+  title: 'OpenAI Agents SDK: Model Context Protocol'
+  url: https://openai.github.io/openai-agents-python/mcp/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-oai-tracing
+  title: 'OpenAI Agents SDK: Tracing'
+  url: https://openai.github.io/openai-agents-python/tracing/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-oai-running
+  title: 'OpenAI Agents SDK: Running agents (durable execution integrations, HITL)'
+  url: https://openai.github.io/openai-agents-python/running_agents/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-oai-models
+  title: 'OpenAI Agents SDK: Models (third-party adapters)'
+  url: https://openai.github.io/openai-agents-python/models/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-adk-readme
+  title: ADK Python README
+  url: https://github.com/google/adk-python
+  date: '2026-12-03'
+  accessed: '2026-12-07'
+- id: ar-adk-index
+  title: ADK docs index (llms.txt)
+  url: https://adk.dev/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: ar-adk-mcp-server
+  title: 'ADK: Configure ADK agents as MCP servers'
+  url: https://adk.dev/tools-custom/mcp-tools/agent-as-server/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-adk-a2a
+  title: 'ADK: Agent2Agent (A2A) Protocol'
+  url: https://adk.dev/a2a/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-adk-resume
+  title: 'ADK: Resume stopped agents'
+  url: https://adk.dev/runtime/resume/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-adk-sessions
+  title: 'ADK: Session and SessionService'
+  url: https://adk.dev/sessions/session/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-adk-traces
+  title: 'ADK: Traces schema (OpenTelemetry)'
+  url: https://adk.dev/observability/traces/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-cc-readme
+  title: Claude Agent SDK for Python README
+  url: https://github.com/anthropics/claude-agent-sdk-python
+  date: '2026-12-04'
+  accessed: '2026-12-07'
+- id: ar-cc-index
+  title: Claude Code docs index, Agent SDK pages (MCP, subagents, sessions, session storage, user input, observability)
+  url: https://code.claude.com/docs/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: ar-cc-overview
+  title: Agent SDK overview (licence and terms)
+  url: https://code.claude.com/docs/en/agent-sdk/overview
+  date: null
+  accessed: '2026-12-07'
+- id: ar-cc-quickstart
+  title: Agent SDK quickstart (third-party API providers)
+  url: https://code.claude.com/docs/en/agent-sdk/quickstart
+  date: null
+  accessed: '2026-12-07'
+- id: ar-li-readme
+  title: LlamaIndex README
+  url: https://github.com/run-llama/llama_index
+  date: '2026-11-13'
+  accessed: '2026-12-07'
+- id: ar-li-llms
+  title: LlamaIndex developer docs index (llms.txt)
+  url: https://developers.llamaindex.ai/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: ar-li-mcp
+  title: 'LlamaIndex: Model Context Protocol (MCP)'
+  url: https://developers.llamaindex.ai/python/framework/module_guides/mcp/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-li-agents
+  title: 'LlamaIndex: Agents'
+  url: https://developers.llamaindex.ai/python/framework/module_guides/deploying/agents/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-li-workflows
+  title: LlamaIndex Workflows introduction
+  url: https://developers.llamaindex.ai/python/llamaagents/workflows/
+  date: null
+  accessed: '2026-12-07'
+- id: ar-li-obs
+  title: 'LlamaIndex: Observability (OpenTelemetry)'
+  url: https://developers.llamaindex.ai/python/framework/module_guides/observability/
+  date: null
+  accessed: '2026-12-07'
+- id: sb-openshell-readme
+  title: ai-openshell/openshell README and repo metadata
+  url: https://github.com/ai-openshell/openshell
+  date: '2026-12-01'
+  accessed: '2026-12-07'
+- id: sb-openshell-support-matrix
+  title: OpenShell Support Matrix
+  url: https://docs.nvidia.com/openshell/latest/about/support-matrix
+  date: null
+  accessed: '2026-12-07'
+- id: sb-openshell-architecture
+  title: OpenShell Architecture
+  url: https://docs.nvidia.com/openshell/latest/about/architecture
+  date: null
+  accessed: '2026-12-07'
+- id: sb-openshell-sandboxes
+  title: OpenShell Sandboxes overview (images, runtimes, GPUs)
+  url: https://docs.nvidia.com/openshell/latest/how-it-works/sandboxes/overview
+  date: null
+  accessed: '2026-12-07'
+- id: sb-openshell-providers
+  title: OpenShell Providers overview
+  url: https://docs.nvidia.com/openshell/latest/how-it-works/providers/overview
+  date: null
+  accessed: '2026-12-07'
+- id: sb-openshell-k8s
+  title: OpenShell Kubernetes setup
+  url: https://docs.nvidia.com/openshell/latest/kubernetes/setup
+  date: null
+  accessed: '2026-12-07'
+- id: sb-nvidia-saw-ra
+  title: Building secure agent workspaces with NVIDIA OpenShell Reference Architecture
+  url: https://docs.nvidia.com/reference-architectures/secure-agent-workspace-reference-design/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: sb-agentsandbox-readme
+  title: kubernetes-sigs/agent-sandbox README
+  url: https://github.com/kubernetes-sigs/agent-sandbox
+  date: '2026-12-03'
+  accessed: '2026-12-07'
+- id: sb-agentsandbox-policy
+  title: agent-sandbox examples/policy README
+  url: https://github.com/kubernetes-sigs/agent-sandbox/blob/main/examples/policy/README.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-agentsandbox-pushimages
+  title: agent-sandbox dev/tools/push-images
+  url: https://github.com/kubernetes-sigs/agent-sandbox/blob/main/dev/tools/push-images
+  date: null
+  accessed: '2026-12-07'
+- id: sb-agentsandbox-gpu-snapshot
+  title: 'agent-sandbox example: Snapshot and Restore an L4 GPU Sandbox on GKE'
+  url: https://github.com/kubernetes-sigs/agent-sandbox/blob/main/examples/gpu-l4-snapshot-sandbox/README.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-gvisor-readme
+  title: gvisor/gvisor README
+  url: https://github.com/gvisor/gvisor
+  date: '2026-12-02'
+  accessed: '2026-12-07'
+- id: sb-gvisor-platforms
+  title: 'gVisor user guide: Platforms'
+  url: https://github.com/gvisor/gvisor/blob/master/g3doc/user_guide/platforms.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-gvisor-checkpoint
+  title: 'gVisor user guide: Checkpoint/Restore'
+  url: https://github.com/gvisor/gvisor/blob/master/g3doc/user_guide/checkpoint_restore.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-gvisor-networking
+  title: 'gVisor user guide: Networking'
+  url: https://github.com/gvisor/gvisor/blob/master/g3doc/user_guide/networking.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-gvisor-gpu
+  title: 'gVisor user guide: GPU Support'
+  url: https://github.com/gvisor/gvisor/blob/master/g3doc/user_guide/gpu.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-kata-readme
+  title: kata-containers/kata-containers README
+  url: https://github.com/kata-containers/kata-containers
+  date: '2026-11-17'
+  accessed: '2026-12-07'
+- id: sb-kata-gpu
+  title: 'Kata: Enabling NVIDIA GPU workloads using GPU passthrough'
+  url: https://github.com/kata-containers/kata-containers/blob/main/docs/use-cases/NVIDIA-GPU-passthrough-and-Kata-QEMU.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-kata-templating
+  title: 'Kata: What Is VM Templating and How To Enable It'
+  url: https://github.com/kata-containers/kata-containers/blob/main/docs/how-to/what-is-vm-templating-and-how-do-I-use-it.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-fc-readme
+  title: firecracker-microvm/firecracker README
+  url: https://github.com/firecracker-microvm/firecracker
+  date: '2026-11-09'
+  accessed: '2026-12-07'
+- id: sb-fc-snapshot
+  title: Firecracker snapshot support
+  url: https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-fc-passthrough
+  title: Firecracker Device Passthrough (Developer Preview)
+  url: https://github.com/firecracker-microvm/firecracker/blob/main/docs/device-passthrough.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-e2b-runtime-readme
+  title: e2b-dev/runtime README
+  url: https://github.com/e2b-dev/runtime
+  date: '2026-09-10'
+  accessed: '2026-12-07'
+- id: sb-e2b-sdk-readme
+  title: e2b-dev/E2B README (Self-hosting)
+  url: https://github.com/e2b-dev/E2B
+  date: '2026-11-30'
+  accessed: '2026-12-07'
+- id: sb-e2b-embed
+  title: E2B Embed README
+  url: https://github.com/e2b-dev/runtime/blob/main/embed/README.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-e2b-orchestrator
+  title: 'E2B orchestrator README: Architecture (ARM64) Support'
+  url: https://github.com/e2b-dev/runtime/blob/main/packages/orchestrator/README.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-e2b-docs-index
+  title: E2B docs llms.txt (snapshots, internet access, secrets, GPU FAQ)
+  url: https://e2b.dev/docs/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: sb-daytona-readme
+  title: daytonaio/daytona README (archived notice)
+  url: https://github.com/daytonaio/daytona
+  date: '2026-07-24'
+  accessed: '2026-12-07'
+- id: sb-daytona-isolation
+  title: 'Daytona docs: Isolation'
+  url: https://www.daytona.io/docs/en/isolation.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-daytona-secrets
+  title: 'Daytona docs: Secrets'
+  url: https://www.daytona.io/docs/en/secrets.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-daytona-byoc
+  title: 'Daytona docs: Bring Your Own Compute'
+  url: https://www.daytona.io/docs/en/bring-your-own-compute.md
+  date: null
+  accessed: '2026-12-07'
+- id: sb-daytona-docs-index
+  title: Daytona docs llms.txt (snapshots, GPU sandboxes)
+  url: https://www.daytona.io/docs/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: sb-daytona-helm
+  title: daytonaio/helm-charts README
+  url: https://github.com/daytonaio/helm-charts
+  date: null
+  accessed: '2026-12-07'
+- id: sb-modal-isolation
+  title: 'Modal: Sandbox security and isolation'
+  url: https://modal.com/docs/guide/sandbox-security-and-isolation
+  date: null
+  accessed: '2026-12-07'
+- id: sb-modal-runtime
+  title: 'Modal: Runtimes and platforms'
+  url: https://modal.com/docs/guide/runtime-and-platform
+  date: null
+  accessed: '2026-12-07'
+- id: sb-modal-networking
+  title: 'Modal: Sandbox Networking'
+  url: https://modal.com/docs/guide/sandbox-networking
+  date: null
+  accessed: '2026-12-07'
+- id: sb-modal-snapshots
+  title: 'Modal: Sandbox Snapshots'
+  url: https://modal.com/docs/guide/sandbox-snapshots
+  date: null
+  accessed: '2026-12-07'
+- id: sb-modal-secret-injection
+  title: 'Modal example: Inject secrets into Sandbox HTTPS requests with an Outbound Policy'
+  url: https://modal.com/docs/examples/sandbox_secret_injection
+  date: null
+  accessed: '2026-12-07'
+- id: sb-modal-docs-index
+  title: Modal docs llms.txt
+  url: https://modal.com/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: sb-modal-client
+  title: modal-labs/modal-client (SDK) repo
+  url: https://github.com/modal-labs/modal-client
+  date: null
+  accessed: '2026-12-07'
+- id: rt-nemoret-readme
+  title: NVIDIA/NeMo-Retriever README (NeMo Retriever Library)
+  url: https://github.com/NVIDIA/NeMo-Retriever
+  date: null
+  accessed: '2026-12-07'
+- id: rt-nemoret-release
+  title: NVIDIA/NeMo-Retriever release 26.8.2 (repo formerly NVIDIA/nv-ingest)
+  url: https://github.com/NVIDIA/NeMo-Retriever/releases/tag/26.8.2
+  date: '2026-09-30'
+  accessed: '2026-12-07'
+- id: rt-nemoret-support
+  title: NeMo Retriever Library prerequisites and support matrix
+  url: https://github.com/NVIDIA/NeMo-Retriever/blob/main/docs/docs/extraction/prerequisites-support-matrix.md
+  date: null
+  accessed: '2026-12-07'
+- id: rt-nemoret-vdbs
+  title: NeMo Retriever Library vector databases (LanceDB) docs
+  url: https://github.com/NVIDIA/NeMo-Retriever/blob/main/docs/docs/extraction/vdbs.md
+  date: null
+  accessed: '2026-12-07'
+- id: rt-nemoret-av
+  title: NeMo Retriever Library audio and video ingestion
+  url: https://github.com/NVIDIA/NeMo-Retriever/blob/main/docs/docs/extraction/audio-video.md
+  date: null
+  accessed: '2026-12-07'
+- id: rt-rag-bp-deprecated
+  title: NVIDIA RAG Blueprint README (deprecation notice Oct 2026; repo archived)
+  url: https://github.com/NVIDIA-AI-Blueprints/rag
+  date: 2026-10
+  accessed: '2026-12-07'
+- id: rt-cuvs-readme
+  title: rapidsai/cuvs README
+  url: https://github.com/rapidsai/cuvs
+  date: null
+  accessed: '2026-12-07'
+- id: rt-cuvs-install
+  title: cuVS installation guide
+  url: https://docs.nvidia.com/cuvs/installation
+  date: null
+  accessed: '2026-12-07'
+- id: rt-cuvs-release
+  title: rapidsai/cuvs release v26.10.00
+  url: https://github.com/rapidsai/cuvs/releases/tag/v26.10.00
+  date: '2026-10-08'
+  accessed: '2026-12-07'
+- id: rt-milvus-readme
+  title: milvus-io/milvus README
+  url: https://github.com/milvus-io/milvus
+  date: null
+  accessed: '2026-12-07'
+- id: rt-milvus-llms
+  title: Milvus llms.txt (v3.0.x overview)
+  url: https://milvus.io/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: rt-milvus-gpu
+  title: Milvus GPU index docs
+  url: https://milvus.io/docs/gpu_index.md
+  date: null
+  accessed: '2026-12-07'
+- id: rt-milvus-fts
+  title: Milvus full text search (BM25)
+  url: https://milvus.io/docs/full-text-search.md
+  date: null
+  accessed: '2026-12-07'
+- id: rt-milvus-arch
+  title: Milvus architecture overview
+  url: https://milvus.io/docs/architecture_overview.md
+  date: null
+  accessed: '2026-12-07'
+- id: rt-milvus-mt
+  title: Milvus multi-tenancy strategies
+  url: https://milvus.io/docs/multi_tenancy.md
+  date: null
+  accessed: '2026-12-07'
+- id: rt-milvus-docker
+  title: Docker Hub milvusdb/milvus tags (v3.0.7, v3.0.7-gpu)
+  url: https://hub.docker.com/r/milvusdb/milvus/tags
+  date: '2026-12-01'
+  accessed: '2026-12-07'
+- id: rt-milvus-release
+  title: milvus-io/milvus release v3.0.7
+  url: https://github.com/milvus-io/milvus/releases/tag/v3.0.7
+  date: '2026-11-30'
+  accessed: '2026-12-07'
+- id: rt-es-gpu
+  title: Accelerate dense vector indexing with a GPU in Elasticsearch
+  url: https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/gpu-vector-indexing
+  date: null
+  accessed: '2026-12-07'
+- id: rt-es-hybrid
+  title: Elasticsearch hybrid search
+  url: https://www.elastic.co/docs/solutions/search/hybrid-search
+  date: null
+  accessed: '2026-12-07'
+- id: rt-es-attach
+  title: Elasticsearch attachment processor
+  url: https://www.elastic.co/docs/reference/enrich-processor/attachment
+  date: null
+  accessed: '2026-12-07'
+- id: rt-es-serverless
+  title: Elastic Cloud Serverless
+  url: https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud/serverless
+  date: null
+  accessed: '2026-12-07'
+- id: rt-es-licence
+  title: elastic/elasticsearch LICENSE.txt
+  url: https://github.com/elastic/elasticsearch/blob/main/LICENSE.txt
+  date: null
+  accessed: '2026-12-07'
+- id: rt-es-download
+  title: Elasticsearch downloads
+  url: https://www.elastic.co/downloads/elasticsearch
+  date: null
+  accessed: '2026-12-07'
+- id: rt-es-release
+  title: elastic/elasticsearch release v9.5.7
+  url: https://github.com/elastic/elasticsearch/releases/tag/v9.5.7
+  date: '2026-11-23'
+  accessed: '2026-12-07'
+- id: rt-os-remote-build
+  title: 'OpenSearch: Building vector indexes remotely using GPUs'
+  url: https://docs.opensearch.org/latest/vector-search/remote-index-build/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-os-hybrid
+  title: OpenSearch hybrid search
+  url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/index/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-os-attach
+  title: OpenSearch ingest-attachment plugin
+  url: https://docs.opensearch.org/latest/install-and-configure/additional-plugins/ingest-attachment-plugin/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-os-textimage
+  title: OpenSearch text/image embedding processor
+  url: https://docs.opensearch.org/latest/ingest-pipelines/processors/text-image-embedding/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-os-separate
+  title: 'OpenSearch: Separating index and search workloads'
+  url: https://docs.opensearch.org/latest/tuning-your-cluster/performance-tuning/separate-index-and-search-workloads/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-os-mt
+  title: OpenSearch Dashboards multi-tenancy
+  url: https://docs.opensearch.org/latest/security/multi-tenancy/tenant-index/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-os-docker
+  title: Docker Hub opensearchproject/opensearch tags (3.10.1)
+  url: https://hub.docker.com/r/opensearchproject/opensearch/tags
+  date: null
+  accessed: '2026-12-07'
+- id: rt-os-release
+  title: opensearch-project/OpenSearch release 3.10.1
+  url: https://github.com/opensearch-project/OpenSearch/releases/tag/3.10.1
+  date: '2026-11-24'
+  accessed: '2026-12-07'
+- id: rt-pgv-readme
+  title: pgvector README
+  url: https://github.com/pgvector/pgvector
+  date: null
+  accessed: '2026-12-07'
+- id: rt-pgv-licence
+  title: pgvector LICENSE (PostgreSQL License)
+  url: https://github.com/pgvector/pgvector/blob/master/LICENSE
+  date: null
+  accessed: '2026-12-07'
+- id: rt-pgv-docker
+  title: Docker Hub pgvector/pgvector tags (0.8.7)
+  url: https://hub.docker.com/r/pgvector/pgvector/tags
+  date: null
+  accessed: '2026-12-07'
+- id: rt-qd-gpu
+  title: 'Qdrant: Running with GPU'
+  url: https://qdrant.tech/documentation/ops-configuration/running-with-gpu/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-qd-fts
+  title: Qdrant full-text search (BM25)
+  url: https://qdrant.tech/documentation/search/text-search/full-text-search/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-qd-llms
+  title: Qdrant llms.txt
+  url: https://qdrant.tech/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: rt-qd-storage
+  title: Qdrant storage
+  url: https://qdrant.tech/documentation/manage-data/storage/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-qd-mt
+  title: Qdrant multitenant search
+  url: https://qdrant.tech/documentation/deploy-and-scale/multitenant-search/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-qd-install
+  title: Qdrant installation
+  url: https://qdrant.tech/documentation/installation/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-qd-docker
+  title: Docker Hub qdrant/qdrant tags (v1.20.3, gpu variants)
+  url: https://hub.docker.com/r/qdrant/qdrant/tags
+  date: '2026-12-01'
+  accessed: '2026-12-07'
+- id: rt-qd-release
+  title: qdrant/qdrant release v1.20.3
+  url: https://github.com/qdrant/qdrant/releases/tag/v1.20.3
+  date: '2026-12-01'
+  accessed: '2026-12-07'
+- id: rt-wv-llms
+  title: Weaviate docs llms.txt
+  url: https://docs.weaviate.io/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: rt-wv-licence
+  title: weaviate/weaviate LICENSE (BSD-3-Clause + wl/ enterprise)
+  url: https://github.com/weaviate/weaviate/blob/main/LICENSE
+  date: null
+  accessed: '2026-12-07'
+- id: rt-wv-ee
+  title: Weaviate Enterprise Edition trial
+  url: https://weaviate.io/enterprise-edition
+  date: '2026-10-30'
+  accessed: '2026-12-07'
+- id: rt-wv-hybrid
+  title: Weaviate hybrid search
+  url: https://docs.weaviate.io/weaviate/search/hybrid
+  date: null
+  accessed: '2026-12-07'
+- id: rt-wv-mt
+  title: Weaviate multi-tenancy
+  url: https://docs.weaviate.io/weaviate/manage-collections/multi-tenancy
+  date: null
+  accessed: '2026-12-07'
+- id: rt-wv-offload
+  title: Weaviate tenant offloading
+  url: https://docs.weaviate.io/deploy/configuration/tenant-offloading
+  date: null
+  accessed: '2026-12-07'
+- id: rt-wv-vindex
+  title: Weaviate vector index concepts
+  url: https://docs.weaviate.io/weaviate/concepts/vector-index
+  date: null
+  accessed: '2026-12-07'
+- id: rt-wv-docker
+  title: Docker Hub semitechnologies/weaviate tags (1.41.1)
+  url: https://hub.docker.com/r/semitechnologies/weaviate/tags
+  date: '2026-12-04'
+  accessed: '2026-12-07'
+- id: rt-wv-release
+  title: weaviate/weaviate release v1.41.1
+  url: https://github.com/weaviate/weaviate/releases/tag/v1.41.1
+  date: '2026-12-04'
+  accessed: '2026-12-07'
+- id: rt-nvadp-page
+  title: NVIDIA AI Data Platform
+  url: https://www.nvidia.com/en-us/data-center/ai-data-platform/
+  date: null
+  accessed: '2026-12-07'
+- id: rt-nvra-dataproc
+  title: Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture
+  url: https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/
+  date: '2026-12-01'
+  accessed: '2026-12-07'
+- id: rt-nv-stx
+  title: 'NVIDIA STX: Foundation for AI-Native Data Platforms'
+  url: https://www.nvidia.com/en-us/data-center/ai-storage/stx/
+  date: null
+  accessed: '2026-12-07'
+- id: gr-nemo-readme
+  title: NVIDIA-NeMo/Guardrails README
+  url: https://github.com/NVIDIA-NeMo/Guardrails
+  date: '2026-11-19'
+  accessed: '2026-12-07'
+- id: gr-nemo-llms
+  title: NeMo Guardrails docs index (llms.txt)
+  url: https://docs.nvidia.com/nemo/guardrails/latest/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: gr-nemo-tutorials
+  title: NeMo Guardrails tutorials (Nemotron Content Safety, Topic Control, Jailbreak Detect NIMs)
+  url: https://docs.nvidia.com/nemo/guardrails/latest/get-started/tutorials/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: gr-nemo-microservice
+  title: NeMo Guardrails Microservice for Production
+  url: https://docs.nvidia.com/nemo/guardrails/latest/more-deployment-options/using-microservice.md
+  date: null
+  accessed: '2026-12-07'
+- id: gr-nemotron35-card
+  title: Nemotron 3.5 Content Safety model card
+  url: https://huggingface.co/nvidia/Nemotron-3.5-Content-Safety
+  date: '2026-06-02'
+  accessed: '2026-12-07'
+- id: gr-safetyguard-v3-card
+  title: Llama-3.1-Nemotron-Safety-Guard-8B-v3 model card
+  url: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3
+  date: null
+  accessed: '2026-12-07'
+- id: gr-topicguard-card
+  title: Llama Nemotron Topic Guard V1 (llama-3.1-nemoguard-8b-topic-control) model card
+  url: https://huggingface.co/nvidia/llama-3.1-nemoguard-8b-topic-control
+  date: null
+  accessed: '2026-12-07'
+- id: gr-nemoguard-jbd-card
+  title: NemoGuard-JailbreakDetect model card
+  url: https://huggingface.co/nvidia/NemoGuard-JailbreakDetect
+  date: null
+  accessed: '2026-12-07'
+- id: gr-nim-cs-notes
+  title: Llama 3.1 NemoGuard 8B ContentSafety NIM release notes
+  url: https://docs.nvidia.com/nim/llama-3-1-nemoguard-8b-contentsafety/release-notes.md
+  date: null
+  accessed: '2026-12-07'
+- id: gr-nim-topic-notes
+  title: Llama 3.1 NemoGuard 8B TopicControl NIM release notes
+  url: https://docs.nvidia.com/nim/llama-3-1-nemoguard-8b-topiccontrol/release-notes.md
+  date: null
+  accessed: '2026-12-07'
+- id: gr-nim-jbd-notes
+  title: NemoGuard JailbreakDetect NIM release notes
+  url: https://docs.nvidia.com/nim/nemoguard-jailbreakdetect/release-notes.md
+  date: null
+  accessed: '2026-12-07'
+- id: gr-llamaguard4-card
+  title: Llama Guard 4 model card (PurpleLlama)
+  url: https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard4/12B/MODEL_CARD.md
+  date: '2025-04-29'
+  accessed: '2026-12-07'
+- id: gr-llama-docs-lg4
+  title: Llama Guard 4 prompt format docs
+  url: https://www.llama.com/docs/model-cards-and-prompt-formats/llama-guard-4/
+  date: null
+  accessed: '2026-12-07'
+- id: gr-build-llamaguard4
+  title: 'NVIDIA API catalog: meta/llama-guard-4-12b'
+  url: https://build.nvidia.com/meta/llama-guard-4-12b
+  date: null
+  accessed: '2026-12-07'
+- id: gr-llamafirewall-readme
+  title: LlamaFirewall README
+  url: https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall
+  date: null
+  accessed: '2026-12-07'
+- id: gr-llamafirewall-types
+  title: LlamaFirewall data types and scanners source
+  url: https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall/src/llamafirewall
+  date: null
+  accessed: '2026-12-07'
+- id: gr-granite-readme
+  title: ibm-granite/granite-guardian README
+  url: https://github.com/ibm-granite/granite-guardian
+  date: null
+  accessed: '2026-12-07'
+- id: gr-granite41-card
+  title: Granite Guardian 4.1 8B model card
+  url: https://huggingface.co/ibm-granite/granite-guardian-4.1-8b
+  date: 2026-04
+  accessed: '2026-12-07'
+- id: gr-guardrailsai-readme
+  title: guardrails-ai/guardrails README
+  url: https://github.com/guardrails-ai/guardrails
+  date: '2026-08-14'
+  accessed: '2026-12-07'
+- id: gr-guardrailsai-sunset
+  title: 'Guardrails AI issue 1560: sunset remote inferencing and Hub on 2026-08-25'
+  url: https://github.com/guardrails-ai/guardrails/issues/1560
+  date: '2026-07-06'
+  accessed: '2026-12-07'
+- id: gr-guardrailsai-rail
+  title: 'Guardrails AI how-to: Use Guardrails via RAIL'
+  url: https://github.com/guardrails-ai/guardrails/blob/main/docs/how_to_guides/rail.md
+  date: null
+  accessed: '2026-12-07'
+- id: gr-guardrailsai-jailbreak
+  title: guardrails-ai/detect_jailbreak validator
+  url: https://github.com/guardrails-ai/detect_jailbreak
+  date: null
+  accessed: '2026-12-07'
+- id: gr-guardrailsai-pii
+  title: guardrails-ai/detect_pii validator
+  url: https://github.com/guardrails-ai/detect_pii
+  date: null
+  accessed: '2026-12-07'
+- id: gr-guardrailsai-topic
+  title: guardrails-ai/restricttotopic validator
+  url: https://github.com/guardrails-ai/restricttotopic
+  date: null
+  accessed: '2026-12-07'
+- id: gr-llmguard-readme
+  title: protectai/llm-guard README (archived)
+  url: https://github.com/protectai/llm-guard
+  date: '2026-07-08'
+  accessed: '2026-12-07'
+- id: gr-llmguard-api-config
+  title: LLM Guard API scanners.yml
+  url: https://github.com/protectai/llm-guard/blob/main/llm_guard_api/config/scanners.yml
+  date: null
+  accessed: '2026-12-07'
+- id: gr-gptoss-sg-readme
+  title: openai/gpt-oss-safeguard README
+  url: https://github.com/openai/gpt-oss-safeguard
+  date: null
+  accessed: '2026-12-07'
+- id: gr-gptoss-sg-card
+  title: gpt-oss-safeguard-20b model card
+  url: https://huggingface.co/openai/gpt-oss-safeguard-20b
+  date: null
+  accessed: '2026-12-07'
+- id: gr-gptoss-sg-guide
+  title: gpt-oss-safeguard user guide (OpenAI Cookbook)
+  url: https://cookbook.openai.com/articles/gpt-oss-safeguard-guide
+  date: null
+  accessed: '2026-12-07'
+- id: ob-otelg-gh
+  title: open-telemetry/semantic-conventions-genai repository (GitHub API metadata, release v0.1.0)
+  url: https://github.com/open-telemetry/semantic-conventions-genai
+  date: '2026-11-21'
+  accessed: '2026-12-07'
+- id: ob-otelg-readme
+  title: 'Semantic conventions for generative AI systems (Status: Development); moved notice in open-telemetry/semantic-conventions'
+  url: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md
+  date: null
+  accessed: '2026-12-07'
+- id: ob-otelg-agent-spans
+  title: Semantic Conventions for GenAI agent and framework spans
+  url: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md
+  date: null
+  accessed: '2026-12-07'
+- id: ob-otelg-events
+  title: Semantic conventions for Generative AI events (gen_ai.evaluation.result)
+  url: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-events.md
+  date: null
+  accessed: '2026-12-07'
+- id: ob-otelg-retrieval
+  title: Semantic conventions for generative AI retrieval
+  url: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/retrieval.md
+  date: null
+  accessed: '2026-12-07'
+- id: ob-otelg-token-metrics
+  title: Semantic conventions for generative AI inference token metrics
+  url: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-token-metrics.md
+  date: null
+  accessed: '2026-12-07'
+- id: ob-langfuse-readme
+  title: langfuse/langfuse README
+  url: https://github.com/langfuse/langfuse
+  date: '2026-12-04'
+  accessed: '2026-12-07'
+- id: ob-langfuse-licence
+  title: langfuse/langfuse LICENSE (Copyright ClickHouse, Inc.; MIT except ee folders)
+  url: https://github.com/langfuse/langfuse/blob/main/LICENSE
+  date: null
+  accessed: '2026-12-07'
+- id: ob-langfuse-llms
+  title: Langfuse docs llms.txt
+  url: https://langfuse.com/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: ob-langfuse-judge-templates
+  title: LLM-as-a-judge Evaluators for Dataset Experiments (changelog, template list)
+  url: https://langfuse.com/changelog/2024-11-19-llm-as-a-judge-for-datasets
+  date: '2024-11-19'
+  accessed: '2026-12-07'
+- id: ob-langfuse-agent-eval
+  title: 'Agent Evaluation: How to Evaluate LLM Agents (Langfuse cookbook)'
+  url: https://langfuse.com/guides/cookbook/example_pydantic_ai_mcp_agent_evaluation
+  date: null
+  accessed: '2026-12-07'
+- id: ob-phoenix-readme
+  title: Arize-ai/phoenix README
+  url: https://github.com/Arize-ai/phoenix
+  date: '2026-11-26'
+  accessed: '2026-12-07'
+- id: ob-phoenix-licence
+  title: Arize-ai/phoenix LICENSE (Elastic License 2.0)
+  url: https://github.com/Arize-ai/phoenix/blob/main/LICENSE
+  date: null
+  accessed: '2026-12-07'
+- id: ob-phoenix-llms
+  title: Arize Phoenix docs llms.txt
+  url: https://arize.com/docs/phoenix/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: ob-mlflow-readme
+  title: mlflow/mlflow README
+  url: https://github.com/mlflow/mlflow
+  date: '2026-11-04'
+  accessed: '2026-12-07'
+- id: ob-mlflow-gh
+  title: mlflow/mlflow repository (GitHub API metadata, Apache-2.0, release v3.18.0)
+  url: https://github.com/mlflow/mlflow
+  date: '2026-11-04'
+  accessed: '2026-12-07'
+- id: ob-mlflow-llms
+  title: MLflow docs llms.txt
+  url: https://mlflow.org/docs/latest/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: ob-mlflow-token-cost
+  title: MLflow Token Usage and Cost Tracking
+  url: https://mlflow.org/docs/latest/genai/tracing/token-usage-cost
+  date: null
+  accessed: '2026-12-07'
+- id: ob-nemoeval-readme
+  title: NVIDIA-NeMo/Evaluator README (maintenance-mode notice; archive 2026-12-30; NeMo Gym successor)
+  url: https://github.com/NVIDIA-NeMo/Evaluator
+  date: null
+  accessed: '2026-12-07'
+- id: ob-nemoeval-gh
+  title: NVIDIA-NeMo/Evaluator repository (GitHub API metadata, Apache-2.0, release v0.3.0)
+  url: https://github.com/NVIDIA-NeMo/Evaluator/releases
+  date: '2026-06-03'
+  accessed: '2026-12-07'
+- id: ob-relay-readme
+  title: NVIDIA/NeMo-Relay README
+  url: https://github.com/NVIDIA/NeMo-Relay
+  date: null
+  accessed: '2026-12-07'
+- id: ob-relay-gh
+  title: NVIDIA/NeMo-Relay repository (GitHub API metadata, Apache-2.0, release 0.11.3)
+  url: https://github.com/NVIDIA/NeMo-Relay/releases
+  date: '2026-12-03'
+  accessed: '2026-12-07'
+- id: ob-ragas-readme
+  title: vibrantlabsai/ragas README
+  url: https://github.com/vibrantlabsai/ragas
+  date: '2026-11-14'
+  accessed: '2026-12-07'
+- id: ob-ragas-gh
+  title: vibrantlabsai/ragas repository (GitHub API metadata; redirect from explodinggradients/ragas; Apache-2.0; v0.4.4)
+  url: https://github.com/vibrantlabsai/ragas
+  date: '2026-11-14'
+  accessed: '2026-12-07'
+- id: ob-ragas-llms
+  title: Ragas docs llms.txt
+  url: https://docs.ragas.io/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: ob-ragas-agents
+  title: 'Ragas metrics: Agentic or Tool use'
+  url: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/
+  date: null
+  accessed: '2026-12-07'
+- id: ob-ragas-cost
+  title: 'Ragas: Understand Cost and Usage of Operations'
+  url: https://docs.ragas.io/en/stable/howtos/customizations/metrics/_cost/
+  date: null
+  accessed: '2026-12-07'
+- id: ob-ragas-tracing
+  title: 'Ragas: Tracing and logging evaluations with Observability tools'
+  url: https://docs.ragas.io/en/stable/howtos/customizations/metrics/tracing/
+  date: null
+  accessed: '2026-12-07'
+- id: ob-deepeval-readme
+  title: confident-ai/deepeval README
+  url: https://github.com/confident-ai/deepeval
+  date: null
+  accessed: '2026-12-07'
+- id: ob-deepeval-gh
+  title: confident-ai/deepeval repository (GitHub API metadata, Apache-2.0, release python-v4.2.4)
+  url: https://github.com/confident-ai/deepeval/releases
+  date: '2026-09-22'
+  accessed: '2026-12-07'
+- id: ob-deepeval-llms
+  title: DeepEval docs llms.txt
+  url: https://deepeval.com/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: ob-confident-llms
+  title: Confident AI docs llms.txt (tracing, token usage and cost, OpenTelemetry)
+  url: https://www.confident-ai.com/docs/llms.txt
+  date: null
+  accessed: '2026-12-07'
+- id: ob-confident-otel-changelog
+  title: 'Confident AI changelog: Bye Bye DeepEval, Hello OTel (Confident Trace, native GenAI OTel ingestion)'
+  url: https://www.confident-ai.com/docs/changelog/2026/9/11
+  date: '2026-09-11'
+  accessed: '2026-12-07'
+- id: ob-confident-selfhost
+  title: Confident AI Self-Hosting (Enterprise plans)
+  url: https://www.confident-ai.com/docs/self-hosting
+  date: null
+  accessed: '2026-12-07'
+- id: ob-weave-readme
+  title: wandb/weave README
+  url: https://github.com/wandb/weave
+  date: '2026-11-05'
+  accessed: '2026-12-07'
+- id: ob-weave-gh
+  title: wandb/weave repository (GitHub API metadata, Apache-2.0, release v0.54.1)
+  url: https://github.com/wandb/weave/releases
+  date: '2026-11-05'
+  accessed: '2026-12-07'
+- id: ob-weave-otel
+  title: 'Weave: Send OpenTelemetry traces'
+  url: https://docs.wandb.ai/weave/guides/tracking/otel
+  date: null
+  accessed: '2026-12-07'
+- id: ob-weave-agents-otel
+  title: 'Weave: Trace agents with OTel (GenAI semantic conventions)'
+  url: https://docs.wandb.ai/weave/guides/tracking/trace-agents-otel
+  date: null
+  accessed: '2026-12-07'
+- id: ob-weave-scorers
+  title: 'Weave: Built-in scorers'
+  url: https://docs.wandb.ai/weave/guides/evaluation/builtin_scorers
+  date: null
+  accessed: '2026-12-07'
+- id: ob-weave-agent-evals
+  title: 'Weave: Agent evals tutorial'
+  url: https://docs.wandb.ai/weave/agent-evals
+  date: null
+  accessed: '2026-12-07'
+- id: ob-weave-costs
+  title: 'Weave: Track costs'
+  url: https://docs.wandb.ai/weave/guides/tracking/costs
+  date: null
+  accessed: '2026-12-07'
+- id: ob-weave-selfmanaged
+  title: Weave on W&B Self-Managed
+  url: https://docs.wandb.ai/weave/guides/platform/weave-self-managed
+  date: null
+  accessed: '2026-12-07'

@@ -1,0 +1,58 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: dell-poweredge-m9822
+category: it.server.cpu
+vendor: Dell
+model: PowerEdge M9822
+family: PowerEdge
+part_numbers: []
+aliases: []
+platform: vera-cpu
+cooling_variant: dlc
+form: not published (100% direct liquid cooled)
+status: announced
+announced: 2026-06
+description: 100% direct-liquid-cooled NVIDIA Vera server for dense agentic AI and HPC compute (Dell June 2026 release). 'Globally available in September'.
+  No further specs found.
+lod: 0
+public: true
+confidence: published
+ru:
+  v: null
+  conf: not_published
+  src:
+  - dell-vera-pr
+mount: rack
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - dell-vera-pr
+  basis: not published
+cooling:
+  method: dlc
+  liquid_fraction:
+    v: 1.0
+    conf: published
+    src:
+    - dell-vera-pr
+compute:
+  src:
+  - dell-vera-pr
+  conf: published
+  cpu:
+    model: NVIDIA Vera
+    count: null
+workload_roles:
+- agent-sandbox
+- rl-environments
+sources:
+- key: dell-vera-pr
+  kind: press
+  title: Dell AI Factory with NVIDIA adds Dell PowerEdge servers with NVIDIA Vera CPUs (Dell media alert, June 2026; page returned 403 to the fetcher, facts
+    from search-engine extract and HPCwire reprint title)
+  date: 2026-06
+  url: https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~06~dell-ai-factory-with-nvidia-adds-dell-poweredge-servers-with-nvidia-vera-cpus-to-support-agentic-ai-at-scale.htm
+  accessed: '2026-12-07'
+  public: true

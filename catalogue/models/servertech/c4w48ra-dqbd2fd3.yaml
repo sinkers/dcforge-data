@@ -1,0 +1,200 @@
+# sd-dc/equipment@0.2 - written by rack-infra research agent 2026-12-06. See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: servertech-c4w48ra-dqbd2fd3
+category: power.rack_pdu
+vendor: Server Technology (Legrand)
+model: C4W48RA-DQBD2FD3
+family: PRO4X
+part_numbers:
+- C4W48RA-DQBD2FD3
+aliases: []
+platform: none
+cooling_variant: passive
+form: 0U vertical rack PDU
+status: shipping
+announced: null
+description: PRO4X Switched PDU, 48 outlets (24 C13 + 24 HDOT Cx), 208-240 V 3-phase delta 60 A (48 A rated), 17.3 kW. North American 208 V 60
+  A delta class; 6 two-pole branch breakers; outlet switching, branch current metering.
+lod: 0
+public: true
+confidence: published
+ru: 0
+mount: 0U-rear-vertical
+envelope_mm: {w: 56, d: 64, h: 2032}
+depth_mm: 64
+weight_kg: null
+power:
+  rating_kw: 17.3
+  input: IEC 60309 60 A 3P+G 9h (208 V delta), 208 V 3ph delta (3P+PE)
+  basis: vendor 'Input Power Capacity (kW)'
+cooling: {method: passive, airflow: passive}
+ports:
+- {group: outlets, count: 48, kind: electrical}
+- {group: mgmt, count: 2, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+physical:
+  src:
+  - st-model
+  conf: published
+  body: {w_mm: 56, d_mm: {v: 64, note: model page 64 mm; selector CSV 78 mm - depth differs between vendor sources}, h_mm: 2032}
+  weight: {net_kg: {v: null, conf: not_published, src: [st-model, st-selector-csv], note: no weight on model page or selector}}
+  rack:
+    standard: EIA-310 19in
+    mounting: 0U vertical; tool-less button mounting included, adjustable sliding bracket optional (tech specs page)
+electrical:
+  src:
+  - st-model
+  - st-selector-csv
+  conf: published
+  input_v: 208
+  phase: 3ph delta (3P+PE)
+  inlet_plug: IEC 60309 60 A 3P+G 9h (208 V delta)
+  input_current_a: 60
+  rated_current_a: 48
+  rating_kw: {v: 17.3, note: 208 V x 48 A x sqrt3 = 17.3 kVA}
+  cord: 3 m standard, 45-degree angled infeed
+  pdu_type: Switched (branch metering, no per-outlet metering)
+  outlets: {total: 48, by_type: {C13 (NA <=12 A @208 V): 24, HDOT Cx (NA <=16 A @208 V): 24}}
+  breakers: {count: 6, poles: 2, trip_a: 20, branch_rating_a: 16, standard: UL 489, interrupt_kaic: 10, text: 'UL489 Compliant 2-pole, 20A trip
+      circuit breakers, six (6) branch, rating: <= 16A, 10 kAIC'}
+  outlets_per_breaker: {v: 8, conf: derived, note: '48 outlets / 6 branches, assumes even split (alternating-phase layout)'}
+  alternating_phase: true
+  metering_accuracy: {v: '+/-0.5 % active power/energy (billing grade, IEC 61557-12 PMD-III); +/-0.2 % current and voltage', src: [st-model]}
+  outlet_ratings:
+  - {type: iec-60320-c13, label: C13 (NA <=12 A @208 V)}
+  - {type: iec-60320-c19, label: HDOT Cx (NA <=16 A @208 V)}
+thermal:
+  src:
+  - st-model
+  conf: published
+  cooling_method: passive
+  airflow: passive
+  inlet_c: {min: 0, max: 60}
+  humidity: 5-90 % RH non-condensing
+  storage_c: {min: -40, max: 85}
+  altitude_m: {max: 3047}
+management:
+  src:
+  - st-model
+  - st-pro4x-specs
+  conf: published
+  controller: iX controller (iX9 / iX12; hot-swappable, field-replaceable)
+  ports:
+  - {kind: ethernet, label: '10/100/1000 Ethernet (green, white)', count: 2}
+  - {kind: usb, label: USB-A (5 V / 500 mA), count: 2}
+  - {kind: usb, label: USB-B (CLI), count: 1}
+  - {kind: sensor, label: Sensor port RJ45 (yellow), count: 1}
+  - {kind: link, label: PDU Link port RJ45 (grey), count: 1}
+  serial_console: USB-B direct CLI; RJ45 serial needs external DSER-CLI-USB-G4 dongle (tech specs page)
+  protocols:
+  - HTTP/HTTPS (TLS 1.2/1.3)
+  - SSHv2
+  - Telnet
+  - SNMPv2c/v3
+  - Modbus/TCP
+  - Redfish
+  - JSON-RPC
+  - LDAP(S)
+  - TACACS+
+  - RADIUS
+  - FTP/SFTP
+  - Syslog
+  - SMTP
+  redfish: {supported: true}
+  cascade: up to 32 PDUs per Ethernet port (bridging) or link up to 8 PDUs via PDU Link
+  default_credentials: {v: null, conf: not_published, src: [st-pro4x-specs, st-model], note: first-login/default credential scheme not stated
+      on pages read; see PRO4X user guide}
+  front_panel_display: colour TFT 320x240, auto-flip; 4 navigation buttons
+faces:
+  front:
+    src:
+    - st-model
+    note: outlet face of the 0U PDU
+    inventory:
+    - {kind: other, label: C13 (NA <=12 A @208 V), count: 24}
+    - {kind: other, label: HDOT Cx (NA <=16 A @208 V), count: 24}
+    - {kind: display, label: iX controller LCD, count: 1}
+    - {kind: port, label: Ethernet RJ45, count: 2}
+    - {kind: usb, label: USB-A, count: 2}
+    - {kind: usb, label: USB-B, count: 1}
+    - {kind: port, label: Sensor RJ45, count: 1}
+    - {kind: port, label: PDU Link RJ45, count: 1}
+power_ports:
+- {name: inlet, label: IEC 60309 60 A 3P+G 9h (208 V delta), type: iec-60309-3p-e-9h, maximum_draw_w: 17300}
+power_outlets:
+- {name: '1', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '2', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '3', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '4', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '5', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '6', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '7', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '8', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '9', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '10', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '11', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '12', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '13', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '14', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '15', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '16', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '17', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '18', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '19', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '20', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '21', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '22', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '23', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '24', type: iec-60320-c13, power_port: inlet, label: C13 (NA <=12 A @208 V)}
+- {name: '25', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '26', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '27', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '28', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '29', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '30', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '31', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '32', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '33', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '34', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '35', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '36', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '37', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '38', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '39', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '40', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '41', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '42', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '43', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '44', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '45', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '46', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '47', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+- {name: '48', type: iec-60320-c19, power_port: inlet, label: HDOT Cx (NA <=16 A @208 V)}
+power_outlets_note: alternating phase/branch layout; exact outlet-to-phase and outlet-to-branch map not published on the model page
+geometry:
+  cad:
+  - {format: null, url: 'https://www.servertech.com/power-distribution-unit-pdu/switched-pdu/0u-vertical-4F18/c4w48ra-dqbd2fd3', access: none,
+    note: model page offers datasheet download only; no CAD/BIM found 2026-12-06}
+  bim: []
+  drawings: []
+  photos: []
+commercial:
+  list_price: {v: null, conf: not_published}
+  warranty: 2 years standard, up to 5 extended (tech specs page)
+compliance:
+  certifications:
+  - FCC Part 15 Class A
+  - TUVus/cTUV
+  - IEC 62368
+  - CE
+  - UKCA
+  note: family list from tech specs page ('on applicable models')
+sources:
+- {key: st-model, kind: product_page, title: Server Technology C4W48RA-DQBD2FD3 model page, url: 'https://www.servertech.com/power-distribution-unit-pdu/switched-pdu/0u-vertical-4F18/c4w48ra-dqbd2fd3',
+  version: null, date: null, accessed: '2026-12-06', public: true}
+- {key: st-selector-csv, kind: other, title: Server Technology Rack PDU Selector CSV export, url: 'https://www.servertech.com/ps_csv?action=index&controller=product_selector&format=csv',
+  version: null, date: null, accessed: '2026-12-06', public: true, note: 'columns: model, type, outlets, kW, V, A, rated A, phase, plug, description,
+    dimensions'}
+- {key: st-pro4x-specs, kind: product_page, title: PRO4X Rack PDU Technical Specifications, url: 'https://www.servertech.com/products/pro4x-rack-pdu-tech-specs/',
+  version: null, date: null, accessed: '2026-12-06', public: true}
+- {key: st-pro4x-ds, kind: datasheet, title: PRO4X Rack PDUs data sheet, url: 'https://cdn10.servertech.com/assets/documents/documents/1139/original/STI_PRO4X_Datasheet_Update_V1318_R7.pdf?1758715770',
+  version: LIT# V1318 R7, date: '2025', accessed: '2026-12-06', public: true}

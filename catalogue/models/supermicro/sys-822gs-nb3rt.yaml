@@ -1,0 +1,1637 @@
+schema: sd-dc/equipment@0.2
+id: supermicro-sys-822gs-nb3rt
+category: it.gpu_server
+vendor: Supermicro
+model: SYS-822GS-NB3RT
+family: GPU SuperServer (Gold Series)
+part_numbers:
+- SYS-822GS-NB3RT
+aliases: []
+platform: hgx-b300
+cooling_variant: air
+form: 8U chassis
+status: shipping
+announced: null
+description: Dual Intel Xeon 6700 (P-core, 350 W) 8U air-cooled front-I/O system with NVIDIA HGX B300 8-GPU (2.3 TB HBM3e),
+  8 integrated ConnectX-8 800G OSFP, up to 2 N/S NICs or BlueField-3, 32 DIMMs, 8 E1.S, 6x 6600 W (3+3). Gold Series.
+lod: 100
+public: true
+confidence: derived
+ru: 8
+mount: rack
+envelope_mm:
+  w: 449
+  d: 950
+  h: 356
+depth_mm: 950
+weight_kg: 119
+power:
+  nameplate_kw:
+    v: 19.8
+    conf: derived
+    src:
+    - ds
+    - pp
+    note: 3 active PSUs (3+3) x 6600 W top rating = 19800 W; Supermicro publishes no max system power; at lowest input range
+      3 x 5900 = 17700 W
+  basis: 'PSU-limited: non-redundant PSU capacity at top input range'
+  typical_kw: null
+  psu:
+    count: 6
+    rating_w: 6600
+    redundancy: 3+3
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B300 SXM (Blackwell Ultra)
+  count: 8
+  hbm_gb: 288
+  tdp_w: null
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8 SuperNIC (integrated)
+  fabric_role: compute
+  face: front
+- group: north-south
+  count:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    note: up to 2 dual-port BlueField-3 DPUs or 2 N/S NICs in FHHL slots
+  speed_gbps: null
+  connector: null
+  nic: BlueField-3 (optional)
+  fabric_role: converged
+- group: north-south
+  count: 2
+  speed_gbps: 10
+  connector: RJ45
+  nic: Intel X710
+  fabric_role: frontend
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - ds
+  conf: published
+  body:
+    w_mm: 449
+    d_mm: 950
+    h_mm: 356
+  weight:
+    net_kg: 119
+    shipping_kg: 137
+  shipping:
+    w_mm: 730
+    d_mm: 1280
+    h_mm: 670
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: null
+      part_number:
+        v: null
+        conf: not_published
+        src: &id001
+        - pp
+        note: no MCP- rail kit part listed on product page or datasheet
+      type: sliding
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - ds
+  manual_dimensions:
+    v:
+      w_mm: 449
+      h_mm: 356
+      d_mm: 950
+    conf: published
+    src:
+    - mnl-2867
+    note: p.197; 8U rackmount, 13.8 x 17.6 x 37.4 in. (356 x 449 x 950 mm)
+electrical:
+  src:
+  - ds
+  - pp
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    - mnl-2867
+    - pp
+    note: no maximum system power in the user manual; no maximum system power in the user manual; Supermicro lists PSU ratings
+      only
+  psu:
+    count:
+      v: 6
+      conf: published
+      src:
+      - mnl-2867
+      note: p.198; Six 6600 W redundant (3 + 3) Titanium Level (96%) power supplies
+    rating_w:
+      v: 6600
+      conf: published
+      src:
+      - mnl-2867
+      note: p.198
+    rating_by_input:
+    - input: 200-207.9 Vac
+      w: 5900
+    - input: 208-219.9 Vac
+      w: 6000
+    - input: 220-229.9 Vac
+      w: 6300
+    - input: 230-238.9 Vac
+      w: 6500
+    - input: 239-240 Vac
+      w: 6600
+    efficiency:
+      v: Titanium Level (96%)
+      conf: published
+      src:
+      - mnl-2867
+      note: p.198
+    redundancy:
+      v: 3+3
+      conf: published
+      src:
+      - mnl-2867
+      note: p.198
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    model: PWS-6K61G-2R
+    inlet:
+      v: iec-60320-c20
+      conf: estimate
+      src:
+      - psu80-6k6
+      note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published,
+        C20 assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+    cord_connector: C19
+    inlets_per_psu:
+      v: 2
+      conf: published
+      src:
+      - psu80-6k6
+    dimensions_mm:
+      w_mm: 106.5
+      h_mm: 82.1
+      l_mm: 245.3
+    per_psu_draw_w:
+      at_max:
+        v: null
+        conf: not_published
+        src:
+        - ds
+        note: no system max published; PSU-limited ceiling 6600 W per active PSU (3 active), 3300 W each if load shared over
+          all 6
+    inlet_manual:
+      v: null
+      conf: not_published
+      src:
+      - mnl-2867
+      note: p.198; inlet connector type not stated in the manual
+thermal:
+  src:
+  - ds
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated; Supermicro GPU servers draw cold-aisle air at the front
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - ds
+      - pp
+  inlet_c:
+    min: 10
+    max: 35
+  humidity: 8-80 % RH non-condensing (operating)
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    note: 10-35 C operating range quoted, no ASHRAE class named
+  acoustics: null
+  fans:
+    count: 12
+    hot_swap: null
+    location: null
+    note: up to 12 heavy-duty fans
+  fans_manual:
+    v:
+      count: 12
+      text: null
+    conf: published
+    src:
+    - mnl-2867
+    note: p.197
+compute:
+  cpu:
+    model: Intel Xeon 6700 P-core (LGA-4710), up to 86C
+    count: 2
+    tdp_w: 350
+    cooling: air
+  memory:
+    dimm_slots: 32
+    max_gb: 8192
+    type: DDR5 RDIMM 6400 (1DPC, 4 TB) / 6000 (2DPC, 8 TB)
+  gpu_interconnect:
+    kind: NVLink 5 with NVSwitch
+    bandwidth_gbps: 14400
+    note: 1.8 TB/s per GPU
+  storage:
+    os: 2x M.2 NVMe (RAID via S3808N on Intel models)
+    bays:
+    - form: E1.S
+      count: 8
+      face: front
+  nics:
+  - model: ConnectX-8 SuperNIC
+    count: 8
+    ports_each: 1
+    speed_gbps: 800
+    connector: OSFP
+    form: integrated
+  dpus:
+  - model: BlueField-3 (dual-port, optional)
+    count:
+      v: 2
+      conf: published
+      src:
+      - sc-b300
+      note: up to 2
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 2
+  motherboard: Super X14DBG-LC
+  chassis: CSE-GP807TS-R000NP
+management:
+  src: *id001
+  conf: published
+  bmc:
+    type:
+      v: AST2600
+      conf: estimate
+      note: chip not named on this product's page; X13/X14/H13/H14 Supermicro boards use ASPEED AST2600
+    firmware: Supermicro BMC (IPMI 2.0, Redfish, web UI)
+    redfish:
+      supported: true
+      src:
+      - smc-redfish
+    ipmi: true
+    port:
+      interface: bmc
+      face: front
+      speed: 1000base-t
+      conf: estimate
+    shared_nic: null
+    default_credentials:
+      v: unique-per-unit
+      conf: published
+      src:
+      - smc-bmc-pw
+      - smc-security
+      note: user ADMIN/admin with factory-unique password since Nov 2019; reset-to-ADMIN script offered
+    credential_label:
+      v: null
+      conf: not_published
+      src:
+      - smc-bmc-pw
+      note: page says a notice is in the plastic wrap and the shipping label flags it; physical label location is in the BMC
+        Unique Password Guide (not retrieved)
+  buttons: []
+  leds: []
+  software: SuperCloud Composer (SCC), Supermicro Server Manager (SSM), Supermicro Update Manager (SUM), SuperDoctor 5, SDO
+  bmc_port_manual:
+    v:
+      count: 1
+      speed: null
+      connector: RJ45 (not explicit; 'dedicated LAN IPMI port')
+      location: front
+    conf: published
+    src:
+    - mnl-2867
+    note: p.15; One dedicated LAN IPMI port
+faces:
+  front:
+    src:
+    - ds
+    - pp
+    conf: published
+    inventory:
+    - kind: drive_bay
+      label: E1.S NVMe hot-swap
+      count: 8
+    - kind: port
+      label: OSFP 800G (ConnectX-8 SuperNIC)
+      count: 8
+      note: front I/O per Supermicro B300 datasheet
+    - kind: port
+      label: RJ45 10GbE (X710)
+      count: 2
+      conf: estimate
+    - kind: pcie_slot
+      label: PCIe 5.0 x16 FHHL (BlueField-3 / N-S NIC)
+      count: 2
+    - kind: usb
+      label: USB 3.0 Type-A
+      count: 1
+    - kind: usb
+      label: USB 2.0 Type-A
+      count: 1
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: video
+      label: Mini-DP
+      count: 1
+    figure:
+      src: mnl-2867
+      ref: MNL-2867 rev 1.0a Figure 1-1 Front View, p. 15 (= QRG-2867 Front Features photo; px below are QRG 1308 x 944 px, x 1.2903 for the manual
+        image)
+      url: https://www.supermicro.com/QuickRefs/superserver/8U/QRG-2867.pdf
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 2.666
+        y: 2.652
+      scale_ref: body between ears 1197 px = 449 mm (published width); image height 944 px = 356 mm
+      check: sx/sy differ 0.5 %; OSFP opening 24.0 x 9.8 mm (cage ~23 mm wide); OSFP pitch 51.8 mm, same as the 4U LCC front (125.5 px / 2.42
+        px/mm = 51.8 mm)
+    method: scaled-figure
+    tol_mm: 3
+    src_3d: catalogue/models3d/specs/supermicro-sys-822gs-nb3rt.yaml
+    zones:
+    - id: z-nic
+      kind: io_zone
+      label: CX-8 NIC tray (8x OSFP)
+      x_mm: 224.5
+      y_mm: 303.2
+      w_mm: 449.0
+      h_mm: 94.3
+    - id: z-gpu
+      kind: zone
+      label: GPU tray (HGX B300) air intake
+      x_mm: 224.5
+      y_mm: 175.7
+      w_mm: 449.0
+      h_mm: 152.7
+    - id: z-cpu
+      kind: io_zone
+      label: 'CPU / motherboard tray: PCIe, drives, I/O'
+      x_mm: 224.5
+      y_mm: 49.8
+      w_mm: 449.0
+      h_mm: 92.4
+    features:
+    - id: osfp1
+      kind: port
+      label: OSFP 1 (800G ConnectX-8 SuperNIC)
+      x_mm: 41.8
+      y_mm: 306.6
+      w_mm: 24.0
+      h_mm: 9.8
+      connector: osfp
+      port: ib0
+      tol_mm: 3
+      note: w/h = measured dark cage opening
+    - id: osfp2
+      kind: port
+      label: OSFP 2 (800G ConnectX-8 SuperNIC)
+      x_mm: 92.5
+      y_mm: 307.0
+      w_mm: 24.0
+      h_mm: 9.8
+      connector: osfp
+      port: ib1
+      tol_mm: 3
+      note: w/h = measured dark cage opening
+    - id: osfp3
+      kind: port
+      label: OSFP 3 (800G ConnectX-8 SuperNIC)
+      x_mm: 143.7
+      y_mm: 307.4
+      w_mm: 24.0
+      h_mm: 9.8
+      connector: osfp
+      port: ib2
+      tol_mm: 3
+      note: w/h = measured dark cage opening
+    - id: osfp4
+      kind: port
+      label: OSFP 4 (800G ConnectX-8 SuperNIC)
+      x_mm: 195.1
+      y_mm: 307.7
+      w_mm: 24.0
+      h_mm: 9.8
+      connector: osfp
+      port: ib3
+      tol_mm: 3
+      note: w/h = measured dark cage opening
+    - id: osfp5
+      kind: port
+      label: OSFP 5 (800G ConnectX-8 SuperNIC)
+      x_mm: 251.7
+      y_mm: 307.7
+      w_mm: 24.0
+      h_mm: 9.8
+      connector: osfp
+      port: ib4
+      tol_mm: 3
+      note: w/h = measured dark cage opening
+    - id: osfp6
+      kind: port
+      label: OSFP 6 (800G ConnectX-8 SuperNIC)
+      x_mm: 303.5
+      y_mm: 307.7
+      w_mm: 24.0
+      h_mm: 9.8
+      connector: osfp
+      port: ib5
+      tol_mm: 3
+      note: w/h = measured dark cage opening
+    - id: osfp7
+      kind: port
+      label: OSFP 7 (800G ConnectX-8 SuperNIC)
+      x_mm: 354.8
+      y_mm: 307.7
+      w_mm: 24.0
+      h_mm: 9.8
+      connector: osfp
+      port: ib6
+      tol_mm: 3
+      note: w/h = measured dark cage opening
+    - id: osfp8
+      kind: port
+      label: OSFP 8 (800G ConnectX-8 SuperNIC)
+      x_mm: 406.2
+      y_mm: 307.7
+      w_mm: 24.0
+      h_mm: 9.8
+      connector: osfp
+      port: ib7
+      tol_mm: 3
+      note: w/h = measured dark cage opening
+    - id: m2-0
+      kind: drive_bay
+      label: M.2 NVMe hot-swap bay 0
+      x_mm: 48.4
+      y_mm: 31.7
+      w_mm: 12.0
+      h_mm: 33.2
+      tol_mm: 3
+    - id: m2-1
+      kind: drive_bay
+      label: M.2 NVMe hot-swap bay 1
+      x_mm: 63.2
+      y_mm: 31.7
+      w_mm: 12.0
+      h_mm: 33.2
+      tol_mm: 3
+    - id: bay0
+      kind: drive_bay
+      label: E1.S NVMe bay 0
+      x_mm: 82.5
+      y_mm: 28.7
+      w_mm: 15.8
+      h_mm: 35.1
+      tol_mm: 3
+    - id: bay1
+      kind: drive_bay
+      label: E1.S NVMe bay 1
+      x_mm: 98.3
+      y_mm: 28.7
+      w_mm: 15.8
+      h_mm: 35.1
+      tol_mm: 3
+    - id: bay2
+      kind: drive_bay
+      label: E1.S NVMe bay 2
+      x_mm: 114.0
+      y_mm: 28.7
+      w_mm: 15.8
+      h_mm: 35.1
+      tol_mm: 3
+    - id: bay3
+      kind: drive_bay
+      label: E1.S NVMe bay 3
+      x_mm: 129.8
+      y_mm: 28.7
+      w_mm: 15.8
+      h_mm: 35.1
+      tol_mm: 3
+    - id: bay4
+      kind: drive_bay
+      label: E1.S NVMe bay 4
+      x_mm: 321.6
+      y_mm: 28.7
+      w_mm: 15.8
+      h_mm: 35.1
+      tol_mm: 3
+    - id: bay5
+      kind: drive_bay
+      label: E1.S NVMe bay 5
+      x_mm: 337.5
+      y_mm: 28.7
+      w_mm: 15.8
+      h_mm: 35.1
+      tol_mm: 3
+    - id: bay6
+      kind: drive_bay
+      label: E1.S NVMe bay 6
+      x_mm: 353.4
+      y_mm: 28.7
+      w_mm: 15.8
+      h_mm: 35.1
+      tol_mm: 3
+    - id: bay7
+      kind: drive_bay
+      label: E1.S NVMe bay 7
+      x_mm: 369.4
+      y_mm: 28.7
+      w_mm: 15.8
+      h_mm: 35.1
+      tol_mm: 3
+    - id: pcie1
+      kind: pcie_slot
+      label: FHHL PCIe 5.0 x16 slot (left, N-S NIC / BlueField-3)
+      x_mm: 78.0
+      y_mm: 74.3
+      w_mm: 120.0
+      h_mm: 36.2
+      tol_mm: 3
+      note: slot opening incl. bracket; the photo shows a NIC fitted, ports not modelled
+    - id: pcie2
+      kind: pcie_slot
+      label: FHHL PCIe 5.0 x16 slot (right, N-S NIC / BlueField-3)
+      x_mm: 372.9
+      y_mm: 74.7
+      w_mm: 120.0
+      h_mm: 36.2
+      tol_mm: 3
+    - id: pcie-latch1
+      kind: latch
+      label: PCIe slot carrier latch
+      x_mm: 23.6
+      y_mm: 71.1
+      w_mm: 9.0
+      h_mm: 13.6
+      tol_mm: 3
+    - id: pcie-latch2
+      kind: latch
+      label: PCIe slot carrier latch
+      x_mm: 134.5
+      y_mm: 69.2
+      w_mm: 9.0
+      h_mm: 13.6
+      tol_mm: 3
+    - id: pcie-latch3
+      kind: latch
+      label: PCIe slot carrier latch
+      x_mm: 316.8
+      y_mm: 69.4
+      w_mm: 9.0
+      h_mm: 13.6
+      tol_mm: 3
+    - id: pcie-latch4
+      kind: latch
+      label: PCIe slot carrier latch
+      x_mm: 430.1
+      y_mm: 71.1
+      w_mm: 9.0
+      h_mm: 13.6
+      tol_mm: 3
+    - id: vent-mid
+      kind: vent
+      label: Centre vented cover (CPU tray)
+      x_mm: 225.8
+      y_mm: 47.5
+      w_mm: 123.8
+      h_mm: 71.7
+      tol_mm: 3
+    - id: vga
+      kind: video
+      label: VGA
+      x_mm: 296.1
+      y_mm: 58.5
+      w_mm: 7.9
+      h_mm: 17.3
+      orient: vertical
+      tol_mm: 3
+      note: vertical DE-15 on a slot bracket
+    - id: usb2
+      kind: usb
+      label: USB 2.0 Type-A
+      x_mm: 389.5
+      y_mm: 44.9
+      w_mm: 13.1
+      h_mm: 4.5
+      tol_mm: 3
+    - id: minidp
+      kind: video
+      label: Mini DisplayPort
+      x_mm: 393.9
+      y_mm: 34.3
+      w_mm: 7.5
+      h_mm: 4.5
+      tol_mm: 3
+    - id: usb3
+      kind: usb
+      label: USB 3.0 Type-A (blue)
+      x_mm: 388.4
+      y_mm: 19.0
+      w_mm: 12.4
+      h_mm: 4.9
+      colour: blue
+      tol_mm: 3
+    - id: lan1
+      kind: port
+      label: 10GbE LAN 1 RJ45 (X710)
+      x_mm: 407.2
+      y_mm: 40.2
+      w_mm: 13.5
+      h_mm: 11.3
+      connector: rj45
+      port: eth0
+      tol_mm: 3
+      note: QRG labels the stacked pair 'RJ45 Ports'; upper = LAN1 assumed
+    - id: lan2
+      kind: port
+      label: 10GbE LAN 2 RJ45 (X710)
+      x_mm: 407.2
+      y_mm: 25.3
+      w_mm: 13.5
+      h_mm: 11.3
+      connector: rj45
+      port: eth1
+      tol_mm: 3
+      note: lower = LAN2 assumed
+    - id: bmc
+      kind: port
+      label: IPMI / BMC 1GbE RJ45
+      x_mm: 426.9
+      y_mm: 23.0
+      w_mm: 16.5
+      h_mm: 10.6
+      connector: rj45
+      port: bmc
+      tol_mm: 3
+    - id: vent-io
+      kind: vent
+      label: Vent grille above BMC port
+      x_mm: 426.9
+      y_mm: 42.2
+      w_mm: 16.5
+      h_mm: 12.8
+      tol_mm: 3
+    - id: service-tag
+      kind: label
+      label: Service tag pull-out (BMC unique password)
+      x_mm: 409.6
+      y_mm: 12.3
+      w_mm: 42.0
+      h_mm: 3.4
+      tol_mm: 3
+    - id: cp
+      kind: other
+      label: Control panel bezel
+      x_mm: 28.9
+      y_mm: 33.2
+      w_mm: 21.8
+      h_mm: 31.7
+      tol_mm: 3
+    - id: pwr
+      kind: button
+      label: Power button
+      x_mm: 28.7
+      y_mm: 39.7
+      w_mm: 6.0
+      h_mm: 6.0
+      shape: round
+      colour: red
+      tol_mm: 3
+    - id: uid
+      kind: button
+      label: UID button
+      x_mm: 28.7
+      y_mm: 32.8
+      w_mm: 5.0
+      h_mm: 5.0
+      shape: round
+      colour: blue
+      tol_mm: 3
+    - id: led-pwr
+      kind: led
+      label: Power LED
+      x_mm: 24.7
+      y_mm: 39.7
+      w_mm: 2.5
+      h_mm: 2.0
+      colour: green
+      tol_mm: 3
+    - id: led-nic2
+      kind: led
+      label: NIC2 LED
+      x_mm: 24.7
+      y_mm: 33.2
+      w_mm: 2.5
+      h_mm: 2.0
+      colour: green
+      tol_mm: 3
+    - id: led-nic1
+      kind: led
+      label: NIC1 LED
+      x_mm: 33.0
+      y_mm: 33.2
+      w_mm: 2.5
+      h_mm: 2.0
+      colour: green
+      tol_mm: 3
+    - id: led-pwrfail
+      kind: led
+      label: Power Fail LED
+      x_mm: 24.9
+      y_mm: 26.4
+      w_mm: 2.5
+      h_mm: 2.0
+      colour: red
+      tol_mm: 3
+    - id: led-info
+      kind: led
+      label: Information LED
+      x_mm: 33.4
+      y_mm: 26.4
+      w_mm: 2.5
+      h_mm: 2.0
+      colour: red
+      tol_mm: 3
+    - id: handle-gpu-l
+      kind: handle
+      label: GPU drawer handle (left)
+      x_mm: -6.0
+      y_mm: 161.8
+      w_mm: 18.0
+      h_mm: 99.9
+      z_mm: 30
+      tol_mm: 3
+      on_ear: true
+    - id: handle-gpu-r
+      kind: handle
+      label: GPU drawer handle (right)
+      x_mm: 456.1
+      y_mm: 161.8
+      w_mm: 18.0
+      h_mm: 99.9
+      z_mm: 30
+      tol_mm: 3
+      on_ear: true
+    - id: handle-cpu-l
+      kind: handle
+      label: CPU tray handle (left)
+      x_mm: 8.3
+      y_mm: 28.7
+      w_mm: 8.3
+      h_mm: 52.8
+      z_mm: 25
+      tol_mm: 3
+    - id: handle-cpu-r
+      kind: handle
+      label: CPU tray handle (right)
+      x_mm: 443.4
+      y_mm: 28.7
+      w_mm: 8.3
+      h_mm: 52.8
+      z_mm: 25
+      tol_mm: 3
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -8.4
+      y_mm: 178.0
+      w_mm: 16.8
+      h_mm: 356.0
+      z_mm: 3.0
+      tol_mm: 3
+      note: '[x -20.5..0.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 457.4
+      y_mm: 178.0
+      w_mm: 16.8
+      h_mm: 356.0
+      z_mm: 3.0
+      tol_mm: 3
+      note: '[x 449.0..469.5 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+  rear:
+    src:
+    - ds
+    - pp
+    conf: published
+    inventory:
+    - kind: psu
+      label: PSU 6600 W
+      count: 6
+      conf: estimate
+      note: PSU face not stated
+    - kind: fan
+      label: fans
+      count: 12
+      conf: estimate
+    figure:
+      src: mnl-2867
+      ref: MNL-2867 rev 1.0a Figure 1-3 Rear View, p. 19 (= QRG-2867 Rear Features photo; px below are QRG 1340 x 1042 px)
+      url: https://www.supermicro.com/QuickRefs/superserver/8U/QRG-2867.pdf
+      orthographic: false
+      labelled: true
+      px_per_mm:
+        x: 2.922
+        y: 2.871
+      scale_ref: body corners TL (9,8) TR (1330,8) BL (24,1030) BR (1326,1030) px = 449 x 356 mm; rows rectified linearly
+      check: sx/sy differ 1.8 % (keystone); PSU pitch 111.6 mm vs 110 mm in the 4U LCC rear (same 6600 W PSU); fan module 87 x 84 mm vs 86 x 85
+        mm in the 4U LCC rear
+    method: rectified-photo
+    tol_mm: 4
+    src_3d: catalogue/models3d/specs/supermicro-sys-822gs-nb3rt.yaml
+    zones:
+    - id: z-fans
+      kind: fan_zone
+      label: Fan wall (Fans 1-10)
+      x_mm: 224.2
+      y_mm: 269.3
+      w_mm: 444.9
+      h_mm: 173.1
+    - id: z-psu
+      kind: psu_zone
+      label: PSU bays (6x 6600 W, 3+3) + Fans A/B
+      x_mm: 223.9
+      y_mm: 89.5
+      w_mm: 444.9
+      h_mm: 175.9
+    features:
+    - id: fan6
+      kind: fan
+      label: Fan 6
+      x_mm: 51.6
+      y_mm: 313.2
+      w_mm: 85.9
+      h_mm: 82.9
+      tol_mm: 4
+    - id: fan7
+      kind: fan
+      label: Fan 7
+      x_mm: 138.5
+      y_mm: 313.2
+      w_mm: 85.9
+      h_mm: 82.9
+      tol_mm: 4
+    - id: fan8
+      kind: fan
+      label: Fan 8
+      x_mm: 225.3
+      y_mm: 313.2
+      w_mm: 85.9
+      h_mm: 82.9
+      tol_mm: 4
+    - id: fan9
+      kind: fan
+      label: Fan 9
+      x_mm: 311.3
+      y_mm: 313.2
+      w_mm: 84.2
+      h_mm: 82.9
+      tol_mm: 4
+    - id: fan10
+      kind: fan
+      label: Fan 10
+      x_mm: 397.2
+      y_mm: 313.2
+      w_mm: 85.9
+      h_mm: 82.9
+      tol_mm: 4
+    - id: fan1
+      kind: fan
+      label: Fan 1
+      x_mm: 50.6
+      y_mm: 225.2
+      w_mm: 85.9
+      h_mm: 83.3
+      tol_mm: 4
+    - id: fan2
+      kind: fan
+      label: Fan 2
+      x_mm: 137.7
+      y_mm: 225.2
+      w_mm: 85.9
+      h_mm: 83.3
+      tol_mm: 4
+    - id: fan3
+      kind: fan
+      label: Fan 3
+      x_mm: 224.8
+      y_mm: 225.2
+      w_mm: 85.9
+      h_mm: 83.3
+      tol_mm: 4
+    - id: fan4
+      kind: fan
+      label: Fan 4
+      x_mm: 311.1
+      y_mm: 225.2
+      w_mm: 84.2
+      h_mm: 83.3
+      tol_mm: 4
+    - id: fan5
+      kind: fan
+      label: Fan 5
+      x_mm: 397.4
+      y_mm: 225.2
+      w_mm: 85.9
+      h_mm: 83.3
+      tol_mm: 4
+    - id: psu1
+      kind: psu
+      label: PSU 1 (6600 W)
+      x_mm: 53.8
+      y_mm: 44.1
+      w_mm: 107.1
+      h_mm: 84.6
+      tol_mm: 4
+      psu_slot: 1
+    - id: psu1-inlet-a
+      kind: power_inlet
+      label: PSU 1 AC inlet A (C20)
+      x_mm: 15.5
+      y_mm: 60.6
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU1-A
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu1-inlet-b
+      kind: power_inlet
+      label: PSU 1 AC inlet B (C20)
+      x_mm: 15.0
+      y_mm: 25.8
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU1-B
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu1-latch
+      kind: latch
+      label: PSU 1 release latch (red)
+      x_mm: 100.5
+      y_mm: 17.4
+      w_mm: 7.5
+      h_mm: 27.9
+      colour: red
+      tol_mm: 4
+    - id: psu1-led
+      kind: led
+      label: PSU 1 status LED
+      x_mm: 5.2
+      y_mm: 77.3
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      colour: green
+      tol_mm: 4
+      note: small lamp top-left of each PSU face; colour not stated in the QRG
+    - id: psu2
+      kind: psu
+      label: PSU 2 (6600 W)
+      x_mm: 392.0
+      y_mm: 44.1
+      w_mm: 110.2
+      h_mm: 84.6
+      tol_mm: 4
+      psu_slot: 2
+    - id: psu2-inlet-a
+      kind: power_inlet
+      label: PSU 2 AC inlet A (C20)
+      x_mm: 350.2
+      y_mm: 59.9
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU2-A
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu2-inlet-b
+      kind: power_inlet
+      label: PSU 2 AC inlet B (C20)
+      x_mm: 350.2
+      y_mm: 25.8
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU2-B
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu2-latch
+      kind: latch
+      label: PSU 2 release latch (red)
+      x_mm: 440.7
+      y_mm: 17.4
+      w_mm: 7.5
+      h_mm: 27.9
+      colour: red
+      tol_mm: 4
+    - id: psu2-led
+      kind: led
+      label: PSU 2 status LED
+      x_mm: 341.4
+      y_mm: 77.3
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      colour: green
+      tol_mm: 4
+      note: small lamp top-left of each PSU face; colour not stated in the QRG
+    - id: psu3
+      kind: psu
+      label: PSU 3 (6600 W)
+      x_mm: 54.9
+      y_mm: 132.9
+      w_mm: 107.1
+      h_mm: 88.1
+      tol_mm: 4
+      psu_slot: 3
+    - id: psu3-inlet-a
+      kind: power_inlet
+      label: PSU 3 AC inlet A (C20)
+      x_mm: 15.3
+      y_mm: 145.6
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU3-A
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu3-inlet-b
+      kind: power_inlet
+      label: PSU 3 AC inlet B (C20)
+      x_mm: 14.8
+      y_mm: 109.4
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU3-B
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu3-latch
+      kind: latch
+      label: PSU 3 release latch (red)
+      x_mm: 101.4
+      y_mm: 104.5
+      w_mm: 7.5
+      h_mm: 27.9
+      colour: red
+      tol_mm: 4
+    - id: psu3-led
+      kind: led
+      label: PSU 3 status LED
+      x_mm: 6.5
+      y_mm: 167.9
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      colour: green
+      tol_mm: 4
+      note: small lamp top-left of each PSU face; colour not stated in the QRG
+    - id: psu4
+      kind: psu
+      label: PSU 4 (6600 W)
+      x_mm: 166.4
+      y_mm: 132.9
+      w_mm: 108.5
+      h_mm: 88.1
+      tol_mm: 4
+      psu_slot: 4
+    - id: psu4-inlet-a
+      kind: power_inlet
+      label: PSU 4 AC inlet A (C20)
+      x_mm: 125.9
+      y_mm: 145.6
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU4-A
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu4-inlet-b
+      kind: power_inlet
+      label: PSU 4 AC inlet B (C20)
+      x_mm: 125.5
+      y_mm: 109.4
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU4-B
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu4-latch
+      kind: latch
+      label: PSU 4 release latch (red)
+      x_mm: 213.7
+      y_mm: 104.5
+      w_mm: 7.5
+      h_mm: 27.9
+      colour: red
+      tol_mm: 4
+    - id: psu4-led
+      kind: led
+      label: PSU 4 status LED
+      x_mm: 117.2
+      y_mm: 167.9
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      colour: green
+      tol_mm: 4
+      note: small lamp top-left of each PSU face; colour not stated in the QRG
+    - id: psu5
+      kind: psu
+      label: PSU 5 (6600 W)
+      x_mm: 279.1
+      y_mm: 132.9
+      w_mm: 109.5
+      h_mm: 88.1
+      tol_mm: 4
+      psu_slot: 5
+    - id: psu5-inlet-a
+      kind: power_inlet
+      label: PSU 5 AC inlet A (C20)
+      x_mm: 238.0
+      y_mm: 145.6
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU5-A
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu5-inlet-b
+      kind: power_inlet
+      label: PSU 5 AC inlet B (C20)
+      x_mm: 237.8
+      y_mm: 109.4
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU5-B
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu5-latch
+      kind: latch
+      label: PSU 5 release latch (red)
+      x_mm: 327.0
+      y_mm: 104.5
+      w_mm: 7.5
+      h_mm: 27.9
+      colour: red
+      tol_mm: 4
+    - id: psu5-led
+      kind: led
+      label: PSU 5 status LED
+      x_mm: 229.2
+      y_mm: 167.9
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      colour: green
+      tol_mm: 4
+      note: small lamp top-left of each PSU face; colour not stated in the QRG
+    - id: psu6
+      kind: psu
+      label: PSU 6 (6600 W)
+      x_mm: 391.9
+      y_mm: 132.9
+      w_mm: 110.2
+      h_mm: 88.1
+      tol_mm: 4
+      psu_slot: 6
+    - id: psu6-inlet-a
+      kind: power_inlet
+      label: PSU 6 AC inlet A (C20)
+      x_mm: 350.7
+      y_mm: 145.6
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU6-A
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu6-inlet-b
+      kind: power_inlet
+      label: PSU 6 AC inlet B (C20)
+      x_mm: 350.7
+      y_mm: 109.4
+      w_mm: 24.0
+      h_mm: 32.0
+      connector: c20
+      port: PSU6-B
+      tol_mm: 4
+      note: two C20 inlets per PSU, stacked; upper = A assumed
+    - id: psu6-latch
+      kind: latch
+      label: PSU 6 release latch (red)
+      x_mm: 440.4
+      y_mm: 104.5
+      w_mm: 7.5
+      h_mm: 27.9
+      colour: red
+      tol_mm: 4
+    - id: psu6-led
+      kind: led
+      label: PSU 6 status LED
+      x_mm: 341.5
+      y_mm: 167.9
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      colour: green
+      tol_mm: 4
+      note: small lamp top-left of each PSU face; colour not stated in the QRG
+    - id: fana
+      kind: fan
+      label: Fan A (in PSU-size cage)
+      x_mm: 167.6
+      y_mm: 44.1
+      w_mm: 108.8
+      h_mm: 84.6
+      tol_mm: 4
+    - id: fanb
+      kind: fan
+      label: Fan B (in PSU-size cage)
+      x_mm: 280.3
+      y_mm: 44.1
+      w_mm: 108.5
+      h_mm: 84.6
+      tol_mm: 4
+interfaces:
+- name: ib0
+  label: OSFP 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8 SuperNIC
+  face: front
+- name: ib1
+  label: OSFP 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8 SuperNIC
+  face: front
+- name: ib2
+  label: OSFP 3
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8 SuperNIC
+  face: front
+- name: ib3
+  label: OSFP 4
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8 SuperNIC
+  face: front
+- name: ib4
+  label: OSFP 5
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8 SuperNIC
+  face: front
+- name: ib5
+  label: OSFP 6
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8 SuperNIC
+  face: front
+- name: ib6
+  label: OSFP 7
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8 SuperNIC
+  face: front
+- name: ib7
+  label: OSFP 8
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8 SuperNIC
+  face: front
+- name: eth0
+  label: 10GbE LAN1 (Intel X710)
+  type: 10gbase-t
+  group: north-south
+  class: en-frontend
+  speed_gbps: 10
+  mgmt_only: false
+  face: front
+  note: face estimate
+- name: eth1
+  label: 10GbE LAN2 (Intel X710)
+  type: 10gbase-t
+  group: north-south
+  class: en-frontend
+  speed_gbps: 10
+  mgmt_only: false
+  face: front
+  note: face estimate
+- name: bmc
+  label: Dedicated BMC LAN (IPMI)
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+power_ports:
+- name: PSU1-A
+  label: PSU1 input A
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU1-B
+  label: PSU1 input B
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU2-A
+  label: PSU2 input A
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU2-B
+  label: PSU2 input B
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU3-A
+  label: PSU3 input A
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU3-B
+  label: PSU3 input B
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU4-A
+  label: PSU4 input A
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU4-B
+  label: PSU4 input B
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU5-A
+  label: PSU5 input A
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU5-B
+  label: PSU5 input B
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU6-A
+  label: PSU6 input A
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+- name: PSU6-B
+  label: PSU6 input B
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  face: rear
+  note: 80 PLUS report lists input current '16-15 x 2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate); maximum_draw_w = rating / 2 per input (derived)
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: 'No STEP/IGES/Revit download found: product pages, Product Resources, Manuals and Quick-Reference index pages checked
+      2026-12-06; Supermicro publishes none publicly. CAD may be available on request via sales/rack integration (not confirmed).'
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: no Revit family found on supermicro.com 2026-12-06
+  viewer: []
+  drawings:
+  - title: User manual front/rear figures
+    src: ds
+    ref: not located
+    note: 'User manual (MNL-xxxx) not located: product pages load Resources & Downloads by script and the manuals/quick-reference
+      indexes render no model list to a fetcher; web search budget for this session was exhausted. Supermicro GPU-system manuals
+      normally carry labelled front/rear isometric figures; locate via www.supermicro.com/support/manuals (SuperServer > GPU).'
+  photos:
+  - face: iso
+    url: https://www.supermicro.com/en/products/system/gpu/8u/sys-822gs-nb3rt
+    orthographic: false
+    note: product-page image gallery (front, rear, angled views); not dimensioned
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: *id001
+  warranty: null
+  support: Supermicro states onsite service required
+compliance:
+  certifications: []
+  nvidia_certified: null
+notes: Variant SYS-822GS-NB3RT-01-G2 also listed by Supermicro (not modelled separately).
+sources:
+- key: ds
+  kind: datasheet
+  title: SYS-822GS-NB3RT datasheet (generated PDF)
+  url: https://www.supermicro.com/en/products/system/datasheet/sys-822gs-nb3rt
+  version: null
+  date: '2026-12-02'
+  accessed: '2026-12-06'
+  public: true
+  note: PDF generated by supermicro.com from the live spec table on the date shown
+- key: pp
+  kind: product_page
+  title: Supermicro SYS-822GS-NB3RT product page
+  url: https://www.supermicro.com/en/products/system/gpu/8u/sys-822gs-nb3rt
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: psu80-6k6
+  kind: other
+  title: 80 PLUS verification report PWS-6K61G-2R (test date 2025-01-27)
+  url: https://www.supermicro.com/products/powersupply/80PLUS/80PLUS_PWS-6K61G-2R.pdf
+  version: null
+  date: '2025-02-12'
+  accessed: '2026-12-06'
+  public: true
+  note: rated output 6,500 W at 230 V test; input 200-240 V in five ranges; input current 16-15 A x 2
+- key: sc-b300
+  kind: datasheet
+  title: Supermicro NVIDIA HGX B300 8-GPU Systems datasheet (8U air / 4U liquid)
+  url: https://www.supermicro.com/datasheet/datasheet_SuperCluster_B300_Front_IO.pdf
+  version: null
+  date: '2026-08-07'
+  accessed: '2026-12-06'
+  public: true
+  note: states 8U and 4U B300 systems are front I/O (NICs, DPUs, storage, management); rack configs 4x 8U or 8x 4U per 48U
+    rack
+- key: smc-bmc-pw
+  kind: other
+  title: Supermicro BMC Unique Password Security Feature
+  url: https://www.supermicro.com/en/support/BMC_Unique_Password
+  version: null
+  date: 2019-11
+  accessed: '2026-12-06'
+  public: true
+  note: Unique pre-programmed password for BMC user admin on all new products from Nov 2019; label location detailed in a
+    separate BMC Unique Password Guide (not retrieved)
+- key: smc-security
+  kind: other
+  title: Supermicro Security Center (BMC feature matrix)
+  url: https://www.supermicro.com/en/support/security_center
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: BMC Unique Password marked supported on X14, H14, X13, H13, R13, X12, H12 families
+- key: smc-redfish
+  kind: other
+  title: Supermicro Redfish Reference Guide (HTML)
+  url: https://www.supermicro.com/manuals/other/redfish-ref-guide-html
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: mnl-2867
+  kind: user_guide
+  title: Supermicro SYS-822GS-NB3RT User's Manual MNL-2867
+  url: https://www.supermicro.com/manuals/superserver/8U/MNL-2867.pdf
+  version: Revision 1.0a
+  accessed: '2026-12-07'
+  public: true
+  local: vendor-docs/supermicro/MNL-2867.pdf
+manual_ports:
+  v:
+  - group: east-west GPU NICs
+    count: 8
+    speed: up to 800 Gb/s
+    connector: OSFP
+    nic: NVIDIA ConnectX-8
+    location: front
+    quote: Eight NVIDIA ConnectX-8 OSFP ports with up to 800 Gb/s for east-west traffic
+    page: 15
+  - group: LAN
+    count: 2
+    speed: 10G
+    connector: RJ45
+    nic: null
+    location: front
+    page: 15
+  - group: north-south expansion
+    count: 2
+    speed: null
+    connector: PCIe 5.0 x16 FHHL slots (from PLX switch, N-S traffic; BlueField-3 install shown p81)
+    nic: null
+    location: front
+    page: 16
+  conf: published
+  src:
+  - mnl-2867
+  note: network and expansion ports as listed in the manual (page per entry)
+gpus_manual:
+  v:
+    model: NVIDIA B300 (inferred only from GPU FRU part no. GPU-FRU-B300-6U-AC-NODE)
+    count: null
+    quote: The GPU field-replaceable unit part number is GPU-FRU-B300-6U-AC-NODE.
+  conf: published
+  src:
+  - mnl-2867
+  note: p.14
+manual_notes:
+  src:
+  - mnl-2867
+  notes:
+  - Motherboard X14DBG-LC; certified safety model GP807-H66X14 (p14, p198).
+  - Also VGA, mini-DP, USB 3.0 + USB 2.0 Type-A on front (p15).
+  - Spec appendix is titled 'Appendix B' though the TOC also lists Appendix B as warning statements (p10, p197).

@@ -1,0 +1,71 @@
+# Published host minimums per software tool (TOOLKIT.md section 9). Normalised from
+# data/software-host-minimums-research.yaml (verbatim quotes, URLs, versions; collected 2026-12-07).
+# cpu = cores (or vCPU) only where the document gives a count; ram_gb / disk_gb = the minimum of a published range.
+# nodes_min / nodes_max = the cluster size band the row applies to, where the document gives one.
+# scope: control-plane-total = the figure counts all control-plane hosts, not hosts running this tool.
+schema: sd-dc/software-hosts@0.1
+tools:
+- tool: bcm
+  hosts:
+  - {role: head node (minimum), count_min: 1, count_ha: 2, cpu: null, ram_gb: 4, disk_gb: 80, nodes_max: 1000,
+     networks: [provisioning, inband-mgmt, oob],
+     note: "x86-64 or ARMv8, no core count; 4 GB x86 (8 GB recommended for bare-metal install), 16 GB ARMv8; 2x GbE (internal + external); BMC network optional",
+     url: "https://docs.nvidia.com/base-command-manager/manuals/11/installation-manual.pdf", version_or_date: "BCM 11 Installation Manual rev acda9f0 (2026-12-03) s3.1"}
+  - {role: head node (clusters beyond 1000 nodes), count_min: 1, count_ha: 2, cpu: 24, ram_gb: 128, disk_gb: 512, nodes_min: 1001,
+     networks: [provisioning, inband-mgmt, oob],
+     url: "https://docs.nvidia.com/base-command-manager/manuals/11/installation-manual.pdf", version_or_date: "Appendix B.2.2"}
+  not_published: "separate figures for the passive HA head node (Administrator Manual ch. 15 not read)"
+- tool: mission_control
+  hosts:
+  - {role: control plane total, scope: control-plane-total, count_min: 10, count_ha: 10, cpu: null, ram_gb: null, disk_gb: null,
+     networks: [inband-mgmt, oob],
+     note: "'The control plane requires 10 nodes for each platform listed in the support matrix.' B300 layout: 2 BCM head + 3 Run:ai mgmt + 3 admin K8s + 2 Slurm (x86); GB300: 2 BCM head (Arm64) + 3 admin K8s (x86) + 2 Slurm (Arm64) + 3 user K8s (Arm64)",
+     url: "https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/mission-control-feature-support-matrix.html",
+     version_or_date: "Mission Control 2.5.0; layouts: systems-administration-guide/2.5.0/overview.html"}
+  not_published: "CPU/RAM/disk for every Mission Control role: the docs defer to the login-gated 'NVIDIA Mission Control Hardware Requirements Guide' (not read)"
+- tool: ufm
+  hosts:
+  - {role: UFM server, count_min: 1, count_ha: 2, cpu: 16, ram_gb: 16, disk_gb: 100, nodes_max: 1000, networks: [fabric-ib, inband-mgmt],
+     url: "https://networking-docs.nvidia.com/ufmenterpriseum/6251/installation-notes", version_or_date: "UFM Enterprise User Manual v6.25.1"}
+  - {role: UFM server, count_min: 1, count_ha: 2, cpu: 32, ram_gb: 64, disk_gb: 250, nodes_min: 1001, nodes_max: 5000, networks: [fabric-ib, inband-mgmt],
+     url: "https://networking-docs.nvidia.com/ufmenterpriseum/6251/installation-notes", version_or_date: "v6.25.1"}
+  - {role: UFM server, count_min: 1, count_ha: 2, cpu: 64, ram_gb: 64, disk_gb: 1000, nodes_min: 5001, networks: [fabric-ib, inband-mgmt],
+     url: "https://networking-docs.nvidia.com/ufmenterpriseum/6251/installation-notes", version_or_date: "v6.25.1 (5,000-10,000; above 10,000: 2,000 GB disk)"}
+  not_published: "UFM HA host CPU/RAM beyond the standalone table (HA guide: 2 servers, DRBD partition, dual link; read from search snippets)"
+- tool: netq_nvue
+  hosts:
+  - {role: NetQ on-premises VM, count_min: 1, count_ha: 3, cpu: 16, ram_gb: 64, disk_gb: 500, networks: [inband-mgmt],
+     note: "HA = 1 master + 2 worker VMs, each 16 vCPU / 64 GB / 500 GB SSD; NVIDIA recommends separate physical servers",
+     url: "https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-53/Installation-Management/Install-NetQ/Setup-sngl-op/", version_or_date: "NetQ 5.3"}
+- tool: kubernetes
+  hosts:
+  - {role: control-plane node, count_min: 1, count_ha: 3, cpu: 2, ram_gb: 2, disk_gb: null, networks: [inband-mgmt],
+     url: "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/", version_or_date: "kubernetes.io, fetched 2026-12-07; HA: ha-topology page"}
+  not_published: "kubeadm control-plane disk; etcd sizing examples (2-16 vCPU, 8-64 GB) are in the research record"
+- tool: maas
+  hosts:
+  - {role: region controller (production), count_min: 1, count_ha: null, cpu: null, ram_gb: 2, disk_gb: 5, networks: [provisioning],
+     note: "CPU stated as 2.0 GHz, not cores", url: "https://canonical.com/maas/docs/installation-requirements", version_or_date: "fetched 2026-12-07"}
+  - {role: rack controller (production), count_min: 1, count_ha: null, cpu: null, ram_gb: 2, disk_gb: 20, networks: [provisioning],
+     note: "rack controller serves DHCP/PXE; 1000-machine cap per subnet", url: "https://canonical.com/maas/docs/installation-requirements", version_or_date: "fetched 2026-12-07"}
+- tool: runai
+  hosts:
+  - {role: control plane (aggregate across its system nodes), count_min: null, count_ha: null, cpu: 10, ram_gb: 12, disk_gb: 110,
+     networks: [inband-mgmt], note: "aggregate minimum, not per node",
+     url: "https://run-ai-docs.nvidia.com/self-hosted/getting-started/installation/install-using-helm/cp-system-requirements", version_or_date: "Run:ai self-hosted docs v2.26"}
+- tool: slurm
+  hosts:
+  - {role: slurmctld primary + backup, count_min: 1, count_ha: 2, cpu: null, ram_gb: null, disk_gb: null, networks: [inband-mgmt],
+     note: "backup controllers share StateSaveLocation on a common file system", url: "https://slurm.schedmd.com/quickstart_admin.html", version_or_date: "fetched 2026-12-07"}
+  not_published: "no CPU/RAM/disk for slurmctld or slurmdbd (quickstart_admin.html, high_throughput.html)"
+- tool: xcat
+  hosts:
+  - {role: management node, count_min: 1, count_ha: null, cpu: null, ram_gb: 4, disk_gb: null, networks: [provisioning],
+     note: "RAM 4-6 GB small (<16), 6-8 medium, >16 large; bands as published are ambiguous",
+     url: "https://xcat-docs.readthedocs.io/en/stable/guides/install-guides/yum/prepare_mgmt_node.html", version_or_date: "xCAT 2.20.0"}
+- tool: warewulf
+  hosts: []
+  not_published: "no server figures (warewulf.org/docs/main/getting-started/quickstart.html)"
+- tool: ironic
+  hosts: []
+  not_published: "no host minimums (Ironic install guide; Bifrost install guide 21.2.0.dev)"

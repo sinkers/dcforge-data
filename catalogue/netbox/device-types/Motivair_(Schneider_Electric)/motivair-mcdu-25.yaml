@@ -1,0 +1,13 @@
+---
+manufacturer: Motivair (Schneider Electric)
+model: MCDU-25
+slug: motivair-mcdu-25
+part_number: MCDU-25
+u_height: 0
+is_full_depth: true
+airflow: passive
+comments: 'Motivair floor-mount CDU, 606 kW at 32 C facility water / 45 C secondary;
+  smallest of the floor range, 230 V 3-ph, top/bottom 2-1/2in connections.
+
+
+  Sources: https://www.motivaircorp.com/uploads/files/brochures/CDU%20Nov2026%20Motivair%20by%20SE.pdf'

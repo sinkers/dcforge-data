@@ -1,0 +1,49 @@
+id: supermicro-sys-422gs-nb3rt-lcc
+category: it.gpu_server
+vendor: Supermicro
+model: SYS-422GS-NB3RT-LCC
+description: 4U liquid-cooled HGX B300 (2x Xeon 6700P), 8x OSFP 800G CX-8 + 2x 10GbE, D2C cold plates ("up to 87% heat capture"),
+  4x 6600 W 2+2.
+ru: 4
+envelope_mm:
+  w: 448
+  d: 897
+  h: 174
+depth_mm: 897
+weight_kg: 84.6
+power:
+  nameplate_kw: 13.2
+  basis: system max not published; 2 of 4 x 6600 W (2+2) caps at 13.2 kW (derived)
+cooling:
+  method: dlc
+  liquid_fraction: 0.87
+  liquid_fraction_note: '''up to 87% heat capture'' (product page)'
+gpus:
+  model: B300 SXM
+  count: 8
+  hbm_gb: 288
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8
+  fabric_role: compute
+- group: north-south
+  count: 4
+  speed_gbps: 400
+  nic: BlueField-3 dual-port x2 (option)
+  connector: QSFP112
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+confidence: published
+public: true
+sources:
+- key: smc-sys-422gs
+  title: Supermicro SYS-422GS-NB3RT-LCC product page
+  url: https://www.supermicro.com/en/products/system/gpu/4u/sys-422gs-nb3rt-lcc
+  public: true

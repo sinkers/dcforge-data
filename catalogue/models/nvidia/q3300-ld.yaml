@@ -1,0 +1,2079 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-q3300-ld
+category: it.network.switch.infiniband
+vendor: NVIDIA
+model: Quantum-X800 Q3300-LD
+family: Quantum-X800 (Quantum-3 XDR InfiniBand)
+part_numbers:
+- 920-9B36F-00NX-GS0
+aliases: []
+platform: none
+cooling_variant: dlc
+form: 3U switch, 100 % liquid-cooled, 48 V busbar (MGX 1.2 rack)
+status: shipping
+announced: null
+description: '3U fanless 100 % liquid-cooled XDR switch for MGX 1.2 racks: 4x Quantum-3, 144x 800 Gb/s (XDR / XDR-Lite only, no NDR) on 72 flat-top
+  OSFP cages, FNM OSFP, 2x UQD08 rear, OCP 48 V Barklip BK150 busbar, AST2700 BMC, no RS-232 console, NVOS.'
+lod: 100
+public: true
+confidence: published
+ru: 3
+mount: rack
+envelope_mm:
+  w: 492.8
+  d: 853.2
+  h: 131.5
+depth_mm: 853.2
+weight_kg: 60
+power:
+  nameplate_kw: 5.3
+  typical_kw: null
+  basis: 'xdr-um: max 5,300 W @ 48 VDC (ASIC power capping)'
+  psu:
+    count: 0
+    rating_w: null
+    redundancy: busbar
+cooling:
+  method: dlc
+  airflow: passive
+  liquid_fraction: 1.0
+  heat_to_air_fraction: 0.0
+ports:
+- group: east-west
+  count: 144
+  speed_gbps: 800
+  connector: OSFP flat-top RHS (72 cages)
+  fabric_role: compute
+- group: mgmt
+  count: 1
+  speed_gbps: 400
+  connector: OSFP (FNM)
+  fabric_role: ufm
+- group: mgmt
+  count: 2
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+roles:
+- ib-leaf
+- ib-spine
+physical:
+  src:
+  - xdr-um
+  conf: published
+  body:
+    w_mm: 492.8
+    d_mm: 853.2
+    h_mm: 131.5
+  weight:
+    net_kg:
+      v: 60
+      note: ~60 kg incl. liquid loop components
+  rack:
+    standard: MGX rack
+    rail_kit:
+      name: Rail kit for NVIDIA Quantum-3 switches (King Slide) + ejector bars
+      part_number: 930-9SRKT-00F0-00C
+      type: sliding
+      adjust_mm:
+        min: 600
+        max: 800
+    note: 19in MGX 1.2 rack mount; 492.8 mm width exceeds the 19in 450 mm opening - MGX-only
+electrical:
+  src:
+  - xdr-um
+  conf: published
+  max_system_w:
+    v: 5300
+    note: '@48 VDC, ASIC power capping'
+  typical_system_w:
+    v: null
+    conf: not_published
+    src:
+    - xdr-um
+    note: TBD
+  psu:
+    count: 0
+    input_v:
+      min: 40
+      max: 59.5
+      kind: dc-48v busbar
+    inlet: OCP 48 V Barklip BK150 busbar clip
+    cord_connector: OCP ORv3/MGX busbar
+  busbar:
+    voltage_v: 48
+    kind: ORv3
+    clip: Barklip BK150
+    current_a:
+      v: 110.4
+      conf: derived
+      src:
+      - xdr-um
+      note: 5300 W / 48 V
+thermal:
+  src:
+  - xdr-um
+  conf: published
+  cooling_method: dlc
+  airflow: passive
+  airflow_note: fanless
+  inlet_c:
+    min: 0
+    max: 40
+  humidity: 10-85 % RH non-condensing
+  fans:
+    count: 0
+  liquid:
+    src:
+    - xdr-um
+    conf: published
+    coolant: PG25
+    flow_lpm:
+      nominal: 7.55
+      basis: target sustained system flow, one inlet one outlet
+    supply_c:
+      min: 17
+      max: 45
+    return_c_max: 57
+    pressure_drop_kpa:
+      v: 114
+      at_flow_lpm: 7.55
+    normal_pressure_kpa: 240
+    max_pressure_kpa: 500
+    burst_pressure_kpa: 1500
+    volume_ml: 370
+    heat_to_liquid_pct:
+      v: 100
+      note: 100 % liquid, no fans
+    connectors:
+    - id: lq-in
+      type: UQD08
+      location: rear, next to DC busbar connector
+    - id: lq-out
+      type: UQD08
+      location: rear
+    cooled_components:
+    - 4x Quantum-3
+    - OSFP cages (integrated liquid channels)
+    - power delivery boards
+    - management board (CPU, SSD, BMC)
+    note: front leak sensor + rear liquid-sense sensor monitored by BMC
+compute:
+  cpu:
+    model: AMD Ryzen V3C44 4-core
+    count: 1
+  memory:
+    max_gb: 32
+    type: DDR5
+  storage:
+    os: 80 GB NVMe
+  switch_asic:
+    model: Quantum-3
+    count: 4
+  throughput_tbps: 115.2
+management:
+  src:
+  - xdr-um
+  conf: published
+  nos:
+  - NVOS
+  bmc:
+    type: AST2700 A2 (2 GB)
+    redfish:
+      supported:
+        v: null
+        conf: not_published
+        src:
+        - xdr-um
+    port:
+      interface: bmc
+      face: front
+      speed: 1000base-t
+    shared_nic: false
+  note: no RS-232 console; mgmt IP by DHCP by default; USB-C debug only
+faces:
+  front:
+    src:
+    - xdr-um
+    inventory:
+    - kind: port
+      label: OSFP XDR cages 1-72
+      count: 72
+    - kind: port
+      label: FNM OSFP (400G XDR-Lite)
+      count: 1
+    - kind: port
+      label: RJ45 ETH0, ETH1, BMC
+      count: 3
+    - kind: usb
+      label: USB Type-C (debug)
+      count: 1
+    figure:
+      src: xdr-um
+      ref: Introduction, 'Q3300-LD Front View'
+      url: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/introduction
+      orthographic: true
+      labelled: false
+  rear:
+    src:
+    - xdr-um
+    inventory:
+    - kind: liquid_connector
+      label: UQD08 inlet / outlet
+      count: 2
+    - kind: power_inlet
+      label: 48 V Barklip BK150 busbar connector
+      count: 1
+    figure:
+      src: xdr-um
+      ref: Introduction, 'Q3300-LD Rear View'
+      url: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/introduction
+      orthographic: true
+      labelled: false
+interfaces:
+- name: sw1p1
+  label: OSFP 1 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw1p1
+    ufm: null
+  note: Q3300-LD port notation diagram in xdr-um; each cage holds two ports, no split; sw<cage>p<n> assumed same as Q3400 (diagram not text)
+- name: sw1p2
+  label: OSFP 1 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw1p2
+    ufm: null
+- name: sw2p1
+  label: OSFP 2 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw2p1
+    ufm: null
+- name: sw2p2
+  label: OSFP 2 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw2p2
+    ufm: null
+- name: sw3p1
+  label: OSFP 3 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw3p1
+    ufm: null
+- name: sw3p2
+  label: OSFP 3 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw3p2
+    ufm: null
+- name: sw4p1
+  label: OSFP 4 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw4p1
+    ufm: null
+- name: sw4p2
+  label: OSFP 4 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw4p2
+    ufm: null
+- name: sw5p1
+  label: OSFP 5 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw5p1
+    ufm: null
+- name: sw5p2
+  label: OSFP 5 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw5p2
+    ufm: null
+- name: sw6p1
+  label: OSFP 6 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw6p1
+    ufm: null
+- name: sw6p2
+  label: OSFP 6 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw6p2
+    ufm: null
+- name: sw7p1
+  label: OSFP 7 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw7p1
+    ufm: null
+- name: sw7p2
+  label: OSFP 7 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw7p2
+    ufm: null
+- name: sw8p1
+  label: OSFP 8 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw8p1
+    ufm: null
+- name: sw8p2
+  label: OSFP 8 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw8p2
+    ufm: null
+- name: sw9p1
+  label: OSFP 9 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw9p1
+    ufm: null
+- name: sw9p2
+  label: OSFP 9 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw9p2
+    ufm: null
+- name: sw10p1
+  label: OSFP 10 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw10p1
+    ufm: null
+- name: sw10p2
+  label: OSFP 10 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw10p2
+    ufm: null
+- name: sw11p1
+  label: OSFP 11 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw11p1
+    ufm: null
+- name: sw11p2
+  label: OSFP 11 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw11p2
+    ufm: null
+- name: sw12p1
+  label: OSFP 12 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw12p1
+    ufm: null
+- name: sw12p2
+  label: OSFP 12 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw12p2
+    ufm: null
+- name: sw13p1
+  label: OSFP 13 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw13p1
+    ufm: null
+- name: sw13p2
+  label: OSFP 13 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw13p2
+    ufm: null
+- name: sw14p1
+  label: OSFP 14 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw14p1
+    ufm: null
+- name: sw14p2
+  label: OSFP 14 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw14p2
+    ufm: null
+- name: sw15p1
+  label: OSFP 15 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw15p1
+    ufm: null
+- name: sw15p2
+  label: OSFP 15 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw15p2
+    ufm: null
+- name: sw16p1
+  label: OSFP 16 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw16p1
+    ufm: null
+- name: sw16p2
+  label: OSFP 16 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw16p2
+    ufm: null
+- name: sw17p1
+  label: OSFP 17 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw17p1
+    ufm: null
+- name: sw17p2
+  label: OSFP 17 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw17p2
+    ufm: null
+- name: sw18p1
+  label: OSFP 18 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw18p1
+    ufm: null
+- name: sw18p2
+  label: OSFP 18 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw18p2
+    ufm: null
+- name: sw19p1
+  label: OSFP 19 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw19p1
+    ufm: null
+- name: sw19p2
+  label: OSFP 19 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw19p2
+    ufm: null
+- name: sw20p1
+  label: OSFP 20 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw20p1
+    ufm: null
+- name: sw20p2
+  label: OSFP 20 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw20p2
+    ufm: null
+- name: sw21p1
+  label: OSFP 21 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw21p1
+    ufm: null
+- name: sw21p2
+  label: OSFP 21 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw21p2
+    ufm: null
+- name: sw22p1
+  label: OSFP 22 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw22p1
+    ufm: null
+- name: sw22p2
+  label: OSFP 22 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw22p2
+    ufm: null
+- name: sw23p1
+  label: OSFP 23 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw23p1
+    ufm: null
+- name: sw23p2
+  label: OSFP 23 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw23p2
+    ufm: null
+- name: sw24p1
+  label: OSFP 24 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw24p1
+    ufm: null
+- name: sw24p2
+  label: OSFP 24 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw24p2
+    ufm: null
+- name: sw25p1
+  label: OSFP 25 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw25p1
+    ufm: null
+- name: sw25p2
+  label: OSFP 25 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw25p2
+    ufm: null
+- name: sw26p1
+  label: OSFP 26 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw26p1
+    ufm: null
+- name: sw26p2
+  label: OSFP 26 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw26p2
+    ufm: null
+- name: sw27p1
+  label: OSFP 27 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw27p1
+    ufm: null
+- name: sw27p2
+  label: OSFP 27 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw27p2
+    ufm: null
+- name: sw28p1
+  label: OSFP 28 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw28p1
+    ufm: null
+- name: sw28p2
+  label: OSFP 28 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw28p2
+    ufm: null
+- name: sw29p1
+  label: OSFP 29 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw29p1
+    ufm: null
+- name: sw29p2
+  label: OSFP 29 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw29p2
+    ufm: null
+- name: sw30p1
+  label: OSFP 30 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw30p1
+    ufm: null
+- name: sw30p2
+  label: OSFP 30 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw30p2
+    ufm: null
+- name: sw31p1
+  label: OSFP 31 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw31p1
+    ufm: null
+- name: sw31p2
+  label: OSFP 31 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw31p2
+    ufm: null
+- name: sw32p1
+  label: OSFP 32 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw32p1
+    ufm: null
+- name: sw32p2
+  label: OSFP 32 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw32p2
+    ufm: null
+- name: sw33p1
+  label: OSFP 33 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw33p1
+    ufm: null
+- name: sw33p2
+  label: OSFP 33 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw33p2
+    ufm: null
+- name: sw34p1
+  label: OSFP 34 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw34p1
+    ufm: null
+- name: sw34p2
+  label: OSFP 34 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw34p2
+    ufm: null
+- name: sw35p1
+  label: OSFP 35 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw35p1
+    ufm: null
+- name: sw35p2
+  label: OSFP 35 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw35p2
+    ufm: null
+- name: sw36p1
+  label: OSFP 36 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw36p1
+    ufm: null
+- name: sw36p2
+  label: OSFP 36 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw36p2
+    ufm: null
+- name: sw37p1
+  label: OSFP 37 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw37p1
+    ufm: null
+- name: sw37p2
+  label: OSFP 37 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw37p2
+    ufm: null
+- name: sw38p1
+  label: OSFP 38 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw38p1
+    ufm: null
+- name: sw38p2
+  label: OSFP 38 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw38p2
+    ufm: null
+- name: sw39p1
+  label: OSFP 39 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw39p1
+    ufm: null
+- name: sw39p2
+  label: OSFP 39 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw39p2
+    ufm: null
+- name: sw40p1
+  label: OSFP 40 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw40p1
+    ufm: null
+- name: sw40p2
+  label: OSFP 40 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw40p2
+    ufm: null
+- name: sw41p1
+  label: OSFP 41 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw41p1
+    ufm: null
+- name: sw41p2
+  label: OSFP 41 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw41p2
+    ufm: null
+- name: sw42p1
+  label: OSFP 42 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw42p1
+    ufm: null
+- name: sw42p2
+  label: OSFP 42 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw42p2
+    ufm: null
+- name: sw43p1
+  label: OSFP 43 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw43p1
+    ufm: null
+- name: sw43p2
+  label: OSFP 43 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw43p2
+    ufm: null
+- name: sw44p1
+  label: OSFP 44 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw44p1
+    ufm: null
+- name: sw44p2
+  label: OSFP 44 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw44p2
+    ufm: null
+- name: sw45p1
+  label: OSFP 45 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw45p1
+    ufm: null
+- name: sw45p2
+  label: OSFP 45 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw45p2
+    ufm: null
+- name: sw46p1
+  label: OSFP 46 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw46p1
+    ufm: null
+- name: sw46p2
+  label: OSFP 46 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw46p2
+    ufm: null
+- name: sw47p1
+  label: OSFP 47 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw47p1
+    ufm: null
+- name: sw47p2
+  label: OSFP 47 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw47p2
+    ufm: null
+- name: sw48p1
+  label: OSFP 48 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw48p1
+    ufm: null
+- name: sw48p2
+  label: OSFP 48 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw48p2
+    ufm: null
+- name: sw49p1
+  label: OSFP 49 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw49p1
+    ufm: null
+- name: sw49p2
+  label: OSFP 49 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw49p2
+    ufm: null
+- name: sw50p1
+  label: OSFP 50 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw50p1
+    ufm: null
+- name: sw50p2
+  label: OSFP 50 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw50p2
+    ufm: null
+- name: sw51p1
+  label: OSFP 51 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw51p1
+    ufm: null
+- name: sw51p2
+  label: OSFP 51 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw51p2
+    ufm: null
+- name: sw52p1
+  label: OSFP 52 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw52p1
+    ufm: null
+- name: sw52p2
+  label: OSFP 52 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw52p2
+    ufm: null
+- name: sw53p1
+  label: OSFP 53 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw53p1
+    ufm: null
+- name: sw53p2
+  label: OSFP 53 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw53p2
+    ufm: null
+- name: sw54p1
+  label: OSFP 54 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw54p1
+    ufm: null
+- name: sw54p2
+  label: OSFP 54 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw54p2
+    ufm: null
+- name: sw55p1
+  label: OSFP 55 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw55p1
+    ufm: null
+- name: sw55p2
+  label: OSFP 55 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw55p2
+    ufm: null
+- name: sw56p1
+  label: OSFP 56 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw56p1
+    ufm: null
+- name: sw56p2
+  label: OSFP 56 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw56p2
+    ufm: null
+- name: sw57p1
+  label: OSFP 57 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw57p1
+    ufm: null
+- name: sw57p2
+  label: OSFP 57 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw57p2
+    ufm: null
+- name: sw58p1
+  label: OSFP 58 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw58p1
+    ufm: null
+- name: sw58p2
+  label: OSFP 58 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw58p2
+    ufm: null
+- name: sw59p1
+  label: OSFP 59 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw59p1
+    ufm: null
+- name: sw59p2
+  label: OSFP 59 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw59p2
+    ufm: null
+- name: sw60p1
+  label: OSFP 60 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw60p1
+    ufm: null
+- name: sw60p2
+  label: OSFP 60 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw60p2
+    ufm: null
+- name: sw61p1
+  label: OSFP 61 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw61p1
+    ufm: null
+- name: sw61p2
+  label: OSFP 61 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw61p2
+    ufm: null
+- name: sw62p1
+  label: OSFP 62 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw62p1
+    ufm: null
+- name: sw62p2
+  label: OSFP 62 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw62p2
+    ufm: null
+- name: sw63p1
+  label: OSFP 63 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw63p1
+    ufm: null
+- name: sw63p2
+  label: OSFP 63 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw63p2
+    ufm: null
+- name: sw64p1
+  label: OSFP 64 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw64p1
+    ufm: null
+- name: sw64p2
+  label: OSFP 64 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw64p2
+    ufm: null
+- name: sw65p1
+  label: OSFP 65 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw65p1
+    ufm: null
+- name: sw65p2
+  label: OSFP 65 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw65p2
+    ufm: null
+- name: sw66p1
+  label: OSFP 66 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw66p1
+    ufm: null
+- name: sw66p2
+  label: OSFP 66 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw66p2
+    ufm: null
+- name: sw67p1
+  label: OSFP 67 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw67p1
+    ufm: null
+- name: sw67p2
+  label: OSFP 67 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw67p2
+    ufm: null
+- name: sw68p1
+  label: OSFP 68 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw68p1
+    ufm: null
+- name: sw68p2
+  label: OSFP 68 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw68p2
+    ufm: null
+- name: sw69p1
+  label: OSFP 69 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw69p1
+    ufm: null
+- name: sw69p2
+  label: OSFP 69 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw69p2
+    ufm: null
+- name: sw70p1
+  label: OSFP 70 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw70p1
+    ufm: null
+- name: sw70p2
+  label: OSFP 70 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw70p2
+    ufm: null
+- name: sw71p1
+  label: OSFP 71 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw71p1
+    ufm: null
+- name: sw71p2
+  label: OSFP 71 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw71p2
+    ufm: null
+- name: sw72p1
+  label: OSFP 72 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw72p1
+    ufm: null
+- name: sw72p2
+  label: OSFP 72 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  mgmt_only: false
+  face: front
+  os_names:
+    nvos: sw72p2
+    ufm: null
+- name: fnm1
+  label: FNM 1
+  type: 400gbase-x-osfp
+  group: mgmt
+  class: uplink
+  speed_gbps: 400
+  lanes: 4
+  mgmt_only: true
+  face: front
+  note: 'Fabric Network Management port: separate OSFP InfiniBand in-band port for UFM, XDR-Lite (400G) only, no NDR. NVOS/UFM name not documented
+    in the HW manual; ''fnm1'' is a generated name'
+- name: eth0
+  label: ETH0
+  type: 1000base-t
+  group: mgmt
+  class: oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+- name: eth1
+  label: ETH1
+  type: 1000base-t
+  group: mgmt
+  class: oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+- name: bmc
+  label: BMC
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+power_ports:
+- name: busbar
+  label: 48 V busbar (BK150)
+  type: dc-terminal
+  maximum_draw_w: 5300
+  face: rear
+console_ports: []
+liquid_ports:
+- name: supply
+  type: UQD08
+  direction: in
+  face: rear
+- name: return
+  type: UQD08
+  direction: out
+  face: rear
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: on-request
+    note: No STEP/CAD, Revit/BIM or 3D viewer for NVIDIA switches found on networking-docs.nvidia.com, the product page or the datasheet (checked
+      2026-12-06); NVIDIA networking mechanical drawings/3D models are only via the NVIDIA sales/partner channel (NVOnline / enterprise support
+      portal); web search was unavailable to this agent, so a partner-portal offering is unverified
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: none found (BIMobject / vendor pages not searchable this session)
+  viewer: []
+  drawings:
+  - title: Front/rear renderings
+    src: xdr-um
+    ref: Introduction
+    orthographic: true
+    labelled: false
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - x800-ds
+  warranty:
+    v: 1 year
+    src:
+    - x800-ds
+compliance:
+  certifications:
+  - CB
+  - cTUVus
+  - CE
+  - CU
+  - FCC
+  - VCCI
+  - ICES
+  - RCM
+  - RoHS
+sources:
+- key: xdr-um
+  kind: user_guide
+  title: NVIDIA Q32xx and Q34xx XDR 800Gb/s InfiniBand Switch Systems User Manual
+  url: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/
+  version: '1.6'
+  date: '2026-11-24'
+  accessed: '2026-12-06'
+  public: true
+  note: 'sections used: introduction, installation, rail kits, cable-installation (port notation), initial-power-on, interfaces, led-notifications,
+    liquid-cooling-system, specifications, accessory-and-replacement-parts'
+- key: x800-ds
+  kind: datasheet
+  title: NVIDIA Quantum-X800 InfiniBand Switches datasheet
+  url: https://dam-cdn.nvd.orangelogic.com/AssetLink/35m40gksfm2l23257j071cjd655b37w0.pdf
+  version: '5632100'
+  date: 2026-09
+  accessed: '2026-12-06'
+  public: true

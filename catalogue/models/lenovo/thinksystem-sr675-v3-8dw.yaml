@@ -1,0 +1,238 @@
+schema: sd-dc/equipment@0.2
+id: lenovo-thinksystem-sr675-v3-8dw
+category: it.gpu_server
+vendor: Lenovo
+model: ThinkSystem SR675 V3 (8-DW GPU model) / SR675i V3
+family: ThinkSystem V3
+part_numbers:
+- 7D9QCTO1WW
+aliases:
+- SR675i V3 Inference Model (8x RTX PRO 6000 BSE)
+- 7D9Q
+platform: rtx-pro-6000-bse
+cooling_variant: air
+form: 3U chassis
+status: shipping
+description: 3U AMD EPYC 9004/9005 (up to 400 W) PCIe GPU server, 24 DDR5 DIMMs. 8-DW GPU model takes 8x double-wide 600 W PCIe GPUs, e.g. NVIDIA
+  RTX PRO 6000 Blackwell Server Edition 96 GB (CBK8, 4X67B09287; SR675i V3 inference model ships 8 of them) or H200 NVL; 6x E1.S or 4x E3.S NVMe;
+  OCP 3.0 slot; up to 4 PCIe 5.0 x16 network slots (front or rear I/O variants). Up to 4x 2600 W CFFv4 PSUs.
+lod: 100
+public: true
+confidence: derived
+ru: 3
+mount: rack
+envelope_mm:
+  w: 448
+  d: 892
+  h: 131
+depth_mm: 892
+weight_kg:
+  v: 39
+  conf: published
+  src:
+  - lp1611
+  note: approximate, 8-DW GPU model; 36.7 kg 4-DW
+power:
+  nameplate_kw:
+    v: 7.8
+    conf: derived
+    src:
+    - lp1611
+    note: 4x 2600 W in N+1 (3 active) = 7.8 kW bound; N+N would be 5.2 kW. Vendor max not published.
+  basis: derived PSU-capacity bound
+  psu:
+    count: 4
+    rating_w: 2600
+    redundancy: N+1 (3+1) or N+N (2+2) per Lenovo PSU table
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition 96GB (passive PCIe)
+  count: 8
+  hbm_gb: 96
+  tdp_w: 600
+ports:
+- group: east-west
+  count: 4
+  speed_gbps: 400
+  connector: PCIe 5.0 x16 NIC slots (adapter-dependent)
+  fabric_role: compute
+- group: ocp
+  count: 1
+  speed_gbps: 25
+  connector: OCP 3.0 SFF (1/10/25GbE adapters)
+  fabric_role: management
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - lp1611
+  conf: published
+  body:
+    w_mm: 448
+    d_mm: 892
+    h_mm: 131
+  overall:
+    w_mm: 483
+    d_mm:
+      v: 951
+      conf: derived
+      note: Ze 39 + Zc 912 (2600 W PSU)
+    h_mm: 131
+  depth_breakdown:
+    behind_flange_mm: 856
+    front_of_flange_mm: 36
+  depth_note: 'Table 58: Xa 483, Xb 434.3, Xc 447.7, Ya 131, Za 825, Zb 856, Zc 884 (1800 W) / 912 (2400/2600 W), Zd 36, Ze 39'
+  weight:
+    net_kg: 39
+  shipping:
+    w_mm: 590
+    d_mm: 1159
+    h_mm: 329
+  rack:
+    standard: EIA-310 19in
+    flange_setback_mm:
+      v: 36
+      conf: derived
+      note: Zd
+electrical:
+  src:
+  - lp1611
+  conf: published
+  psu:
+    count: 4
+    rating_w: 2600
+    efficiency: 80 PLUS Titanium
+    redundancy: N+1 or N+N (OVS always on)
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    inlet: iec-60320-c20
+    cord_connector: C19
+thermal:
+  src:
+  - lp1611
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  ashrae_class: A2
+  fans:
+    count: 5
+    redundancy: N+1 rotor
+    hot_swap: false
+    location: internal
+    note: 80 mm dual-rotor simple-swap
+compute:
+  cpu:
+    model: AMD EPYC 9005 / 9004
+    count: 2
+    tdp_w: 400
+  memory:
+    dimm_slots: 24
+    type: DDR5-6400
+  storage:
+    bays:
+    - form: E1.S
+      count: 6
+      face: front
+    - form: E3.S 1T (alt)
+      count: 4
+      face: front
+management:
+  src:
+  - lp1611
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: XClarity Controller 2
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    default_credentials:
+      v: fixed-default
+      conf: published
+      src:
+      - xcc-login
+      note: USERID / PASSW0RD
+faces:
+  front:
+    src:
+    - lp1611
+    inventory:
+    - kind: pcie_slot
+      label: double-wide GPU slots x16 (front)
+      count: 8
+    - kind: drive_bay
+      label: E1.S NVMe
+      count: 6
+    figure:
+      src: lp1611
+      ref: Components and connectors figures; Figure 19 server dimensions
+      url: https://lenovopress.lenovo.com/lp1611.pdf
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - lp1611
+    inventory:
+    - kind: usb
+      label: USB 3.1 G1
+      count: 3
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: port
+      label: XCC RJ45
+      count: 1
+    - kind: psu
+      label: CFFv4 PSUs
+      count: 4
+    figure:
+      src: lp1611
+      ref: Rear view figure
+      url: https://lenovopress.lenovo.com/lp1611.pdf
+      orthographic: true
+      labelled: true
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  drawings:
+  - title: Server dimensions
+    src: lp1611
+    ref: Figure 19 + Table 58
+    orthographic: true
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: 1-year (7D9Q) base
+sources:
+- key: lp1611
+  kind: product_guide
+  title: Lenovo ThinkSystem SR675 V3 and SR675i V3 Servers Product Guide (LP1611)
+  url: https://lenovopress.lenovo.com/lp1611-thinksystem-sr675-v3-server
+  version: LP1611
+  accessed: 2026-12-07
+  public: true
+- key: xcc-login
+  kind: user_guide
+  title: 'Lenovo XClarity Controller user guide: Logging in'
+  url: https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm
+  accessed: 2026-12-06
+  public: true

@@ -1,0 +1,52 @@
+schema: sd-dc/equipment@0.2
+id: msi-cg681-s6093
+category: it.gpu_server
+vendor: MSI
+model: CG681-S6093
+family: MSI NVIDIA MGX servers
+part_numbers: []
+aliases: []
+platform: rtx-pro-6000-bse
+cooling_variant: dlc
+form: 6U chassis (NVIDIA MGX)
+status: announced
+announced: 2026-10-13
+description: >-
+  6U liquid-cooled NVIDIA MGX server shown at OCP 2026: 2x AMD EPYC 9006, up to 32 DDR5 DIMMs, up to eight
+  liquid-cooled RTX PRO 6000 Blackwell Server Edition GPUs on tool-less trays, up to eight ConnectX-8 SuperNICs
+  (400 GbE per port, one per GPU), PCIe 6.0 expansion. Sold also as a 48RU MGX rack of four servers (32 GPUs)
+  with Spectrum-4 SN5600 and SN2201. MSI had published no product page with PSU, power, coolant or dimensions
+  (msi.com refuses automated fetches, HTTP 403, 2026-12-07). Data here is press-level only.
+lod: 0
+public: true
+confidence: estimate
+ru: 6
+mount: rack
+envelope_mm: {w: null, d: null, h: {v: 266.7, conf: derived, note: "6 x 44.45 mm"}}
+depth_mm: {v: null, conf: not_published, src: [sr-ocp2026]}
+weight_kg: {v: null, conf: not_published, src: [sr-ocp2026]}
+power:
+  nameplate_kw: {v: null, conf: not_published, src: [sr-ocp2026]}
+  basis: not published
+cooling: {method: dlc, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: RTX PRO 6000 Blackwell Server Edition (liquid-cooled), count: 8, hbm_gb: 96, tdp_w: null}
+ports:
+  - {group: east-west, count: 8, speed_gbps: 400, connector: "ConnectX-8 SuperNIC (port form not stated)", fabric_role: compute}
+compute:
+  cpu: {model: AMD EPYC 9006, count: 2}
+  memory: {dimm_slots: 32, type: DDR5}
+  nics: [{model: ConnectX-8 SuperNIC, count: 8, speed_gbps: 400}]
+thermal:
+  src: [sr-ocp2026]
+  conf: estimate
+  cooling_method: dlc
+  liquid: {coolant: {v: null, conf: not_published, src: [sr-ocp2026]}, flow_lpm: {v: null, conf: not_published, src: [sr-ocp2026]}}
+management:
+  bmc: {type: {v: null, conf: not_published, src: [sr-ocp2026]}}
+geometry:
+  cad: [{format: STEP, url: null, access: none, note: "MSI site not reachable by automated fetch; nothing found"}]
+commercial:
+  list_price: {v: null, conf: not_published}
+sources:
+  - {key: sr-ocp2026, kind: press, title: "StorageReview: MSI at OCP 2026, liquid-cooled CG681-S6093 MGX rack with 32 RTX PRO 6000", url: "https://www.storagereview.com/news/msi-ocp-2026-liquid-cooled-cg681-s6093-mgx-rack-32-rtx-pro-6000", date: 2026-10-13, accessed: 2026-12-07, public: true}
+  - {key: msi-news-gtc2026, kind: product_page, title: "MSI news: MSI Accelerates Enterprise AI with NVIDIA MGX Servers and DGX Workstations at GTC 2026", url: "https://www.msi.com/news/detail/MSI-Accelerates-Enterprise-AI-with-NVIDIA-MGX-Servers-and-DGX-Workstations-at-GTC-2026-148306", accessed: 2026-12-07, public: true, note: "HTTP 403 to automated fetch; not read"}

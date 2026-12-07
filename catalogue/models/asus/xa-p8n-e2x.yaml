@@ -1,0 +1,77 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: asus-xa-p8n-e2x
+category: it.gpu_server
+vendor: ASUS
+model: XA P8N-E2X (NVIDIA Vera RTX PRO Server)
+family: ASUS AI POD / XA
+part_numbers: []
+aliases: []
+platform: vera-rtx-pro
+cooling_variant: air
+form: 4U
+status: announced
+announced: '2026-12-01'
+description: '4U NVIDIA Vera RTX PRO Server: 2 Vera CPUs (88 cores / 176 threads each), up to 8 dual-slot RTX PRO 6000 Blackwell Server Edition at up to
+  600 W, SOCAMM LPDDR5X, NVLink-C2C 1.8 TB/s, ConnectX-9 SuperNICs with 8 x 400G QSFP (3,200 Gb/s). NVIDIA (1 Dec 2026): Vera RTX PRO Servers are air-cooled
+  MGX systems for CPU-heavy agent work (sandboxed code execution, tool orchestration, retrieval), from partners from 1H 2027.'
+lod: 0
+public: true
+confidence: published
+ru: 4
+mount: rack
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - asus-p8n-pr
+  basis: PSU and system power not published
+cooling:
+  method: air
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition
+  count: 8
+  memory_gb: 96
+  tdp_w: 600
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 400
+  connector: QSFP
+  nic: ConnectX-9 SuperNIC
+  fabric_role: compute
+compute:
+  src:
+  - asus-p8n-pr
+  conf: published
+  cpu:
+    model: NVIDIA Vera
+    count: 2
+  memory:
+    max_gb:
+      v: null
+      conf: not_published
+      src:
+      - asus-p8n-pr
+    type: SOCAMM LPDDR5X
+workload_roles:
+- small-model-inference
+- agent-sandbox
+- tool-execution
+- data-processing
+sources:
+- key: asus-p8n-pr
+  kind: press
+  title: ASUS Unveils NVIDIA Vera RTX PRO Server with New XA P8N-E2X for Agentic AI at NVIDIA GTC Washington, D.C. 2026
+  date: '2026-12-01'
+  url: https://press.asus.com/news/press-releases/asus-xa-p8n-e2x-nvidia-vera-rtx-pro-server-gtc-washington-dc-2026/
+  accessed: '2026-12-07'
+  public: true
+- key: nv-gtcdc-pr
+  kind: press
+  title: NVIDIA and US Technology Leaders Make Agents Faster and Safer (GTC Washington D.C.)
+  date: '2026-12-01'
+  url: https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer
+  accessed: '2026-12-07'
+  public: true

@@ -1,0 +1,1101 @@
+{
+ "schema": "sd-dc/models3d-index@0.1",
+ "generated": "2026-12-07",
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "contract": "ref-arch/TOOLKIT.md section 6",
+ "items": [
+  {
+   "id": "asus-xa-nb3i-e12",
+   "title": "XA NB3I-E12",
+   "vendor": "ASUS",
+   "category": "it.gpu_server",
+   "ru": 9,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 3.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "XA NB3I-E12 NVIDIA HGX B300"
+   ],
+   "path": "asus-xa-nb3i-e12",
+   "glb": "asus-xa-nb3i-e12/model.glb",
+   "glb_bytes": 484288,
+   "features": 73,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "dell-poweredge-xe9780",
+   "title": "PowerEdge XE9780",
+   "vendor": "Dell",
+   "category": "it.gpu_server",
+   "ru": 10,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "dell-poweredge-xe9780",
+   "glb": "dell-poweredge-xe9780/model.glb",
+   "glb_bytes": 352064,
+   "features": 107,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "dell-poweredge-xe9780l",
+   "title": "PowerEdge XE9780L",
+   "vendor": "Dell",
+   "category": "it.gpu_server",
+   "ru": 3,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 3.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "dell-poweredge-xe9780l",
+   "glb": "dell-poweredge-xe9780l/model.glb",
+   "glb_bytes": 241472,
+   "features": 69,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "generic-blanking-panel-1u",
+   "title": "Blanking panel, 1U (tool-less, 19in)",
+   "vendor": "generic",
+   "category": "it.passive.blank",
+   "ru": 1,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 1.0,
+   "method": [
+    "published-dimension"
+   ],
+   "aliases": [
+    "blank-1u"
+   ],
+   "path": "generic-blanking-panel-1u",
+   "glb": "generic-blanking-panel-1u/model.glb",
+   "glb_bytes": 4224,
+   "features": 2,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "generic-blanking-panel-2u",
+   "title": "Blanking panel, 2U (tool-less, 19in)",
+   "vendor": null,
+   "category": null,
+   "ru": null,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 1.0,
+   "method": [
+    "published-dimension"
+   ],
+   "aliases": [
+    "blank-2u"
+   ],
+   "path": "generic-blanking-panel-2u",
+   "glb": "generic-blanking-panel-2u/model.glb",
+   "glb_bytes": 4220,
+   "features": 2,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "generic-fibre-panel-1u-4cassette",
+   "title": "Fibre panel, 1U, 4 cassettes (generic)",
+   "vendor": "generic",
+   "category": "it.passive.patch_panel",
+   "ru": 1,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 10.0,
+   "method": [
+    "estimate"
+   ],
+   "aliases": [],
+   "path": "generic-fibre-panel-1u-4cassette",
+   "glb": "generic-fibre-panel-1u-4cassette/model.glb",
+   "glb_bytes": 10424,
+   "features": 6,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "generic-horizontal-wire-manager-2u",
+   "title": "Horizontal cable manager, 2U (generic, finger duct)",
+   "vendor": "generic",
+   "category": "it.passive.cable_manager",
+   "ru": 2,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 10.0,
+   "method": [
+    "estimate"
+   ],
+   "aliases": [],
+   "path": "generic-horizontal-wire-manager-2u",
+   "glb": "generic-horizontal-wire-manager-2u/model.glb",
+   "glb_bytes": 6864,
+   "features": 12,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "generic-mgmt-server-1u",
+   "title": "Management / head-node server, 1U (generic)",
+   "vendor": "generic",
+   "category": "it.server.management",
+   "ru": 1,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 15.0,
+   "method": [
+    "estimate"
+   ],
+   "aliases": [],
+   "path": "generic-mgmt-server-1u",
+   "glb": "generic-mgmt-server-1u/model.glb",
+   "glb_bytes": 135524,
+   "features": 25,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "generic-rack-42u-600x1200",
+   "title": "Generic 42U rack cabinet, 600 W x 1200 D x 2000 H mm",
+   "vendor": "generic",
+   "category": "it.rack",
+   "ru": 0,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": null,
+   "method": [],
+   "aliases": [
+    "rack-42u-600x1200"
+   ],
+   "path": "generic-rack-42u-600x1200",
+   "glb": "generic-rack-42u-600x1200/model.glb",
+   "glb_bytes": 50540,
+   "features": 0,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "generic-rack-42u-800x1200",
+   "title": "Generic 42U rack cabinet, 800 W x 1200 D x 2000 H mm",
+   "vendor": "generic",
+   "category": "it.rack",
+   "ru": 0,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": null,
+   "method": [],
+   "aliases": [
+    "rack-42u-800x1200"
+   ],
+   "path": "generic-rack-42u-800x1200",
+   "glb": "generic-rack-42u-800x1200/model.glb",
+   "glb_bytes": 50564,
+   "features": 0,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "generic-rack-48u-600x1200",
+   "title": "Generic 48U rack cabinet, 600 W x 1200 D x 2265 H mm",
+   "vendor": "generic",
+   "category": "it.rack",
+   "ru": 0,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": null,
+   "method": [],
+   "aliases": [
+    "rack-48u-600x1200"
+   ],
+   "path": "generic-rack-48u-600x1200",
+   "glb": "generic-rack-48u-600x1200/model.glb",
+   "glb_bytes": 51916,
+   "features": 0,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "generic-rack-48u-800x1200",
+   "title": "Generic 48U rack cabinet, 800 W x 1200 D x 2265 H mm",
+   "vendor": "generic",
+   "category": "it.rack",
+   "ru": 0,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": null,
+   "method": [],
+   "aliases": [
+    "rack-48u-800x1200"
+   ],
+   "path": "generic-rack-48u-800x1200",
+   "glb": "generic-rack-48u-800x1200/model.glb",
+   "glb_bytes": 51944,
+   "features": 0,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "generic-rpdu-2u",
+   "title": "Horizontal rack PDU, 2U (generic, e.g. Raritan PX3-5091R class)",
+   "vendor": "generic",
+   "category": "power.rack_pdu",
+   "ru": 2,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 20.0,
+   "method": [
+    "estimate"
+   ],
+   "aliases": [],
+   "path": "generic-rpdu-2u",
+   "glb": "generic-rpdu-2u/model.glb",
+   "glb_bytes": 64884,
+   "features": 28,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "hpe-proliant-compute-xd685-b300-dlc",
+   "title": "ProLiant Compute XD685 (B300 direct liquid cooling, high power)",
+   "vendor": "HPE",
+   "category": "it.gpu_server",
+   "ru": 5,
+   "lod": 200,
+   "status": "measured",
+   "tolerance_mm": 10.0,
+   "method": [
+    "rectified-photo",
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "hpe-proliant-compute-xd685-b300-dlc",
+   "glb": "hpe-proliant-compute-xd685-b300-dlc/model.glb",
+   "glb_bytes": 272480,
+   "features": 84,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "lenovo-gb300-nvl72-compute-tray",
+   "title": "NVIDIA GB300 Compute Tray (1U, 7DLZ)",
+   "vendor": "Lenovo",
+   "category": "it.gpu_server",
+   "ru": 1,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "7DLZ",
+    "feature CAAX"
+   ],
+   "path": "lenovo-gb300-nvl72-compute-tray",
+   "glb": "lenovo-gb300-nvl72-compute-tray/model.glb",
+   "glb_bytes": 251292,
+   "features": 32,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "lenovo-gb300-nvl72-rack",
+   "title": "Lenovo ThinkSystem GB300 NVL72 rack (assembled)",
+   "vendor": "Lenovo",
+   "category": "it.rack.nvl",
+   "ru": 48,
+   "lod": 200,
+   "status": "assembly",
+   "tolerance_mm": 10.0,
+   "method": [],
+   "aliases": [
+    "48U MGX Rack C5RK (6 shelves) / C5RJ (8 shelves)",
+    "GB300 NVL72 Rack Scale AI"
+   ],
+   "path": "lenovo-gb300-nvl72-rack",
+   "glb": "lenovo-gb300-nvl72-rack/model.glb",
+   "glb_bytes": 1455036,
+   "features": null,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "lenovo-gb300-nvl72-rack-frame",
+   "title": "Lenovo GB300 NVL72 rack frame, 600 W x 1068 D x 2294 H mm",
+   "vendor": "Lenovo",
+   "category": "it.rack",
+   "ru": 0,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": null,
+   "method": [],
+   "aliases": [],
+   "path": "lenovo-gb300-nvl72-rack-frame",
+   "glb": "lenovo-gb300-nvl72-rack-frame/model.glb",
+   "glb_bytes": 51892,
+   "features": 0,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "lenovo-thinksystem-sr680a-v4",
+   "title": "ThinkSystem SR680a V4",
+   "vendor": "Lenovo",
+   "category": "it.gpu_server",
+   "ru": 8,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 3.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "7DMK",
+    "SR680a V4"
+   ],
+   "path": "lenovo-thinksystem-sr680a-v4",
+   "glb": "lenovo-thinksystem-sr680a-v4/model.glb",
+   "glb_bytes": 371064,
+   "features": 79,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-dgx-b200",
+   "title": "DGX B200",
+   "vendor": "NVIDIA",
+   "category": "it.gpu_server",
+   "ru": 10,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 4.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "DGX B200 (1,440 GB)"
+   ],
+   "path": "nvidia-dgx-b200",
+   "glb": "nvidia-dgx-b200/model.glb",
+   "glb_bytes": 503516,
+   "features": 107,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-dgx-b300",
+   "title": "DGX B300 (AC / PSU version)",
+   "vendor": "NVIDIA",
+   "category": "it.gpu_server",
+   "ru": 10,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "DGX B300 AC/PDU",
+    "DGX B300 PSU",
+    "nvidia-dgx-b300-ac"
+   ],
+   "path": "nvidia-dgx-b300",
+   "glb": "nvidia-dgx-b300/model.glb",
+   "glb_bytes": 430328,
+   "features": 119,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-dgx-b300-busbar",
+   "title": "DGX B300 (DC busbar version)",
+   "vendor": "NVIDIA",
+   "category": "it.gpu_server",
+   "ru": 10,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "DGX B300 Busbar",
+    "DGX B300 DC",
+    "DGX B300 MGX",
+    "nvidia-dgx-b300-dc"
+   ],
+   "path": "nvidia-dgx-b300-busbar",
+   "glb": "nvidia-dgx-b300-busbar/model.glb",
+   "glb_bytes": 326696,
+   "features": 60,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-dgx-gb300-nvl72",
+   "title": "NVIDIA DGX GB300 NVL72 rack (assembled)",
+   "vendor": "NVIDIA",
+   "category": "it.rack.nvl",
+   "ru": 48,
+   "lod": 200,
+   "status": "assembly",
+   "tolerance_mm": 10.0,
+   "method": [],
+   "aliases": [
+    "DGX GB300",
+    "DGX GB300 rack system",
+    "nvidia-gb300-nvl72-rack"
+   ],
+   "path": "nvidia-dgx-gb300-nvl72",
+   "glb": "nvidia-dgx-gb300-nvl72/model.glb",
+   "glb_bytes": 1507504,
+   "features": null,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-gb300-compute-tray",
+   "title": "DGX GB300 compute tray (1U, NVL72)",
+   "vendor": "NVIDIA",
+   "category": "it.gpu_server",
+   "ru": 1,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "GB300 NVL72 compute node"
+   ],
+   "path": "nvidia-gb300-compute-tray",
+   "glb": "nvidia-gb300-compute-tray/model.glb",
+   "glb_bytes": 290132,
+   "features": 35,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-nvl72-busbar",
+   "title": "NVL72 / MGX rack DC bus bar (1400 A, 50 V)",
+   "vendor": "NVIDIA",
+   "category": "power.busbar",
+   "ru": 0,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 10.0,
+   "method": [
+    "estimate"
+   ],
+   "aliases": [
+    "MGX 1400 A bus bar"
+   ],
+   "path": "nvidia-nvl72-busbar",
+   "glb": "nvidia-nvl72-busbar/model.glb",
+   "glb_bytes": 18440,
+   "features": 48,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-nvl72-power-shelf-33kw",
+   "title": "DGX power shelf 33 kW (1U, 6x 5.5 kW PSU)",
+   "vendor": "NVIDIA",
+   "category": "power.power_shelf",
+   "ru": 1,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 3.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "DGX B300 power shelf",
+    "DGX GB200 power shelf",
+    "NVL72 power shelf"
+   ],
+   "path": "nvidia-nvl72-power-shelf-33kw",
+   "glb": "nvidia-nvl72-power-shelf-33kw/model.glb",
+   "glb_bytes": 70944,
+   "features": 27,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-nvl72-rack-frame",
+   "title": "NVIDIA MGX / NVL72 rack frame, 600 W x 1068 D x 2236 H mm",
+   "vendor": "NVIDIA (reference)",
+   "category": "it.rack",
+   "ru": 0,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": null,
+   "method": [],
+   "aliases": [],
+   "path": "nvidia-nvl72-rack-frame",
+   "glb": "nvidia-nvl72-rack-frame/model.glb",
+   "glb_bytes": 51884,
+   "features": 0,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-nvl72-rack-manifold",
+   "title": "NVL72 rack blind-mate liquid manifold (one vertical pipe; rack has supply + return)",
+   "vendor": "NVIDIA",
+   "category": "cooling.manifold.rack",
+   "ru": 0,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 10.0,
+   "method": [
+    "estimate"
+   ],
+   "aliases": [
+    "GB200 rack manifold",
+    "blind-mate rack manifold"
+   ],
+   "path": "nvidia-nvl72-rack-manifold",
+   "glb": "nvidia-nvl72-rack-manifold/model.glb",
+   "glb_bytes": 54724,
+   "features": 48,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-nvlink-switch-tray",
+   "title": "NVLink Switch tray (1U, NVL72, GB300 front panel)",
+   "vendor": "NVIDIA",
+   "category": "it.network.switch.nvlink",
+   "ru": 1,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "NVL72 L1 NVLink switch",
+    "NVLink 5 switch tray",
+    "NVSwitch tray"
+   ],
+   "path": "nvidia-nvlink-switch-tray",
+   "glb": "nvidia-nvlink-switch-tray/model.glb",
+   "glb_bytes": 207764,
+   "features": 27,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-q3400-ra",
+   "title": "Quantum-X800 Q3400-RA",
+   "vendor": "NVIDIA",
+   "category": "it.network.switch.infiniband",
+   "ru": 4,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "Q3400",
+    "Quantum-X800 Q3400"
+   ],
+   "path": "nvidia-q3400-ra",
+   "glb": "nvidia-q3400-ra/model.glb",
+   "glb_bytes": 642944,
+   "features": 267,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-sn2201",
+   "title": "Spectrum SN2201",
+   "vendor": "NVIDIA",
+   "category": "it.network.switch.ethernet.oob",
+   "ru": 1,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "MSN2201-CB2FC",
+    "MSN2201-CB2RC"
+   ],
+   "path": "nvidia-sn2201",
+   "glb": "nvidia-sn2201/model.glb",
+   "glb_bytes": 477856,
+   "features": 83,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-sn5600",
+   "title": "Spectrum-4 SN5600",
+   "vendor": "NVIDIA",
+   "category": "it.network.switch.ethernet",
+   "ru": 2,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "nvidia-sn5600",
+   "glb": "nvidia-sn5600/model.glb",
+   "glb_bytes": 516284,
+   "features": 131,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "nvidia-sn5610",
+   "title": "Spectrum-4 SN5610",
+   "vendor": "NVIDIA",
+   "category": "it.network.switch.ethernet",
+   "ru": 2,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "nvidia-sn5610",
+   "glb": "nvidia-sn5610/model.glb",
+   "glb_bytes": 458748,
+   "features": 135,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "schneider-apdu11450sm",
+   "title": "APDU11450SM",
+   "vendor": "Schneider Electric (APC)",
+   "category": "power.rack_pdu",
+   "ru": 0,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 30.0,
+   "method": [
+    "estimate"
+   ],
+   "aliases": [],
+   "path": "schneider-apdu11450sm",
+   "glb": "schneider-apdu11450sm/model.glb",
+   "glb_bytes": 131520,
+   "features": 44,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-ars-121gl-nb3-lc",
+   "title": "Supermicro ARS-121GL-NB3-LC (1U GB300 NVL72 compute tray)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 1,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 10.0,
+   "method": [
+    "rectified-photo",
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "supermicro-ars-121gl-nb3-lc",
+   "glb": "supermicro-ars-121gl-nb3-lc/model.glb",
+   "glb_bytes": 382060,
+   "features": 51,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-ars-121gl-nbo",
+   "title": "Supermicro ARS-121GL-NBO(-LCC) (1U GB200 NVL72 compute tray)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 1,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "ARS-121GL-NBO-LCC"
+   ],
+   "path": "supermicro-ars-121gl-nbo",
+   "glb": "supermicro-ars-121gl-nbo/model.glb",
+   "glb_bytes": 338896,
+   "features": 44,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-as-4126gs-nb3rt-lcc",
+   "title": "Supermicro AS-4126GS-NB3RT-LCC (4U liquid, HGX B300, AMD)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 4,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "rectified-photo"
+   ],
+   "aliases": [
+    "AS -4126GS-NB3RT-LCC"
+   ],
+   "path": "supermicro-as-4126gs-nb3rt-lcc",
+   "glb": "supermicro-as-4126gs-nb3rt-lcc/model.glb",
+   "glb_bytes": 614804,
+   "features": 85,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-as-4126gs-nbr-lcc",
+   "title": "Supermicro AS-4126GS-NBR-LCC (4U liquid, HGX B200, AMD)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 4,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 4.0,
+   "method": [
+    "rectified-photo",
+    "scaled-figure"
+   ],
+   "aliases": [
+    "AS -4126GS-NBR-LCC"
+   ],
+   "path": "supermicro-as-4126gs-nbr-lcc",
+   "glb": "supermicro-as-4126gs-nbr-lcc/model.glb",
+   "glb_bytes": 464532,
+   "features": 65,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-as-5126gs-tnrt",
+   "title": "Supermicro AS-5126GS-TNRT (5U air, 10 PCIe GPU, AMD)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 5,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "rectified-photo",
+    "scaled-figure"
+   ],
+   "aliases": [
+    "AS -5126GS-TNRT"
+   ],
+   "path": "supermicro-as-5126gs-tnrt",
+   "glb": "supermicro-as-5126gs-tnrt/model.glb",
+   "glb_bytes": 471412,
+   "features": 86,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-as-8125gs-tnhr",
+   "title": "Supermicro AS-8125GS-TNHR (8U air, HGX H100/H200, AMD EPYC)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 8,
+   "lod": 200,
+   "status": "measured",
+   "tolerance_mm": 10.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [
+    "AS -8125GS-TNHR"
+   ],
+   "path": "supermicro-as-8125gs-tnhr",
+   "glb": "supermicro-as-8125gs-tnhr/model.glb",
+   "glb_bytes": 660432,
+   "features": 86,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-as-8126gs-nb3rt",
+   "title": "Supermicro AS-8126GS-NB3RT (8U air, HGX B300, AMD EPYC)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 8,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 4.0,
+   "method": [
+    "rectified-photo",
+    "scaled-figure"
+   ],
+   "aliases": [
+    "AS -8126GS-NB3RT"
+   ],
+   "path": "supermicro-as-8126gs-nb3rt",
+   "glb": "supermicro-as-8126gs-nb3rt/model.glb",
+   "glb_bytes": 667460,
+   "features": 90,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-as-a126gs-tnbr",
+   "title": "Supermicro AS-A126GS-TNBR (10U air, HGX B200, AMD)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 10,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "rectified-photo",
+    "scaled-figure"
+   ],
+   "aliases": [
+    "AS -A126GS-TNBR"
+   ],
+   "path": "supermicro-as-a126gs-tnbr",
+   "glb": "supermicro-as-a126gs-tnbr/model.glb",
+   "glb_bytes": 735496,
+   "features": 89,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-srs-gb300-nvl72",
+   "title": "Supermicro SRS-GB300-NVL72 rack (assembled)",
+   "vendor": "Supermicro",
+   "category": "it.rack.nvl",
+   "ru": 48,
+   "lod": 200,
+   "status": "assembly",
+   "tolerance_mm": 10.0,
+   "method": [],
+   "aliases": [
+    "Supermicro NVIDIA GB300 NVL72 SuperCluster"
+   ],
+   "path": "supermicro-srs-gb300-nvl72",
+   "glb": "supermicro-srs-gb300-nvl72/model.glb",
+   "glb_bytes": 1681636,
+   "features": null,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-222gs-nb3ot-alc",
+   "title": "Supermicro SYS-222GS-NB3OT-ALC (2OU ORv3, HGX B300, liquid)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 2,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 30.0,
+   "method": [
+    "estimate"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-222gs-nb3ot-alc",
+   "glb": "supermicro-sys-222gs-nb3ot-alc/model.glb",
+   "glb_bytes": 145728,
+   "features": 25,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-421ge-tnhr2-lcc",
+   "title": "Supermicro SYS-421GE-TNHR2-LCC (4U liquid, HGX H100/H200, Intel)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 4,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 3.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-421ge-tnhr2-lcc",
+   "glb": "supermicro-sys-421ge-tnhr2-lcc/model.glb",
+   "glb_bytes": 365244,
+   "features": 78,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-422ga-nrt",
+   "title": "Supermicro SYS-422GA-NRT (4U air, 8 double-width PCIe GPU, Intel Xeon 6900)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 4,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 30.0,
+   "method": [
+    "estimate"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-422ga-nrt",
+   "glb": "supermicro-sys-422ga-nrt/model.glb",
+   "glb_bytes": 88968,
+   "features": 23,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-422gl-nr",
+   "title": "Supermicro SYS-422GL-NR (4U air, 8x PCIe GPU, Intel Xeon 6900)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 4,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "rectified-photo"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-422gl-nr",
+   "glb": "supermicro-sys-422gl-nr/model.glb",
+   "glb_bytes": 399616,
+   "features": 54,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-422gs-nb3rt-alc",
+   "title": "Supermicro SYS-422GS-NB3RT-ALC (4U, HGX B300, liquid-to-air)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 4,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 4.0,
+   "method": [
+    "rectified-photo",
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-422gs-nb3rt-alc",
+   "glb": "supermicro-sys-422gs-nb3rt-alc/model.glb",
+   "glb_bytes": 491088,
+   "features": 71,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-422gs-nb3rt-lcc",
+   "title": "Supermicro SYS-422GS-NB3RT-LCC (4U liquid, HGX B300)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 4,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "rectified-photo"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-422gs-nb3rt-lcc",
+   "glb": "supermicro-sys-422gs-nb3rt-lcc/model.glb",
+   "glb_bytes": 649960,
+   "features": 85,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-422gs-nbrt-lcc",
+   "title": "Supermicro SYS-422GS-NBRT-LCC (4U liquid, HGX B200, Intel Xeon 6700)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 4,
+   "lod": 200,
+   "status": "estimated",
+   "tolerance_mm": 10.0,
+   "method": [
+    "estimate"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-422gs-nbrt-lcc",
+   "glb": "supermicro-sys-422gs-nbrt-lcc/model.glb",
+   "glb_bytes": 620500,
+   "features": 75,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-522ga-nrt",
+   "title": "Supermicro SYS-522GA-NRT (5U air, up to 10 PCIe GPU, Intel Xeon 6900)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 5,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "rectified-photo",
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-522ga-nrt",
+   "glb": "supermicro-sys-522ga-nrt/model.glb",
+   "glb_bytes": 420604,
+   "features": 86,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-821ge-tnhr",
+   "title": "Supermicro SYS-821GE-TNHR (8U air, HGX H100/H200, Intel Xeon 5th gen)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 8,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-821ge-tnhr",
+   "glb": "supermicro-sys-821ge-tnhr/model.glb",
+   "glb_bytes": 662452,
+   "features": 87,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-822gs-nb3rt",
+   "title": "Supermicro SYS-822GS-NB3RT (8U air, HGX B300)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 8,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 4.0,
+   "method": [
+    "rectified-photo",
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-822gs-nb3rt",
+   "glb": "supermicro-sys-822gs-nb3rt/model.glb",
+   "glb_bytes": 667504,
+   "features": 90,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-822gs-nbrt",
+   "title": "Supermicro SYS-822GS-NBRT (8U air, HGX B200, Intel Xeon 6700)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 8,
+   "lod": 300,
+   "status": "measured",
+   "tolerance_mm": 5.0,
+   "method": [
+    "rectified-photo"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-822gs-nbrt",
+   "glb": "supermicro-sys-822gs-nbrt/model.glb",
+   "glb_bytes": 619156,
+   "features": 78,
+   "generated": "2026-12-07"
+  },
+  {
+   "id": "supermicro-sys-a21ge-nbrt",
+   "title": "Supermicro SYS-A21GE-NBRT (10U air, HGX B200, Intel Xeon 5th gen)",
+   "vendor": "Supermicro",
+   "category": "it.gpu_server",
+   "ru": 10,
+   "lod": 200,
+   "status": "measured",
+   "tolerance_mm": 10.0,
+   "method": [
+    "rectified-photo",
+    "scaled-figure"
+   ],
+   "aliases": [],
+   "path": "supermicro-sys-a21ge-nbrt",
+   "glb": "supermicro-sys-a21ge-nbrt/model.glb",
+   "glb_bytes": 711872,
+   "features": 81,
+   "generated": "2026-12-07"
+  }
+ ]
+}

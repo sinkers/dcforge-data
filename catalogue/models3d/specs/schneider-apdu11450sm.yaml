@@ -1,0 +1,414 @@
+id: schneider-apdu11450sm
+lod: 200
+lod_note: '0U vertical PDU; envelope published (56 x 75 x 1826 mm). Outlet grouping and positions are ESTIMATES (no dimensioned outlet drawing
+  found): 7 banks of 3x 4-in-1 (C19-size) + 3x C13 along the strip, controller/LCD at the middle. Own front face = outlet face (faces the rack
+  rear when installed).'
+estimated: true
+mount: 0U-rear-vertical
+faces:
+  front:
+    method: estimate
+    tol_mm: 30
+    zones:
+    - id: z-outlets
+      kind: io_zone
+      label: Outlet strip (42 outlets)
+      x_mm: 28
+      y_mm: 913
+      w_mm: 52
+      h_mm: 1700
+    features:
+    - id: nmc
+      kind: display
+      label: LCD + network management card
+      x_mm: 28
+      y_mm: 960
+      w_mm: 44
+      h_mm: 90
+      conf: estimate
+    - id: input-cord
+      kind: cable_exit
+      label: Input cord (IEC 60309 3P+N+E)
+      x_mm: 28
+      y_mm: 15
+      w_mm: 30
+      h_mm: 20
+      conf: estimate
+    - id: out1
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 1 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 80
+      port: '1'
+      conf: estimate
+    - id: out2
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 2 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 112
+      port: '2'
+      conf: estimate
+    - id: out3
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 3 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 144
+      port: '3'
+      conf: estimate
+    - id: out4
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 4 (C13/C15)
+      x_mm: 28
+      y_mm: 176
+      port: '4'
+      conf: estimate
+    - id: out5
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 5 (C13/C15)
+      x_mm: 28
+      y_mm: 208
+      port: '5'
+      conf: estimate
+    - id: out6
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 6 (C13/C15)
+      x_mm: 28
+      y_mm: 240
+      port: '6'
+      conf: estimate
+    - id: out7
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 7 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 290
+      port: '7'
+      conf: estimate
+    - id: out8
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 8 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 322
+      port: '8'
+      conf: estimate
+    - id: out9
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 9 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 354
+      port: '9'
+      conf: estimate
+    - id: out10
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 10 (C13/C15)
+      x_mm: 28
+      y_mm: 386
+      port: '10'
+      conf: estimate
+    - id: out11
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 11 (C13/C15)
+      x_mm: 28
+      y_mm: 418
+      port: '11'
+      conf: estimate
+    - id: out12
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 12 (C13/C15)
+      x_mm: 28
+      y_mm: 450
+      port: '12'
+      conf: estimate
+    - id: out13
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 13 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 500
+      port: '13'
+      conf: estimate
+    - id: out14
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 14 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 532
+      port: '14'
+      conf: estimate
+    - id: out15
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 15 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 564
+      port: '15'
+      conf: estimate
+    - id: out16
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 16 (C13/C15)
+      x_mm: 28
+      y_mm: 596
+      port: '16'
+      conf: estimate
+    - id: out17
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 17 (C13/C15)
+      x_mm: 28
+      y_mm: 628
+      port: '17'
+      conf: estimate
+    - id: out18
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 18 (C13/C15)
+      x_mm: 28
+      y_mm: 660
+      port: '18'
+      conf: estimate
+    - id: out19
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 19 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 710
+      port: '19'
+      conf: estimate
+    - id: out20
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 20 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 742
+      port: '20'
+      conf: estimate
+    - id: out21
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 21 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 774
+      port: '21'
+      conf: estimate
+    - id: out22
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 22 (C13/C15)
+      x_mm: 28
+      y_mm: 806
+      port: '22'
+      conf: estimate
+    - id: out23
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 23 (C13/C15)
+      x_mm: 28
+      y_mm: 838
+      port: '23'
+      conf: estimate
+    - id: out24
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 24 (C13/C15)
+      x_mm: 28
+      y_mm: 870
+      port: '24'
+      conf: estimate
+    - id: out25
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 25 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 1030
+      port: '25'
+      conf: estimate
+    - id: out26
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 26 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 1062
+      port: '26'
+      conf: estimate
+    - id: out27
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 27 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 1094
+      port: '27'
+      conf: estimate
+    - id: out28
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 28 (C13/C15)
+      x_mm: 28
+      y_mm: 1126
+      port: '28'
+      conf: estimate
+    - id: out29
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 29 (C13/C15)
+      x_mm: 28
+      y_mm: 1158
+      port: '29'
+      conf: estimate
+    - id: out30
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 30 (C13/C15)
+      x_mm: 28
+      y_mm: 1190
+      port: '30'
+      conf: estimate
+    - id: out31
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 31 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 1240
+      port: '31'
+      conf: estimate
+    - id: out32
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 32 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 1272
+      port: '32'
+      conf: estimate
+    - id: out33
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 33 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 1304
+      port: '33'
+      conf: estimate
+    - id: out34
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 34 (C13/C15)
+      x_mm: 28
+      y_mm: 1336
+      port: '34'
+      conf: estimate
+    - id: out35
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 35 (C13/C15)
+      x_mm: 28
+      y_mm: 1368
+      port: '35'
+      conf: estimate
+    - id: out36
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 36 (C13/C15)
+      x_mm: 28
+      y_mm: 1400
+      port: '36'
+      conf: estimate
+    - id: out37
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 37 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 1450
+      port: '37'
+      conf: estimate
+    - id: out38
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 38 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 1482
+      port: '38'
+      conf: estimate
+    - id: out39
+      kind: port
+      connector: c19
+      orient: vertical
+      label: Outlet 39 (4-in-1 C13/C15/C19/C21)
+      x_mm: 28
+      y_mm: 1514
+      port: '39'
+      conf: estimate
+    - id: out40
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 40 (C13/C15)
+      x_mm: 28
+      y_mm: 1546
+      port: '40'
+      conf: estimate
+    - id: out41
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 41 (C13/C15)
+      x_mm: 28
+      y_mm: 1578
+      port: '41'
+      conf: estimate
+    - id: out42
+      kind: port
+      connector: c13
+      orient: vertical
+      label: Outlet 42 (C13/C15)
+      x_mm: 28
+      y_mm: 1610
+      port: '42'
+      conf: estimate

@@ -1,0 +1,81 @@
+id: nvidia-gb300-nvl72-rack
+category: it.gpu_server.rack_scale
+vendor: NVIDIA (MGX; built by OEMs)
+model: GB300 NVL72 rack (18 compute trays + 9 NVLink switch trays + 8x 33 kW power shelves)
+description: Rack-scale system modelled as one item filling the rack below the two in-rack SN2201. Tray 2-4-5-800 = 2 Grace,
+  4 B300, 4x ConnectX-8 800G (2x400G dual plane), 1x BlueField-3 B3240, 3x 1G OOB. 50 VDC busbar.
+ru: 44
+envelope_mm:
+  w: 600
+  d: 1068
+  h: 2236
+weight_kg: 1580
+weight_basis: 'estimate: Lenovo GB300 NVL72 User Guide 2nd ed. ~1,580 kg dry (equipment/models/lenovo/gb300-nvl72-rack.yaml);
+  planning value in equipment/models/nvidia/dgx-gb300-nvl72.yaml'
+physical:
+  weight:
+    net_kg: 1580
+    operating_kg: 1620
+    rack_empty_kg: 185
+    includes_frame: true
+    basis: 'estimate (stream F): 1,580 kg dry + ~40 kg coolant (estimate) = 1,620 kg operating; frame = Lenovo 48U MGX rack
+      185 kg, included'
+  floor_load:
+    rack_rating_kg: 1600
+    rack_rating_basis: Vertiv MGX v1.1 static 1,600 kg (published; via dgx-gb300-nvl72.yaml)
+    supports:
+      count: 4
+power:
+  nameplate_kw: 142.0
+  typical_kw: 135.0
+  basis: 'NVIDIA ERA NVL72: up to 142 kW; Lenovo LP2357: 135 kW TDP, up to 155 kW peak; HPE advises provisioning busway for
+    192 kW (GB300 EDPp ~155 kW). NVIDIA DSX SimReady asset: 136 kW nameplate, 116 kW liquid, 19.3 kW air.'
+cooling:
+  method: dlc
+  liquid_fraction: 0.85
+  liquid_fraction_note: DSX asset 116/136 = 0.85; Lenovo ~0.90; Vertiv RD027 77% at hall level incl. support racks
+  inlet_c: up to 45 (Lenovo)
+gpus:
+  model: B300 (Grace Blackwell Ultra)
+  count: 72
+ports:
+- group: east-west
+  count: 72
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8 (4 per tray)
+  fabric_role: compute
+- group: north-south
+  count: 36
+  speed_gbps: 400
+  connector: QSFP112
+  nic: BlueField-3 B3240 (1 per tray)
+  fabric_role: converged
+- group: oob
+  count: 54
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: liquid
+  count: 2
+  kind: pipe
+  connector: rack manifold supply/return
+confidence: published
+public: true
+sources:
+- key: nv-era-nvl72
+  title: NVIDIA Enterprise RA
+  NVL72 AI Factory: null
+  url: https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/
+  date: '2026-11-17'
+  public: true
+- key: lenovo-lp2357
+  title: Lenovo Press LP2357 GB300 NVL72
+  url: https://lenovopress.lenovo.com/lp2357
+  date: '2026-08-30'
+  public: true
+- key: nv-dsx-simready
+  title: Omniverse DSX SimReady assets
+  url: https://docs.omniverse.nvidia.com/dsx/latest/simready-assets.html
+  date: '2026-12-03'
+  public: true

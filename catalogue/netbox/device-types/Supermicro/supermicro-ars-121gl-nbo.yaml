@@ -1,0 +1,16 @@
+---
+manufacturer: Supermicro
+model: ARS-121GL-NBO
+slug: supermicro-ars-121gl-nbo
+part_number: ARS-121GL-NBO
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+comments: '1U liquid-cooled compute tray with 2 NVIDIA GB200 superchips (4 B200 GPUs,
+  2 Grace CPUs), up to 744 GB HBM3e and 960 GB LPDDR5X per tray, 4 single-port ConnectX-7
+  (front), up to 2 BlueField-3 (front), up to 8 E1.S, 4 NVLink switch ports (rear);
+  powered from rack power shelves (4+4).
+
+
+  Sources: https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf,
+  https://www.supermicro.com/en/products/system/gpu/48u/srs-gb200-nvl72'

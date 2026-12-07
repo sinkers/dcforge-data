@@ -1,0 +1,18 @@
+---
+manufacturer: MSI
+model: CG681-S6093
+slug: msi-cg681-s6093
+u_height: 6
+is_full_depth: false
+airflow: front-to-rear
+comments: '6U liquid-cooled NVIDIA MGX server shown at OCP 2026: 2x AMD EPYC 9006,
+  up to 32 DDR5 DIMMs, up to eight liquid-cooled RTX PRO 6000 Blackwell Server Edition
+  GPUs on tool-less trays, up to eight ConnectX-8 SuperNICs (400 GbE per port, one
+  per GPU), PCIe 6.0 expansion. Sold also as a 48RU MGX rack of four servers (32 GPUs)
+  with Spectrum-4 SN5600 and SN2201. MSI had published no product page with PSU, power,
+  coolant or dimensions (msi.com refuses automated fetches, HTTP 403, 2026-12-07).
+  Data here is press-level only.
+
+
+  Sources: https://www.storagereview.com/news/msi-ocp-2026-liquid-cooled-cg681-s6093-mgx-rack-32-rtx-pro-6000,
+  https://www.msi.com/news/detail/MSI-Accelerates-Enterprise-AI-with-NVIDIA-MGX-Servers-and-DGX-Workstations-at-GTC-2026-148306'

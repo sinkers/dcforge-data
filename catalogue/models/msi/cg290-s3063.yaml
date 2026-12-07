@@ -1,0 +1,82 @@
+schema: sd-dc/equipment@0.2
+id: msi-cg290-s3063
+category: it.gpu_server
+vendor: MSI
+model: CG290-S3063
+family: MSI NVIDIA MGX servers
+part_numbers: []
+aliases: []
+platform: rtx-pro-6000-bse
+cooling_variant: air
+form: 2U chassis (NVIDIA MGX)
+status: announced
+description: '2U NVIDIA MGX platform: 1x Intel Xeon 6500P/6700P (136 PCIe lanes), 16 DDR5-6400 RDIMMs, up to 4 GPUs (RTX PRO 6000 / RTX PRO 4500
+  Blackwell Server Edition, H200 NVL), 8x PCIe 5.0 x16 slots, 4 rear hot-swap U.2, 2x M.2. PSU, power, cooling and dimensions not published in
+  sources reachable (msi.com returns HTTP 403 to automated fetch).'
+lod: 0
+public: true
+confidence: estimate
+ru: 2
+mount: rack
+envelope_mm:
+  w: null
+  d: null
+  h:
+    v: 88.9
+    conf: derived
+    note: 2 x 44.45 mm
+depth_mm:
+  v: null
+  conf: not_published
+  src:
+  - sr-ocp2026
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - sr-ocp2026
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - sr-ocp2026
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition
+  count: 4
+  hbm_gb: 96
+  tdp_w: null
+compute:
+  cpu:
+    model: Intel Xeon 6500P / 6700P
+    count: 1
+  memory:
+    dimm_slots: 16
+    type: DDR5-6400 RDIMM
+  storage:
+    bays:
+    - form: U.2 NVMe
+      count: 4
+      face: rear
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    count: 8
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+sources:
+- key: sr-ocp2026
+  kind: press
+  title: 'StorageReview: MSI at OCP 2026'
+  url: https://www.storagereview.com/news/msi-ocp-2026-liquid-cooled-cg681-s6093-mgx-rack-32-rtx-pro-6000
+  date: 2026-10-13
+  accessed: 2026-12-07
+  public: true

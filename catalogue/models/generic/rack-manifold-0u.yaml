@@ -1,0 +1,19 @@
+schema: sd-dc/equipment@0.2
+id: generic-rack-manifold-0u
+category: cooling.manifold.rack
+vendor: generic
+model: Rack coolant manifold, 0U vertical (supply and return)
+platform: none
+cooling_variant: dlc
+form: 0U vertical manifold pair
+description: Placeholder rack manifold the generator adds to racks with liquid-cooled items when the template names none;
+  supply and return headers with one quick-disconnect pair per liquid-cooled item. No product is chosen.
+lod: 100
+public: true
+confidence: allowance
+ru: 0
+mount: 0U-rear-vertical
+weight_kg: {v: null, conf: not_published, note: no product chosen}
+power: {nameplate_kw: 0, basis: passive}
+cooling: {method: liquid}
+sources: []

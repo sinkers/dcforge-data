@@ -1,0 +1,404 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-nvlink-switch-tray
+category: it.network.switch.nvlink
+vendor: NVIDIA
+model: NVLink Switch tray (NVL72, NVLink 5)
+family: DGX / NVLink Switch System
+part_numbers: []
+aliases: ["NVLink 5 switch tray", "NVL72 L1 NVLink switch", "NVSwitch tray"]
+platform: gb200-nvl72
+platforms_also: [gb300-nvl72]
+cooling_variant: hybrid
+form: "1RU switch tray in NVL72 rack"
+status: shipping
+description: >-
+  1RU NVLink switch tray used 9x per DGX GB200 / GB300 NVL72 rack: 2x NVLink 5 NVSwitch chips (72 NVLink
+  ports each), 57.6 Tb/s full-duplex per tray (as published), NVOS 2.0+, BMC, CPU ERoT, Fabric Manager and
+  NVLink Subnet Manager running on the tray. All NVLink connections are rear blind-mate to the cable-cartridge
+  spine; front has only management/console/leak-detection connectors. Same tray type shown for GB200 and
+  GB300 racks (separate top-view figures).
+lod: 0
+public: true
+confidence: not_published
+ru: 1
+mount: rack
+envelope_mm: {w: null, d: null, h: null}
+depth_mm: {v: null, conf: not_published, src: [gb-ug]}
+weight_kg: {v: 17, conf: estimate, src: [lp2357-w], note: "NVIDIA publishes none; Lenovo GB300 NVL72 switch tray 17 kg (37.5 lb), LP2357 p.13"}
+power:
+  nameplate_kw: {v: null, conf: not_published, src: [gb-ug, gb200-ra]}
+  psu: {count: 0, redundancy: "rack bus bar"}
+cooling: {method: hybrid, airflow: front-to-rear, liquid_fraction: null, note: "NVSwitch chips liquid cooled per rack design (rack manifolds); tray cooling split not published"}
+ports:
+  - {group: nvlink, count: 144, speed_gbps: null, connector: "rear blind-mate to NVLink cable cartridges", fabric_role: scale-up, note: "2 chips x 72 NVLink ports"}
+  - {group: bmc, count: 1, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+  - {group: mgmt, count: 2, speed_gbps: 1, connector: RJ45, fabric_role: oob, note: "COMe ports for NVOS switch management"}
+  - {group: console, count: 1, connector: RJ45, fabric_role: console}
+electrical:
+  src: [gb-ug]
+  conf: published
+  busbar: {voltage_v: {v: 50.5, note: "50-51 V DC nominal"}, kind: NVL}
+compute:
+  src: [gb-ug]
+  conf: published
+  switch_asics: {model: "NVLink 5 NVSwitch", count: 2, nvlink_ports_each: 72}
+  bandwidth_note: "57.6 terabits per second full duplex in 1U (user guide 1.3 wording)"
+management:
+  src: [gb-ug, gb200-ra]
+  conf: published
+  bmc:
+    redfish: {supported: null}
+    port: {interface: bmc, face: front, speed: 1000base-t}
+    default_credentials: not_published
+  os: "NVOS 2.0 or later; NMX-Controller, Fabric Manager, NVLink SM, NMX-Telemetry"
+  console: "RJ45 RS232 to CPU UART or BMC, 115200 baud"
+faces:
+  front:
+    src:
+    - gb-ug
+    inventory:
+    - kind: usb
+      label: USB
+      count: 1
+      callout: 1 (left-to-right order)
+    - kind: serial
+      label: RS232 to CPU UART or for BMC (RJ45)
+      count: 1
+    - kind: port
+      label: 1GbE BMC (RJ45)
+      count: 1
+    - kind: port
+      label: 1GbE switch management (RJ45, COMe/NVOS)
+      count: 2
+    - kind: port
+      label: Leakage connector (RJ45)
+      count: 1
+    figure:
+      ref: GB300 network port locations figure, lower panel (switch tray)
+      url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/network-numbered-ports-gb300.png
+      px_per_mm:
+        x: 2.3379
+        y: 2.3624
+      scale_ref: body width 438 mm = 1024 px (x 76-1100, ears excluded); height 103 px (y 131-234)
+      check: height 43.15 mm vs 43.6 (-0.45 mm, 1.0 %); USB-A 13.7 x 6.1 mm (receptacle ~14 x 6.5); RJ45 pitch 24.8 mm; port order matches LP2357
+        Fig. 7
+      source:
+        key: nv-gb-ug-ports
+        title: 'NVIDIA DGX GB user guide: GB300 compute and switch trays, identification of network port locations (lower panel = switch tray)'
+        url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/network-numbered-ports-gb300.png
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: scaled-figure
+    tol_mm: 2.5
+    src_3d: catalogue/models3d/specs/nvidia-nvlink-switch-tray.yaml
+    zones:
+    - id: z-mgmt
+      kind: io_zone
+      label: Management I/O module
+      x_mm: 67
+      y_mm: 21.8
+      w_mm: 134
+      h_mm: 43.6
+    - id: z-blank
+      kind: zone
+      label: Blank panel
+      x_mm: 286.5
+      y_mm: 21.8
+      w_mm: 303
+      h_mm: 43.6
+    features:
+    - id: btn-power
+      kind: button
+      label: Power button LED
+      x_mm: 13.3
+      y_mm: 32.9
+      w_mm: 4.3
+      h_mm: 4.3
+      shape: round
+      tol_mm: 2.5
+    - id: btn-reset
+      kind: button
+      label: Reset button LED
+      x_mm: 23.6
+      y_mm: 32.9
+      w_mm: 4.3
+      h_mm: 4.3
+      shape: round
+      tol_mm: 2.5
+    - id: btn-id
+      kind: button
+      label: ID button LED
+      x_mm: 34.0
+      y_mm: 32.9
+      w_mm: 4.3
+      h_mm: 4.3
+      shape: round
+      tol_mm: 2.5
+    - id: led-status
+      kind: led
+      label: Status LED
+      x_mm: 47.7
+      y_mm: 32.9
+      w_mm: 1.7
+      h_mm: 1.7
+      shape: round
+      tol_mm: 2.5
+    - id: usb
+      kind: usb
+      label: USB-A (service)
+      x_mm: 116.6
+      y_mm: 32.5
+      w_mm: 13.7
+      h_mm: 6.1
+      connector: usb-a
+      tol_mm: 2.5
+    - id: con0
+      kind: serial
+      label: RS232 RJ45 (CPU UART / BMC)
+      x_mm: 19.5
+      y_mm: 12.8
+      w_mm: 16.8
+      h_mm: 12.1
+      connector: rj45
+      port: con0
+      tol_mm: 2.5
+    - id: bmc
+      kind: port
+      label: 1GbE BMC (local BMC Eth)
+      x_mm: 43.2
+      y_mm: 13.3
+      w_mm: 18.5
+      h_mm: 12.3
+      connector: rj45
+      port: bmc
+      tol_mm: 2.5
+    - id: eth1
+      kind: port
+      label: 1GbE switch management (CPU Eth1)
+      x_mm: 68.0
+      y_mm: 13.3
+      w_mm: 18.6
+      h_mm: 12.3
+      connector: rj45
+      port: eth1
+      tol_mm: 2.5
+    - id: eth0
+      kind: port
+      label: 1GbE switch management (CPU Eth0)
+      x_mm: 92.8
+      y_mm: 13.3
+      w_mm: 18.5
+      h_mm: 12.3
+      connector: rj45
+      port: eth0
+      tol_mm: 2.5
+    - id: leak
+      kind: port
+      label: 'Leakage connector RJ45 (Lenovo: Link Group RJ45)'
+      x_mm: 116.8
+      y_mm: 12.8
+      w_mm: 16.8
+      h_mm: 12.1
+      connector: rj45
+      tol_mm: 2.5
+    - id: led-cart1
+      kind: led
+      label: Cable cartridge LED 1
+      x_mm: 54.3
+      y_mm: 32.9
+      w_mm: 1.7
+      h_mm: 1.7
+      shape: round
+      tol_mm: 2.5
+    - id: led-cart2
+      kind: led
+      label: Cable cartridge LED 2
+      x_mm: 57.3
+      y_mm: 32.9
+      w_mm: 1.7
+      h_mm: 1.7
+      shape: round
+      tol_mm: 2.5
+    - id: led-cart3
+      kind: led
+      label: Cable cartridge LED 3
+      x_mm: 60.3
+      y_mm: 32.9
+      w_mm: 1.7
+      h_mm: 1.7
+      shape: round
+      tol_mm: 2.5
+    - id: led-cart4
+      kind: led
+      label: Cable cartridge LED 4
+      x_mm: 63.3
+      y_mm: 32.9
+      w_mm: 1.7
+      h_mm: 1.7
+      shape: round
+      tol_mm: 2.5
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -11.15
+      y_mm: 21.8
+      w_mm: 22.3
+      h_mm: 43.6
+      z_mm: 3.0
+      tol_mm: 5
+      note: '[x -32.0..0.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 449.15
+      y_mm: 21.8
+      w_mm: 22.3
+      h_mm: 43.6
+      z_mm: 3.0
+      tol_mm: 5
+      note: '[x 438.0..470.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+  rear:
+    src:
+    - gb-ug
+    inventory:
+    - kind: other
+      label: NVLink blind-mate connectors
+      count: null
+    - kind: power_inlet
+      label: Bus bar connector
+      count: 1
+    method: scaled-figure
+    tol_mm: 3
+    figure:
+      ref: Lenovo GB300 NVL72 docs, Figure 1 NVLink switch tray rear view (line drawing, 1803 x 495)
+      url: https://pubs.lenovo.com/gb300-nvl72/wgb300-022-rv-400.png
+      px_per_mm: 3.752
+      scale_ref: body width 438 mm = 1643.5 px (x 80.5-1724; slide-rail brackets outside); same scale on y (orthographic drawing)
+      check: body height 165 px = 43.98 mm vs 43.6 (+0.4); busbar connector centre 219.1 mm vs W/2 219.0; QD x 16.1/421.6 vs compute tray photo
+        16.9/420.2 and LP2357 Fig. 6 top view 18.8/423.4
+      source:
+        key: lnv-docs-swrear
+        title: 'Lenovo GB300 NVL72 documentation: NVLink switch tray rear view'
+        url: https://pubs.lenovo.com/gb300-nvl72/nvlink_switch_rear_view
+        accessed: '2026-12-07'
+        kind: user_guide
+    src_3d: catalogue/models3d/specs/nvidia-nvlink-switch-tray.yaml
+    zones:
+    - id: z-nvlink
+      kind: io_zone
+      label: Cable cartridge (NVLink) connectors
+      x_mm: 218.7
+      y_mm: 24.7
+      w_mm: 362
+      h_mm: 31
+    features:
+    - id: lq-return
+      kind: liquid_connector
+      label: Coolant return QD
+      x_mm: 16.1
+      y_mm: 26.4
+      w_mm: 27.2
+      h_mm: 27.2
+      shape: round
+      z_mm: 35
+      connector: uqd04
+      tol_mm: 3
+      note: outer ring of the drawing; proud 34.6 mm from LP2357 Fig. 6; QD type not stated (UQD04 as compute tray, assumed)
+    - id: lq-supply
+      kind: liquid_connector
+      label: Coolant supply QD
+      x_mm: 421.6
+      y_mm: 26.4
+      w_mm: 27.2
+      h_mm: 27.2
+      shape: round
+      z_mm: 35
+      connector: uqd04
+      tol_mm: 3
+    - id: busbar-clip
+      kind: other
+      label: Busbar connector
+      x_mm: 219.1
+      y_mm: 21.4
+      w_mm: 26.7
+      h_mm: 30.0
+      tol_mm: 3
+    - id: nvlink-1
+      kind: port
+      label: Cable cartridge connector 1
+      x_mm: 53.8
+      y_mm: 24.7
+      w_mm: 29.9
+      h_mm: 30.6
+      tol_mm: 3
+    - id: nvlink-2
+      kind: port
+      label: Cable cartridge connector 2
+      x_mm: 93.2
+      y_mm: 24.7
+      w_mm: 29.9
+      h_mm: 30.6
+      tol_mm: 3
+    - id: nvlink-3
+      kind: port
+      label: Cable cartridge connector 3
+      x_mm: 128.8
+      y_mm: 24.7
+      w_mm: 29.9
+      h_mm: 30.6
+      tol_mm: 3
+    - id: nvlink-4
+      kind: port
+      label: Cable cartridge connector 4
+      x_mm: 168.0
+      y_mm: 24.7
+      w_mm: 29.9
+      h_mm: 30.6
+      tol_mm: 3
+    - id: nvlink-5
+      kind: port
+      label: Cable cartridge connector 5
+      x_mm: 269.7
+      y_mm: 24.7
+      w_mm: 29.9
+      h_mm: 30.6
+      tol_mm: 3
+    - id: nvlink-6
+      kind: port
+      label: Cable cartridge connector 6
+      x_mm: 308.7
+      y_mm: 24.7
+      w_mm: 29.9
+      h_mm: 30.6
+      tol_mm: 3
+    - id: nvlink-7
+      kind: port
+      label: Cable cartridge connector 7
+      x_mm: 344.7
+      y_mm: 24.7
+      w_mm: 29.9
+      h_mm: 30.6
+      tol_mm: 3
+    - id: nvlink-8
+      kind: port
+      label: Cable cartridge connector 8
+      x_mm: 383.6
+      y_mm: 24.7
+      w_mm: 29.9
+      h_mm: 30.6
+      tol_mm: 3
+interfaces:
+  - {name: bmc, label: "1GbE BMC", type: 1000base-t, group: bmc, class: bmc, mgmt_only: true, face: front}
+  - {name: eth0, label: "1GbE switch management 1", type: 1000base-t, group: mgmt, class: oob, mgmt_only: true, face: front, note: "generated name; NVOS name not published"}
+  - {name: eth1, label: "1GbE switch management 2", type: 1000base-t, group: mgmt, class: oob, mgmt_only: true, face: front, note: "generated name"}
+console_ports:
+  - {name: con0, type: rj-45, label: "RS232 (CPU UART / BMC)", face: front}
+geometry:
+  cad: [{format: "OCP MGX switch tray drawings", url: null, access: registration, note: "tray design contributed to OCP 2024; not retrieved"}]
+  drawings:
+    - {title: "Top view GB200 switch tray", src: gb-ug, ref: "Fig. 13", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-nvlink-switch-tray.png", orthographic: true, labelled: null}
+    - {title: "Top view GB300 switch tray", src: gb-ug, ref: "Fig. 14", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-nvlink-switch-tray-gb300.png", orthographic: true, labelled: null}
+sources:
+  - {key: lp2357-w, kind: product_guide, title: "Lenovo NVIDIA GB300 NVL72 Rack Scale AI Product Guide (LP2357)", url: "https://lenovopress.lenovo.com/lp2357.pdf", date: 2026-08-30, accessed: 2026-12-07, public: true, note: "p.12 compute tray 29 kg, p.13 switch tray 17 kg, p.36 power shelf 448 x 718.5 x 43.6 mm no weight"}
+  - {key: gb-ug, kind: user_guide, title: "NVIDIA DGX GB Rack Scale Systems User Guide (1.3 NVLink Switch Trays, 1.6 Console, 2.5 NVLink Switch Network Ports)", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf", date: 2026-09-17, accessed: 2026-12-06, public: true}
+  - {key: gb200-ra, kind: ra_doc, title: "NVIDIA DGX SuperPOD RA featuring DGX GB200, 3.1.2 NVLink Switch Tray", url: "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/_downloads/238ab33ee345a7241fc2f15eedc2ff6c/RA11338001-DSPGB200-ReferenceArch.pdf", date: 2025-09-03, accessed: 2026-12-06, public: true}

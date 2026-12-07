@@ -1,0 +1,24 @@
+---
+manufacturer: Supermicro
+model: SYS-422GL-NR
+slug: supermicro-sys-422gl-nr
+part_number: SYS-422GL-NR
+u_height: 4
+is_full_depth: true
+airflow: front-to-rear
+weight: 22.45
+weight_unit: kg
+comments: 'Dual Intel Xeon 6900 (P-core, 500 W) 4U NVIDIA MGX dual-root PCIe system
+  for up to 8x 600 W double-width GPUs (RTX PRO 6000 Blackwell SE), 24 DIMMs, 8 FHFL
+  DW + 4 FHHL (+1 HHHL) PCIe 5.0, 8 front E1.S, 4x 3200 W (3+1).
+
+
+  Sources: https://www.supermicro.com/en/products/system/datasheet/sys-422gl-nr, https://www.supermicro.com/en/products/system/gpu/4u/sys-422gl-nr,
+  https://www.supermicro.com/en/products/supercluster/srs-48uac-rtxpro, https://www.supermicro.com/datasheet/datasheet_Supermicro_RTX_PRO_BSE.pdf,
+  https://www.supermicro.com/en/support/BMC_Unique_Password, https://www.supermicro.com/en/support/security_center,
+  https://www.supermicro.com/manuals/other/redfish-ref-guide-html'
+interfaces:
+- name: bmc
+  label: Dedicated BMC LAN (IPMI)
+  type: 1000base-t
+  mgmt_only: true

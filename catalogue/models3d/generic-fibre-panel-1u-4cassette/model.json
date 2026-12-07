@@ -1,0 +1,200 @@
+{
+ "id": "generic-fibre-panel-1u-4cassette",
+ "title": "Fibre panel, 1U, 4 cassettes (generic)",
+ "vendor": "generic",
+ "category": "it.passive.patch_panel",
+ "ru": 1,
+ "lod": 200,
+ "lod_note": "Generic 1U enclosure with 4 MPO/LC cassette slots across the front; cassette faces as zones, adapters not modelled.",
+ "tolerance_mm": 10.0,
+ "tolerance_min_mm": 10.0,
+ "method": [
+  "estimate"
+ ],
+ "estimated": true,
+ "sources": [
+  {
+   "key": "generic",
+   "kind": "other",
+   "title": "Generic allowance (catalogue/equipment/generic-fibre-panel-1u-4cassette.yaml)",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "spec": "catalogue/models3d/specs/generic-fibre-panel-1u-4cassette.yaml",
+ "model_file": "catalogue/equipment/generic-fibre-panel-1u-4cassette.yaml",
+ "aliases": [],
+ "flange_setback_mm": null,
+ "mount": null,
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "bbox_mm": {
+  "W": 438.0,
+  "D": 300.0,
+  "H": 43.7,
+  "box": [
+   0,
+   0,
+   0,
+   438.0,
+   300.0,
+   43.7
+  ]
+ },
+ "generated": "2026-12-07",
+ "notes": null,
+ "warnings": [],
+ "files": {
+  "glb": "model.glb",
+  "step": "model.step",
+  "front_png": "front.png",
+  "3d_front_png": "3d-front.png",
+  "3d_rear_png": "3d-rear.png"
+ },
+ "nodes": {
+  "chassis": {
+   "kind": "chassis",
+   "bbox_mm": [
+    0,
+    0,
+    0,
+    438.0,
+    300.0,
+    43.7
+   ]
+  },
+  "feat:front:cassette1": {
+   "face": "front",
+   "feature": "front.cassette1",
+   "kind": "module_bay",
+   "label": "Cassette slot 1",
+   "x_mm": 56.0,
+   "y_mm": 22.0,
+   "w_mm": 104.0,
+   "h_mm": 38.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    4.0,
+    -0.8,
+    3.0,
+    108.0,
+    0.0,
+    41.0
+   ]
+  },
+  "feat:front:cassette2": {
+   "face": "front",
+   "feature": "front.cassette2",
+   "kind": "module_bay",
+   "label": "Cassette slot 2",
+   "x_mm": 164.0,
+   "y_mm": 22.0,
+   "w_mm": 104.0,
+   "h_mm": 38.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    112.0,
+    -0.8,
+    3.0,
+    216.0,
+    0.0,
+    41.0
+   ]
+  },
+  "feat:front:cassette3": {
+   "face": "front",
+   "feature": "front.cassette3",
+   "kind": "module_bay",
+   "label": "Cassette slot 3",
+   "x_mm": 272.0,
+   "y_mm": 22.0,
+   "w_mm": 104.0,
+   "h_mm": 38.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    220.0,
+    -0.8,
+    3.0,
+    324.0,
+    0.0,
+    41.0
+   ]
+  },
+  "feat:front:cassette4": {
+   "face": "front",
+   "feature": "front.cassette4",
+   "kind": "module_bay",
+   "label": "Cassette slot 4",
+   "x_mm": 380.0,
+   "y_mm": 22.0,
+   "w_mm": 104.0,
+   "h_mm": 38.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    328.0,
+    -0.8,
+    3.0,
+    432.0,
+    0.0,
+    41.0
+   ]
+  },
+  "feat:front:ear-left": {
+   "face": "front",
+   "feature": "front.ear-left",
+   "kind": "ear",
+   "label": "Rack ear (left)",
+   "x_mm": -11.15,
+   "y_mm": 21.85,
+   "w_mm": 22.3,
+   "h_mm": 43.7,
+   "tol_mm": 10,
+   "method": "estimate",
+   "bbox_mm": [
+    -22.3,
+    -2.0,
+    0.0,
+    0.0,
+    0.0,
+    43.7
+   ]
+  },
+  "feat:front:ear-right": {
+   "face": "front",
+   "feature": "front.ear-right",
+   "kind": "ear",
+   "label": "Rack ear (right)",
+   "x_mm": 449.15,
+   "y_mm": 21.85,
+   "w_mm": 22.3,
+   "h_mm": 43.7,
+   "tol_mm": 10,
+   "method": "estimate",
+   "bbox_mm": [
+    438.0,
+    -2.0,
+    0.0,
+    460.3,
+    0.0,
+    43.7
+   ]
+  }
+ },
+ "triangles": 72,
+ "feature_count": 6,
+ "faces": {
+  "front": {
+   "method": "estimate",
+   "tol_mm": 10,
+   "figure": null,
+   "features": 6,
+   "zones": 0
+  }
+ }
+}

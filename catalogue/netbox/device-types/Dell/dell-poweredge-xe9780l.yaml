@@ -1,0 +1,16 @@
+---
+manufacturer: Dell
+model: PowerEdge XE9780L
+slug: dell-poweredge-xe9780l
+u_height: 3
+is_full_depth: true
+airflow: front-to-rear
+weight: 92.6
+weight_unit: kg
+comments: '3OU ORv3 direct-liquid-cooled 8-GPU sled for the Dell IR7000 rack: 2x Intel
+  Xeon 6 (up to 72c), NVIDIA HGX B300 (or B200); CPUs, GPUs and NVLink switches liquid
+  cooled; powered from the rack 33 kW power shelf via busbar.
+
+
+  Sources: https://www.dell.com/en-us/shop/ipovw/poweredge-xe9780l, https://www.dell.com/support/home/en-us?app=manuals,
+  https://content.hmxmedia.com/poweredge-xe9780l-AR/gltf/poweredge-xe9780l-AR.glb'

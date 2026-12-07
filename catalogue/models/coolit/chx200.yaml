@@ -1,0 +1,74 @@
+# sd-dc/equipment@0.2 - written by rack-infra research agent 2026-12-06. See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: coolit-chx200
+category: cooling.cdu.in_rack
+vendor: CoolIT Systems
+model: CHx200
+family: CHx
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: dlc
+form: 4U in-rack CDU
+status: shipping
+announced: null
+description: CoolIT CHx200 rack-based liquid-to-liquid CDU, 200 kW in 4U at the top or bottom of a standard 19in rack, 'up to 200 high-TDP servers';
+  N+1 pumps and N+1 power supplies; leak detection; ASHRAE W17 to W+ facility water.
+lod: 0
+public: true
+confidence: published
+ru: 4
+mount: rack
+envelope_mm: null
+depth_mm: null
+weight_kg: null
+power:
+  nameplate_kw: null
+  basis: not published on product page
+cooling:
+  method: liquid
+  capacity_kw: 200
+  capacity_basis: {v: null, conf: not_published, src: [coolit-pp], note: approach temperature / flow for the rating not stated}
+physical:
+  src:
+  - coolit-pp
+  conf: published
+  rack:
+    standard: EIA-310 19in
+    position: top or bottom of rack, 4U
+  dims: {v: null, conf: not_published, src: [coolit-pp]}
+  weight: {net_kg: {v: null, conf: not_published, src: [coolit-pp]}}
+electrical:
+  src:
+  - coolit-pp
+  conf: published
+  psu: {redundancy: N+1, hot_swap: null}
+  input: {v: null, conf: not_published, src: [coolit-pp]}
+thermal:
+  src:
+  - coolit-pp
+  conf: published
+  cooling_method: liquid
+  cdu:
+    type: liquid-to-liquid (rack-based)
+    pumps: {redundancy: N+1}
+    leak_detection: true
+    facility_water: ASHRAE W17 to W+ (name only)
+    flow_lpm: {v: null, conf: not_published, src: [coolit-pp]}
+    pressure_head_kpa: {v: null, conf: not_published, src: [coolit-pp]}
+    filtration: {v: null, conf: not_published, src: [coolit-pp]}
+    protocols: {v: null, conf: not_published, src: [coolit-pp]}
+  liquid:
+    connectors: {v: null, conf: not_published, src: [coolit-pp]}
+geometry:
+  cad:
+  - {format: null, url: 'https://www.coolitsystems.com/cdu-product/chx200/', access: on-request, note: no datasheet/CAD link on product page 2026-12-06;
+      contact form only}
+  bim: []
+commercial:
+  list_price: {v: null, conf: not_published}
+sources:
+- {key: coolit-pp, kind: product_page, title: CoolIT CHx200 product page, url: 'https://www.coolitsystems.com/cdu-product/chx200/', version: null,
+  date: null, accessed: '2026-12-06', public: true}
+- {key: coolit-cdu-range, kind: product_page, title: CoolIT Cooling Distribution Units range, url: 'https://www.coolitsystems.com/products-services/data-center-products/cooling-distribution-units/',
+  version: null, date: null, accessed: '2026-12-06', public: true}

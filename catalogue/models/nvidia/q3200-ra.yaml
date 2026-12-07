@@ -1,0 +1,1451 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-q3200-ra
+category: it.network.switch.infiniband
+vendor: NVIDIA
+model: Quantum-X800 Q3200-RA
+family: Quantum-X800 (Quantum-3 XDR InfiniBand)
+part_numbers:
+- 920-9B34F-00RX-FS0
+aliases:
+- Q3200
+platform: none
+cooling_variant: air
+form: 2U switch (two independent switches)
+status: shipping
+announced: null
+description: 2U air-cooled chassis holding two independent Quantum-3 XDR switches (A and B), each 36x 800 Gb/s ports on 18 OSFP cages (28.8 Tb/s
+  each), 4 hot-swap AC PSUs, 5 fans, C2P airflow, NVOS. For smaller fabrics and bridging to Quantum/Quantum-2 storage fabrics.
+lod: 100
+public: true
+confidence: published
+ru: 2
+mount: rack
+envelope_mm:
+  w: 438
+  d: 680
+  h: 88
+depth_mm: 680
+weight_kg: 49
+power:
+  nameplate_kw: 3.486
+  typical_kw: 0.862
+  basis: 'xdr-um: max with active cables 3,486 W; typical passive (ATIS) 862 W'
+  psu:
+    count: 4
+    rating_w: 2000
+    redundancy: 2+2
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+ports:
+- group: east-west
+  count: 72
+  speed_gbps: 800
+  connector: OSFP (2x18 cages, 2 ports each)
+  fabric_role: compute
+  note: two independent switches of 36 ports
+- group: mgmt
+  count: 1
+  speed_gbps: 400
+  connector: OSFP (FNM)
+  fabric_role: ufm
+- group: mgmt
+  count: 2
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: console
+  count: 1
+  speed_gbps: null
+  connector: RJ45 RS-232
+  fabric_role: console
+roles:
+- ib-leaf
+- ib-storage-bridge
+physical:
+  src:
+  - xdr-um
+  conf: published
+  body:
+    w_mm: 438
+    d_mm: 680
+    h_mm: 88
+  weight:
+    net_kg: 49
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - xdr-um
+    lift: 2 people
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: Rail kit for NVIDIA Quantum-3 2U switch (tool-less)
+      part_number: 930-9SKIT-00L0-00C
+      type: tool-less
+      adjust_mm:
+        min: 600
+        max: 800
+    rack_depth_min_mm: 600
+    post_spacing_mm:
+      min: 600
+      max: 800
+electrical:
+  src:
+  - xdr-um
+  conf: published
+  max_system_w:
+    v: 3486
+    note: max with active cables
+  typical_system_w:
+    v: 862
+    note: typical passive (ATIS)
+  psu:
+    count: 4
+    rating_w: 2000
+    rating_by_input:
+    - input: 200-240 Vac
+      w: 2000
+    redundancy: 2+2
+    redundancy_note: minimum 2 power cables for standard operation, 4 for HA
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet:
+      v: iec-60320-c16
+      conf: derived
+      src:
+      - xdr-um
+      note: same 2000 W PSU 930-9SPSU-00RA-00A and C14-to-C15 cords as Q3400
+    cord_connector: C15 (PSU end) / C14 (PDU end)
+    max_input_a: 10
+    per_psu_draw_w:
+      at_max:
+        v: 1743
+        conf: derived
+        src:
+        - xdr-um
+        note: 3486 W / 2 active PSUs
+  power_cords_supplied: false
+thermal:
+  src:
+  - xdr-um
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_note: C2P only (connector side inlet, PSU side outlet); front = port side
+  inlet_c:
+    min: 0
+    max: 35
+  humidity: 10-85 % RH non-condensing
+  altitude_m_max: 3050
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - xdr-um
+  acoustics:
+    dba:
+      v: null
+      conf: not_published
+      src:
+      - xdr-um
+      note: TBD in manual
+  fans:
+    count: 5
+    hot_swap: true
+    location: rear
+    part_number: 930-9SFAN-00RM-00B
+compute:
+  cpu:
+    model: Intel Coffee Lake i3-8100H 4-core 3 GHz
+    count: 1
+  switch_asic:
+    model: Quantum-3
+    count: 2
+  throughput_tbps: 57.6
+management:
+  src:
+  - xdr-um
+  conf: published
+  nos:
+  - NVOS
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - xdr-um
+    port:
+      interface: eth0
+      face: front
+      speed: 1000base-t
+    default_credentials: fixed-default (change on first login)
+  buttons:
+  - reset
+  leds:
+  - system
+  - fan
+  - PSU
+  - UID
+  - port LEDs
+faces:
+  front:
+    src:
+    - xdr-um
+    inventory:
+    - kind: port
+      label: OSFP XDR cages, switch A 1-18 and switch B 1-18
+      count: 36
+    - kind: port
+      label: FNM (OSFP)
+      count: 1
+    - kind: usb
+      label: USB 2.0 Type A
+      count: 1
+    - kind: serial
+      label: Console RS-232 RJ45
+      count: 1
+    - kind: port
+      label: MGT RJ45
+      count: 2
+    - kind: button
+      label: Reset
+      count: 1
+    figure:
+      src: xdr-um
+      ref: Introduction, 'Q3200-RA Front View'
+      url: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/introduction
+      orthographic: true
+      labelled: false
+  rear:
+    src:
+    - xdr-um
+    inventory:
+    - kind: psu
+      label: PSU 1-4
+      count: 4
+    - kind: fan
+      label: Fan 1-5
+      count: 5
+    figure:
+      src: xdr-um
+      ref: Introduction, 'Q3200-RA Rear View'
+      url: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/introduction
+      orthographic: true
+      labelled: false
+interfaces:
+- name: swA1p1
+  label: Switch A cage 1 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA1p1s1
+    - swA1p1s2
+  face: front
+  os_names:
+    nvos: swA1p1
+  note: 'xdr-um: ''swA1p1 identifies a physical port (switch A, slot 1, port 1)''; split sub-ports swA1p1s1/swA1p1s2. Ports A17-A18 and B17-B18
+    do not support NDR 800G active copper or splitter cables (MCA4J80, MCA7J60, MCA7J70)'
+- name: swA1p2
+  label: Switch A cage 1 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA1p2s1
+    - swA1p2s2
+  face: front
+  os_names:
+    nvos: swA1p2
+- name: swA2p1
+  label: Switch A cage 2 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA2p1s1
+    - swA2p1s2
+  face: front
+  os_names:
+    nvos: swA2p1
+- name: swA2p2
+  label: Switch A cage 2 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA2p2s1
+    - swA2p2s2
+  face: front
+  os_names:
+    nvos: swA2p2
+- name: swA3p1
+  label: Switch A cage 3 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA3p1s1
+    - swA3p1s2
+  face: front
+  os_names:
+    nvos: swA3p1
+- name: swA3p2
+  label: Switch A cage 3 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA3p2s1
+    - swA3p2s2
+  face: front
+  os_names:
+    nvos: swA3p2
+- name: swA4p1
+  label: Switch A cage 4 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA4p1s1
+    - swA4p1s2
+  face: front
+  os_names:
+    nvos: swA4p1
+- name: swA4p2
+  label: Switch A cage 4 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA4p2s1
+    - swA4p2s2
+  face: front
+  os_names:
+    nvos: swA4p2
+- name: swA5p1
+  label: Switch A cage 5 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA5p1s1
+    - swA5p1s2
+  face: front
+  os_names:
+    nvos: swA5p1
+- name: swA5p2
+  label: Switch A cage 5 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA5p2s1
+    - swA5p2s2
+  face: front
+  os_names:
+    nvos: swA5p2
+- name: swA6p1
+  label: Switch A cage 6 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA6p1s1
+    - swA6p1s2
+  face: front
+  os_names:
+    nvos: swA6p1
+- name: swA6p2
+  label: Switch A cage 6 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA6p2s1
+    - swA6p2s2
+  face: front
+  os_names:
+    nvos: swA6p2
+- name: swA7p1
+  label: Switch A cage 7 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA7p1s1
+    - swA7p1s2
+  face: front
+  os_names:
+    nvos: swA7p1
+- name: swA7p2
+  label: Switch A cage 7 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA7p2s1
+    - swA7p2s2
+  face: front
+  os_names:
+    nvos: swA7p2
+- name: swA8p1
+  label: Switch A cage 8 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA8p1s1
+    - swA8p1s2
+  face: front
+  os_names:
+    nvos: swA8p1
+- name: swA8p2
+  label: Switch A cage 8 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA8p2s1
+    - swA8p2s2
+  face: front
+  os_names:
+    nvos: swA8p2
+- name: swA9p1
+  label: Switch A cage 9 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA9p1s1
+    - swA9p1s2
+  face: front
+  os_names:
+    nvos: swA9p1
+- name: swA9p2
+  label: Switch A cage 9 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA9p2s1
+    - swA9p2s2
+  face: front
+  os_names:
+    nvos: swA9p2
+- name: swA10p1
+  label: Switch A cage 10 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA10p1s1
+    - swA10p1s2
+  face: front
+  os_names:
+    nvos: swA10p1
+- name: swA10p2
+  label: Switch A cage 10 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA10p2s1
+    - swA10p2s2
+  face: front
+  os_names:
+    nvos: swA10p2
+- name: swA11p1
+  label: Switch A cage 11 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA11p1s1
+    - swA11p1s2
+  face: front
+  os_names:
+    nvos: swA11p1
+- name: swA11p2
+  label: Switch A cage 11 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA11p2s1
+    - swA11p2s2
+  face: front
+  os_names:
+    nvos: swA11p2
+- name: swA12p1
+  label: Switch A cage 12 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA12p1s1
+    - swA12p1s2
+  face: front
+  os_names:
+    nvos: swA12p1
+- name: swA12p2
+  label: Switch A cage 12 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA12p2s1
+    - swA12p2s2
+  face: front
+  os_names:
+    nvos: swA12p2
+- name: swA13p1
+  label: Switch A cage 13 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA13p1s1
+    - swA13p1s2
+  face: front
+  os_names:
+    nvos: swA13p1
+- name: swA13p2
+  label: Switch A cage 13 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA13p2s1
+    - swA13p2s2
+  face: front
+  os_names:
+    nvos: swA13p2
+- name: swA14p1
+  label: Switch A cage 14 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA14p1s1
+    - swA14p1s2
+  face: front
+  os_names:
+    nvos: swA14p1
+- name: swA14p2
+  label: Switch A cage 14 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA14p2s1
+    - swA14p2s2
+  face: front
+  os_names:
+    nvos: swA14p2
+- name: swA15p1
+  label: Switch A cage 15 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA15p1s1
+    - swA15p1s2
+  face: front
+  os_names:
+    nvos: swA15p1
+- name: swA15p2
+  label: Switch A cage 15 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA15p2s1
+    - swA15p2s2
+  face: front
+  os_names:
+    nvos: swA15p2
+- name: swA16p1
+  label: Switch A cage 16 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA16p1s1
+    - swA16p1s2
+  face: front
+  os_names:
+    nvos: swA16p1
+- name: swA16p2
+  label: Switch A cage 16 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA16p2s1
+    - swA16p2s2
+  face: front
+  os_names:
+    nvos: swA16p2
+- name: swA17p1
+  label: Switch A cage 17 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA17p1s1
+    - swA17p1s2
+  face: front
+  os_names:
+    nvos: swA17p1
+- name: swA17p2
+  label: Switch A cage 17 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA17p2s1
+    - swA17p2s2
+  face: front
+  os_names:
+    nvos: swA17p2
+- name: swA18p1
+  label: Switch A cage 18 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA18p1s1
+    - swA18p1s2
+  face: front
+  os_names:
+    nvos: swA18p1
+- name: swA18p2
+  label: Switch A cage 18 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swA18p2s1
+    - swA18p2s2
+  face: front
+  os_names:
+    nvos: swA18p2
+- name: swB1p1
+  label: Switch B cage 1 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB1p1s1
+    - swB1p1s2
+  face: front
+  os_names:
+    nvos: swB1p1
+- name: swB1p2
+  label: Switch B cage 1 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB1p2s1
+    - swB1p2s2
+  face: front
+  os_names:
+    nvos: swB1p2
+- name: swB2p1
+  label: Switch B cage 2 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB2p1s1
+    - swB2p1s2
+  face: front
+  os_names:
+    nvos: swB2p1
+- name: swB2p2
+  label: Switch B cage 2 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB2p2s1
+    - swB2p2s2
+  face: front
+  os_names:
+    nvos: swB2p2
+- name: swB3p1
+  label: Switch B cage 3 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB3p1s1
+    - swB3p1s2
+  face: front
+  os_names:
+    nvos: swB3p1
+- name: swB3p2
+  label: Switch B cage 3 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB3p2s1
+    - swB3p2s2
+  face: front
+  os_names:
+    nvos: swB3p2
+- name: swB4p1
+  label: Switch B cage 4 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB4p1s1
+    - swB4p1s2
+  face: front
+  os_names:
+    nvos: swB4p1
+- name: swB4p2
+  label: Switch B cage 4 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB4p2s1
+    - swB4p2s2
+  face: front
+  os_names:
+    nvos: swB4p2
+- name: swB5p1
+  label: Switch B cage 5 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB5p1s1
+    - swB5p1s2
+  face: front
+  os_names:
+    nvos: swB5p1
+- name: swB5p2
+  label: Switch B cage 5 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB5p2s1
+    - swB5p2s2
+  face: front
+  os_names:
+    nvos: swB5p2
+- name: swB6p1
+  label: Switch B cage 6 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB6p1s1
+    - swB6p1s2
+  face: front
+  os_names:
+    nvos: swB6p1
+- name: swB6p2
+  label: Switch B cage 6 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB6p2s1
+    - swB6p2s2
+  face: front
+  os_names:
+    nvos: swB6p2
+- name: swB7p1
+  label: Switch B cage 7 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB7p1s1
+    - swB7p1s2
+  face: front
+  os_names:
+    nvos: swB7p1
+- name: swB7p2
+  label: Switch B cage 7 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB7p2s1
+    - swB7p2s2
+  face: front
+  os_names:
+    nvos: swB7p2
+- name: swB8p1
+  label: Switch B cage 8 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB8p1s1
+    - swB8p1s2
+  face: front
+  os_names:
+    nvos: swB8p1
+- name: swB8p2
+  label: Switch B cage 8 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB8p2s1
+    - swB8p2s2
+  face: front
+  os_names:
+    nvos: swB8p2
+- name: swB9p1
+  label: Switch B cage 9 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB9p1s1
+    - swB9p1s2
+  face: front
+  os_names:
+    nvos: swB9p1
+- name: swB9p2
+  label: Switch B cage 9 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB9p2s1
+    - swB9p2s2
+  face: front
+  os_names:
+    nvos: swB9p2
+- name: swB10p1
+  label: Switch B cage 10 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB10p1s1
+    - swB10p1s2
+  face: front
+  os_names:
+    nvos: swB10p1
+- name: swB10p2
+  label: Switch B cage 10 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB10p2s1
+    - swB10p2s2
+  face: front
+  os_names:
+    nvos: swB10p2
+- name: swB11p1
+  label: Switch B cage 11 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB11p1s1
+    - swB11p1s2
+  face: front
+  os_names:
+    nvos: swB11p1
+- name: swB11p2
+  label: Switch B cage 11 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB11p2s1
+    - swB11p2s2
+  face: front
+  os_names:
+    nvos: swB11p2
+- name: swB12p1
+  label: Switch B cage 12 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB12p1s1
+    - swB12p1s2
+  face: front
+  os_names:
+    nvos: swB12p1
+- name: swB12p2
+  label: Switch B cage 12 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB12p2s1
+    - swB12p2s2
+  face: front
+  os_names:
+    nvos: swB12p2
+- name: swB13p1
+  label: Switch B cage 13 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB13p1s1
+    - swB13p1s2
+  face: front
+  os_names:
+    nvos: swB13p1
+- name: swB13p2
+  label: Switch B cage 13 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB13p2s1
+    - swB13p2s2
+  face: front
+  os_names:
+    nvos: swB13p2
+- name: swB14p1
+  label: Switch B cage 14 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB14p1s1
+    - swB14p1s2
+  face: front
+  os_names:
+    nvos: swB14p1
+- name: swB14p2
+  label: Switch B cage 14 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB14p2s1
+    - swB14p2s2
+  face: front
+  os_names:
+    nvos: swB14p2
+- name: swB15p1
+  label: Switch B cage 15 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB15p1s1
+    - swB15p1s2
+  face: front
+  os_names:
+    nvos: swB15p1
+- name: swB15p2
+  label: Switch B cage 15 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB15p2s1
+    - swB15p2s2
+  face: front
+  os_names:
+    nvos: swB15p2
+- name: swB16p1
+  label: Switch B cage 16 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB16p1s1
+    - swB16p1s2
+  face: front
+  os_names:
+    nvos: swB16p1
+- name: swB16p2
+  label: Switch B cage 16 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB16p2s1
+    - swB16p2s2
+  face: front
+  os_names:
+    nvos: swB16p2
+- name: swB17p1
+  label: Switch B cage 17 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB17p1s1
+    - swB17p1s2
+  face: front
+  os_names:
+    nvos: swB17p1
+- name: swB17p2
+  label: Switch B cage 17 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB17p2s1
+    - swB17p2s2
+  face: front
+  os_names:
+    nvos: swB17p2
+- name: swB18p1
+  label: Switch B cage 18 port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB18p1s1
+    - swB18p1s2
+  face: front
+  os_names:
+    nvos: swB18p1
+- name: swB18p2
+  label: Switch B cage 18 port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - swB18p2s1
+    - swB18p2s2
+  face: front
+  os_names:
+    nvos: swB18p2
+- name: fnm1
+  label: FNM
+  type: 400gbase-x-osfp
+  group: mgmt
+  class: uplink
+  speed_gbps: 400
+  lanes: 4
+  mgmt_only: true
+  face: front
+  note: 'Fabric Network Management port: separate OSFP InfiniBand in-band port for UFM, XDR-Lite (400G) only, no NDR. NVOS/UFM name not documented
+    in the HW manual; ''fnm1'' is a generated name'
+- name: eth0
+  label: MGT (upper RJ45)
+  type: 1000base-t
+  group: mgmt
+  class: oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+  note: two RJ45 MGT ports per xdr-um interfaces matrix; the manual names them ETH0/ETH1 for Q3300-LD; eth0/eth1 assumed for the others (NVOS
+    convention), label-to-name mapping not published
+- name: eth1
+  label: MGT (lower RJ45)
+  type: 1000base-t
+  group: mgmt
+  class: oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+power_ports:
+- name: PSU1
+  label: PSU 1
+  type: iec-60320-c16
+  maximum_draw_w: 2000
+  allocated_draw_w: 872
+  face: rear
+- name: PSU2
+  label: PSU 2
+  type: iec-60320-c16
+  maximum_draw_w: 2000
+  allocated_draw_w: 872
+  face: rear
+- name: PSU3
+  label: PSU 3
+  type: iec-60320-c16
+  maximum_draw_w: 2000
+  allocated_draw_w: 872
+  face: rear
+- name: PSU4
+  label: PSU 4
+  type: iec-60320-c16
+  maximum_draw_w: 2000
+  allocated_draw_w: 872
+  face: rear
+console_ports:
+- name: con0
+  type: rj-45
+  label: Console (RS-232)
+  face: front
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: on-request
+    note: No STEP/CAD, Revit/BIM or 3D viewer for NVIDIA switches found on networking-docs.nvidia.com, the product page or the datasheet (checked
+      2026-12-06); NVIDIA networking mechanical drawings/3D models are only via the NVIDIA sales/partner channel (NVOnline / enterprise support
+      portal); web search was unavailable to this agent, so a partner-portal offering is unverified
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: none found (BIMobject / vendor pages not searchable this session)
+  viewer: []
+  drawings:
+  - title: Front/rear renderings
+    src: xdr-um
+    ref: Introduction
+    orthographic: true
+    labelled: false
+  - title: Q3200 ASIC/cage/port/split notation schematic
+    src: xdr-um
+    ref: Cable Installation > Port Notation
+    orthographic: true
+    labelled: true
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - x800-ds
+  warranty:
+    v: 1 year
+    src:
+    - x800-ds
+compliance:
+  certifications:
+  - CB
+  - cTUVus
+  - CE
+  - CU
+  - FCC
+  - VCCI
+  - ICES
+  - RCM
+  - RoHS
+sources:
+- key: xdr-um
+  kind: user_guide
+  title: NVIDIA Q32xx and Q34xx XDR 800Gb/s InfiniBand Switch Systems User Manual
+  url: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/
+  version: '1.6'
+  date: '2026-11-24'
+  accessed: '2026-12-06'
+  public: true
+  note: 'sections used: introduction, installation, rail kits, cable-installation (port notation), initial-power-on, interfaces, led-notifications,
+    liquid-cooling-system, specifications, accessory-and-replacement-parts'
+- key: x800-ds
+  kind: datasheet
+  title: NVIDIA Quantum-X800 InfiniBand Switches datasheet
+  url: https://dam-cdn.nvd.orangelogic.com/AssetLink/35m40gksfm2l23257j071cjd655b37w0.pdf
+  version: '5632100'
+  date: 2026-09
+  accessed: '2026-12-06'
+  public: true

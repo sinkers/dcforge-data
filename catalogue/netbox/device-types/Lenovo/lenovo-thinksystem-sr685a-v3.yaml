@@ -1,0 +1,37 @@
+---
+manufacturer: Lenovo
+model: ThinkSystem SR685a V3
+slug: lenovo-thinksystem-sr685a-v3
+part_number: 7DHCCTO1WW
+u_height: 8
+is_full_depth: true
+airflow: front-to-rear
+weight: 104.4
+weight_unit: kg
+comments: 'Air-cooled 8U server with 2x AMD EPYC 9005 (Turin) or 9004 (Genoa), up
+  to 400 W, 24 DDR5 RDIMM slots and eight GPUs: NVIDIA H100 or H200 700 W SXM5 (HGX)
+  or AMD MI300X 750 W OAM, behind Broadcom PEX89144 switches. Front: 8x PCIe 5.0 x16
+  FHHL GPU Direct NIC slots, 16x 2.5in NVMe, 5 fans, USB, VGA, diagnostics panel.
+  Rear: 2x FHHL or 1x FHHL + 1x OCP 3.0, 3x USB, VGA, XCC2 RJ45, 8x 2600 W PSUs (N+N,
+  C20), 10 fans. Product guide marked withdrawn from marketing. This file models the
+  NVIDIA H200 configuration.
+
+
+  Sources: https://lenovopress.lenovo.com/lp1910-thinksystem-sr685a-v3-server, https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm'
+power-ports:
+- name: PSU1
+  type: iec-60320-c20
+- name: PSU2
+  type: iec-60320-c20
+- name: PSU3
+  type: iec-60320-c20
+- name: PSU4
+  type: iec-60320-c20
+- name: PSU5
+  type: iec-60320-c20
+- name: PSU6
+  type: iec-60320-c20
+- name: PSU7
+  type: iec-60320-c20
+- name: PSU8
+  type: iec-60320-c20

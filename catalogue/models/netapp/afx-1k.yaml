@@ -1,0 +1,107 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: netapp-afx-1k
+category: it.storage.node
+vendor: NetApp
+model: AFX 1K storage controller
+family: AFX (disaggregated ONTAP)
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 2U controller, no drives; pairs with NX224 over Ethernet
+status: shipping
+announced: null
+description: 'NetApp AFX 1K: 2U disaggregated ONTAP controller (no drives), 11 PCIe slots; capacity in NX224 enclosures. NetApp per-node estimates
+  ~35 GB/s read, ~10 GB/s write (TR, via search extract). Typical 1,296 W (derived in research). Validated for DGX SuperPOD.'
+lod: 0
+public: true
+confidence: estimate
+ru: 2
+mount: rack
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - netapp-afx-ds
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - netapp-afx-ds
+  typical_kw:
+    v: 1.296
+    conf: derived
+    src:
+    - netapp-afx-ds
+    note: derived from datasheet figures by research
+  basis: typical only
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 0
+    conf: published
+    src:
+    - netapp-afx-ds
+    note: controller holds no data drives
+performance:
+  read_gbs:
+    v: 35
+    conf: estimate
+    src:
+    - netapp-afx-perf
+    note: NetApp TR 'approx. 35GB/s read max' per node, read via search extract (403)
+  write_gbs:
+    v: 10
+    conf: estimate
+    src:
+    - netapp-afx-perf
+    note: ~10 GB/s write max per node
+  cluster_read: up to 4 TB/s (netapp.com/afx)
+  ha: disaggregated active-active controllers; protection overhead 'as low as 10%'
+  nvidia_cert:
+    v: Foundation, Enterprise, DGX SuperPOD (not NCP)
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 8
+  speed_gbps: 400
+  connector: QSFP112
+  fabric_role: storage
+  note: up to 4x X50131B 2-port 100/200/400GbE cards (datasheet row value 4, read as cards)
+sources:
+- key: netapp-afx-ds
+  kind: datasheet
+  title: NetApp AFX datasheet DS-3466-0326
+  url: https://www.netapp.com/media/142853-ds-3466-netapp-afx-datasheet.pdf
+  date: 2026-03
+  accessed: '2026-12-07'
+  public: true
+  section: p3
+  note: netapp.com 403; read via reseller mirror https://cdn.blueally.com/sandataworks/datasheets/disaggregated-storage/netapp-afx.pdf
+- key: netapp-afx-perf
+  kind: technical_report
+  title: AFX performance (ONTAP technical reports)
+  url: https://docs.netapp.com/us-en/ontap-technical-reports/afx/afx-performance.html
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  note: 403; search extract
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

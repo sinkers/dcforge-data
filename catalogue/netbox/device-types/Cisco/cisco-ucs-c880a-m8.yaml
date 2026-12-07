@@ -1,0 +1,46 @@
+---
+manufacturer: Cisco
+model: UCS C880A M8 Rack Server
+slug: cisco-ucs-c880a-m8
+part_number: UCSC-880A-M8-B301
+u_height: 10
+is_full_depth: true
+airflow: front-to-rear
+weight: 164.0
+weight_unit: kg
+comments: '10RU air-cooled HGX B300 NVL8 server in fixed configurations: 2x Intel
+  Xeon 6 (6776P or 6767P), 32 DDR5-6400 DIMMs (2-4 TB), 8x integrated ConnectX-8 800G
+  east-west, 4x PCIe Gen5 x16 FHHL north-south (2x ConnectX-7 2x200G, BlueField-3
+  B3220 or B3240), OCP 3.0 TFF Intel X710-T2L 2x10GBase-T, up to 8 E1.S + 2 M.2 boot
+  (HW RAID). FRONT: 12 PSU modules (top), GPU tray (OSFP at its bottom edge), CPU
+  tray with risers, E1.S, OCP and DC-SCM (BMC RJ45). REAR: 20 hot-swap fans and the
+  AC-in units (12 inlets). 12x 3200 W 54 V PSUs N+N, system power up to 14.3 kW.
+
+
+  Sources: https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-c880a-m8-rack-server-spec-sheet.pdf,
+  https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c880Am8/install/b-c880a-m8-hig.html'
+power-ports:
+- name: PSU1
+  type: iec-60320-c20
+- name: PSU2
+  type: iec-60320-c20
+- name: PSU3
+  type: iec-60320-c20
+- name: PSU4
+  type: iec-60320-c20
+- name: PSU5
+  type: iec-60320-c20
+- name: PSU6
+  type: iec-60320-c20
+- name: PSU7
+  type: iec-60320-c20
+- name: PSU8
+  type: iec-60320-c20
+- name: PSU9
+  type: iec-60320-c20
+- name: PSU10
+  type: iec-60320-c20
+- name: PSU11
+  type: iec-60320-c20
+- name: PSU12
+  type: iec-60320-c20

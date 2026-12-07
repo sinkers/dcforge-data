@@ -1,0 +1,76 @@
+id: nvidia-dgx-basepod
+title: NVIDIA DGX BasePOD with NDR400 compute fabric (DGX B200 / H200 / H100)
+publisher: NVIDIA
+doc: RA-11127-001 V5
+version: V5
+date: '2025-08-06 (page updated 2026-04-14)'
+status: published
+url: https://docs.nvidia.com/dgx-basepod/reference-architecture-infrastructure-foundation-enterprise-ai/latest/index.html
+scale: {min_nodes: 2, max_nodes: 8, note: "B300 not covered"}
+su: {nodes: 8, gpus: 64}
+node: {default_equipment: nvidia-dgx-b200, bf3_mode_default: nic}
+fabrics:
+- id: ib
+  role: compute
+  tech: 2x QM9700 NDR; each DGX dual-connected to each switch
+  topology: leaf-pair
+  roles: {leaf: ib-leaf}
+  node_ports: 8
+  node_port_speed_gbps: 400
+  leaf_downlinks: 32
+  scaling: [{su: 1, leaf: 2, spine: 0}]
+- id: inband
+  role: converged
+  tech: 2x SN4600C 100G in-band and storage
+  roles: {leaf: inband-leaf}
+  scaling: [{su: 1, leaf: 2}]
+oob: {equipment: nvidia-sn2201, note: "1 SN2201 at 4 DGX, 2 at 8"}
+fixed: [{role: mgmt-node, qty: 5, note: "2 BCM head + 3 Slurm login or K8s/MLOps"}]
+role_equipment: {ib-leaf: nvidia-qm9700, inband-leaf: nvidia-sn5600, mgmt-node: generic-mgmt-server-1u}
+cabling_8_nodes: {ndr_fibre: 32, dgx_twin_osfp_flat: 32, switch_twin_osfp_finned: 32, ndr_dac_isl: 16, aoc_100g_dgx_inband: 16, cat6: 45}
+facility: {rack_u: 48, nodes_per_rack: 2, compute_rack_kw: 30, cooling: air, rack_kw_stated: not published}
+software: [Base Command / BCM, NGC, NVIDIA AI Enterprise]
+sources:
+- {key: nv-basepod, url: "https://docs.nvidia.com/dgx-basepod/reference-architecture-infrastructure-foundation-enterprise-ai/latest/reference-architectures.html", date: '2025-08-06'}
+control_plane:
+  stack:   # functions the RA's wording ties to a named tool (UFM = IB fabric, Slurm = scheduler, NMX = NVLink, ...)
+    ai-platform: nvaie
+  source: nv-basepod
+  note: 'What the RA publishes for its control plane (TOOLKIT.md section 9). tools[].quote = the RA''s wording as recorded
+    in this file''s software:/fixed: entries; layers are derived in the core from catalogue/software.'
+  tools:
+  - tool: bcm
+    quote: Base Command / BCM
+  - tool: nvaie
+    quote: NVIDIA AI Enterprise
+  hosts:
+  - host_role: bcm-head
+    qty: 2
+    device_role: mgmt-node
+    services:
+    - bcm
+    spec: 2 BCM head nodes
+  - host_role: login-or-k8s
+    qty: 3
+    device_role: mgmt-node
+    services: []
+    spec: 3 Slurm login or K8s/MLOps nodes (RA leaves the choice open)
+workload:
+  classes:
+  - training
+  - inference
+  basis: stated (RA wording)
+  ra_terms:
+  - training
+  - train
+  - serve
+  quotes:
+  - The system required to process, train, and serve these next generation models must also grow. Training models commonly
+    use dozens of GPUs for evaluating and optimizing different model configurations and parameters.
+  - NVIDIA DGX BasePOD provides the underlying infrastructure and software to accelerate deployment and execution of these
+    AI workloads.
+  - DGX BasePOD provides the essential foundation for AI development optimized for enterprise.
+  src:
+    url: https://docs.nvidia.com/dgx-basepod/reference-architecture-infrastructure-foundation-enterprise-ai/latest/abstract.html
+    section: Abstract (RA-11127-001 V5)
+    accessed: '2026-12-07'

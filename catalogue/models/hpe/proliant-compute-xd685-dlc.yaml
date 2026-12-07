@@ -1,0 +1,242 @@
+# sd-dc/equipment@0.2 - HPE ProLiant Compute XD685 (direct liquid cooling). Generated from cited vendor pages 2026-12-06; edit freely.
+schema: sd-dc/equipment@0.2
+id: hpe-proliant-compute-xd685-dlc
+category: it.gpu_server
+vendor: HPE
+model: ProLiant Compute XD685 (direct liquid cooling)
+family: ProLiant Compute XD
+part_numbers: [S4R96A, S4R96A#GTA (TAA)]
+aliases: []
+platform: hgx-b200
+cooling_variant: dlc
+form: 5U chassis
+status: shipping
+announced: null
+description: 5U direct-liquid-cooled 8-GPU server for HGX B200 (or H200), 2x AMD EPYC 9005, front I/O, 12 x 3000 W PSUs default for B200. 8 nodes
+  per rack per HPE.
+lod: 0
+public: true
+confidence: published
+ru: 5
+mount: rack
+envelope_mm: {w: 448.0, d: 1049.0, h: 217.7}
+depth_mm: 1049.0
+weight_kg:
+  v: 103
+  conf: published
+  src: [hpe-xd685-qs]
+  note: QuickSpecs 'fully loaded' 103 kg, one figure for both chassis; empty 40.15 kg
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src: [hpe-xd685-qs]
+    note: system max power not published; installed PSU capacity 12 x 3000 W
+  basis: QuickSpecs gives per-PSU input only
+  psu: {count: 12, rating_w: 3000, redundancy: null}
+cooling: {method: dlc, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: B200 SXM 192GB (S3W20A); H200 DLC option, count: 8, hbm_gb: 192, tdp_w: null}
+ports:
+- {group: east-west, count: 8, connector: 'HHHL PCIe Gen5 x16 slots (GPU-attached) for customer NICs, e.g. CX-7 400G OSFP or CX-8 XDR OSFP', fabric_role: compute}
+- {group: north-south, count: 4, connector: 'FHHL PCIe Gen5 x16 (fabric/NIC/DPU, e.g. BlueField-3)', fabric_role: converged}
+- {group: bmc, count: 1, speed_gbps: 1, connector: 'RJ45 (mLAN, front)', fabric_role: oob}
+physical:
+  src: [hpe-xd685-qs]
+  conf: published
+  body: {w_mm: 448.0, d_mm: 1049.0, h_mm: 217.7}
+  weight:
+    net_kg: 103
+    empty_kg: 40.15
+    lift: lift and multiple people recommended; customer-provided server lift required for break-fix
+    shipping_kg:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs]
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name:
+        v: null
+        conf: not_published
+        src: [hpe-xd685-qs, hpe-docs-blocked]
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs]
+    service_clearance_mm: {front: 150, rear: 100, note: 'non-HPE racks: space for cable bend radius to close doors, plus PDUs and DLC manifolds'}
+    note: HPE rack option S4H39A required for 48U racks, S4H40A for 42U racks
+electrical:
+  src: [hpe-xd685-qs]
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src: [hpe-xd685-qs]
+  psu:
+    count:
+      v: 12
+      conf: published
+      src: [hpe-xd685-qs]
+      note: B200/B300/MI355X default 12 PSUs; 10 allowed where PDUs/manifolds limit space; B200 base kit S4X40A is '6-PSU', S6V19A adds N+3 12-PSU
+    rating_w: 3000
+    rating_by_input:
+    - {input: 200 Vac, w: 2900}
+    - {input: 207-277 Vac, w: 3000}
+    efficiency: 80 PLUS Titanium (HPE 3000 W CRPS Titanium)
+    redundancy:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs]
+    hot_swap: true
+    input_v: {min: 200, max: 277, kind: ac}
+    inlet:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    cord_connector:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs]
+    part_number: S4R02A (listed as 'HPE ProLiant Compute XD 3000W 54VDC Power Supply')
+    per_psu_draw_w:
+      at_max:
+        v: 2333
+        conf: derived
+        src: [hpe-xd685-qs]
+        note: QuickSpecs max 7962 BTU/hr per PSU at 240 VAC / 3.412 = 2333 W input
+thermal:
+  src: [hpe-xd685-qs]
+  conf: published
+  cooling_method: dlc
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    src: [hpe-xd685-qs]
+  inlet_c:
+    v: null
+    conf: not_published
+    src: [hpe-xd685-qs, hpe-docs-blocked]
+    note: QuickSpecs v16 Technical Specifications give humidity and altitude but no inlet range
+  humidity: 8-90 % RH non-condensing, 28 C max wet bulb
+  ashrae_class:
+    v: null
+    conf: not_published
+    src: [hpe-xd685-qs]
+  altitude_m: 3050
+  fans:
+    count:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs]
+    hot_swap: null
+    location: internal
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    flow_lpm:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    supply_c:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    pressure_drop_kpa:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    heat_to_liquid_pct:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    connectors:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    cooled_components: [CPU, GPU]
+    note: QuickSpecs internal view shows processors with cold plates; DLC kit per GPU type (B300 S4X39A, MI355X S6M06A)
+compute:
+  cpu: {model: 'AMD EPYC 9005 (9645/9655/9565/9535/9555/9455/9365/9355/9575F), 280-400 W', count: 2}
+  memory: {dimm_slots: 24, max_gb: 3072, type: DDR5-6400 RDIMM 1DPC}
+  storage:
+    os: NS204i-u 2x M.2 NVMe RAID1 (front accessible)
+    bays:
+    - {form: E3.S NVMe, count: 8, face: front, note: +4 with SR932i-p controller (bays 9-12)}
+  nics:
+  - {model: 'customer-selected: CX-7 NDR OSFP/QSFP112, CX-8 XDR OSFP (P79114-H21) / QSFP112 (P79115-H21), Broadcom 57608, AMD Pollara 400G', form: PCIe}
+  dpus:
+  - {model: BlueField-3 B3220 / B3140H / BF3 3240, form: PCIe}
+  pcie_slots:
+  - {gen: 5, lanes: 16, form: HHHL, count: 8, note: GPU-attached}
+  - {gen: 5, lanes: 16, form: FHHL, count: 4, note: fabric/NIC/DPU}
+management:
+  src: [hpe-xd685-qs]
+  conf: published
+  bmc:
+    type: HPE iLO 6 ASIC
+    firmware: iLO 6
+    redfish: {supported: true, note: 'iLO RESTful API, Redfish conformant'}
+    ipmi: true
+    port: {interface: bmc, speed: 1000base-t}
+    default_credentials: unique-per-unit
+    credential_label: 'iLO default randomized password on the serial number label pull tab (QuickSpecs: option P08040-B21 ''iLO Common Password
+      FIO Setting'' replaces the randomized default)'
+    licence: iLO Advanced licence for full remote console/KVM
+  buttons: []
+  leds: []
+faces:
+  front:
+    src: [hpe-xd685-qs]
+    inventory:
+    - {kind: usb, label: USB 3.0, callout: '1', count: 3, note: 3x USB 3.0 front per Interfaces table}
+    - {kind: port, label: mLAN (iLO 1GbE), callout: '2', count: 1}
+    - {kind: other, label: quick removal access panel, callout: '3', count: 1}
+    - {kind: button, label: UID button/LED, callout: '4', count: 1}
+    - {kind: led, label: NIC status LED, callout: '5', count: 1}
+    - {kind: led, label: Health LED, callout: '6', count: 1}
+    - {kind: button, label: Power On/Standby button and system power LED, callout: '7', count: 1}
+    - {kind: pcie_slot, label: HHHL PCIe (GPU-attached), callout: '8', count: 8}
+    - {kind: pcie_slot, label: FHHL PCIe (fabric/NIC/DPU), callout: '9', count: null}
+    - {kind: drive_bay, label: Drive Box 1 (EDSFF), callout: '10', count: 8}
+    - {kind: pcie_slot, label: FHHL PCIe, callout: '11', count: null}
+    - {kind: video, label: VGA, count: 1}
+    figure: {src: hpe-xd685-qs, ref: 'Overview - Front View (DLC chassis shown), page 2', url: 'https://www.hpe.com/psnow/doc/a00073553enw', orthographic: true,
+      labelled: true, note: all NICs and BMC are FRONT-accessible (cold-aisle cabled); rear face = PSUs; no rear view published}
+  rear:
+    src: [hpe-xd685-qs]
+    inventory:
+    - {kind: psu, label: hot-plug 3000 W PSU, count: 12}
+    figure: {src: hpe-xd685-qs, ref: 'only internal view (callout 4: hot-plug power supplies)', orthographic: false, labelled: true}
+interfaces:
+- {name: bmc, label: mLAN, type: 1000base-t, class: bmc, mgmt_only: true, face: front}
+geometry:
+  cad:
+  - {format: STEP, url: null, access: none, note: no public HPE CAD; HPE 3D/AR product tours not checked (www.hpe.com unreachable)}
+  bim: []
+  viewer: []
+  drawings:
+  - {title: 'Front View (labelled, callouts 1-11), Internal View', src: hpe-xd685-qs, ref: QuickSpecs pages 2-3, orthographic: true, labelled: true}
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: [hpe-buy-s4r96a]
+    note: HPE Store shows quote-only
+  warranty: 3 years parts, 3 years labour, 3 years onsite NBD (QuickSpecs)
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src: [hpe-xd685-qs]
+    note: see HPE Safety and Compliance Information
+sources:
+- {key: hpe-xd685-qs, kind: product_guide, title: HPE ProLiant Compute XD685 QuickSpecs, url: 'https://www.hpe.com/psnow/doc/a00073553enw', version: Version
+    16, date: '2026-08-03', accessed: '2026-12-06', public: true, note: 'read via https://support.hpe.com/hpesc/public/api/document/a00073553enw
+    (www.hpe.com not reachable from the research host)'}
+- {key: hpe-buy-s4r96a, kind: product_page, title: 'HPE Store: ProLiant Compute XD685 (direct liquid cooling)', url: 'https://buy.hpe.com/us/en/compute/rack-servers/proliant-compute-xd600-servers/proliant-compute-xd600-server/hpe-proliant-compute-xd685/p/s4r96a',
+  accessed: '2026-12-06', public: true}
+- {key: hpe-docs-blocked, kind: other, title: HPE user/maintenance guides and www.hpe.com product pages, url: 'https://www.hpe.com/', accessed: '2026-12-06',
+  public: true, note: www.hpe.com (Akamai) timed out for all automated requests; user guides not located without search. Fields only in those
+    guides are not_published here.}

@@ -1,0 +1,24 @@
+# Tools the reference architectures name that ../../../cluster-ops/data/features.yaml does not profile.
+# Their layers come only from the RA's wording (quote + architecture source key); nothing else is asserted.
+schema: sd-dc/software-extra-tools@0.1
+tools:
+- id: nvaie
+  name: NVIDIA AI Enterprise
+  layers: {ai-platform: {v: "yes", basis: "named by the ERA HGX B300, ERA NVL72, SuperPOD and BasePOD RAs as the AI software suite (catalogue/architectures/*.yaml software:)"}}
+  sources: [{key: nv-era-hgx, url: "https://docs.nvidia.com/reference-architectures/hgx-ai-factory/"}]
+- id: dynamo
+  name: NVIDIA Dynamo
+  layers: {ai-platform: {v: "yes", basis: "named by the ERA NVL72 AI Factory RA (software list)"}}
+  sources: [{key: nv-era-nvl72, url: "https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/"}]
+- id: nmx
+  name: NVIDIA NMX (NVLink management)
+  layers: {fabric-nvlink: {v: "yes", basis: "named by the DGX SuperPOD GB300 RA as 'NMX (NVLink)'"}}
+  sources: [{key: nv-sp-gb300, url: "https://docs.nvidia.com/pdf/dgx-spod-gb300-ra.pdf"}]
+- id: kubernetes
+  name: Kubernetes (upstream; control plane as deployed by the cluster manager)
+  layers: {kubernetes: {v: "yes", basis: "named by the ERA HGX B300 RA ('Kubernetes and/or Slurm') and as Kubernetes control nodes in the SuperPOD RAs"}}
+  sources: [{key: k8s, url: "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/"}]
+- id: supercloud_composer
+  name: Supermicro SuperCloud Composer
+  layers: {cluster-mgmt: {v: "yes", basis: "named by the Supermicro SuperCluster B300 datasheet as the management software"}}
+  sources: [{key: smc-sc-b300, url: "https://www.supermicro.com/datasheet/datasheet_SuperCluster_B300_Front_IO.pdf"}]

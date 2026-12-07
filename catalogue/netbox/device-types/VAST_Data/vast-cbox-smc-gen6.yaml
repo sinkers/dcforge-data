@@ -1,0 +1,17 @@
+---
+manufacturer: VAST Data
+model: CBox Gen6 1U-1N (Supermicro AS-1115CS-TNR)
+slug: vast-cbox-smc-gen6
+part_number: 1U-1N-GEN6-1NIC
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+weight: 11.3
+weight_unit: kg
+comments: 'VAST CNode (protocol/compute node, no data drives) on Supermicro AS-1115CS-TNR:
+  1x AMD EPYC 9555P 64C, 384 GB DDR5-6400, 1 or 2 ConnectX-7 dual-port 200G QSFP112
+  (MCX755106AS-HEAT), 4x 1GbE AIOM, 1x 960 GB U.3 boot, 2x 860 W Platinum PSUs (C14),
+  550 W active / 775 W max, 600 mm deep.
+
+
+  Sources: https://docs.vastdata.com/reference/docs/smc-6th-generation-cbox-datasheet'

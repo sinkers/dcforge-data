@@ -1,0 +1,118 @@
+{
+ "id": "generic-blanking-panel-1u",
+ "title": "Blanking panel, 1U (tool-less, 19in)",
+ "vendor": "generic",
+ "category": "it.passive.blank",
+ "ru": 1,
+ "lod": 200,
+ "lod_note": "Generic: 482.6 x 43.7 mm EIA-310 panel, 3 mm plate with a 15 mm return; snap-in fixing positions at the EIA hole pitch.",
+ "tolerance_mm": 1.0,
+ "tolerance_min_mm": 1.0,
+ "method": [
+  "published-dimension"
+ ],
+ "estimated": true,
+ "sources": [
+  {
+   "key": "eia-310",
+   "kind": "other",
+   "title": "EIA/ECA-310-E: 19 in panel 482.6 mm, 1U panel 43.66 mm, hole pitch 465.1 mm",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "spec": "catalogue/models3d/specs/generic-blanking-panel-1u.yaml",
+ "model_file": "catalogue/equipment/generic-blanking-panel-1u.yaml",
+ "aliases": [
+  "blank-1u"
+ ],
+ "flange_setback_mm": 3,
+ "mount": null,
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "bbox_mm": {
+  "W": 482.6,
+  "D": 15.0,
+  "H": 43.7,
+  "box": [
+   0,
+   0,
+   0,
+   482.6,
+   15.0,
+   43.7
+  ]
+ },
+ "generated": "2026-12-07",
+ "notes": null,
+ "warnings": [],
+ "files": {
+  "glb": "model.glb",
+  "step": "model.step",
+  "front_png": "front.png",
+  "3d_front_png": "3d-front.png",
+  "3d_rear_png": "3d-rear.png"
+ },
+ "nodes": {
+  "chassis": {
+   "kind": "chassis",
+   "bbox_mm": [
+    0,
+    0,
+    0,
+    482.6,
+    15.0,
+    43.7
+   ]
+  },
+  "feat:front:fix-left": {
+   "face": "front",
+   "feature": "front.fix-left",
+   "kind": "latch",
+   "label": "Fixing (left, centre hole)",
+   "x_mm": 8.75,
+   "y_mm": 21.85,
+   "w_mm": 7.0,
+   "h_mm": 7.0,
+   "tol_mm": 1,
+   "method": "published-dimension",
+   "bbox_mm": [
+    5.2,
+    -0.5,
+    18.4,
+    12.2,
+    0.0,
+    25.4
+   ]
+  },
+  "feat:front:fix-right": {
+   "face": "front",
+   "feature": "front.fix-right",
+   "kind": "latch",
+   "label": "Fixing (right, centre hole)",
+   "x_mm": 473.85,
+   "y_mm": 21.85,
+   "w_mm": 7.0,
+   "h_mm": 7.0,
+   "tol_mm": 1,
+   "method": "published-dimension",
+   "bbox_mm": [
+    470.4,
+    -0.5,
+    18.4,
+    477.4,
+    0.0,
+    25.4
+   ]
+  }
+ },
+ "triangles": 24,
+ "feature_count": 2,
+ "faces": {
+  "front": {
+   "method": "published-dimension",
+   "tol_mm": 1,
+   "figure": null,
+   "features": 2,
+   "zones": 0
+  }
+ }
+}

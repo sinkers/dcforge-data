@@ -1,0 +1,102 @@
+# stream D (agentic research), 7 Dec 2026. Counts from the RA's own tables.
+id: nvidia-enterprise-ra-rtx-pro-2-8-5-200
+title: NVIDIA Enterprise RA, RTX PRO AI Factory, 2-8-5-200 RTX PRO 6000 BSE, Spectrum-X
+publisher: NVIDIA
+doc: Enterprise Reference Architecture (no document number or version published)
+version: "not stated"
+date: 'not stated (accessed 2026-12-07)'
+status: published
+url: https://docs.nvidia.com/reference-architectures/rtx-pro-ai-factory/
+scale: {su_min: 4, design_points_nodes: [16, 32], max_nodes: 32, max_gpus: 256,
+        note: "4-node SU; tables published at 16 and 32 nodes; >4 SU uses a dedicated compute fabric (text)"}
+su: {nodes: 4, gpus: 32}
+node:
+  default_equipment: dell-poweredge-xe7745
+  options: [dell-poweredge-xe7745, dell-poweredge-xe7740, lenovo-thinksystem-sr675-v3-8dw, supermicro-sys-422gl-nr, asus-esc8000a-e13x,
+            msi-cg681-s6093, foxconn-igs-mx408a, qct-quantagrid-d75e-4u]
+  options_note: "x86 RTX PRO Servers already in equipment/models with platform rtx-pro-6000-bse (stream A to confirm NIC fit). The Vera RTX PRO Servers
+    (asus-xa-p8n-e2x, gigabyte-xv45-vc0-as1) carry ConnectX-9 8x 400G and Arm Vera CPUs: not the RA's 2-8-5-200 NIC pattern and not in the RA's CPU list."
+  pattern: "2-8-5-200: 2 CPU, 8 RTX PRO 6000 BSE, 5 NICs: 4x BlueField-3 B3140H 400G E-W SuperNIC + 1x BlueField-3 B3220 2x 200G N-S DPU; 6x 1G OOB per node"
+  bf3_mode_default: dpu
+  cpu_rule: ">=7 physical cores per GPU (+2 per GPU for OS/virtualisation, +1 per GPU for RAPIDS Spark); recommendation >=48 cores per socket; >=128 GB RAM per GPU, >=1 TB recommended"
+fabrics:
+- id: ew
+  role: compute
+  tech: Spectrum-X SN5610 (128x 400GbE), rail-optimised, non-blocking; collapsed with converged at 16 nodes
+  topology: rail-optimised
+  roles: {leaf: ew-leaf, spine: ew-spine}
+  node_ports: 4
+  node_port_speed_gbps: 400
+  leaf_downlinks: 64        # derived: SN5610 128 x 400G split half down / half up (RA gives no per-leaf split)
+  leaf_uplinks: 64
+  scaling:
+  - {su: 4, leaf: 2, spine: 0, source: "Table 6: 64 node-leaf, 32 switch-switch cables"}
+  - {su: 8, leaf: 2, spine: 0, source: "Table 6: 128 node-leaf, 64 switch-switch cables"}
+- id: conv
+  role: converged
+  tech: SN5610 converged N/S (storage, in-band, customer, support); 2x 200GbE per node to two switches
+  topology: leaf-pair
+  roles: {leaf: conv-leaf, spine: conv-spine}
+  node_ports: 2
+  node_port_speed_gbps: 200
+  leaf_downlinks: 64        # derived, as above
+  scaling:
+  - {su: 4, leaf: 0, spine: 0, source: "Table 7: 'Converged in E-W Network' at 16 nodes"}
+  - {su: 8, leaf: 2, spine: 0, source: "Table 7: 2 leaf, 18 ISL ports"}
+oob: {equipment: nvidia-sn2201, note: "Table 9: 2 SN2201 at 16 nodes, 4 at 32 nodes; 96 / 192 Cat6"}
+fixed:
+- {role: support-node, qty: 8, note: "'Up to 8 support servers, dual-connected at 200Gb' (16-node design); control-plane B3220 DPU links 16 transceivers at both sizes"}
+unsized_services:          # published as port/bandwidth rules only (no quantity); kept out of fixed: so the sizer skips them
+- {role: hp-storage, note: "16 x 100/200G storage connections at 16 nodes (>=12.5 Gb/s per GPU)"}
+- {role: customer-uplink, note: "32 x 100/200G at 16 nodes (>=25 Gb/s per GPU)"}
+role_equipment: {ew-leaf: nvidia-sn5610, ew-spine: nvidia-sn5610, conv-leaf: nvidia-sn5610, conv-spine: nvidia-sn5610, support-node: generic-mgmt-server-1u}
+facility:
+  rack_u: 48
+  rack_kw_stated: "not published ('The number of GPU servers per rack depends on available rack power')"
+  cooling: air
+  liquid_fraction: 0.0
+storage: {bandwidth: ">=12.5 Gb/s per GPU", certification: "NVIDIA-Certified Storage (RA section)", capacity: not specified}
+software: [NVIDIA AI Enterprise (NIM, NeMo, Base Command Manager), Omniverse, Run:ai, vGPU, NetQ]
+integrator_choices: [server OEM, CPU vendor, rack kW and elevation, storage vendor, optics vs DAC]
+known_errors: ["Table 9 lists B3140H as '(8/node)' with counts 64/128 that equal 4 per node"]
+sources:
+- {key: nv-era-rtxpro, url: "https://docs.nvidia.com/reference-architectures/rtx-pro-ai-factory/", accessed: '2026-12-07'}
+- {key: nv-era-rtxpro-net, url: "https://docs.nvidia.com/reference-architectures/rtx-pro-ai-factory/network-logical-architecture", accessed: '2026-12-07'}
+- {key: nv-era-rtxpro-appx, url: "https://docs.nvidia.com/reference-architectures/rtx-pro-ai-factory/appendix", accessed: '2026-12-07'}
+- {key: nv-aiq-sizing, url: "https://docs.nvidia.com/reference-architectures/ai-q-research-agent-blueprint/sizing-guideline", accessed: '2026-12-07',
+   note: "AI-Q research agent sized on this RA: 2 nodes / 16 GPUs for 16 concurrent users under 1000 s workflow latency"}
+control_plane:
+  source: nv-era-rtx
+  note: 'stream A from this file''s software: and fixed: entries (RA wording)'
+  stack:
+    fabric-eth: netq_nvue
+    ai-platform: nvaie
+  tools:
+  - tool: nvaie
+    quote: NVIDIA AI Enterprise (NIM, NeMo, Base Command Manager)
+  - tool: bcm
+    quote: NVIDIA AI Enterprise (... Base Command Manager)
+  - tool: runai
+    quote: Run:ai
+  - tool: netq_nvue
+    quote: NetQ
+  hosts:
+  - host_role: support
+    qty: null
+    device_role: support-node
+    services:
+    - bcm
+    - runai
+    - netq_nvue
+    spec: '''Up to 8 support servers, dual-connected at 200Gb'' (16-node design)'
+workload:
+  classes: [inference, inference-agentic]   # stream A: class name aligned with the workload taxonomy (RA: "agentic AI inference")
+  basis: stated (RA wording)
+  ra_terms: [agentic-ai-inference, industrial-physical-ai, visual-computing, data-analytics, fine-tuning]
+  quotes:
+  - "Agentic AI Inference – Efficiently supports inference for small and medium model sizes, powering test-time compute for reasoning AI and the range of agentic applications it enables."
+  - "This architecture is optimized for both inference and fine-tuning use cases."
+  src:
+    url: https://docs.nvidia.com/reference-architectures/rtx-pro-ai-factory/overview
+    section: Overview, Use Cases
+    accessed: '2026-12-07'

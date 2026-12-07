@@ -1,0 +1,94 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: nvidia-vera-cpu-rack
+category: it.rack.cpu
+vendor: NVIDIA
+model: Vera CPU Rack (MGX reference)
+family: Vera
+part_numbers: []
+aliases: []
+platform: vera-cpu
+cooling_variant: dlc
+form: 48U MGX rack, 100% liquid cooled
+status: announced
+announced: '2026-03-16'
+description: 'Dense liquid-cooled CPU-only rack for agent sandboxes, RL environments, tool use and data processing: up to 256 Vera CPUs (22,528 cores, 45,056
+  threads), up to 400 TB SOCAMM LPDDR5X (200 TB recommended), 300 TB/s aggregate memory bandwidth, ''>22,500 concurrent CPU environments''. NVIDIA values
+  are ''preliminary and subject to change''. Built by partners (Supermicro SRS-VCPU-256-M0, Dell PowerEdge M9882).'
+lod: 0
+public: true
+confidence: estimate
+ru: 48
+mount: floor
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - nv-vera-rack
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - nv-vera-rack
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - nv-vera-rack
+    note: NVIDIA publishes per-CPU TDP 250-450 W configurable but no rack power; Supermicro's build states 208 kW operating power
+  basis: not published by NVIDIA; see supermicro-srs-vcpu-256-m0 for an OEM figure
+cooling:
+  method: dlc
+  liquid_fraction:
+    v: 1.0
+    conf: published
+    src:
+    - nv-vera-rack
+    note: '''100% liquid cooled'''
+ports:
+- group: north-south
+  count: null
+  speed_gbps: null
+  connector: null
+  nic: BlueField-4 / ConnectX-9
+  fabric_role: converged
+  note: 'page lists ''NIC: 64x PCIe gen Xx with support for NVIDIA BlueField-4 DPUs'' (placeholder text on the page)'
+compute:
+  src:
+  - nv-vera-rack
+  conf: published
+  cpu:
+    model: NVIDIA Vera (88 Olympus cores, 176 threads, 250-450 W configurable TDP)
+    count: 256
+  memory:
+    max_gb: 400000
+    type: SOCAMM LPDDR5X
+    note: 200 TB recommended config; 300 TB/s aggregate
+  pcie: up to 22,528 lanes PCIe Gen6 total; CXL 3.1
+workload_roles:
+- agent-sandbox
+- tool-execution
+- rl-environments
+- data-processing
+sources:
+- key: nv-vera-rack
+  kind: product_page
+  title: NVIDIA Vera CPU Rack product page (values 'preliminary and subject to change')
+  url: https://nvidia.com/en-us/data-center/products/vera-rack/
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vera-pr
+  kind: press
+  title: NVIDIA Launches Vera CPU, Purpose-Built for Agentic AI
+  date: '2026-03-16'
+  url: https://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-agentic-ai
+  accessed: '2026-12-07'
+  public: true
+- key: nv-gtc26-pr
+  kind: press
+  title: NVIDIA Vera Rubin Opens Agentic AI Frontier (press release, GTC 2026)
+  date: '2026-03-16'
+  url: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Vera-Rubin-Opens-Agentic-AI-Frontier/
+  accessed: '2026-12-07'
+  public: true

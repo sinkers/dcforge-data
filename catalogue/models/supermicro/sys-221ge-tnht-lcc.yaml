@@ -1,0 +1,181 @@
+schema: sd-dc/equipment@0.2
+id: supermicro-sys-221ge-tnht-lcc
+category: it.gpu_server
+vendor: Supermicro
+model: SYS-221GE-TNHT-LCC
+part_numbers:
+- SYS-221GE-TNHT-LCC
+aliases: []
+platform: hgx-h100
+cooling_variant: dlc
+form: 2U chassis (HGX H100 4-GPU)
+status: shipping
+description: 'SYS-221GE-TNHT-LCC: facts from the Supermicro user manual only (LOD 100).'
+lod: 100
+public: true
+confidence: published
+ru: 2
+mount: rack
+power:
+  nameplate_kw: null
+  basis: PSU-derived in the generator (usable PSU capacity at redundancy)
+  psu:
+    count: 2
+    rating_w: 5250
+    redundancy: 1+1
+cooling:
+  method: dlc
+  liquid_fraction: null
+ports: []
+sources:
+- key: mnl-2695
+  kind: user_guide
+  title: Supermicro SYS-221GE-TNHT-LCC User's Manual MNL-2695
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2695.pdf
+  version: Revision 1.0b
+  accessed: '2026-12-07'
+  public: true
+  local: vendor-docs/supermicro/MNL-2695.pdf
+gpus:
+  model: NVIDIA HGX H100 4-GPU SXM5 (up to 700 W)
+  count: 4
+electrical:
+  psu:
+    count:
+      v: 2
+      conf: published
+      src:
+      - mnl-2695
+      note: p.107
+    rating_w:
+      v: 5250
+      conf: published
+      src:
+      - mnl-2695
+      note: p.107
+    redundancy:
+      v: 1+1
+      conf: published
+      src:
+      - mnl-2695
+      note: p.107
+    rating_by_input:
+      v:
+      - text: 200-207 Vac
+      - text: 207.1-240 Vac
+      - text: 240 Vdc
+      conf: published
+      src:
+      - mnl-2695
+      note: p.107
+    model:
+      v: PWS-5K25G-2R
+      conf: published
+      src:
+      - mnl-2695
+      note: p.107
+    efficiency:
+      v: Titanium
+      conf: published
+      src:
+      - mnl-2695
+      note: p.107
+    inlet_manual:
+      v: null
+      conf: not_published
+      src:
+      - mnl-2695
+      note: p.107; inlet connector type not stated in the manual
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - mnl-2695
+    note: no maximum system power in the user manual
+physical:
+  manual_dimensions:
+    v:
+      w_mm: 437
+      h_mm: 89
+      d_mm: 830.3
+    conf: published
+    src:
+    - mnl-2695
+    note: p.107; CSE-228G2
+  body:
+    w_mm: 437
+    h_mm: 89
+    d_mm: 830.3
+envelope_mm:
+  w: 437
+  d: 830.3
+  h: 89
+depth_mm: 830.3
+thermal:
+  fans_manual:
+    v:
+      count: 4
+      text: Four hot-swap 80-mm counter-rotating PWM fans
+    conf: published
+    src:
+    - mnl-2695
+    note: p.107
+  liquid:
+    manual_connections:
+      v:
+        connectors:
+          type: null
+          size: null
+          location: rear
+          quote: Liquid-cooling ports
+          page: 12
+        leak_detection: four Leakage Sensor Board connectors LCSEN1-4, monitored by BMC (p60)
+      conf: published
+      src:
+      - mnl-2695
+      note: p.32
+management:
+  bmc_port_manual:
+    v:
+      count: 1
+      speed: null
+      connector: null
+      location: rear
+    conf: published
+    src:
+    - mnl-2695
+    note: p.107; One dedicated BMC LAN port
+manual_ports:
+  v:
+  - group: LAN 1, LAN 2 via I/O board AOM-PTG-I2T
+    count: 2
+    speed: 10G
+    connector: null
+    nic_model: AOM-PTG-I2T
+    location: rear
+    quote: Two 10 Gigabit-aggregate Ethernet LAN ports
+    page: 12
+  - group: PCIe 5.0 x16 slots
+    count: 4
+    note: no NICs specified
+    location: rear
+    page: 12
+  conf: published
+  src:
+  - mnl-2695
+  note: network and expansion ports as listed in the manual (page per entry)
+gpus_manual:
+  v:
+    model: NVIDIA HGX H100 4-GPU SXM5 (up to 700 W)
+    count: 4
+  conf: published
+  src:
+  - mnl-2695
+  note: p.107
+manual_notes:
+  src:
+  - mnl-2695
+  notes:
+  - PSU labelled 5250 W but listed AC input ratings top out at 3000 W (as printed).
+  - CPU TDP 350 W in overview (p9) vs 385 W in Appendix B (p107).
+  - index.json URL path is /4U/ although product is 2U.

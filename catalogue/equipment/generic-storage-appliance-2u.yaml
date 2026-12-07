@@ -1,0 +1,23 @@
+id: generic-storage-appliance-2u
+category: it.storage.node
+vendor: generic (certified partner)
+model: High-performance storage appliance, 2U (e.g. DDN AI400X3 in the SP-B300 BOM)
+description: Placeholder; the RAs fix bandwidth per SU, the partner fixes model, count and capacity.
+ru: 2
+weight_kg: 40
+power:
+  nameplate_kw: 2.5
+  basis: estimate
+cooling:
+  method: air
+ports:
+- group: data
+  count: 8
+  speed_gbps: 400
+  fabric_role: storage
+confidence: estimate
+public: true
+sources:
+- key: estimate
+  title: placeholder
+  public: true

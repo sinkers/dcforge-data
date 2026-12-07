@@ -1,0 +1,330 @@
+schema: sd-dc/equipment@0.2
+id: hpe-compute-xd690
+category: it.gpu_server
+vendor: HPE
+model: Compute XD690
+family: Compute XD
+part_numbers:
+- S6G97A
+aliases: []
+platform: hgx-b300
+cooling_variant: air
+form: 10U chassis
+status: shipping
+announced: null
+description: 10U air-cooled single-node HGX B300 8-GPU server, 2x Intel Xeon 6776P/6767P, 8 embedded ConnectX-8 (XDR/Spectrum-X), 12 x 3200 W
+  PSUs N+N, OpenBMC/Redfish. Ships pre-racked in HPE racks by default.
+lod: 100
+public: true
+confidence: published
+ru: 10
+mount: rack
+envelope_mm:
+  w: 447.0
+  d: 800.0
+  h: 441.7
+depth_mm: 800.0
+weight_kg: 226.0
+power:
+  nameplate_kw: 16.4
+  typical_kw: 14.3
+  basis: 'QuickSpecs: standard power draw 14.3 kW continuous, 16.4 kW peak'
+  psu:
+    count: 12
+    rating_w: 3200
+    redundancy: N+N (6+6)
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B300 SXM6 288GB (HGX B300, S6A37A)
+  count: 8
+  hbm_gb: 288
+  tdp_w: null
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8 (embedded on HGX)
+  fabric_role: compute
+  note: transceiver option P82314-B21 XDR 800G OSFP SMF
+- group: north-south
+  count:
+    v: 2
+    conf: published
+    src:
+    - hpe-xd690-qs
+    note: '1 standard, max 2: BF3 3240 DPU, CX-7 400G QSFP112 or E810 25G SFP28'
+  connector: QSFP112 / SFP28
+  fabric_role: converged
+- group: bmc
+  count: 2
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - hpe-xd690-qs
+  conf: published
+  body:
+    w_mm: 447.0
+    d_mm: 800.0
+    h_mm: 441.7
+    note: 800 mm depth as published; unusually short for HGX B300 10U - verify against user guide
+  weight:
+    net_kg: 226.0
+    note: typical, 'approximately 500 lb'
+    lift: mechanised lift required with order unless customer confirms one on site
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name:
+        v: null
+        conf: not_published
+        src:
+        - hpe-xd690-qs
+    note: ships pre-racked in HPE racks by default; 1U support shelves offered for third-party racks; air dam kits P71226-B21 (42U 800 mm) / P71228-B21
+      (48U 800 mm)
+electrical:
+  src:
+  - hpe-xd690-qs
+  conf: published
+  max_system_w: 16400
+  typical_system_w: 14300
+  psu:
+    count: 12
+    rating_w: 3200
+    efficiency: 80 PLUS Titanium
+    redundancy: N+N
+    redundancy_note: fixed, non-selectable embedded kit of 12
+    hot_swap: null
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet: iec-60320-c20
+    cord_connector: C19
+    per_psu_draw_w:
+      at_max:
+        v: 2733
+        conf: derived
+        src:
+        - hpe-xd690-qs
+        note: 16.4 kW peak / 6 active (N+N) = 2733 W; with all 12 sharing = 1367 W
+      at_typical:
+        v: 2383
+        conf: derived
+        src:
+        - hpe-xd690-qs
+        note: 14.3 kW / 6 = 2383 W
+  power_cords_supplied: 12 x S6V53A C19-C20 250 V 20 A 1 m D-Lock
+thermal:
+  src:
+  - hpe-xd690-qs
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  inlet_c:
+    min: 5
+    max: 35
+  inlet_derating: 1.0 C per 305 m to 3050 m
+  humidity: 8-90 % RH, 28 C max wet bulb
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - hpe-xd690-qs
+  heat_to_air_w:
+    v: 16400
+    conf: derived
+    src:
+    - hpe-xd690-qs
+    note: 'all air-cooled: heat = 16.4 kW peak electrical'
+compute:
+  cpu:
+    model: Intel Xeon 6776P or 6767P, 64c, 350 W
+    count: 2
+  memory:
+    dimm_slots: 32
+    max_gb: 4096
+    type: DDR5 RDIMM, 5200 MT/s at 2DPC; min 2048 GB
+  gpu_interconnect:
+    kind: NVLink 5 (HGX B300)
+  storage:
+    os: up to 2x M.2 1.92 TB
+    bays:
+    - form: E1.S
+      count: 8
+      face: front
+  nics:
+  - model: ConnectX-8
+    count: 8
+    ports_each: 1
+    speed_gbps: 800
+    connector: OSFP
+    form: integrated
+  dpus:
+  - model: BlueField-3 3240 (S6F44A), optional
+    count: null
+  pcie_slots:
+  - form: FHHL (DPU) or HHHL (NIC)
+    count: 2
+management:
+  src:
+  - hpe-xd690-qs
+  conf: published
+  bmc:
+    type: DC-SCM BMC
+    firmware: OpenBMC
+    redfish:
+      supported: true
+    port:
+      interface: bmc
+      speed: 1000base-t
+      count: 2
+    default_credentials: unique-per-unit
+    credential_label: 'QuickSpecs: ''secure out-of-the-box high-entropy RMC administrator password is unique for each system'' (label location
+      not stated)'
+  buttons: []
+  leds: []
+  note: Health LED, power button/LED, UID LED, reset, Mini DisplayPort, USB 3.0 Type-A, micro-USB 2.0 debug
+faces:
+  front:
+    src:
+    - hpe-xd690-qs
+    inventory:
+    - kind: port
+      label: RJ45 1 Gb management
+      count: 2
+    - kind: led
+      label: Health LED
+      count: 1
+    - kind: button
+      label: Power button/LED
+      count: 1
+    - kind: led
+      label: UID LED
+      count: 1
+    - kind: button
+      label: Reset
+      count: 1
+    - kind: video
+      label: Mini DisplayPort
+      count: 1
+    - kind: usb
+      label: USB 3.0 Type-A
+      count: 1
+    - kind: usb
+      label: micro-USB 2.0 debug
+      count: 1
+    - kind: drive_bay
+      label: E1.S
+      count: 8
+    note: QuickSpecs 'Interfaces' list without face assignment; no front/rear figures in QuickSpecs
+  rear:
+    src:
+    - hpe-xd690-qs
+    inventory:
+    - kind: psu
+      label: 3200 W PSU
+      count: 12
+interfaces:
+- name: bmc
+  label: MGMT 1
+  type: 1000base-t
+  class: bmc
+  mgmt_only: true
+- name: bmc1
+  label: MGMT 2
+  type: 1000base-t
+  class: bmc
+  mgmt_only: true
+power_ports:
+- name: PSU1
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU2
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU3
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU4
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU5
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU6
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU7
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU8
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU9
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU10
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU11
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+- name: PSU12
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  drawings:
+  - title: none in QuickSpecs; 'HPE Compute XD690 System User Guide' referenced
+    src: hpe-xd690-qs
+    ref: Rack airflow requirements
+    orthographic: null
+    labelled: null
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - hpe-buy-s6g97a
+  warranty: 3/3/3 onsite NBD
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src:
+    - hpe-xd690-qs
+sources:
+- key: hpe-xd690-qs
+  kind: product_guide
+  title: HPE Compute XD690 QuickSpecs
+  url: https://www.hpe.com/psnow/doc/a50009220enw
+  version: Version 7
+  date: '2026-11-02'
+  accessed: '2026-12-06'
+  public: true
+  note: read via https://support.hpe.com/hpesc/public/api/document/a50009220enw (www.hpe.com not reachable from the research host)
+- key: hpe-buy-s6g97a
+  kind: product_page
+  title: 'HPE Store: HPE Compute XD690'
+  url: https://buy.hpe.com/us/en/compute/rack-servers/proliant-compute-xd600-servers/proliant-compute-xd600-server/hpe-compute-xd690/p/s6g97a
+  accessed: '2026-12-06'
+  public: true
+- key: hpe-docs-blocked
+  kind: other
+  title: HPE user/maintenance guides and www.hpe.com product pages
+  url: https://www.hpe.com/
+  accessed: '2026-12-06'
+  public: true
+  note: www.hpe.com (Akamai) timed out for all automated requests; user guides not located without search. Fields only in those guides are not_published
+    here.

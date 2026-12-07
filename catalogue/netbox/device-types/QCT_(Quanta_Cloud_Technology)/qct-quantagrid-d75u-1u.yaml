@@ -1,0 +1,13 @@
+---
+manufacturer: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75U-1U
+slug: qct-quantagrid-d75u-1u
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+comments: '1U fully liquid-cooled GB300 NVL72 compute tray: 4 Blackwell Ultra GPUs
+  + 2 Grace CPUs, 4x ConnectX-8 SuperNIC 800G, 1x BlueField-3; 18 per rack.
+
+
+  Sources: https://www.qct.io/Press-Releases/index/PR/Server/QCT-Brings-Extensive-Line-up-of-NVIDIA-Accelerated-Infrastructure-to-COMPUTEX-2025/3/0,
+  https://go.qct.io/qct-ai-pod/'

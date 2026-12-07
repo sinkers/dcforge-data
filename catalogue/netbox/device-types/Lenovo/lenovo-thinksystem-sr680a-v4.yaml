@@ -1,0 +1,48 @@
+---
+manufacturer: Lenovo
+model: ThinkSystem SR680a V4
+slug: lenovo-thinksystem-sr680a-v4
+part_number: 7DMKCTO1WW
+u_height: 8
+is_full_depth: true
+airflow: front-to-rear
+weight: 124.7
+weight_unit: kg
+comments: 'Air-cooled 8U HGX B300 NVL8 server: 2x Intel Xeon 6700P (Granite Rapids,
+  up to 350 W), 32 DDR5 RDIMM slots, eight B300 1100 W SXM GPUs (288 GB HBM3e each)
+  with eight ConnectX-8 switches integrated on the GPU board feeding 8x front OSFP
+  800 Gb/s cages, 4x front PCIe 5.0 x16 FHHL slots + 1 OCP 3.0 slot, 8x front 2.5in
+  NVMe bays, 2x front hot-swap M.2. All cabled I/O is at the FRONT (rear has only
+  8 PSUs and 15 fans). Eight hot-swap PSUs: 3200 W AC (C20 inlet, N+1) or 3800 W HVAC/HVDC
+  (Anderson 2007G inlet, N+1 or N+N above 249 Vac). XClarity Controller 3 (XCC3, AST2600)
+  with Redfish. Lenovo does not publish a maximum system power figure; it points to
+  the DCSC configurator and Lenovo Capacity Planner.
+
+
+  Sources: https://lenovopress.lenovo.com/lp2264-thinksystem-sr680a-v4-server, https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm,
+  https://lenovopress.lenovo.com/3dtours/sr680a-v4'
+power-ports:
+- name: PSU1
+  label: PSU 1
+  type: iec-60320-c20
+- name: PSU2
+  label: PSU 2
+  type: iec-60320-c20
+- name: PSU3
+  label: PSU 3
+  type: iec-60320-c20
+- name: PSU4
+  label: PSU 4
+  type: iec-60320-c20
+- name: PSU5
+  label: PSU 5
+  type: iec-60320-c20
+- name: PSU6
+  label: PSU 6
+  type: iec-60320-c20
+- name: PSU7
+  label: PSU 7
+  type: iec-60320-c20
+- name: PSU8
+  label: PSU 8
+  type: iec-60320-c20

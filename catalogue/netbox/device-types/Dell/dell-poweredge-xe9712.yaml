@@ -1,0 +1,17 @@
+---
+manufacturer: Dell
+model: PowerEdge XE9712 (rack-scale, IR9048)
+slug: dell-poweredge-xe9712
+u_height: 48
+is_full_depth: true
+airflow: front-to-rear
+weight: 1590.0
+weight_unit: kg
+comments: 'Rack-scale NVL72 system: 1RU XE9712 compute sleds (2 Grace + 4 Blackwell
+  GPUs each) in a 48RU Dell IR9048 rack with PS33 33 kW power shelves (6 x 5500 W
+  AC) feeding 54 V DC busbar. NOTE: the live Dell page (Dec 2026) says ''4 Blackwell
+  Ultra GPUs'' and 288 GB HBM3e/GPU, i.e. GB300-class content, while XE9712 was launched
+  as GB200 NVL72; platform set to gb200-nvl72 pending manual check.
+
+
+  Sources: https://www.dell.com/en-us/shop/ipovw/poweredge-xe9712, https://www.dell.com/support/home/en-us?app=manuals'

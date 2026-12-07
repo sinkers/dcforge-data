@@ -1,0 +1,14 @@
+---
+manufacturer: QCT (Quanta Cloud Technology)
+model: NVIDIA GB200 NVL72 built by QCT
+slug: qct-gb200-nvl72
+u_height: 48
+is_full_depth: false
+airflow: front-to-rear
+comments: 'QCT-integrated GB200 NVL72 rack: 18x QuantaGrid D75B-1U compute trays (72
+  Blackwell GPUs, 36 Grace), NVLink 5 switch trays, liquid cooled (QCT QoolRack).
+  First shipment announced 2025-05-27.
+
+
+  Sources: https://www.qct.io/Press-Releases/index/PR/Server/QCT-Announces-First-Shipment-of-its-NVIDIA-GB200-NVL72-System/3/0,
+  https://go.qct.io/wp-content/uploads/2025/03/QCT-GenAI-Solutions_QCT-POD-with-NVIDIA-GB200-NVL72-–-Powering-the-Future-of-Large-Language-Models.pdf'

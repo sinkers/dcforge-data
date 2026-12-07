@@ -1,0 +1,393 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-dgx-h200
+category: it.gpu_server
+vendor: NVIDIA
+model: DGX H200
+family: DGX
+part_numbers: []
+aliases:
+- DGX H200 (1,128 GB)
+platform: hgx-h200
+cooling_variant: air
+form: 8U chassis
+status: shipping
+status_note: Still documented in the current DGX H100/H200 User Guide; whether NVIDIA still takes new DGX H200 orders was not confirmed (web search
+  budget exhausted). Treat status as unverified.
+announced: 2023-11-13
+description: 'NVIDIA 8U air-cooled 8-GPU Hopper system sharing the DGX H100 chassis: 8x H200 SXM (1,128 GB HBM3e total), 4x NVSwitch (NVLink 4),
+  2x Xeon Platinum 8480C, 2 TB DDR5, 8x ConnectX-7 400G single-port cards behind 4 twin-port OSFP cages, 2x ConnectX-7 dual-port Ethernet cards
+  (storage/in-band), 6x 3.3 kW PSUs (4+2), 10.2 kW max.'
+lod: 100
+public: true
+confidence: published
+ru: 8
+mount: rack
+envelope_mm:
+  w: 482.3
+  d: 897.1
+  h: 356
+depth_mm: 897.1
+weight_kg: 130.45
+power:
+  nameplate_kw: 10.2
+  typical_kw: null
+  basis: user guide Power Specifications 10.2 kW max
+  psu:
+    count: 6
+    rating_w: 3300
+    redundancy: 4+2
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0
+  heat_to_air_fraction: 1.0
+gpus:
+  model: H200 SXM
+  count: 8
+  hbm_gb: 141
+  tdp_w: null
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 400
+  connector: OSFP (4 twin-port cages)
+  nic: ConnectX-7
+  fabric_role: compute
+- group: north-south
+  count: 4
+  speed_gbps: 400
+  connector: QSFP112
+  nic: ConnectX-7 dual-port (2 cards)
+  fabric_role: converged
+- group: mgmt-inband
+  count: 2
+  speed_gbps: 100
+  connector: QSFP28
+  nic: 100 GbE slot 3
+  fabric_role: inband
+- group: host-mgmt
+  count: 1
+  speed_gbps: 10
+  connector: RJ45
+  fabric_role: inband
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - h200-ug
+  conf: published
+  body:
+    w_mm: 482.3
+    d_mm: 897.1
+    h_mm: 356
+  dims_note: height 14 in (356 mm), width 19 in (482.3 mm) max, depth 35.3 in (897.1 mm) max
+  weight:
+    net_kg: 130.45
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - h200-ug
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: DGX H100/H200 rack mount kit
+      part_number:
+        v: null
+        conf: not_published
+        src:
+        - h200-ug
+      type: shelf
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - h200-ug
+electrical:
+  src:
+  - h200-ug
+  conf: published
+  max_system_w: 10200
+  heat_output_btu_h: 38557
+  psu:
+    count: 6
+    rating_w: 3300
+    rating_by_input:
+    - input: 200-240 Vac, 16 A, 50-60 Hz
+      w: 3300
+    redundancy: 4+2
+    redundancy_note: '3 PSUs lost: runs at reduced performance; boots only with >= 3 PSUs'
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet: iec-60320-c20
+    cord_connector: C19
+    inlets_per_psu: 1
+    max_input_a: 16
+    per_psu_draw_w:
+      at_max:
+        v: 1700
+        conf: derived
+        note: 10200 W / 6 = 1700 W; on 4 PSUs 10200/4 = 2550 W
+  power_cords_supplied: 6x locking C19/C20 cords, 250 VAC 20 A, 1200 mm
+thermal:
+  src:
+  - h200-ug
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_cfm:
+    max: null
+    typical: 1105
+    note: 1105 CFM front-to-back @ 80 % fan PWM
+  inlet_c:
+    min: 5
+    max: 30
+  humidity: 20-80 % RH non-condensing
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - h200-ug
+  heat_to_air_w:
+    v: 11300
+    conf: derived
+    note: 38,557 BTU/hr / 3.412 = 11,300 W (vendor heat figure exceeds the 10.2 kW max power; as published)
+  fans:
+    count: null
+    hot_swap: true
+    location: front
+compute:
+  src:
+  - h200-ug
+  conf: published
+  cpu:
+    model: Intel Xeon Platinum 8480C
+    count: 2
+    cores_each: 56
+  memory:
+    dimm_slots: 32
+    max_gb: 2048
+    type: DDR5
+  gpu_interconnect:
+    kind: NVLink 4
+    switch: 4x 4th-gen NVSwitch
+    per_gpu_gbs: 900
+  storage:
+    os: 2x 1.92 TB M.2 NVMe RAID 1
+    data: 8x 3.84 TB U.2 NVMe SED RAID 0
+    bays:
+    - form: U.2
+      count: 8
+      face: front
+  nics:
+  - model: ConnectX-7 single-port
+    count: 8
+    ports_each: 1
+    speed_gbps: 400
+    connector: OSFP
+    form: network module
+  other_nics:
+  - model: ConnectX-7 dual-port Ethernet
+    count: 2
+    speed_gbps: 400
+  - model: dual-port 100 GbE (slot 3)
+  - model: 10 GbE RJ45 on-board
+management:
+  src:
+  - h200-ug
+  conf: published
+  bmc:
+    redfish:
+      supported: true
+    ipmi: true
+    snmp: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    default_credentials: set-at-first-boot
+    credential_note: 'as DGX B200/B300: DGX OS first-boot wizard creates BMC admin user (assumed same DGX OS flow; not separately checked for
+      H200)'
+  buttons:
+  - front power
+  - front ID
+  - rear power
+  - rear ID
+  - rear BMC reset
+  leds:
+  - front fault LED
+faces:
+  front:
+    src:
+    - h200-ug
+    inventory:
+    - kind: drive_bay
+      label: U.2 NVMe
+      count: 8
+    - kind: button
+      label: Power button / status LED
+      count: 1
+    - kind: button
+      label: ID button
+      count: 1
+    - kind: led
+      label: Fault LED
+      count: 1
+    figure:
+      src: h200-ug
+      ref: Front Panel Connections and Controls - With the Bezel Removed
+      url: https://docs.nvidia.com/dgx/dgxh100-user-guide/_images/dgx-h100-front-view.png
+      orthographic: null
+      labelled: true
+      note: figure not inspected; same style as DGX B200 figures
+  rear:
+    src:
+    - h200-ug
+    inventory:
+    - kind: psu
+      label: 3.3 kW PSU
+      count: 6
+    - kind: port
+      label: OSFP twin-port cages
+      count: 4
+    - kind: port
+      label: BMC 1 GbE RJ45
+      count: 1
+    - kind: port
+      label: 10 GbE RJ45
+      count: 1
+    figure:
+      src: h200-ug
+      ref: Rear Panel Modules / Network Ports
+      url: https://docs.nvidia.com/dgx/dgxh100-user-guide/_images/dgx-h100-rear-panel-modules.png
+      orthographic: null
+      labelled: true
+      note: port close-up _images/dgx-h100-port-view.png; not inspected
+interfaces:
+- name: ib0
+  label: OSFP1P1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  face: rear
+  os_names:
+    ubuntu-doca: ibp220s0
+    rdma: mlx5_11
+- name: ib1
+  label: OSFP1P2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  face: rear
+  os_names:
+    ubuntu-doca: ibp154s0
+    rdma: mlx5_6
+- name: ib2
+  label: OSFP2P1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  face: rear
+  os_names:
+    ubuntu-doca: ibp206s0
+    rdma: mlx5_10
+- name: ib3
+  label: OSFP2P2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  face: rear
+  os_names:
+    ubuntu-doca: ibp192s0
+    rdma: mlx5_9
+- name: ib4
+  label: OSFP3P1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  face: rear
+  os_names:
+    ubuntu-doca: ibp79s0
+    rdma: mlx5_4
+- name: ib5
+  label: OSFP3P2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  face: rear
+  os_names:
+    ubuntu-doca: ibp64s0
+    rdma: mlx5_3
+- name: ib6
+  label: OSFP4P1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  face: rear
+  os_names:
+    ubuntu-doca: ibp94s0
+    rdma: mlx5_5
+- name: ib7
+  label: OSFP4P2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  face: rear
+  os_names:
+    ubuntu-doca: ibp24s0
+    rdma: mlx5_0
+- name: bmc
+  label: BMC
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  speed_gbps: 1
+  mgmt_only: true
+  face: rear
+interfaces_note: storage-card (slot 1/2) and slot 3 rows of the port table not transcribed; see user guide Table 5
+power_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: none found
+  drawings:
+  - title: Front
+    src: h200-ug
+    ref: With the Bezel Removed
+    url: https://docs.nvidia.com/dgx/dgxh100-user-guide/_images/dgx-h100-front-view.png
+    orthographic: null
+    labelled: true
+  - title: Rear
+    src: h200-ug
+    ref: Rear Panel Modules
+    url: https://docs.nvidia.com/dgx/dgxh100-user-guide/_images/dgx-h100-rear-panel-modules.png
+    orthographic: null
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+sources:
+- key: h200-ug
+  kind: user_guide
+  title: NVIDIA DGX H100/H200 User Guide - Introduction to NVIDIA DGX H100/H200 Systems
+  url: https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html
+  accessed: 2026-12-06
+  public: true

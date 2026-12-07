@@ -1,0 +1,127 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: ibm-storage-scale-system-6000
+category: it.storage.node
+vendor: IBM
+model: Storage Scale System 6000
+family: Storage Scale System
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 4U, dual active-active canisters, 24 or 48 U.2 NVMe
+status: shipping
+announced: null
+description: 'IBM SSS 6000: 4U, dual canisters (2x AMD Genoa, 48 cores), 24/48 U.2 NVMe (30.72 TB, or FCM4 19.2/38.4 TB), up to 9 expansion enclosures.
+  Read up to 340 GB/s (datasheet; BasePOD RA says 310, measured 219 read / 144 write to 8 DGX). Up to 8x NDR 400 OSFP. 1,500 W typical / 4,800
+  W max. Declustered RAID 8+2P/8+3P.'
+lod: 0
+public: true
+confidence: published
+ru: 4
+mount: rack
+envelope_mm:
+  w: 447
+  d: 850
+  h: 177
+depth_mm: 850
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - ibm-ss6000-ds
+power:
+  nameplate_kw:
+    v: 4.8
+    conf: published
+    src:
+    - ibm-ss6000-basepod
+    note: max
+  typical_kw:
+    v: 1.5
+    conf: published
+    src:
+    - ibm-ss6000-basepod
+  basis: BasePOD RA power table
+  psu:
+    count: 4
+    rating_w: null
+    redundancy: N+N
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 1474.56
+    conf: derived
+    src:
+    - ibm-ss6000-ds
+    note: 48x 30.72 TB base enclosure; IBM max 2.2 PB (or 4.7 PB headline) with expansion
+  effective_note: 5.4 PB effective assumes 3:1 FCM inline compression (labelled assumption)
+  protection: declustered RAID 4+2P, 4+3P, 8+2P, 8+3P, 3/4-way replication
+performance:
+  read_gbs:
+    v: 340
+    conf: published
+    src:
+    - ibm-ss6000-ds
+    note: datasheet Dec 2025 'up to' (310 in BasePOD RA; 330 in a comparison table)
+  write_gbs:
+    v: 144
+    conf: published
+    src:
+    - ibm-ss6000-basepod
+    note: measured, one SS6000 to 8 DGX
+  iops:
+    v: 28000000
+    conf: published
+    src:
+    - ibm-ss6000-ds
+  min_nodes:
+    v: 1
+    conf: published
+    src:
+    - ibm-ss6000-ds
+    note: one appliance is HA (dual canisters)
+  nvidia_cert:
+    v: Foundation, Enterprise, NCP, DGX SuperPOD
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 8
+  speed_gbps: 400
+  connector: OSFP
+  fabric_role: storage
+  note: IB NDR CX-7; alt up to 16x 200G QSFP112 VPI
+sources:
+- key: ibm-ss6000-ds
+  kind: datasheet
+  title: IBM Storage Scale System 6000 datasheet
+  url: https://www.ibm.com/downloads/cas/JBVQYVXB
+  date: 2025-12
+  accessed: '2026-12-07'
+  public: true
+  section: p4-5
+- key: ibm-ss6000-basepod
+  kind: reference_architecture
+  title: IBM Storage Scale System 6000 with NVIDIA DGX BasePOD
+  url: https://www.ibm.com/downloads/documents/ae-ar/1227cc9cfb4b9bf9
+  date: '2025-02-06'
+  accessed: '2026-12-07'
+  public: true
+  section: p3, p11 power, p12 performance
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

@@ -1,0 +1,400 @@
+# Management-software host sizing by cluster size (stream G, 7 Dec 2026). TOOLKIT.md section 11.
+# Research records: data/software-host-minimums-research.yaml (stream A) and the G research merged below.
+# Every figure carries src (key into sources:) and conf:
+#   published  = vendor documentation (install guide, admin manual, RA)
+#   vendor     = vendor material read from a search snippet or summariser, not the page itself
+#   derived    = arithmetic on published figures (the calc is given)
+#   estimate   = planning value, says so
+#   community  = blog, mailing list, HPC centre page; never used as a vendor figure
+# Levels per band: minimum | recommended | ra_spec (an NVIDIA RA's control-plane server spec) | observed | formula.
+# `by` = the scale variable a band is keyed on:
+#   nodes (compute nodes managed), gpus, managed_devices (devices with an OOB cable, TOOLKIT §9),
+#   switches (Ethernet + NVLink switches NetQ sees), ib_nodes (UFM "nodes" = IB end ports+switches as UFM counts them),
+#   hosts (Foreman/Satellite content hosts), series (Prometheus active series), ingest_gb_day (Loki).
+# Bands are inclusive [min, max]; null = open. A null figure is not zero: it is unpublished (see not_published).
+# virtualisation: supported | unsupported | appliance-only | unstated  (vendor statement; quote in src).
+# Units: cpu_cores = physical cores or vCPU as the source says (cpu_unit), ram_gb and disk_gb decimal GB as published
+# (GiB figures noted). count.ha = instances for the vendor's HA mode.
+schema: sd-dc/software-sizing@0.1
+collected: 2026-12-07
+resolve_rule:
+  minimum: "the band's minimum; if null -> status unpublished (check WARN), spec left null"
+  recommended: "order: band.recommended -> band.ra_spec of the request's own RA family -> band.ra_spec of another NVIDIA RA
+    (say which) -> band.formula evaluated -> band.minimum (flag 'recommended not published, minimum used'). Never invent."
+  ha: "instances = count.ha when request.mgmt.ha, else count.min; replicas of one role go on distinct hosts (anti-affinity)"
+tools:
+  # ------------------------------------------------------------------------------------------ NVIDIA
+  bcm:
+    name: NVIDIA Base Command Manager 11
+    roles:
+    - role: head
+      layer: cluster-mgmt
+      count: {min: 1, ha: 2, src: bcm-admin-ha, note: "active + passive head; 'highly recommended that the active and passive head nodes have identical hardware configurations'"}
+      networks: [inband-mgmt, provisioning, oob, external]
+      nics: "2x GbE minimum (internalnet + externalnet, Type 1 topology); HA adds 2 virtual IPs, optional direct failover cable, BMC power control for automatic failover"
+      virtualisation: {v: supported, hypervisors: [VMware, VirtualBox, KVM], src: bcm-install-3.3, conf: published,
+        caveat: "HA heads on different hypervisors cannot STONITH each other automatically (Admin Manual s15.1.9.1); VM install detail is in login-gated knowledge articles"}
+      shared_storage: {required_for_ha: true, kind: "NAS (NFS typical) for /cm/shared and /home; DAS no longer suggested from BCM 11", src: bcm-admin-ha}
+      bands:
+      - by: nodes
+        min: 1
+        max: 1000
+        minimum: {cpu_cores: null, ram_gb: 4, disk_gb: 80, disk_type: null, conf: published, src: bcm-install-3.1,
+          note: "x86 4 GB ('runs best with at least 8GB'); ARMv8 16 GB; no core count"}
+        minimum_arm: {ram_gb: 16, disk_gb: 80, conf: published, src: bcm-install-3.1}
+        recommended: null
+        observed: {ram_gb: 16, disk_gb: 10, at_nodes: 1000, what: "CMDaemon + MySQL RAM; BCM disk use excl. OS and images", conf: published, src: bcm-install-appB}
+        formula: {ram_mb: "system + 100 + nodes * 1.8", disk_gb: "OS + 5 per software image + 100 kB * metrics * devices", conf: published, src: bcm-install-appB}
+      - by: nodes
+        min: 1001
+        max: null
+        minimum: {cpu_cores: null, ram_gb: 4, disk_gb: 80, conf: published, src: bcm-install-3.1}
+        recommended: {cpu_cores: 24, ram_gb: 128, disk_gb: 512, disk_type: SSD, conf: published, src: bcm-install-appB,
+          note: "'Suggested Head Node Specification For Clusters Beyond 1000 Nodes'; dedicated /var or /var/lib/mysql above 2500 nodes"}
+        observed: [{at_nodes: 2000, ram_gb: 32, disk_gb: 20}, {at_nodes: 5000, ram_gb: 64, disk_gb: 50}]
+      ra_spec_refs: [nv-era-hgx-cp, nv-era-nvl72-cp, nv-sp-rubin-cp, nv-basepod-cp]
+      not_published: "recommended spec below 1001 nodes (Installation Manual App. B gives only the >1000 band)"
+
+  mission_control:
+    name: NVIDIA Mission Control 2.5
+    note: "Control plane = 10 nodes per platform; hardware per role is in the login-gated 'NVIDIA Mission Control Hardware
+      Requirements Guide' (apps.nvidia.com, not read). The only public per-role spec is the DGX SuperPOD Rubin NVL8 / Vera Rubin
+      NVL72 RA (one spec for every control-plane node), recorded as ra_spec."
+    count_total: {v: 10, src: nv-mc-matrix, conf: published}
+    virtualisation: {v: unstated, src: nv-mc-matrix, note: "no VM or bare-metal statement in MC 2.5 install guide, prerequisites or admin overview"}
+    roles:
+    - {role: bcm-head, layer: cluster-mgmt, count: {min: 2, ha: 2}, arch: "x86 (B200/B300); Arm64 on GB200/GB300 (x86 head allowed by exception)",
+       services: [bcm], src: nv-mc-overview, bands: [{by: nodes, min: null, max: null, ra_spec: {ref: nv-sp-rubin-cp}}]}
+    - {role: admin-k8s, layer: kubernetes, count: {min: 3, ha: 3}, arch: x86,
+       services: [kubernetes, "Autonomous Hardware Recovery", "Autonomous Job Recovery", netq_nvue, nmx, observability], src: nv-mc-overview,
+       bands: [{by: nodes, min: null, max: null, ra_spec: {ref: nv-sp-rubin-cp}}]}
+    - {role: user-k8s-runai, layer: ai-platform, count: {min: 3, ha: 3}, arch: "x86 (B300 'Run:ai Management Nodes'); Arm64 on GB300 ('User Kubernetes Nodes')",
+       services: [runai, kubernetes], src: nv-mc-overview, bands: [{by: nodes, min: null, max: null, ra_spec: {ref: nv-sp-rubin-cp}}]}
+    - {role: slurm, layer: scheduler, count: {min: 2, ha: 2}, arch: "x86 (B300); Arm64 on GB300", services: [slurm, login],
+       src: nv-mc-overview, bands: [{by: nodes, min: null, max: null, ra_spec: {ref: nv-sp-rubin-cp}}]}
+    not_published: "CPU/RAM/disk per role for MC 2.x on B300/GB300 (gated guide); DGX SuperPOD B300 RA Table 6 gives counts only
+      (2 BCM + 3 K8s + 2 login = 7); GB300 management-servers page 404 on 2026-12-07"
+
+  ufm:
+    name: NVIDIA UFM Enterprise 6.25 (software) / UFM appliances / Cyber-AI
+    virtualisation: {v: unsupported, src: ufm-deprecated-vm, conf: published,
+      quote: "Deprecated Features: UFM on VM (UFM with remote fabric collector)", note: "install notes list bare metal and Docker/Podman (and Helm on K8s from 6.24.1) only"}
+    roles:
+    - role: ufm-enterprise
+      layer: fabric-ib
+      count: {min: 1, ha: 2, src: ufm-ha, note: "HA pair with DRBD partition (same name and size on both), dual link"}
+      networks: [fabric-ib, inband-mgmt]
+      nics: "InfiniBand HCA into the fabric + Ethernet mgmt; 6.26.1 adds redundant mgmt network with secondary VIP"
+      bands:
+      - {by: ib_nodes, min: 1, max: 1000, minimum: {cpu_cores: 16, ram_gb: 16, disk_gb: 100}, recommended: {cpu_cores: 16, ram_gb: 16, disk_gb: 500, note: "recommended differs only in disk"}, conf: published, src: ufm-install}
+      - {by: ib_nodes, min: 1001, max: 5000, minimum: {cpu_cores: 32, ram_gb: 64, disk_gb: 250}, recommended: {cpu_cores: 32, ram_gb: 64, disk_gb: 1000}, conf: published, src: ufm-install}
+      - {by: ib_nodes, min: 5001, max: 10000, minimum: {cpu_cores: 64, ram_gb: 64, disk_gb: 1000}, recommended: {cpu_cores: 64, ram_gb: 64, disk_gb: 2000}, conf: published, src: ufm-install}
+      - {by: ib_nodes, min: 10001, max: null, minimum: {cpu_cores: 64, ram_gb: 64, disk_gb: 2000}, recommended: {cpu_cores: 64, ram_gb: 64, disk_gb: 4000}, conf: published, src: ufm-install}
+    - role: ufm-telemetry
+      layer: observability
+      count: {min: 1, ha: null}
+      bands: []
+      not_published: "no Telemetry host table (v1.18.2 Software Management page 404; v1.16/1.17 PDFs not read)"
+    - role: ufm-cyber-ai
+      layer: observability
+      deploy: appliance-only
+      count: {min: 1, ha: null}
+      virtualisation: {v: appliance-only, src: ufm-cyberai-install}
+      appliance: {ref: ufm-cyberai-4.5}
+  # UFM appliances as fixed hardware (choose instead of software on a server)
+  ufm_appliances:
+  - {id: ufm-appliance-gen3.0-ndr, cpu: "2x Xeon Silver 4314 (16C each per Intel)", ram_gb: 64, disk: "2x 1.92 TB SSD mirror", src: ufm-gen30, conf: published}
+  - {id: ufm-appliance-gen3.5-xdr, cpu: "2x Xeon Gold 6426Y", ram_gb: 64, disk: "2x 3.2 TB NVMe SED mirror", ru: 1, src: ufm-gen35, conf: published, catalogue: nvidia-ufm-appliance-3.5}
+  - {id: ufm-appliance-gen3.5-xdr-dc, cpu: "2x Xeon Gold 6548Y+", ram_gb: 1024, disk: "2x 7.68 TB E1.S + 2x 960 GB M.2, SED", form: "MGX busbar (DC)", src: ufm-gen35-dc, conf: published}
+  - {id: ufm-cyberai-4.5, cpu: "2x Xeon Gold 6426Y", ram_gb: 64, disk: "8x 3.2 TB NVMe SED", src: ufm-cyberai45, conf: published}
+
+  netq_nvue:
+    name: NVIDIA NetQ 5.3 on-premises
+    virtualisation: {v: supported, hypervisors: ["KVM (QCOW2, Ubuntu host)", "VMware ESXi 6.5+ (OVA)"], src: netq-53-before, conf: published,
+      note: "NetQ ships as VM images; NVIDIA recommends the HA VMs on separate physical servers"}
+    roles:
+    - role: netq-server
+      layer: fabric-eth
+      networks: [inband-mgmt]
+      disk_type: "SSD, >= 1000 IOPS at 4 kB, P99 < 10 ms"
+      bands:
+      - {by: switches, min: 1, max: 40, mode: single, count: {min: 1, ha: 1}, minimum: {cpu_cores: 16, cpu_unit: vCPU, ram_gb: 64, disk_gb: 500}, conf: published, src: netq-53-before}
+      - {by: switches, min: 1, max: 100, mode: ha-cluster, count: {min: 3, ha: 3}, minimum: {cpu_cores: 16, cpu_unit: vCPU, ram_gb: 64, disk_gb: 500}, per: instance, conf: published, src: netq-53-before}
+      - {by: switches, min: 500, max: 2000, mode: scale-cluster-ethernet, count: {min: 3, ha: 3, max: 9, note: "majority must be up; 5 nodes tolerate 2 failures"},
+         minimum: {cpu_cores: 48, cpu_unit: vCPU, ram_gb: 512, disk_gb: 3200, disk_type: SSD/NVMe}, per: instance, conf: published, src: netq-53-before}
+      - {by: switches, min: 250, max: 1000, mode: scale-cluster-ethernet+nvlink, count: {min: 3, ha: 3, max: 9},
+         minimum: {cpu_cores: 48, cpu_unit: vCPU, ram_gb: 512, disk_gb: 3200}, per: instance, conf: published, src: netq-53-before}
+      gap: "101-499 switches (Ethernet only): no band published between the HA cluster (<=100) and the scale cluster (>=500); resolver takes the scale cluster and WARNs"
+
+  nmx:
+    name: NVIDIA NMX-M / NMX-C / NMX-T (NVLink)
+    roles:
+    - role: nmx-m
+      layer: fabric-nvlink
+      count: {min: 3, ha: 3}
+      virtualisation: {v: supported, hypervisors: ["KVM (libvirt/QEMU, .qcow2)", "VMware"], src: nmxm-install, conf: published}
+      bands: [{by: nodes, min: null, max: null, minimum: {cpu_cores: 48, cpu_unit: vCPU, ram_gb: 512, disk_gb: 3000}, per: instance, conf: published, src: nmxm-install,
+               note: "'Three VMs running Ubuntu 24.04 | 48 vCPUs | 512 GB RAM | 3 TB disk'; same footprint as NetQ scale cluster (NVLink only)"}]
+    - role: nmx-c
+      layer: fabric-nvlink
+      deploy: on-switch
+      note: "NMX-C (SM + Global Fabric Manager) and NMX-T run on an L1 NVSwitch tray per NVLink domain; no external server"
+      src: nv-gb200-ug-net
+      conf: vendor
+      bands: []
+
+  runai:
+    name: NVIDIA Run:ai self-hosted control plane (v2.26 docs)
+    virtualisation: {v: unstated, note: "any conformant Kubernetes 1.34-1.36 or OpenShift 4.18-4.22, x86 or Arm", src: runai-cp-req}
+    roles:
+    - role: runai-control-plane
+      layer: ai-platform
+      count: {min: 1, ha: 3, src: runai-ha, note: "'at least three system nodes ... to support high availability'"}
+      networks: [inband-mgmt]
+      bands: [{by: nodes, min: null, max: null, minimum: {cpu_cores: 10, ram_gb: 12, disk_gb: 110}, per: aggregate, conf: published, src: runai-cp-req,
+               note: "aggregate across the control-plane app cluster, not per node; runs on top of the Kubernetes control plane below"}]
+      not_published: "scale bands by GPU or node count"
+
+  # ------------------------------------------------------------------------------------------ Kubernetes / etcd
+  kubernetes:
+    name: Kubernetes control plane (kubeadm) with stacked etcd
+    virtualisation: {v: unstated, note: "kubeadm requirements are machine-agnostic; etcd FAQ warns on shared/slow disks", src: k8s-kubeadm}
+    roles:
+    - role: control-plane
+      layer: kubernetes
+      count: {min: 1, ha: 3, alt_ha: 5, src: etcd-faq, note: "odd member counts; 3 tolerates 1 failure, 5 tolerates 2, 'probably should have no more than seven'"}
+      networks: [inband-mgmt]
+      disk_type: "SSD; p99 wal_fsync < 10 ms, p99 backend_commit < 25 ms"
+      bands:
+      - {by: nodes, min: 1, max: 50, minimum: {cpu_cores: 2, ram_gb: 2, disk_gb: null}, recommended: {cpu_cores: 2, cpu_unit: vCPU, ram_gb: 8, disk_gb: 50, iops: 3600}, conf: published, src: [k8s-kubeadm, etcd-hw], note: "recommended = etcd v3.6 'Small' example"}
+      - {by: nodes, min: 51, max: 250, minimum: {cpu_cores: 2, ram_gb: 2}, recommended: {cpu_cores: 4, cpu_unit: vCPU, ram_gb: 16, disk_gb: 150, iops: 6000}, conf: published, src: [k8s-kubeadm, etcd-hw], note: "etcd Medium"}
+      - {by: nodes, min: 251, max: 1000, minimum: {cpu_cores: 2, ram_gb: 2}, recommended: {cpu_cores: 8, cpu_unit: vCPU, ram_gb: 32, disk_gb: 250, iops: 8000}, conf: published, src: [k8s-kubeadm, etcd-hw], note: "etcd Large"}
+      - {by: nodes, min: 1001, max: 3000, minimum: {cpu_cores: 2, ram_gb: 2}, recommended: {cpu_cores: 16, cpu_unit: vCPU, ram_gb: 64, disk_gb: 500, iops: 16000}, conf: published, src: [k8s-kubeadm, etcd-hw], note: "etcd xLarge"}
+      note: "etcd examples size the etcd member only; on a stacked control plane the apiserver, scheduler and controller-manager share the host (no published add-on figure)"
+
+  # ------------------------------------------------------------------------------------------ Slurm
+  slurm:
+    name: Slurm (slurmctld, slurmdbd, MariaDB) 26.11 docs
+    virtualisation: {v: unstated, src: slurm-quickstart, note: "no SchedMD statement; SchedMD's GCP cluster toolkit runs slurmctld as a VM (c2-standard-4 default) and Slinky runs it as a pod"}
+    roles:
+    - role: slurmctld
+      layer: scheduler
+      count: {min: 1, ha: 2, src: slurm-quickstart, note: "primary + backup SlurmctldHost; StateSaveLocation on a file system shared by both"}
+      bands: []
+      not_published: "no CPU/RAM/disk for slurmctld (quickstart_admin, high_throughput, slurm.conf MaxJobCount)"
+    - role: slurmdbd
+      layer: scheduler
+      count: {min: 1, ha: 2, note: "slurmdbd supports a backup (DbdBackupHost)"}
+      bands: []
+    - role: slurm-db
+      layer: scheduler
+      count: {min: 1, ha: null}
+      bands: [{by: nodes, min: null, max: null, formula: {innodb_buffer_pool_gb: ">= 4 (5-50 % of DB host RAM)", innodb_log: "25 % of buffer pool", innodb_lock_wait_timeout: 900}, conf: published, src: slurm-accounting}]
+      note: "implies a DB host of >= 8 GB RAM at the 50 % end (derived)"
+    - role: login
+      layer: scheduler
+      count: {min: 1, ha: 2, src: nv-sp-b300-mgmt, note: "SuperPOD B300 RA: 'SLURM Login Nodes, 2 Nodes'"}
+      bands: [{by: nodes, min: null, max: null, ra_spec: {ref: nv-sp-rubin-cp}, community: {note: "HPC centre login nodes 2x32C, 512-540 GB RAM (Caltech, RWTH)", src: hpc-login-community, conf: community}}]
+
+  # ------------------------------------------------------------------------------------------ provisioning
+  maas:
+    name: Canonical MAAS 3.8
+    virtualisation: {v: unstated, src: maas-req}
+    roles:
+    - role: region
+      layer: provisioning
+      count: {min: 1, ha: 3, note: "HA needs PostgreSQL HA; all regions share one DB; +20-50 PostgreSQL connections per extra region; count 3 is common practice, not a published minimum", src: maas-ha}
+      bands: [{by: nodes, min: null, max: null, minimum: {cpu_ghz: 2.0, ram_gb: 2, disk_gb: 5}, recommended: {ram_gb: 4.5, cpu_ghz: 4.5, disk_gb: 45, note: "'Plan for 4.5 GB RAM, 4.5 GHz CPU, and 45 GB disk per host for region controllers'"}, conf: published, src: maas-req}]
+    - role: rack
+      layer: boot
+      count: {min: 1, ha: 2, src: maas-ha, note: "rack HA = 2 rack controllers on the same subnets; 1000 machines per rack controller/subnet"}
+      bands: [{by: nodes, min: 1, max: 1000, minimum: {ram_gb: 2, disk_gb: 20}, conf: published, src: maas-req}]
+    - role: postgresql
+      layer: provisioning
+      count: {min: 1, ha: 2}
+      bands: []
+      not_published: "PostgreSQL host sizing for MAAS"
+  ironic:
+    name: OpenStack Ironic / Bifrost
+    virtualisation: {v: unstated, note: "Bifrost documents VM use for testing only"}
+    roles:
+    - role: ironic-conductor
+      layer: provisioning
+      count: {min: 1, ha: 2}
+      bands: [{by: nodes, min: null, max: null, formula: {conductors: "ceil(nodes / 300)", ram_gb: "~0.34 idle + up to 1 per concurrent image conversion"}, conf: published, src: ironic-refarch,
+               note: "'Anecdotally ... 800-1000 per conductor' with tuning (community within the doc)"}]
+  metal3:
+    name: Metal3 (Ironic in a Kubernetes management cluster)
+    roles: [{role: metal3, layer: provisioning, count: {min: 1, ha: null}, bands: [], not_published: "only quick-start test VMs (2 vCPU, 4-8 GB) published", src: metal3-qs}]
+  xcat:
+    name: xCAT 2.20
+    roles:
+    - {role: management-node, layer: provisioning, count: {min: 1, ha: null}, bands: [
+        {by: nodes, min: 1, max: 16, minimum: {ram_gb: 4}, recommended: {ram_gb: 6}, conf: published, src: xcat-mn},
+        {by: nodes, min: 17, max: null, minimum: {ram_gb: 6}, recommended: {ram_gb: 8}, conf: published, src: xcat-mn, note: "bands as published are ambiguous (small <16, medium, large >16)"}]}
+  confluent:
+    name: Lenovo Confluent
+    virtualisation: {v: supported, src: confluent-ds, conf: vendor}
+    roles: [{role: collective-member, layer: provisioning, count: {min: 1, ha: 3, note: "collective quorum; 5+ for large scale; shared /var/lib/confluent recommended"}, bands: [], src: confluent-ds, not_published: "CPU/RAM/disk"}]
+  warewulf:
+    name: Warewulf 4.7
+    roles: [{role: warewulfd, layer: provisioning, count: {min: 1, ha: null}, bands: [], src: warewulf-install, not_published: "no server sizing"}]
+  foreman:
+    name: Foreman / Katello (nightly docs); Red Hat Satellite 6.18 downstream
+    virtualisation: {v: supported, note: "Satellite docs allow a VM (search snippet; docs.redhat.com 403)", src: satellite-plan, conf: vendor}
+    roles:
+    - role: foreman-katello
+      layer: provisioning
+      count: {min: 1, ha: null}
+      bands:
+      - {by: hosts, min: 0, max: 5000, minimum: {cpu_cores: 4, ram_gb: 20, disk_gb: 340}, conf: published, src: foreman-katello, note: "tuning profile default; disk = /var/lib/pulp 300 + pgsql 20 + log 10 + usr 10"}
+      - {by: hosts, min: 5001, max: 10000, recommended: {cpu_cores: 8, ram_gb: 32}, conf: published, src: foreman-katello}
+      - {by: hosts, min: 10001, max: 20000, recommended: {cpu_cores: 16, ram_gb: 64}, conf: published, src: foreman-katello}
+      - {by: hosts, min: 20001, max: 60000, recommended: {cpu_cores: 32, ram_gb: 128}, conf: published, src: foreman-katello}
+      - {by: hosts, min: 60001, max: null, recommended: {cpu_cores: 48, ram_gb: 256}, conf: published, src: foreman-katello}
+    - {role: foreman-only, layer: provisioning, count: {min: 1}, bands: [{by: hosts, min: null, max: null, minimum: {cpu_cores: 4, ram_gb: 4, disk_gb: 40.5}, conf: published, src: foreman-el}]}
+
+  # ------------------------------------------------------------------------------------------ platforms
+  rafay:
+    name: Rafay self-hosted controller (air-gapped)
+    roles:
+    - role: controller
+      layer: ai-platform
+      count: {min: 1, ha: 3}
+      bands: [{by: hosts, min: null, max: null, tiers: {S: {cpu_cores: 32, ram_gb: 64}, M: {cpu_cores: 48, ram_gb: 96}, L: {cpu_cores: 64, ram_gb: 96, note: "HA only"}}, disk_gb: 500,
+               conf: vendor, src: rafay-prereq, note: "prereqs page and support matrix disagree (matrix: S 16/64, M 32/64, L 64/128); docs partly behind login"}]
+  canonical:
+    name: Canonical OpenStack (Sunbeam)
+    roles:
+    - role: openstack-node
+      layer: virtualisation
+      bands:
+      - {by: nodes, min: 1, max: 1, count: {min: 1}, minimum: {cpu_cores: 4, ram_gb: 16, disk_gb: 100, ram_unit: GiB}, conf: published, src: sunbeam-req}
+      - {by: nodes, min: 3, max: null, count: {min: 3, ha: 3}, minimum: {cpu_cores: 16, ram_gb: 32, disk_gb: 1000, ram_unit: GiB, note: "500 GiB root + 1x 500 GiB SSD"}, conf: published, src: sunbeam-req}
+  mirantis:
+    name: Mirantis OpenStack for Kubernetes 26.1
+    roles:
+    - {role: mgmt-cluster-node, layer: kubernetes, count: {min: 3, ha: 3}, bands: [{by: nodes, min: null, max: null, minimum: {cpu_cores: 16, ram_gb: 64, disk_gb: 600}, recommended: {cpu_cores: 32, ram_gb: 128, disk_gb: 1200}, conf: published, src: mosk-hw}]}
+    - {role: openstack-controller, layer: virtualisation, count: {min: 3, ha: 3}, bands: [{by: nodes, min: null, max: null, recommended: {cpu_cores: 32, ram_gb: 128, disk_gb: 2500}, conf: published, src: mosk-hw}]}
+
+  # ------------------------------------------------------------------------------------------ services
+  observability:
+    name: Prometheus / Grafana / Loki / DCGM exporter
+    roles:
+    - role: prometheus
+      layer: observability
+      count: {min: 1, ha: 2, note: "HA = two identical scrapers (Prometheus has no clustering); not a vendor count"}
+      bands: [{by: series, min: null, max: null,
+        formula: {disk_bytes: "retention_s * samples_per_s * bytes_per_sample (1-2) + WAL", samples_per_s: "series / scrape_interval_s",
+                  series_dcgm: "25 * gpus (default-counters.csv, 30 s interval)", ram_bytes_community: "~2 x (732 + 32*labels + 120*unique_values + 2*name) per series (community)"},
+        conf: published, src: [prom-storage, dcgm-exporter], ram_src: prom-ram-community,
+        example: "1,000 GPUs x 25 = 25,000 series; 30 s -> 833 samples/s; 72-144 MB/day; 1 year ~26-53 GB DCGM only (derived)",
+        note: "disk must be local POSIX; NFS not supported"}]
+    - role: grafana
+      layer: observability
+      count: {min: 1, ha: 2}
+      bands: [{by: users, min: null, max: null, minimum: {cpu_cores: 1, ram_gb: 0.5}, recommended: {small: {cpu_cores: 2, ram_gb: 4, disk_gb: 20}, medium: {cpu_cores: 8, ram_gb: 16, disk_gb: 50}, large: {cpu_cores: 16, ram_gb: 32, disk_gb: 50}},
+        conf: published, src: grafana-install, note: "tiers by users and dashboards, not cluster nodes; upper end of each range taken"}]
+    - role: loki
+      layer: observability
+      bands:
+      - {by: ingest_gb_day, min: 0, max: 3000, recommended: {cpu_cores: 38, ram_gb: 63, ram_unit: "59 GiB"}, conf: derived, src: loki-size, note: "sum of per-component requests x replicas (ingester 6, distributor 4, querier 10, ...); object storage not sized"}
+      - {by: ingest_gb_day, min: 3001, max: 30000, recommended: {cpu_cores: 431, ram_gb: 920, ram_unit: "857 GiB"}, conf: derived, src: loki-size}
+    - role: dcgm-exporter
+      layer: observability
+      deploy: per-gpu-node
+      bands: []
+      note: "runs on each GPU node (no management host); drives Prometheus series count"
+  dhcp_dns_pxe:
+    name: DHCP / DNS / PXE / TFTP (ISC Kea, dnsmasq)
+    roles:
+    - role: dhcp-dns-tftp
+      layer: boot
+      count: {min: 1, ha: 2, note: "Kea HA hook = 2 peers (hot-standby or load-balancing)"}
+      bands: [{by: nodes, min: null, max: null, formula: {dnsmasq_dhcp_lease_max: "default 1000; raise above 1000 nodes"}, conf: published, src: dnsmasq-man}]
+      not_published: "no host sizing from ISC or dnsmasq; usually co-located (BCM head, MAAS rack controller)"
+  ansible:
+    name: Ansible AWX / Red Hat Ansible Automation Platform 2.5
+    roles:
+    - role: aap-component-vm
+      layer: config-mgmt
+      count: {min: 1, ha: null, note: "growth topology = 1 VM; enterprise = several VMs per component; Redis HA 6 VMs"}
+      bands: [{by: hosts, min: null, max: null, minimum: {cpu_cores: 4, ram_gb: 16, disk_gb: 60, iops: 3000}, per: instance, conf: vendor, src: aap-topologies, note: "docs.redhat.com 403; figures from search snippet"}]
+      virtualisation: {v: supported, src: aap-topologies, conf: vendor}
+    - {role: awx, layer: config-mgmt, bands: [], not_published: "AWX operator publishes no host sizing (not researched further)"}
+  registry:
+    name: Harbor 2.14 (image registry)
+    roles:
+    - {role: harbor, layer: provisioning, count: {min: 1, ha: null}, bands: [{by: nodes, min: null, max: null, minimum: {cpu_cores: 2, ram_gb: 4, disk_gb: 40}, recommended: {cpu_cores: 4, ram_gb: 8, disk_gb: 160}, conf: published, src: harbor-prereq}]}
+  bastion:
+    name: Bastion / jump host
+    roles: [{role: bastion, layer: oob, count: {min: 1, ha: 2}, bands: [], not_published: "no vendor sizing found; any small VM (estimate) -- resolver uses `estimate_spec` only if request allows estimates",
+             estimate_spec: {cpu_cores: 2, ram_gb: 4, disk_gb: 40, conf: estimate, basis: "planning value, not sourced"}}]
+
+# NVIDIA RA control-plane server specs, referenced as ra_spec (one spec for every control-plane node of that RA).
+ra_specs:
+  nv-era-hgx-cp: {ra: "Enterprise RA HGX AI Factory (2-8-9-800) Table 3", nodes: "2 BCM HA + 2 Slurm head + 3 K8s CP (up to 8)",
+    cpu_cores: 64, cpu: "2x 32C Xeon Gold 6448Y or EPYC 9354", ram_gb: 256, disk_gb: 5000, disk: "1 TB NVMe boot + 4 TB NVMe local", nics: "BlueField-3 B3220 2x200G + 1G BMC",
+    src: nv-era-hgx-comp, conf: published}
+  nv-era-nvl72-cp: {ra: "Enterprise RA NVL72 AI Factory Tables 2-3", nodes: "12 management nodes assumed",
+    cpu_cores: 64, cpu: "x86 2x 32C (Arm option: 2x Grace 72C, 480 GB LPDDR5X)", ram_gb: 512, disk_gb: 17280, disk: "2x 960 GB RAID1 OS + 2x 7.68 TB NVMe cache", nics: "4x CX-7 200G + 2x 1G",
+    src: nv-era-nvl72-comp, conf: published}
+  nv-sp-rubin-cp: {ra: "DGX SuperPOD Rubin NVL8 (x86) / Vera Rubin NVL72 RA, Management Servers", nodes: "10: BCM 2, admin K8s 3, Run:ai K8s 3, Slurm login 2",
+    cpu_cores: 64, cpu: "2x x86 32-core minimum", ram_gb: 1024, disk_gb: 17280, disk: "2x 7.68 TB NVMe local + 2x 960 GB SSD RAID1 OS", nics: "BlueField-3/4 DPU, 2x 1GbE, BMC",
+    src: nv-sp-rubin-mgmt, conf: published, note: "newest NVIDIA public per-node figure for a Mission Control control plane; not stated for B300/GB300"}
+  nv-basepod-cp: {ra: "DGX BasePOD RA (B200/H200/H100)", nodes: "5 typical: 2 BCM + 3 K8s", cpu: "2x Xeon Gold or better", cpu_cores: null, ram_gb: 512, disk_gb: 7360,
+    disk: "1x 6.4 TB NVMe + 2x 480 GB M.2 RAID", nics: "4x 200G + 2x 100GbE", src: nv-basepod, conf: published}
+
+sources:
+  bcm-install-3.1: {url: "https://docs.nvidia.com/base-command-manager/manuals/11/installation-manual.pdf", version: "BCM 11 Installation Manual rev acda9f0", date: 2026-12-03, section: "3.1.1 Head Node"}
+  bcm-install-3.3: {url: "https://docs.nvidia.com/base-command-manager/product-manuals/11/installation/installing.md", version: "BCM 11", date: "fetched 2026-12-07", section: "3.3 Head Node Installation: Bare Metal Method"}
+  bcm-install-appB: {url: "https://docs.nvidia.com/base-command-manager/manuals/11/installation-manual.pdf", version: "rev acda9f0", date: 2026-12-03, section: "Appendix B.1.2, B.2.1, B.2.2 (pp. 127-128)"}
+  bcm-admin-ha: {url: "https://docs.nvidia.com/base-command-manager/product-manuals/11/admin/ha.md", version: "BCM 11 Administrator Manual ch. 15", date: "fetched 2026-12-07", section: "15.1.4-15.1.9, 15.2.2"}
+  nv-mc-matrix: {url: "https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/mission-control-feature-support-matrix.html", version: "Mission Control 2.5.0", date: "fetched 2026-12-07", section: "Feature Support Matrix"}
+  nv-mc-overview: {url: "https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/overview.html", version: "MC Systems Administration Guide 2.5.0", date: "fetched 2026-12-07", section: "Overview, Table 2 DGX SuperPOD Management Servers"}
+  nv-sp-b300-mgmt: {url: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/management-servers.html", version: "RA-11337-001 / RA-11339-001", date: "fetched 2026-12-07", section: "Management Servers, Table 6"}
+  nv-sp-rubin-mgmt: {url: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-rubinx86/latest/management-servers.html", version: "DGX SuperPOD Rubin NVL8 RA", date: "fetched 2026-12-07", section: "Management Servers",
+    also: "https://docs.nvidia.com/dgx-superpod-reference-architecture-with-dgx-vera-rubin-nvl72.pdf (Management Servers, ToC p.29)"}
+  nv-era-hgx-comp: {url: "https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components", version: "HGX AI Factory ERA 2-8-9-800", date: "fetched 2026-12-07", section: "Table 3 Control plane node components"}
+  nv-era-nvl72-comp: {url: "https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/components", version: "NVL72 AI Factory ERA", date: "fetched 2026-12-07", section: "Tables 2-3"}
+  nv-basepod: {url: "https://docs.nvidia.com/dgx-basepod/reference-architecture-infrastructure-foundation-enterprise-ai/latest/core-components.html", version: "DGX BasePOD RA (B200/H200/H100)", date: "fetched 2026-12-07", section: "Core components: control plane"}
+  ufm-install: {url: "https://networking-docs.nvidia.com/ufmenterpriseum/6251/installation-notes", version: "UFM Enterprise UM v6.25.1", date: "fetched 2026-12-07", section: "Installation Notes, server resource requirements"}
+  ufm-ha: {url: "https://docs.nvidia.com/networking/display/ufmha621/Prerequisites", version: "UFM HA User Guide v6.2.1", date: "search snippet 2026-12-07", section: Prerequisites}
+  ufm-deprecated-vm: {url: "https://networking-docs.nvidia.com/ufmenterprisearum/6180/changes-and-new-features", version: "UFM Enterprise 6.18.0", date: "fetched 2026-12-07", section: "Unsupported Functionalities > Deprecated Features"}
+  ufm-cyberai-install: {url: "https://docs.nvidia.com/networking/display/ufmcyberaiv2141/installation-notes", version: "Cyber-AI 2.14.1", date: "search snippet 2026-12-07", section: "Installation Notes"}
+  ufm-gen30: {url: "https://networking-docs.nvidia.com/ufmenterprisendrhwum/technical-specifications", version: "UFM Enterprise Appliance Gen 3.0 HW UM", date: "fetched 2026-12-07", section: "Technical Specifications"}
+  ufm-gen35: {url: "https://networking-docs.nvidia.com/ufmenterprisexdrhw/technical-specifications", version: "Gen 3.5 (XDR) HW UM", date: "fetched 2026-12-07", section: "Technical Specifications"}
+  ufm-gen35-dc: {url: "https://networking-docs.nvidia.com/ufmenterprisexdrdchw/technical-specifications", version: "Gen 3.5 (XDR DC) HW UM", date: "fetched 2026-12-07", section: "Technical Specifications"}
+  ufm-cyberai45: {url: "https://networking-docs.nvidia.com/ufm45cyberaiapphw/technical-specifications", version: "UFM 4.5 Cyber-AI Appliance HW UM", date: "fetched 2026-12-07", section: "Technical Specifications"}
+  netq-53-before: {url: "https://docs.nvidia.com/networking-ethernet-software/cumulus-netq-53/Installation-Management/Install-NetQ/Before-You-Install/", version: "NetQ 5.3", date: "fetched 2026-12-07", section: "Before You Install; Verified Limits"}
+  nmxm-install: {url: "https://networking-docs.nvidia.com/nmxm/8513000/installation-procedure", version: "NMX-M 85.1.3000", date: "fetched 2026-12-07", section: "Installation Procedure > Pre-requisites"}
+  nv-gb200-ug-net: {url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/networking.html", version: "DGX GB200 User Guide", date: "search snippet 2026-12-07", section: Networking}
+  runai-cp-req: {url: "https://run-ai-docs.nvidia.com/self-hosted/getting-started/installation/install-using-helm/cp-system-requirements", version: "Run:ai self-hosted (v2.26)", date: "fetched 2026-12-07", section: "Control Plane System Requirements"}
+  runai-ha: {url: "https://run-ai-docs.nvidia.com/self-hosted/2.20/infrastructure-setup/procedures/high-availability", version: "Run:ai 2.20", date: "search snippet 2026-12-07", section: "High availability"}
+  k8s-kubeadm: {url: "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/", version: "Kubernetes v1.37 docs", date: "fetched 2026-12-07", section: "Before you begin"}
+  etcd-hw: {url: "https://etcd.io/docs/v3.6/op-guide/hardware/", version: "etcd v3.6", date: "fetched 2026-12-07", section: "Example hardware configurations"}
+  etcd-faq: {url: "https://etcd.io/docs/v3.6/faq/", version: "etcd v3.6", date: "fetched 2026-12-07", section: "optimal cluster size; disk warnings"}
+  slurm-quickstart: {url: "https://slurm.schedmd.com/quickstart_admin.html", version: "Slurm 26.11 docs", date: "fetched 2026-12-07", section: "Quick Start Administrator Guide"}
+  slurm-accounting: {url: "https://slurm.schedmd.com/accounting.html", version: "Slurm 26.11", date: "fetched 2026-12-07", section: "Slurm Accounting Configuration Before Build"}
+  hpc-login-community: {url: "https://www.hpc.caltech.edu/docs/resources.html", version: null, date: "fetched 2026-12-07", section: "Resources (also RWTH login nodes page)", conf: community}
+  maas-req: {url: "https://canonical.com/maas/docs/installation-requirements", version: "MAAS stable (3.5+)", date: "fetched 2026-12-07", section: "Installation requirements > Production"}
+  maas-ha: {url: "https://canonical.com/maas/docs/3.8/how-to-guides/manage-high-availability/", version: "MAAS 3.8", date: "fetched 2026-12-07", section: "Manage high availability"}
+  ironic-refarch: {url: "https://docs.openstack.org/ironic/latest/install/refarch/common.html", version: "Ironic 39.1.0.dev (memory figures from 15.1)", date: "fetched 2026-12-07", section: "Reference architecture: Common Considerations"}
+  metal3-qs: {url: "https://book.metal3.io/quick-start", version: undated, date: "fetched 2026-12-07", section: Quick-start}
+  xcat-mn: {url: "https://xcat-docs.readthedocs.io/en/stable/guides/install-guides/yum/prepare_mgmt_node.html", version: "xCAT 2.20.0", date: "fetched 2026-12-07", section: "Prepare the Management Node"}
+  confluent-ds: {url: "https://lenovopress.lenovo.com/datasheet/ds0217-lenovo-confluent", version: "Lenovo Press DS0217", date: "fetched 2026-12-07", section: "Deployment profiles"}
+  warewulf-install: {url: "https://warewulf.org/docs/main/server/installation.html", version: "Warewulf v4.7.2", date: "fetched 2026-12-07", section: "Server Installation"}
+  foreman-katello: {url: "https://docs.theforeman.org/nightly/Installing_Server/index-katello.html", version: "Foreman nightly (Katello)", date: "fetched 2026-12-07", section: "1.2 System requirements; 1.3 Storage; 5.2 Tuning profiles"}
+  foreman-el: {url: "https://docs.theforeman.org/nightly/Installing_Server/index-foreman-el.html", version: "Foreman nightly", date: "fetched 2026-12-07", section: "System requirements; Storage requirements"}
+  satellite-plan: {url: "https://docs.redhat.com/en/documentation/red_hat_satellite/6.18/html/installing_satellite_server_in_a_connected_network_environment/planning-satellite-server-installation_satellite", version: "Satellite 6.18", date: "search snippet (403)", section: "Chapter 2"}
+  rafay-prereq: {url: "https://docs.rafay.co/selfhosted/airgapped/pre-requisites/", version: unknown, date: "fetched 2026-12-07", section: "Self-hosted air-gapped prerequisites; also /selfhosted/support_matrix/"}
+  sunbeam-req: {url: "https://canonical.com/openstack/docs/latest/reference/enterprise-requirements/", version: latest, date: "fetched 2026-12-07", section: "Enterprise Requirements"}
+  mosk-hw: {url: "https://docs.mirantis.com/mosk/26.1/ref-arch/reqs/mosk-hw-reqs.html", version: "MOSK 26.1", date: "fetched 2026-12-07", section: "MOSK cluster hardware requirements"}
+  prom-storage: {url: "https://prometheus.io/docs/prometheus/latest/storage/", version: "Prometheus 3.x latest", date: "fetched 2026-12-07", section: "Operational aspects"}
+  prom-ram-community: {url: "https://www.robustperception.io/how-much-ram-does-prometheus-2-x-need-for-cardinality-and-ingestion/", version: "Prometheus 2.x", date: "blog", section: "", conf: community}
+  dcgm-exporter: {url: "https://docs.nvidia.com/datacenter/dcgm/latest/reference/command-line-reference/dcgm-exporter.html", version: "DCGM latest; default-counters.csv", date: "fetched 2026-12-07", section: "dcgm-exporter"}
+  grafana-install: {url: "https://grafana.com/docs/grafana/latest/setup-grafana/installation/", version: latest, date: "fetched 2026-12-07", section: "Hardware recommendations"}
+  loki-size: {url: "https://grafana.com/docs/loki/latest/setup/size/", version: latest, date: "fetched 2026-12-07", section: "Size the cluster"}
+  dnsmasq-man: {url: "https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html", version: current, date: "fetched 2026-12-07", section: "--dhcp-lease-max"}
+  aap-topologies: {url: "https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.5/html/tested_deployment_models/container-topologies", version: "AAP 2.5", date: "search snippet (403)", section: "Container topologies"}
+  harbor-prereq: {url: "https://goharbor.io/docs/2.14.0/install-config/installation-prereqs/", version: "Harbor 2.14.0", date: "fetched 2026-12-07", section: "Hardware"}

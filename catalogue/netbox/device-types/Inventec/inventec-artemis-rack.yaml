@@ -1,0 +1,16 @@
+---
+manufacturer: Inventec
+model: Artemis Rack (NVIDIA GB200 NVL72)
+slug: inventec-artemis-rack
+u_height: 48
+is_full_depth: true
+airflow: front-to-rear
+comments: 'Inventec-integrated NVIDIA GB200 NVL72 rack (first-generation Artemis)
+  on the 48RU MGX rack: 18x 1RU compute trays (4 Blackwell GPUs per tray, 72 total),
+  9x 1RU NVLink switch trays, passive copper NVLink cable cartridge and blind-mate
+  manifold. ConnectX-7 400G InfiniBand E-W, BlueField-3 400G N-S. Liquid cooled via
+  rack-mounted (L2L, Inventec self-developed CDU), row-based (L2L) or sidecar (L2A);
+  leak detection. Max 125 kW.
+
+
+  Sources: https://ebg.inventec.com/en/product/Rack/Artemis/Artemis%20Rack, https://ebg.inventec.com/en/solution/NVIDIA/Artemis%20%20Rack'

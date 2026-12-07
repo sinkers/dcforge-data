@@ -1,0 +1,48 @@
+---
+manufacturer: ASUS
+model: ESC NB8-E11
+slug: asus-esc-nb8-e11
+u_height: 10
+is_full_depth: true
+airflow: front-to-rear
+weight: 121.0
+weight_unit: kg
+comments: '10U air-cooled NVIDIA HGX B200 8-GPU server (B200 180 GB) with dual 4th/5th
+  Gen Intel Xeon Scalable (350 W), 32 DDR5-4400 DIMMs, 8 LP Gen5 x16 NIC slots (1
+  GPU : 1 NIC via PCIe switches), 2 FHHL slots for BlueField-3, 10x 2.5in NVMe, dual
+  10GbE, ASMB11-iKVM. 6x 3000 W PSUs in 5+1. Marked EOL on servers.asus.com (2026-12-06);
+  XA NB3I-E12 (HGX B300) is the current HGX model.
+
+
+  Sources: https://dlcdnets.asus.com/pub/ASUS/server/ESC%20NB8-E11/Manual/E26196_ESC_NB8-E11_UM_WEB.pdf,
+  https://dlcdnets.asus.com/pub/ASUS/server/ESC%20NB8-E11/DataSheet/DataSheet_ESC_NB8-E11_20250529.pdf'
+interfaces:
+- name: lan1
+  label: LAN 1
+  type: 10gbase-t
+- name: lan2
+  label: LAN 2
+  type: 10gbase-t
+- name: bmc
+  label: DM port
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU2
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU3
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU4
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU5
+  type: iec-60320-c20
+  maximum_draw: 3000
+- name: PSU6
+  type: iec-60320-c20
+  maximum_draw: 3000

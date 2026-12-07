@@ -1,0 +1,53 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: dell-poweredge-r8822
+category: it.server.cpu
+vendor: Dell
+model: PowerEdge R8822
+family: PowerEdge
+part_numbers: []
+aliases: []
+platform: vera-cpu
+cooling_variant: air
+form: 2U, standard 19-inch rack
+status: shipping
+announced: '2026-10-21'
+description: Air-cooled two-socket NVIDIA Vera 2U server for conventional data centres; up to four double-wide GPUs; Dell lists agent orchestration, sandboxing,
+  RL and data processing as targets. 'Ships this month' (October 2026).
+lod: 0
+public: true
+confidence: published
+ru: 2
+mount: rack
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - sr-dell-berlin
+  basis: not published
+cooling:
+  method: air
+gpus:
+  model: double-wide PCIe GPU (optional)
+  count: 4
+compute:
+  src:
+  - sr-dell-berlin
+  conf: published
+  cpu:
+    model: NVIDIA Vera
+    count: 2
+workload_roles:
+- agent-sandbox
+- tool-execution
+- rl-environments
+- data-processing
+sources:
+- key: sr-dell-berlin
+  kind: press
+  title: 'StorageReview: Dell AI Factory with NVIDIA, PowerEdge M9882 Vera CPU rack, XE9810 Groq 3 (GTC Berlin)'
+  date: '2026-10-21'
+  url: https://www.storagereview.com/news/dell-ai-factory-nvidia-poweredge-m9882-vera-cpu-rack-xe9810-groq-3-gtc-berlin
+  accessed: '2026-12-07'
+  public: true

@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sd-dc/ref-arch/equipment@0.1",
+  "title": "Catalogue equipment item (ref-arch)",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "vendor",
+    "model",
+    "ru",
+    "confidence",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^(it|power|cooling)(\\.[a-z_]+)+$"
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "part_numbers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "description": {
+      "type": "string"
+    },
+    "ru": {
+      "type": "number",
+      "minimum": 0
+    },
+    "mount": {
+      "enum": [
+        "rack",
+        "0U-rear-vertical",
+        "floor",
+        "in-row"
+      ]
+    },
+    "depth_mm": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "envelope_mm": {
+      "type": "object",
+      "properties": {
+        "w": {
+          "type": "number"
+        },
+        "d": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        }
+      }
+    },
+    "weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "power": {
+      "type": "object",
+      "properties": {
+        "nameplate_kw": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "typical_kw": {
+          "type": "number"
+        },
+        "max_kw": {
+          "type": "number"
+        },
+        "rating_kw": {
+          "type": "number"
+        },
+        "basis": {
+          "type": "string"
+        },
+        "psu": {
+          "type": "object"
+        }
+      }
+    },
+    "cooling": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "air",
+            "dlc",
+            "liquid",
+            "rdhx",
+            "immersion"
+          ]
+        },
+        "airflow": {
+          "type": "string"
+        },
+        "liquid_fraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "capacity_kw": {
+          "type": "number"
+        }
+      }
+    },
+    "gpus": {
+      "type": "object"
+    },
+    "capacity": {
+      "type": "object"
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "group",
+          "count"
+        ],
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "speed_gbps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "connector": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "data",
+              "electrical",
+              "pipe"
+            ]
+          },
+          "fabric_role": {
+            "type": "string"
+          },
+          "nic": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "array"
+          },
+          "face": {
+            "enum": [
+              "front",
+              "rear"
+            ]
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "enum": [
+        "published",
+        "quoted",
+        "distributor",
+        "estimate",
+        "allowance",
+        "derived"
+      ]
+    },
+    "public": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

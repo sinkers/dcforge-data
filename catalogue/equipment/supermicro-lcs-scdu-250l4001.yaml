@@ -1,0 +1,25 @@
+id: supermicro-lcs-scdu-250l4001
+category: cooling.cdu.in_rack
+vendor: Supermicro
+model: LCS-SCDU-250L4001
+description: Supermicro in-rack CDU, 4U, up to 250 kW cooling capacity.
+ru: 4
+weight_kg: null
+power:
+  nameplate_kw: null
+  basis: not published on the page read
+cooling:
+  method: liquid
+  capacity_kw: 250
+confidence: published
+public: true
+sources:
+- key: smc-liquid-cooling
+  public: true
+  title: 'Supermicro liquid cooling solutions page: In-Rack CDU, 4U, up to 250 kW'
+  url: https://www.supermicro.com/en/solutions/liquid-cooling
+- key: smc-in-rack-cdu-ds
+  public: true
+  title: 'Supermicro In-Rack CDU datasheet (dimensions, weight, power: to capture)'
+  url: https://www.supermicro.com/datasheet/datasheet_In_Rack_CDU.pdf
+note: Part number, envelope, weight and power to confirm from the datasheet.

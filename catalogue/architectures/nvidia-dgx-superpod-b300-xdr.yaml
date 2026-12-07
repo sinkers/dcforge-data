@@ -1,0 +1,175 @@
+id: nvidia-dgx-superpod-b300-xdr
+title: NVIDIA DGX SuperPOD with DGX B300, Quantum-X800 XDR InfiniBand (AC power)
+publisher: NVIDIA
+doc: RA-11339-001 V01
+version: V01
+date: '2025-07-23'
+status: published
+url: https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300-xdr/latest/abstract.html
+scale: {su_min: 1, focus_su: 8, max_stated: "beyond 72 SU (Table 3 lists 18 SU)", contact_nvidia: null}
+su: {nodes: 72, gpus: 576}
+node:
+  default_equipment: nvidia-dgx-b300-ac
+  pattern: DGX B300 (8x CX-8 800G + 2x BlueField-3 2x400G)
+  bf3_mode_default: nic
+  options: [nvidia-dgx-b300-ac, supermicro-as-4126gs-nb3rt-lcc, supermicro-sys-422gs-nb3rt-lcc]   # any vendor's node can be substituted with --node; only the DGX is the RA's own
+fabrics:
+- id: ib
+  role: compute
+  tech: InfiniBand XDR (Quantum-X800 Q3400-RA, 144x 800G)
+  topology: rail-optimised
+  roles: {leaf: ib-leaf, spine: ib-spine}
+  node_ports: 8
+  node_port_speed_gbps: 800
+  leaf_downlinks: 72
+  leaf_uplinks: 72
+  oversubscription: "1:1 (derived: 72 down, 72 up)"
+  medium: smf
+  scaling:   # RA Table 3; node-to-leaf cables = leaf-to-spine cables = 576 per SU
+  - {su: 1, leaf: 8, spine: 4}
+  - {su: 2, leaf: 16, spine: 8}
+  - {su: 4, leaf: 32, spine: 18}
+  - {su: 8, leaf: 64, spine: 36}
+  - {su: 18, leaf: 144, spine: 72}
+- id: stor
+  role: storage
+  tech: Ethernet (SN5610/SN5600D) or InfiniBand (QM9700) option; >80 GBps per node
+  topology: leaf-spine
+  roles: {leaf: stor-leaf, spine: stor-spine}
+  node_ports: 2
+  scaling:   # 1 SU from the management-area list (4 storage leaves, 4 spines); 8 SU from the BOM (16 DGX-side + 4 storage-side leaves, 12 spines)
+  - {su: 1, leaf: 4, spine: 4}
+  - {su: 8, leaf: 20, spine: 12}
+- id: inband
+  role: inband
+  tech: Ethernet SN5610, 200G bonded
+  topology: leaf-spine
+  roles: {leaf: inband-leaf, spine: inband-spine}
+  node_ports: 2
+  scaling:
+  - {su: 1, leaf: 2, spine: 2}
+  - {su: 8, leaf: 6, spine: 2}
+oob: {equipment: nvidia-sn2201, note: "8 SU BOM: 69 SN2201, 3,290 Cat6 runs"}
+fixed:
+- {role: mgmt-node, qty: 7, note: "2 BCM HA, 3 Kubernetes, 2 Slurm login (Mission Control)"}
+- {role: ufm, qty: 2}
+- {role: storage-node, per_su: 8, note: "8 storage appliances in the 1-SU management area; [INF] 8 per SU; partner sets the real count"}
+role_equipment:
+  ib-leaf: nvidia-q3400-ra
+  ib-spine: nvidia-q3400-ra
+  stor-leaf: nvidia-sn5610
+  stor-spine: nvidia-sn5610
+  inband-leaf: nvidia-sn5610
+  inband-spine: nvidia-sn5610
+  mgmt-node: generic-mgmt-server-1u
+  ufm: nvidia-ufm-appliance-3.5
+  storage-node: generic-storage-appliance-2u
+facility:
+  rack_u: 48
+  nodes_per_rack: 4
+  compute_rack_kw: 80
+  rack_kw_stated: "~56 kW per rack (RA); DCBP-B300 AC: 15 kW avg, 19.7 kW peak per system"
+  compute_rack_extra:
+  - {equipment: generic-rpdu-2u, ru: 2, role: rpdu}
+  - {equipment: generic-rpdu-2u, ru: 2, role: rpdu}
+  - {equipment: generic-rpdu-2u, ru: 2, role: rpdu}
+  racks_per_su: "2 rows x 9 compute racks + management area (8 racks per SU in the figure; BOM implies 6)"
+  cooling: air
+  liquid_fraction: 0.0
+storage_perf_gbps: {standard: {read_per_su: 80, write_per_su: 40}, enhanced: {read_per_su: 250, write_per_su: 124}}
+software: [NVIDIA Mission Control (BCM, Run:ai), Slurm, NVIDIA AI Enterprise, NGC, DGX OS]
+integrator_choices: [storage vendor and appliance count, storage fabric IB vs Ethernet, rack and PDU make, cable lengths, edge/border, user NFS storage]
+known_errors: ["18-SU row GPU count printed 9216 (should be 10368)", "4-SU spine count 18 breaks doubling (4/8/18/36)"]
+sources:
+- {key: nv-sp-b300-xdr, url: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300-xdr/latest/dgx-superpod-architecture.html", date: '2025-07-23 (page updated 2026-09-02)'}
+- {key: nv-dcbp-b300, url: "https://docs.nvidia.com/dgx-pdf/data-center-best-practices-with-dgx-b300-v1.pdf", date: '2026-02-27'}
+control_plane:
+  stack:
+    fabric-ib: ufm
+    scheduler: slurm
+    kubernetes: kubernetes
+    ai-platform: runai
+  source: nv-sp-b300-xdr
+  note: 'What the RA publishes for its control plane (TOOLKIT.md section 9). tools[].quote = the RA''s wording as recorded
+    in this file''s software:/fixed: entries; layers are derived in the core from catalogue/software.'
+  tools:
+  - tool: mission_control
+    quote: NVIDIA Mission Control (BCM, Run:ai)
+  - tool: bcm
+    quote: Mission Control (BCM, Run:ai)
+  - tool: runai
+    quote: Mission Control (BCM, Run:ai)
+  - tool: slurm
+    quote: Slurm
+  - tool: nvaie
+    quote: NVIDIA AI Enterprise
+  - tool: ufm
+    quote: 'UFM appliances (fixed: ufm x2)'
+  - tool: kubernetes
+    quote: 3 Kubernetes control-plane nodes
+  hosts:
+  - host_role: bcm-head
+    qty: 2
+    device_role: mgmt-node
+    services:
+    - bcm
+    - mission_control
+    spec: 2 BCM head nodes, HA
+    networks:
+    - inband-mgmt
+    - oob
+  - host_role: k8s-admin
+    qty: 3
+    device_role: mgmt-node
+    services:
+    - kubernetes
+    - mission_control
+    - runai
+    spec: 3 Kubernetes nodes (Mission Control)
+    networks:
+    - inband-mgmt
+    - storage
+    - oob
+  - host_role: slurm-login
+    qty: 2
+    device_role: mgmt-node
+    services:
+    - slurm
+    spec: 2 Slurm login nodes
+    networks:
+    - inband-mgmt
+    - storage
+    - oob
+  - host_role: ufm
+    qty: 2
+    device_role: ufm
+    services:
+    - ufm
+    spec: 2 UFM appliances
+    ram_gb: 64
+    spec_published: 'UFM Enterprise Appliance Gen 3.5 (XDR): 2x Xeon Gold 6426Y, 64 GB DDR5, 2x 3.2 TB NVMe (networking-docs.nvidia.com/ufmenterprisexdrhw/technical-specifications)'
+  hosts_basis: 'RA-11339-001 / RA-11337-001 s6.1: ''Base Command Manager in High Availability (HA): 2 Nodes, connects to Inband
+    and OOB; K8s Management Server: 3 Nodes, connects to Inband and storage; SLURM Login Nodes, 2 Nodes, connects to Inband
+    and storage''. All devices also connect to OOB 1GbE for IPMI/Redfish. No CPU/RAM/disk table for management servers.'
+  other_published_layouts:
+  - source: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/overview.html
+    text: 'Mission Control 2.5 Systems Administration Guide, DGX B300 (v2.1.0): 2 BCM head + 3 Run:ai mgmt + 3 admin Kubernetes
+      + 2 Slurm = 10 nodes'
+workload:
+  classes: []
+  basis: stated, but not as training, inference or agentic
+  ra_terms:
+  - ai-factory
+  - hpc
+  quotes:
+  - The NVIDIA DGX SuperPOD architecture has been designed to power the next-generation AI factories with unparalleled performance,
+    scalability, and innovation that supports all customers in the enterprise, higher education, research, and the public
+    sector.
+  - NVIDIA DGX B300 system provides one of the most powerful computational building block for AI and HPC.
+  - It is designed for single-tenant, multi-user enterprise environment.
+  src:
+    url: https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300-xdr/latest/abstract.html
+    section: Abstract
+    accessed: '2026-12-07'
+  note: Abstract page full text; keyword scan (training/inference/agentic/fine-tun/reasoning/HPC/workload). No training/inference
+    wording on this page.

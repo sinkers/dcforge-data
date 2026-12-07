@@ -1,0 +1,20 @@
+---
+manufacturer: Dell
+model: PowerEdge XE7740
+slug: dell-poweredge-xe7740
+u_height: 4
+is_full_depth: true
+airflow: front-to-rear
+weight: 71.35
+weight_unit: kg
+comments: '4U air-cooled PCIe GPU server, 2x Intel Xeon 6 (up to 86c), 8 double-wide
+  FHFL 600 W GPUs (RTX PRO 6000 Blackwell Server Edition class), plus 8 PCIe Gen5
+  x16 slots. iDRAC.
+
+
+  Sources: https://www.dell.com/en-us/shop/ipovw/poweredge-xe7740, https://www.dell.com/support/home/en-us?app=manuals'
+interfaces:
+- name: bmc
+  label: iDRAC
+  type: 1000base-t
+  mgmt_only: true

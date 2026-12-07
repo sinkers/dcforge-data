@@ -1,0 +1,20 @@
+---
+manufacturer: NVIDIA
+model: ConnectX-8 SuperNIC C8240
+slug: nvidia-connectx8-c8240
+part_number: 900-9X81Q-00CN-ST0
+u_height: 0
+is_full_depth: false
+airflow: passive
+comments: 'ConnectX-8 SuperNIC C8240: HHHL PCIe card, dual-port QSFP112, 400GbE (default)
+  or NDR IB per port, PCIe Gen6 x16 with Socket Direct extension option, PTP/SyncE/PPS.
+
+
+  Sources: https://networking-docs.nvidia.com/connectx8hw/'
+interfaces:
+- name: eth0
+  label: QSFP112 port 1
+  type: 400gbase-x-qsfp112
+- name: eth1
+  label: QSFP112 port 2
+  type: 400gbase-x-qsfp112

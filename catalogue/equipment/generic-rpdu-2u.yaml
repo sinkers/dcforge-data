@@ -1,0 +1,16 @@
+id: generic-rpdu-2u
+category: power.rack_pdu
+vendor: generic
+model: 'Horizontal rack PDU, 2U (SuperPOD B300 XDR: 3 per DGX rack; Raritan PX3-5091R in the 8 SU BOM)'
+ru: 2
+weight_kg: 8
+power:
+  nameplate_kw: 0
+confidence: estimate
+public: true
+sources:
+- key: nv-sp-b300-xdr
+  title: DGX SuperPOD B300 XDR RA RA-11339-001
+  url: https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300-xdr/latest/abstract.html
+  date: '2025-07-23'
+  public: true

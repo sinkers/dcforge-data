@@ -1,0 +1,2301 @@
+# Facts extracted from Supermicro user manuals (vendor-docs/supermicro/, 2026-12-07) by stream A; page = PDF page.
+# Applied to equipment/models/supermicro/ by tools/apply_smc_manuals.py. PDF text treated as data only.
+- product: AS-4126GS-NB3RT-LCC
+  manual: MNL-2919
+  rev: 1.0a
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2919.pdf
+  facts:
+    psu:
+      count: 4
+      rating_w: 6600
+      redundancy: 2+2
+      efficiency: Titanium Level (96%)
+      rating_by_input:
+      - w: 5900
+        vac: 200-207.9
+        hz: 50-60
+      - w: 6000
+        vac: 208-219.9
+        hz: 50-60
+      - w: 6300
+        vac: 220-229.9
+        hz: 50-60
+      - w: 6500
+        vac: 230-238.9
+        hz: 50-60
+      - w: 6600
+        vac: 239-240
+        hz: 50-60
+      output: +12 V max 130 A at every input range; 12 V SB max 4 A
+      input_voltage_range: 200-240 Vac in spec table; p49 says PSUs auto-sense 100-240 V
+      model: null
+      inlet: null
+      quote: Four 6600 W Redundant (2 + 2) Titanium Level (96%) power supplies
+      page: 154
+      also_pages:
+      - 12
+      - 15
+      - 49
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 448
+      h_mm: 174
+      d_mm: 896.8
+      inches: 17.6 x 6.9 x 39.0 (WxHxD)
+      chassis: CSE-GP405LTS-R000NP
+      form_factor: 4U
+      quote: 'CSE-GP405LTS-R000NP: 17.6" x 6.9"x 39.0" (448 x 174 x 896.8 mm) (WxHxD)'
+      page: 153
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 4
+      fans: Four external hot-swappable fans (rear, hot-swap)
+      page: 153
+      also_pages:
+      - 15
+      - 48
+    gpus:
+      model: NVIDIA HGX B300, SXM
+      count: 8
+      location: front GPU drawer
+      page: 153
+    cpus:
+      family: AMD EPYC 9005/9004 (Socket SP5)
+      count: 2
+      tdp_w: 500
+      page: 153
+    memory:
+      slots: 24
+      max: 6 TB DDR5 RDIMM ECC
+      speed: 6400 MT/s (9005) / 4800 MT/s (9004), 1DPC
+      page: 153
+    motherboard:
+      model: H14DSG-OM
+      page: 153
+    liquid:
+      type: LCC (direct liquid cooling implied by model suffix; manual does not describe the loop)
+      coolant: null
+      connectors: null
+      flow_lpm: null
+      inlet_temp: null
+      pressure: null
+      heat_to_liquid: null
+      manifold_cdu: null
+      leak_detection: 'Five leak-detection headers JLC0-JLC4: JLC1 DIMMs, JLC2 CPUs, JLC3 PLX switches, JLC0/JLC4 backup'
+      quote: JLC1 is for leak detection on DIMMs, JLC2 is for leak detection around the CPUs
+      page: 55
+    ports:
+    - group: LAN
+      count: 2
+      speed: 10G
+      connector: null
+      nic: null
+      location: front
+      page: 14
+    - group: GPU/east-west NICs
+      count: null
+      speed: null
+      connector: null
+      nic: not stated; NIC card carrier board via six PCIe 5.0 ExaMax connectors (JNIC1-6), eight PCIe 5.0 x16 links; BlueField-3 cards/risers
+        referenced in power connector section
+      location: null
+      page: 55
+      also_pages:
+      - 52
+    bmc:
+      count: 1
+      speed: null
+      connector: null
+      location: front
+      quote: One dedicated BMC LAN port
+      page: 14
+    environment:
+      operating_temp: 10-35 C
+      non_operating_temp: -30 to 60 C
+      operating_rh: 8-80% non-condensing
+      non_operating_rh: 8-90% non-condensing
+      certifications: FCC, ICES, CE, UKCA, VCCI, RCM, NRTL, CB
+      safety_models: GP405LC-Q66H14 or GP405LC-66
+      page: 154
+  notes:
+  - 'Dimension inconsistency in manual: 39.0 in = 990.6 mm, but manual states 896.8 mm (p12 and p153).'
+  - 'I/O (USB, mini DP, 2x10G LAN, BMC LAN) is listed under ''System Features: Front''; rear has only PSUs and 4 fans (p15).'
+  - 'Up to four PCIe slots: 2x FHHL + 2 optional HHHL (front).'
+- product: SYS-422GS-NB3RT-LCC
+  manual: MNL-2917
+  rev: 1.0a
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2917.pdf
+  facts:
+    psu:
+      count: 4
+      rating_w: 6600
+      redundancy: 2+2
+      efficiency: Titanium Level (96%)
+      rating_by_input:
+      - w: 5900
+        vac: 200-207.9
+        hz: 50-60
+      - w: 6000
+        vac: 208-219.9
+        hz: 50-60
+      - w: 6300
+        vac: 220-229.9
+        hz: 50-60
+      - w: 6500
+        vac: 230-238.9
+        hz: 50-60
+      - w: 6600
+        vac: 239-240
+        hz: 50-60
+      output: 12 V max 130 A at every input range; 12 V SB max 4 A
+      input_voltage_range: 200-240 Vac in spec table; p57 says PSUs auto-sense 100-240 V
+      model: null
+      inlet: null
+      quote: Four 6600 W redundant (2+2) Titanium Level (96%) power supplies connected to a power source that will allow full system operation
+      page: 190
+      also_pages:
+      - 13
+      - 16
+      - 57
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 448
+      h_mm: 174
+      d_mm: 982.0
+      inches: 17.6 x 6.8 x 38.7 (WxHxD)
+      chassis: CSE-GP405LTS-R000NP
+      form_factor: 4U
+      quote: 4U rackmout 17.6" x 6.8" x 38.7" (448 x 174 x 982.0 mm) (WxHxD)
+      page: 189
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 4
+      fans: Four external hot-swappable fans (rear)
+      page: 189
+      also_pages:
+      - 16
+      - 56
+    gpus:
+      model: NVIDIA HGX B300, SXM
+      count: 8
+      page: 189
+    cpus:
+      family: Intel Xeon 6700-series with P-cores (Socket E2 LGA 4710)
+      count: 2
+      tdp_w: 350
+      page: 189
+    memory:
+      slots: 32
+      speed: DDR5 ECC 5200 MT/s (2DPC)
+      max: null
+      page: 189
+      also_pages:
+      - 17
+    motherboard:
+      model: X14DBG-LC
+      page: 189
+    liquid:
+      type: LCC (manual does not describe the loop)
+      coolant: null
+      connectors: null
+      flow_lpm: null
+      inlet_temp: null
+      pressure: null
+      heat_to_liquid: null
+      manifold_cdu: null
+      leak_detection: Leakage sensor headers JLCS1-3
+      cooling_select_jumper: Pins 1-2 Air Cooling, Pins 2-3 Liquid Cooling (p64)
+      quote: Liquid cooling leakage sensor headers are located at JLCS1-3 on the X14DBG-LC motherboard.
+      page: 60
+    ports:
+    - group: LAN
+      count: 2
+      speed: 10G
+      connector: null
+      nic: null
+      location: front
+      page: 15
+    - group: BlueField-3
+      count: null
+      speed: null
+      connector: null
+      nic: BlueField-3 (NC-SI header JNCSI2_BF3 only; count/ports not stated)
+      location: null
+      page: 61
+    bmc:
+      count: 1
+      speed: null
+      connector: null
+      location: front
+      quote: One dedicated BMC LAN port
+      page: 15
+    environment:
+      operating_temp: 10-35 C (air)
+      non_operating_temp: -5 to 60 C
+      operating_rh: 8-80% non-condensing
+      non_operating_rh: 5-95% non-condensing
+      certifications: FCC, ICES, CE, UKCA, VCCI, RCM, NRTL, CB
+      safety_models: GP405LC-Q66X14 or GP405LC-66
+      page: 190
+  notes:
+  - Depth 38.7 in = 983 mm; manual states 982.0 mm (consistent within rounding). Note this is deeper than AS-4126GS-NB3RT-LCC (896.8 mm) despite
+    same chassis CSE-GP405LTS-R000NP.
+  - Appendix D (p193) gives general DC particulate/gaseous contamination specs (ISO 14644-1 Class 8, MERV 11/8, G1).
+  - One optional HHHL slot (vs two on AS-4126GS-NB3RT-LCC).
+- product: SYS-422GS-NB3RT-ALC
+  manual: MNL-2871
+  rev: 1.0a
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2871.pdf
+  facts:
+    psu:
+      count: 4
+      rating_w: 6600
+      redundancy: 2+2
+      efficiency: Titanium Level (96%)
+      rating_by_input:
+      - w: 5900
+        vac: 200-207.9
+        hz: 50-60
+      - w: 6000
+        vac: 208-219.9
+        hz: 50-60
+      - w: 6300
+        vac: 220-229.9
+        hz: 50-60
+      - w: 6500
+        vac: 230-238.9
+        hz: 50-60
+      - w: 6600
+        vac: 239-240
+        hz: 50-60
+      output: '12 V: ''Max 111.1 A (200-240 Vac) (109.3 A only for 5900 W)'' and ''Max 130 A (200-240 Vac)'' both listed; 12 V SB max 4 A'
+      input_voltage_range: 200-240 Vac in spec table; p58 says PSUs auto-sense 100-240 V
+      model: null
+      inlet: null
+      quote: Four 6600 W Redundant (2+2) Titanium Level (96%) power supplies
+      page: 190
+      also_pages:
+      - 13
+      - 16
+      - 58
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 448
+      h_mm: 174
+      d_mm: 1076.39
+      inches: 17.6 x 6.8 x 42.4 (WxHxD)
+      chassis: CSE-GP405TS-R000NP2
+      form_factor: 4U
+      quote: 'CSE-GP405TS-R000NP2: 4U rackmount 17.6" x 6.8" x 42.4" (448 x 174 x 1076.39 mm) (WxHxD)'
+      page: 189
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 6
+      fans: Four external hot-swappable fans (rear) and two internal counter-rotating fans in the CPU drawer
+      page: 189
+      also_pages:
+      - 16
+      - 17
+      - 53
+      - 54
+    gpus:
+      model: NVIDIA HGX B300, SXM
+      count: 8
+      page: 189
+    cpus:
+      family: Intel Xeon 6700-series with P-cores (Socket E2 LGA 4710)
+      count: 2
+      tdp_w: 350
+      page: 189
+    memory:
+      slots: 32
+      speed: DDR5 ECC 5200 MT/s (2DPC)
+      max: null
+      page: 189
+    motherboard:
+      model: X14DBG-LC
+      page: 189
+    liquid:
+      type: ALC (manual does not describe the liquid loop, radiator or pump at all)
+      coolant: null
+      connectors: null
+      flow_lpm: null
+      inlet_temp: null
+      pressure: null
+      heat_to_liquid: null
+      manifold_cdu: null
+      leak_detection: Leakage sensor headers JLCS1-3
+      cooling_select_jumper: Pins 1-2 Air Cooling, Pins 2-3 Liquid Cooling (TOC p65)
+      page: 61
+    ports:
+    - group: LAN
+      count: 2
+      speed: 10G
+      connector: null
+      nic: null
+      location: front
+      page: 14
+    - group: BlueField-3
+      count: null
+      speed: null
+      connector: null
+      nic: BlueField-3 NC-SI connection listed in TOC only
+      location: null
+      page: 62
+    bmc:
+      count: 1
+      speed: null
+      connector: null
+      location: front
+      quote: One dedicated BMC LAN port
+      page: 14
+    environment:
+      operating_temp: 10-35 C (air)
+      non_operating_temp: -5 to 60 C
+      operating_rh: 8-80% non-condensing
+      non_operating_rh: 5-95% non-condensing
+      certifications: FCC, ICES, CE, UKCA, VCCI, RCM, NRTL, CB
+      safety_models: GP405LC-Q66X14 or GP405LC-66
+      page: 190
+  notes:
+  - 'Text is near-identical to MNL-2917 except: chassis CSE-GP405TS-R000NP2, depth 1076.39 mm, two internal CPU-drawer fans, two HHHL slots (not
+    optional), VGA standard.'
+  - Spec table lists two different +12 V max currents (111.1 A and 130 A); unclear which applies.
+  - Safety model numbers are the same 'GP405LC-...' as the LCC variant.
+- product: AS-4126GS-NBR-LCC
+  also_covers:
+  - AS-4126GS-NMR-LCC
+  manual: MNL-2801
+  rev: '1.0'
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2801.pdf
+  facts:
+    psu:
+      count: 4
+      rating_w: 6600
+      redundancy: 2+2
+      efficiency: Titanium Level (96%)
+      rating_by_input: null
+      input_voltage_range: 100-240 V auto-sensing; 'different input voltages will result in different maximum power output levels'
+      model: null
+      inlet: null
+      quote: Four 6600 W redundant (2 + 2) Titanium Level (96%) power supplies
+      redundancy_note: Power supply redundancy is based on the power configuration and application load.
+      page: 183
+      also_pages:
+      - 13
+      - 17
+      - 66
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 449
+      h_mm: 174
+      d_mm: 895.35
+      inches: 17.6 x 6.85 x 35.25 (WxHxD; manual orders as WxDxH)
+      chassis: CSE-GP403TS-R000NP
+      form_factor: 4U
+      quote: CSE-GP403TS-R000NP; (WxDxH) 17.6" x 35.25" x 6.85" (449 x 895.35 x 174 mm)
+      page: 182
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 5
+      fans: Five 6-cm heavy duty internal fans (in CPU tray), one air shroud, direct-to-chip cold plate
+      page: 183
+      also_pages:
+      - 13
+      - 18
+      - 58
+    gpus:
+      model: null
+      count: null
+      note: GPU model/count not stated anywhere; only 'GPU tray' and PCIe slots 'linked to GPUs'
+      page: 35
+    cpus:
+      family: AMD EPYC 9004/9005 (Socket SP5)
+      count: 2
+      tdp_w: 500
+      page: 182
+    memory:
+      slots: 24
+      max: 6 TB DDR5 RDIMM ECC (1DPC)
+      speed: 6400 MT/s (9005) / 4800 MT/s (9004)
+      page: 182
+    motherboard:
+      model: H14DSG-OD
+      page: 182
+    liquid:
+      type: LCC, direct-to-chip cold plate
+      coolant: null
+      connectors: Eight coolant ports on the front that attach to an external cooling unit (type/size not stated)
+      connectors_page: 15
+      flow_lpm: null
+      inlet_temp: null
+      pressure: null
+      heat_to_liquid: null
+      manifold_cdu: Coolant circulated to an external Coolant Distribution Unit (CDU) via specialized pipes and tubes, cooled by cooling tower/unit
+      leak_detection: 'Four headers JLC0-JLC3: JLC0 PCIe switch cold plate, JLC1 CPU2 side, JLC2 DIMM slots, JLC3 (p74)'
+      quote: The coolant from the server is circulated out to an external Coolant Distribution Unit (CDU) using specialized pipes and tubes
+      page: 30
+    ports:
+    - group: LAN
+      count: 2
+      speed: 10GbE
+      connector: RJ45
+      nic: Intel X710
+      location: rear
+      page: 17
+    - group: GPU-linked PCIe
+      count: 8
+      speed: null
+      connector: null
+      nic: not stated; eight PCIe 5.0 x16 LP slots from PLX switch linked to GPUs (rear)
+      location: rear
+      page: 17
+    bmc:
+      count: 1
+      speed: 1GbE
+      connector: RJ45
+      location: rear
+      quote: One RJ45 1 GbE dedicated BMC LAN port
+      page: 182
+      also_pages:
+      - 17
+    environment:
+      operating_temp: 10-35 C (based on system configurations)
+      non_operating_temp: -40 to 60 C
+      operating_rh: 8-90% non-condensing
+      non_operating_rh: 5-95% non-condensing
+      certifications: FCC, ICES, CE, UKCA, VCCI, RCM, NRTL, CB
+      safety_models: GP403LC-Q66H14 or GP403LC-66
+      page: 183
+  notes:
+  - Manual covers NBR and NMR variants together; no difference between them is stated.
+  - Fan board powered at 54 VDC (JPWR6); 54 VDC midplane input JSW_P54V1 (p70).
+- product: SYS-421GE-NBRT-LCC
+  manual: MNL-2814
+  rev: 1.0a
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2814.pdf
+  facts:
+    psu:
+      count: 4
+      rating_w: 6600
+      redundancy: 2+2
+      efficiency: 80Plus Titanium
+      model: PWS-6K61G-2R
+      rating_by_input:
+      - w: 5900
+        vac: 200-207.9
+        hz: 50-60
+      - w: 6000
+        vac: 208-219.9
+        hz: 50-60
+      - w: 6300
+        vac: 220-229.9
+        hz: 50-60
+      - w: 6500
+        vac: 230-238.9
+        hz: 50-60
+      - w: 6600
+        vac: 239-240
+        hz: 50-60
+      output: +12 V max 130 A every range; 12 VSB max 4 A
+      input_voltage_range: 200-240 Vac in spec table; p60 says 100-240 V auto-sensing
+      inlet: null
+      quote: PWS-6K61G-2R, 6600 W, 2+2 redundant power modules, 80Plus Titanium level
+      page: 122
+      page_label: 123
+      also_pages:
+      - 9
+      - 13
+      - 60
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 449
+      h_mm: 174
+      d_mm: 895
+      inches: 17.6 x 6.85 x 35.25 (WxHxD)
+      chassis: CSE-GP403TS-R000NFP
+      form_factor: 4U
+      quote: 4U Rackmount, 17.6" x 6.85" x 35.25" (W x H x D), (449 x 174 x 895 mm)
+      page: 122
+      page_label: 123
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated; p24 says chassis 'requires two to three people to lift'
+      page: 24
+    airflow:
+      direction: null
+      fan_count: 5
+      fans: Five 60-mm fans (p9); spec table says 'Five 6-mm fans' (typo); optional MCP-320-40308-0N fan cage for four additional fans, FAN-0263L4
+        6-cm fan (p76)
+      page: 9
+      also_pages:
+      - 122
+      - 58
+      - 76
+    gpus:
+      model: NVIDIA SXM HGX B200
+      count: 8
+      page: 122
+      page_label: 123
+    cpus:
+      family: 4th/5th Gen Intel Xeon Scalable (Socket E LGA 4677)
+      count: 2
+      tdp_w: 350
+      page: 122
+    memory:
+      slots: 32
+      max: 8 TB 3DS RDIMM/RDIMM DDR5
+      speed: 5600 MT/s 1DPC / 4400 MT/s 2DPC
+      page: 122
+    motherboard:
+      model: X13DEG-D
+      page: 122
+    liquid:
+      type: LCC, Direct to Chip (D2C) cold plate
+      coolant: null
+      connectors: null
+      flow_lpm: null
+      inlet_temp: null
+      pressure: null
+      heat_to_liquid: null
+      manifold_cdu: Coolant circulated to external CDU via specialized pipes and tubes; hot coolant out, cooled coolant return; CDU to cooling
+        tower/unit (Figure 2-4)
+      leak_detection: Leakage sensor headers JLCS1-JLCS4 (p63)
+      quote: The coolant from the chassis is circulated out to an external Coolant Distribution Unit (CDU)
+      page: 24
+    ports:
+    - group: LAN
+      count: 2
+      speed: 10GbE
+      connector: RJ45
+      nic: Intel X710
+      location: rear
+      page: 13
+    - group: GPU-linked PCIe
+      count: 5
+      speed: null
+      connector: null
+      nic: not stated; rear LP slots 6-10 from PLX switch linked to GPUs (slots 1 and 10 unavailable)
+      location: rear
+      page: 13
+    - group: BlueField-3 (optional)
+      count: null
+      nic: Front BF3 NCSI and power cables offered as options (CBL-CDAT-1120-60, CBL-PWEX-1174-60)
+      location: front
+      page: 76
+    bmc:
+      count: 1
+      speed: null
+      connector: RJ45 (grouped with RJ45 ports)
+      location: rear
+      quote: Two RJ45 10GbE ports (Intel X710) and IPMI port
+      page: 13
+    environment:
+      operating_temp: 10-35 C (air)
+      non_operating_temp: -5 to 60 C
+      operating_rh: 8-80% non-condensing
+      non_operating_rh: 5-95% non-condensing
+      certifications: FCC, ICES, CE, VCCI, RCM, UKCA, NRTL, CB
+      safety_models: GP403LC-Q66X13, GP403LC-66 (p9)
+      page: 123
+      page_label: 124
+  notes:
+  - 'Contradiction: p60 says ''includes two hot-plug power supply modules''; spec table and p9/p13 say four (2+2).'
+  - Spec appendix lists eight LP slots; rear view (p13) shows 10 slots with slots 1 and 10 unavailable.
+  - Software chapter refers to X13DEG-M motherboard (p75) while spec says X13DEG-D.
+  - p124 (label 125) has general DC contamination specs (ISO 14644-1 Class 8, MERV 11/8, G1).
+- product: SYS-421GE-TNHR2-LCC
+  manual: MNL-2673
+  rev: 1.0b
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2673.pdf
+  facts:
+    psu:
+      count: 4
+      rating_w: 5250
+      redundancy: 2+2
+      efficiency: Titanium Level (80 Plus)
+      model: PWS-5K26G-2R
+      rating_by_input:
+      - w: 2880
+        vac: 200-207
+        a: 16-15.7
+        hz: 50-60
+      - w: 3000
+        vac: 207.1-240
+        a: 16-14.5
+        hz: 50-60
+      - w: 3000
+        vdc: '240'
+        a: '15'
+      rating_by_input_note: AC input table values as printed (appear to be per inlet; the manual does not say)
+      output: +54 V 45 A; +12 V 91.66 A; +12 Vsb 3 A
+      input_voltage_range: 200-240 Vac (p48); 240 Vdc listed
+      inlet: Two C20 AC inlets per PSU; two C19 cords required; both must be energized for main output (one cord = standby only)
+      inlet_quote: there are two C20 AC inlets on the face of the power supplies
+      inlet_page: 49
+      pdu_note: p49 shows 3-phase PDU connection case study for four PSUs
+      quote: 'Model: PWS-5K26G-2R, Four 5250 W (2+2) Titanium Level efficiency power supplies (80 Plus)'
+      page: 97
+      also_pages:
+      - 9
+      - 13
+      - 48
+      - 49
+      - 66
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 437
+      h_mm: 178
+      d_mm: 737
+      inches: 17.2 x 7 x 29 (WxHxD) on p9; spec table prints '7.2 x 7 x 29 in.'
+      chassis: CSE-GP401
+      form_factor: 4U
+      quote: CSE-GP401; 4U Rackmount, 7.2 x 7 x 29 in. (437 x 178 x 737 mm) (W x H x D)
+      page: 97
+      also_pages:
+      - 9
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated; p29 says chassis 'requires two to three people to lift'
+      page: 29
+    airflow:
+      direction: null
+      fan_count: 4
+      fans: Four 8-cm heavy duty mid-fans in motherboard tray
+      page: 15
+      also_pages:
+      - 9
+      - 46
+      - 97
+    gpus:
+      model: NVIDIA HGX H100 8-GPU
+      count: 8
+      page: 9
+      also_pages:
+      - 16
+    cpus:
+      family: 5th/4th Gen Intel Xeon Scalable / Xeon Max (Socket E LGA 4677)
+      count: 2
+      tdp_w: 350 (spec p97) / 385 (overview p9, p15)
+      page: 97
+    memory:
+      slots: 32
+      max: 8 TB 3DS RDIMM/RDIMM DDR5
+      speed: 5600 MT/s 1DPC / 4400 MT/s 2DPC (p15 says 4800 1DPC)
+      page: 97
+    motherboard:
+      model: X13DEG-M
+      page: 97
+    liquid:
+      type: LCC
+      coolant: null
+      connectors: Front 'Liquid Cooling Ports' to attach hoses to external CDU (type/size/count not stated)
+      connectors_page: 10
+      flow_lpm: null
+      inlet_temp: null
+      pressure: null
+      heat_to_liquid: null
+      manifold_cdu: Coolant circulated to an external CDU via specialized pipes and tubes, cooled by cooling tower/unit
+      quote: ports used to attach hoses to circulate liquid coolant through the chassis and out to an external Coolant Distribution Unit
+      page: 29
+    ports:
+    - group: LAN/IPMI
+      count: 1
+      speed: null
+      connector: RJ45
+      nic: null
+      location: rear I/O panel
+      page: 14
+    - group: GPU-linked PCIe
+      count: 10
+      speed: null
+      connector: null
+      nic: not stated; 8 LP + 2 FHHL PCIe 5.0 x16 slots from PLX switch linked to GPUs (+2 optional FHHL)
+      location: rear
+      page: 13
+    bmc:
+      count: 1
+      speed: null
+      connector: RJ45
+      location: rear
+      quote: Dedicated LAN/IPMI RJ45 connector for networking and remote management
+      page: 14
+    environment:
+      operating_temp: 10-35 C (air)
+      non_operating_temp: -5 to 60 C
+      operating_rh: 8-80% non-condensing
+      non_operating_rh: 5-95% non-condensing
+      certifications: FCC, ICES, CE, VCCI, RCM, UKCA, NRTL, CB
+      safety_models: GP401LC-Q52X13 and GP401LC-52 (p9)
+      page: 97
+      also_pages:
+      - 98
+  notes:
+  - No 10GbE LAN ports listed; only one LAN/IPMI RJ45 port.
+  - PSU AC input table (2880/3000 W) does not match 5250 W rating; manual gives no explanation (likely per C20 inlet, two inlets per PSU).
+  - Width typo in spec table (7.2 in vs 17.2 in on p9); mm figures agree.
+  - Motherboard takes 12 V and 54 V DC via midplane (EJSW_P54V) (p50).
+- product: SYS-822GS-NB3RT
+  manual: MNL-2867
+  rev: 1.0a
+  url: https://www.supermicro.com/manuals/superserver/8U/MNL-2867.pdf
+  facts:
+    psu:
+      count: 6
+      rating_w: 6600
+      rating_by_input_voltage:
+      - w: 5900
+        vac: 200-207.9
+        hz: 50-60
+      - w: 6000
+        vac: 208-219.9
+        hz: 50-60
+      - w: 6300
+        vac: 220-229.9
+        hz: 50-60
+      - w: 6500
+        vac: 230-238.9
+        hz: 50-60
+      - w: 6600
+        vac: 239-240
+        hz: 50-60
+      output: +12 V max 130 A (all ranges); 12 V SB max 4 A
+      redundancy: 3+3
+      efficiency: Titanium Level (96%)
+      model: null
+      inlet: null
+      input_voltage_range: 200-240 V
+      quote: Six 6600 W redundant (3 + 3) Titanium Level (96%) power supplies
+      page: 198
+      page_input_range: 82
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      h_mm: 356
+      w_mm: 449
+      d_mm: 950
+      inches: 13.8 x 17.6 x 37.4 in.
+      rack_units: 8U
+      chassis: CSE-GP807TS-R000NP
+      quote: 8U rackmount, 13.8 x 17.6 x 37.4 in. (356 x 449 x 950 mm)
+      page: 197
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 12
+      fan_detail: 12 heavy-duty fans (rear, p19) plus four internal fans in CPU tray (p21)
+      quote: Total 12 heavy-duty fans with optimal fan speed control
+      page: 197
+    gpus:
+      model: NVIDIA B300 (inferred only from GPU FRU part no. GPU-FRU-B300-6U-AC-NODE)
+      count: null
+      quote: The GPU field-replaceable unit part number is GPU-FRU-B300-6U-AC-NODE.
+      page: 14
+    cpus:
+      family: Intel Xeon 6700/6500-series with P-cores, Socket E2 LGA 4710, TDP up to 350 W
+      count: 2
+      page: 197
+    memory:
+      slots: 32
+      type: ECC DDR5, 6400 MT/s 1DPC (16 DIMMs) / 5200 MT/s 2DPC (32 DIMMs)
+      page: 197
+    liquid:
+      cooling: none stated (air-cooled; 12 fans)
+      coolant: null
+      connectors: null
+      flow: null
+      temperatures: null
+      note: Motherboard has JLCS1-3 liquid leakage sensor headers 'reserved for liquid cooling support'
+      page: 85
+    ports:
+    - group: east-west GPU NICs
+      count: 8
+      speed: up to 800 Gb/s
+      connector: OSFP
+      nic: NVIDIA ConnectX-8
+      location: front
+      quote: Eight NVIDIA ConnectX-8 OSFP ports with up to 800 Gb/s for east-west traffic
+      page: 15
+    - group: LAN
+      count: 2
+      speed: 10G
+      connector: RJ45
+      nic: null
+      location: front
+      page: 15
+    - group: north-south expansion
+      count: 2
+      speed: null
+      connector: PCIe 5.0 x16 FHHL slots (from PLX switch, N-S traffic; BlueField-3 install shown p81)
+      nic: null
+      location: front
+      page: 16
+    bmc:
+      count: 1
+      speed: null
+      connector: RJ45 (not explicit; 'dedicated LAN IPMI port')
+      location: front
+      quote: One dedicated LAN IPMI port
+      page: 15
+    environment:
+      operating_temp_c: 10 to 35
+      non_operating_temp_c: -40 to 60
+      operating_rh: 8% to 80% non-condensing
+      non_operating_rh: 5% to 95% non-condensing
+      page: 198
+  notes:
+  - Motherboard X14DBG-LC; certified safety model GP807-H66X14 (p14, p198).
+  - Also VGA, mini-DP, USB 3.0 + USB 2.0 Type-A on front (p15).
+  - Spec appendix is titled 'Appendix B' though the TOC also lists Appendix B as warning statements (p10, p197).
+- product: SYS-822GS-NB3RT (manual actually titled SYS-822GS-NBRT)
+  manual: MNL-2878
+  rev: '1.0'
+  url: https://www.supermicro.com/manuals/superserver/8U/MNL-2878.pdf
+  facts:
+    psu:
+      count: 6
+      rating_w: 6600
+      rating_by_input_voltage: null
+      redundancy: 3+3
+      efficiency: Titanium Level (96%)
+      model: null
+      inlet: null
+      input_voltage_range: 200-240 V
+      quote: 6x 6600W Redundant (3 + 3) Titanium Level (96%) power supplies
+      page: 209
+      page_input_range: 80
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      h_mm: 356
+      w_mm: 449
+      d_mm: 950
+      inches: H 13.8 x W 17.6 x D 37.4 in.
+      rack_units: 8U
+      chassis: CSE-GP807TS-R000NP-B2
+      quote: Height 13.8" (356 mm), Width 17.6" (449 mm), Depth 37.4" (950 mm)
+      page: 208
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 12
+      fan_detail: 12 hot-swap fan modules (rear, p19); one air shroud
+      quote: 12 heavy duty fans with optimal fan speed control
+      page: 208
+    gpus:
+      model: NVIDIA HGX B200 8-GPU (180GB), SXM
+      count: 8
+      quote: 'Supported GPU: NVIDIA SXM: HGX B200 8-GPU (180GB)'
+      page: 21
+    cpus:
+      family: Intel Xeon 6700/6500 series with P-cores, up to 350 W TDP, LGA-4710, up to 86C
+      count: 2
+      page: 208
+    memory:
+      slots: 32
+      type: ECC DDR5 RDIMM, up to 4 TB 6400 MT/s 1DPC / 8 TB 5200 MT/s 2DPC
+      page: 208
+    liquid:
+      cooling: none
+      coolant: null
+      connectors: null
+      flow: null
+      temperatures: null
+      quote: Liquid cooling is not supported in this server.
+      page: 26
+    ports:
+    - group: GPU-linked expansion
+      count: 8
+      speed: null
+      connector: PCIe 5.0 x16 LP slots from PLX switch linked to GPUs (NIC not specified)
+      nic: null
+      location: front
+      page: 15
+    - group: expansion
+      count: 2
+      speed: null
+      connector: PCIe 5.0 x16 FHHL slots
+      nic: null
+      location: front
+      page: 15
+    - group: LAN
+      count: 2
+      speed: 10G
+      connector: RJ45
+      nic: null
+      location: null
+      quote: Dual 10G RJ45 port
+      page: 208
+    bmc:
+      count: 1
+      speed: 1GbE
+      connector: RJ45
+      location: null
+      quote: One RJ45 1 GbE Dedicated BMC LAN port
+      page: 208
+    environment:
+      operating_temp_c: 10 to 35
+      non_operating_temp_c: -40 to 70
+      operating_rh: 8% to 90% non-condensing
+      non_operating_rh: 5% to 95% non-condensing
+      page: 209
+  notes:
+  - This manual's cover, headers and spec appendix all say SYS-822GS-NBRT (not NB3RT), although index.json files it under SYS-822GS-NB3RT.
+  - 'Differences vs MNL-2867: HGX B200 (vs B300 FRU); eight front PCIe 5.0 x16 LP slots linked to GPUs instead of eight ConnectX-8 OSFP ports;
+    motherboard X14DBG-LC+ (vs X14DBG-LC); chassis CSE-GP807TS-R000NP-B2 (vs -R000NP); no per-voltage PSU derating table; non-op temp -40..70
+    C (vs -40..60); op RH 8-90% (vs 8-80%); explicit 1 GbE RJ45 BMC; states liquid cooling not supported; safety model left blank (p14).'
+  - Port locations for RJ45/BMC not stated in text (rear I/O table p16-17 garbled in extraction).
+- product: AS-8126GS-NB3RT
+  manual: MNL-2865
+  rev: 1.0a
+  url: https://www.supermicro.com/manuals/superserver/8U/MNL-2865.pdf
+  facts:
+    psu:
+      count: 6
+      rating_w: 6600
+      rating_by_input_voltage:
+      - w: 5900
+        vac: 200-207.9
+        hz: 50-60
+      - w: 6000
+        vac: 208-219.9
+        hz: 50-60
+      - w: 6300
+        vac: 220-229.9
+        hz: 50-60
+      - w: 6500
+        vac: 230-238.9
+        hz: 50-60
+      - w: 6600
+        vac: 239-240
+        hz: 50-60
+      output: +12 V max 130 A (all ranges); +12 VSB max 4 A
+      redundancy: 3+3
+      efficiency: Titanium Level (96%)
+      model: PWS-5K26G-2R
+      inlet: null
+      input_voltage_range: 'spec table: 100-240 VAC; chapter 3: 200-240 V'
+      quote: 'Model: PWS-5K26G-2R, 6600 W redundant module, Titanium Level (96%)'
+      page: 174
+      page_input_range: 65
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      h_mm: 356
+      w_mm: 449
+      d_mm: 950
+      inches: 13.8 x 17.6 x 37.4 in. (H x W x D)
+      rack_units: 8U
+      chassis: CSE-GP807TS-R000NP
+      quote: CSE-GP807TS-R000NP, 13.8" x 17.6" x 37.4", 356 x 449 x 950 mm (H x W x D)
+      page: 173
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 12
+      fan_detail: 'Spec: 12 heavy-duty fans + four motherboard internal fans; rear view lists 10 heavy-duty fans + two dummy PSU fans (p18)'
+      quote: 12 heavy-duty fans with optimal fan speed control
+      page: 173
+    gpus:
+      model: NVIDIA B300
+      count: 8
+      quote: Eight Nvidia B300 GPUs
+      page: 14
+    cpus:
+      family: AMD EPYC 9005/9004 Series, Socket SP5
+      count: 2
+      page: 173
+    memory:
+      slots: 24
+      type: registered ECC DDR5, up to 6 TB, 6400 MT/s (9005) / 4800 MT/s (9004)
+      page: 173
+    liquid:
+      cooling: none stated
+      coolant: null
+      connectors: null
+      flow: null
+      temperatures: null
+      note: Five leak-detection connectors JLC0-JLC4 on motherboard (DIMMs, CPUs, etc.)
+      page: 71
+    ports:
+    - group: east-west GPU NICs
+      count: 8
+      speed: 800 Gb/s
+      connector: null
+      nic: CX-8 (ConnectX-8)
+      location: front
+      quote: Eight CX-8 for E/W 800 Gb/s
+      page: 14
+    - group: LAN
+      count: 2
+      speed: 10GbE
+      connector: RJ45
+      nic: Intel X710
+      location: front
+      quote: Two 10 GbE RJ45 with Intel X710
+      page: 173
+    - group: north-south expansion
+      count: 2
+      speed: null
+      connector: PCIe 5.0 x16 FHHL slots for BF3 (from PLX switch, N-S)
+      nic: BlueField-3 (slot purpose)
+      location: front
+      page: 14
+    bmc:
+      count: 1
+      speed: null
+      connector: RJ45
+      location: front
+      quote: One RJ45 Dedicated IPMI LAN port
+      page: 173
+    environment:
+      operating_temp_c: 10 to 35
+      non_operating_temp_c: -40 to 60
+      operating_rh: 8% to 90% non-condensing
+      non_operating_rh: 5% to 95% non-condensing
+      page: 174
+  notes:
+  - Motherboard H14DSG-OM; certified safety model GP807-H66H14 (p13).
+  - 'Input-voltage inconsistency: spec says ''AC Input Voltages: 100-240 VAC'' (p174) but derating table starts at 200 VAC and chapter 3.11 says
+    200-240 V (p65).'
+  - Connector type for CX-8 ports not stated (OSFP not mentioned in this manual).
+- product: AS-A126GS-TNBR
+  manual: MNL-2800
+  rev: '1.0'
+  url: https://www.supermicro.com/manuals/superserver/10U/MNL-2800.pdf
+  facts:
+    psu:
+      count: 6
+      rating_w: 5250
+      rating_by_input_voltage: null
+      redundancy: 3+3 (full redundancy based on configuration and application load)
+      efficiency: Titanium Level (96%)
+      model: null
+      inlet: null
+      input_voltage_range: 100-240 V
+      quote: Six 5250 W (3+3) Titanium Level redundant power supplies
+      page: 181
+      page_input_range: 76
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      h_mm: null
+      w_mm: 449
+      d_mm: 843.28
+      stated: 438.8 x 449 x 843.28 mm; 17.2 x 17.6 x 33.2 in.
+      rack_units: 10U
+      chassis: CSE-GP1001TS-R000NPF
+      quote: 10U rackmount; (HxWxD) 17.2" x 17.6" x 33.2" (438.8 x 449 x 843.28 mm)
+      page: 180
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 19
+      fan_detail: Five 80-mm front, 10 80-mm rear, four 60-mm internal (counter-rotating)
+      quote: 19 counter-rotating fans
+      page: 180
+    gpus:
+      model: NVIDIA B200 SXM (subsystem GPU-NVHGX-B200-8180-LC)
+      count: 8
+      quote: Eight NVIDIA B200 GPUs with SXM connectors
+      page: 19
+      page_part_no: 66
+    cpus:
+      family: AMD EPYC 9005/9004 Series, Socket SP5, TDP up to 500 W
+      count: 2
+      page: 180
+    memory:
+      slots: 24
+      type: registered ECC DDR5 1DPC, up to 6 TB, 6400 MT/s (9005) / 4800 MT/s (9004)
+      page: 180
+    liquid:
+      cooling: none stated (air-cooled, 19 fans)
+      coolant: null
+      connectors: null
+      flow: null
+      temperatures: null
+      note: Motherboard JLC0-3 '2-pin 2.048 V Header for Liquid-Cooled Solution'
+      page: 23
+    ports:
+    - group: GPU-linked expansion
+      count: 8
+      speed: null
+      connector: PCIe 5.0 x16 LP slots in rear LPIO drawer, from PLX switch linked to GPUs (NIC not specified)
+      nic: null
+      location: rear
+      page: 17
+    - group: expansion
+      count: 2
+      speed: null
+      connector: PCIe 5.0 x16 FHHL (front, via CPU1/CPU2)
+      nic: null
+      location: front
+      page: 15
+    - group: LAN
+      count: 2
+      speed: 10G
+      connector: RJ45
+      nic: null
+      location: rear
+      quote: Dual 10G RJ45 ports and one dedicated IPMI port
+      page: 17
+    bmc:
+      count: 1
+      speed: 1GbE
+      connector: null
+      location: rear
+      quote: 'LAN: One 1 GbE Dedicated BMC LAN port'
+      page: 13
+    environment:
+      operating_temp_c: 10 to 35
+      non_operating_temp_c: -30 to 60
+      operating_rh: 8% to 80% non-condensing
+      non_operating_rh: 8% to 90% non-condensing
+      page: 181
+  notes:
+  - 'Does NOT cover SYS-A21GE-NBRT: no mention anywhere in MNL-2800; whole manual is AS-A126GS-TNBR only. index.json''s 10U list shows SYS-A21GE-NBRT
+    with its own manual (rev 1.0a).'
+  - 'Dimension axis labels inconsistent: spec p180 says (HxWxD) 17.2 x 17.6 x 33.2 in., intro p13 says (WxHxD) for the same numbers; 449 mm is
+    likely width.'
+  - Motherboard H14DSG-OD; NIC carrier board AOM-DP805-LPIO (p23); certified safety model GP1001-H52H14.
+  - Spec I/O lists four SAS cable ports, two USB, one VGA (p180).
+- product: SYS-422GL-NR
+  manual: MNL-2804
+  rev: '1.0'
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2804.pdf
+  facts:
+    psu:
+      count: 4
+      rating_w: 3200
+      rating_by_input_voltage: null
+      redundancy: null
+      efficiency: Titanium level
+      model: null
+      inlet: null
+      input_voltage_range: 100-240 V
+      quote: Four 3200 W redundant power supplies (Titanium level)
+      page: 208
+      page_input_range: 63
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      h_mm: null
+      w_mm: null
+      d_mm: null
+      rack_units: 4U
+      chassis: CSE-MG401TS
+      quote: Form Factor 4U
+      page: 14
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 10
+      fan_detail: Five 8-cm front + five 8-cm mid-chassis fans (counter-rotating, hot-swap)
+      quote: Five 8-cm front fans and five 8-cm mid-chassis fans
+      page: 208
+    gpus:
+      model: null
+      count: 8
+      quote: Slots for eight double-width, full-length GPUs
+      page: 22
+    cpus:
+      family: Intel Xeon 6900 series with P-core
+      count: 2
+      page: 208
+    memory:
+      slots: 24
+      type: ECC Registered MCR DIMM DDR5-8800, up to 6 TB
+      page: 208
+    liquid:
+      cooling: none stated
+      coolant: null
+      connectors: null
+      flow: null
+      temperatures: null
+      note: J42-J43 liquid cooling leakage sensor headers on motherboard
+      page: 25
+    ports:
+    - group: InfiniBand NIC (add-on)
+      count: one OSFP per card; slots 9, 10, 12, 13
+      speed: NDR200 200Gb/s
+      connector: OSFP
+      nic: AOC-CX7660030-ST0
+      location: rear
+      quote: 'Network Adapter Card: NDR200 IB (200Gb/s) with one OSFP port'
+      page: 60
+    - group: Ethernet NIC (add-on
+      slot 11): null
+      count: 2
+      speed: 10GBase-T
+      connector: RJ45 (10GBase-T)
+      nic: AOC-STG-B2T-P (Broadcom 57416)
+      location: rear
+      page: 60
+    - group: LAN on I/O module AOM-IO-GP102-P
+      count: 1
+      speed: 1GbE
+      connector: RJ45
+      nic: null
+      location: rear
+      page: 59
+    bmc:
+      count: 1
+      speed: null
+      connector: null
+      location: rear
+      quote: Dedicated IPMI LAN port
+      page: 18
+    environment:
+      operating_temp_c: 10 to 35
+      non_operating_temp_c: -40 to 70
+      operating_rh: 8% to 90% non-condensing
+      non_operating_rh: 8% to 95% non-condensing
+      page: 208
+  notes:
+  - No dimensions in mm/in anywhere; chassis only '4U' and CSE-MG401TS.
+  - 'Expansion: 8 PCIe 5.0 x16 for GPUs, 4 for NIC (via switches), 1 for NIC/DPU (via CPU); 13 rear slots (p18, p59).'
+  - p59 text says 'four PCIe expansion slots...' contradicting the 13-slot table on the same page.
+  - Certified safety model MG401-Q32X14.
+- product: AS-5126GS-TNRT / AS-5126GS-TNRT2
+  manual: MNL-2767
+  rev: 1.0c
+  url: https://www.supermicro.com/manuals/superserver/5U/MNL-2767.pdf
+  facts:
+    psu:
+      count: 6
+      rating_w: 2700
+      rating_by_input_voltage:
+      - w: 2700
+        vac: 200-240
+        hz: 50-60
+      - w: 2700
+        vdc: '240'
+        note: for CQC only
+      output: +12 V max 225 A; +12 VSB max 3.5 A / 4 A
+      redundancy: 3+3 under 8,100 W; 4+2 between 8,100-10,800 W
+      optional: 3,200 W PSUs for 3+3 up to 9,600 W
+      efficiency: 80 PLUS Titanium (96%)
+      model: null
+      inlet: null
+      input_voltage_range: 200-240 VAC
+      output_type: Backplanes (gold finger)
+      quote: Six 2,700 W redundant 80 PLUS Titanium Level (96%) hot-plug power supplies
+      page: 169
+    max_system_w:
+      v: null
+      quote: 4+2 redundancy when system power consumption is between 8,100–10,800 W
+      note: No max system power stated; 10,800 W is the 4+2 redundancy ceiling, not a stated max draw
+      page: 169
+    dimensions:
+      w_mm: 437
+      h_mm: 222.5
+      d_mm: 737
+      inches: 17.2 x 8.75 x 29 in. (WxHxD)
+      rack_units: 5U
+      chassis: CSE-528G2TS-R000NDP
+      quote: '5U rackmount: 17.2" x 8.75" x 29" (437 x 222.5 x 737 mm) (WxHxD)'
+      page: 168
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 10
+      fan_detail: 'Up to 10: five external front + five internal (p24)'
+      quote: Up to 10 heavy-duty fans with optimal fan speed control
+      page: 168
+    gpus:
+      model: null
+      count: null
+      note: No GPU model/count stated; motherboard has GPU_PWR1-GPU_PWR10 power connectors (p27); TNRT up to 10, TNRT2 up to 13 PCIe 5.0 x16 FHFL
+        slots
+      page: 168
+    cpus:
+      family: AMD EPYC 9005/9004, Socket SP5, up to 500 W TDP
+      count: 2
+      page: 168
+    memory:
+      slots: 24
+      type: ECC DDR5 RDIMM 1DPC, up to 6 TB, 6400 MT/s (9005) / 4800 MT/s (9004)
+      page: 168
+    liquid:
+      cooling: none stated
+      coolant: null
+      connectors: null
+      flow: null
+      temperatures: null
+      page: null
+    ports:
+    - group: LAN
+      count: 2
+      speed: 10GbE BASE-T
+      connector: RJ45
+      nic: null
+      location: rear
+      quote: Two RJ45 10 GbE BASE-T LAN ports
+      page: 168
+    - group: AIOM (TNRT2 only)
+      count: 1
+      speed: null
+      connector: PCIe 5.0 x16 AIOM (OCP 3.0) slot
+      nic: null
+      location: rear
+      page: 22
+    bmc:
+      count: 1
+      speed: 1GbE
+      connector: RJ45
+      location: rear
+      quote: One RJ45 1 GbE dedicated BMC LAN port
+      page: 168
+    environment:
+      operating_temp_c: 10 to 35
+      non_operating_temp_c: -40 to 60
+      operating_rh: 8% to 90% non-condensing
+      non_operating_rh: 5% to 95% non-condensing
+      page: 169
+  notes:
+  - 'TNRT vs TNRT2: TNRT 2 SATA + 4 hot-swap NVMe bays, up to 10 FHFL slots; TNRT2 2 SATA + 8 non-hot-swap NVMe bays, up to 13 FHFL slots + one
+    AIOM/OCP 3.0 (p168, p22).'
+  - Motherboard H14DSG-O-CPU; safety models 528G-H27H14, 528G-27.
+- product: SYS-522GA-NRT
+  manual: MNL-2769
+  rev: 1.0a
+  url: https://www.supermicro.com/manuals/superserver/5U/MNL-2769.pdf
+  facts:
+    psu:
+      count: 6
+      options:
+      - rating_w: 2700
+        redundancy: 4+2
+        rating_by_input_voltage:
+        - w: 2700
+          vac: 200-240
+          hz: 50-60
+        - w: 2700
+          vdc: '240'
+          note: for CQC only
+        output: +12 V max 225 A; 12 VSB max 3.5 A / 4 A
+      - rating_w: 3200
+        redundancy: 3+3
+        rating_by_input_voltage:
+        - w: 3200
+          vac: 100-127
+          hz: 50-60
+        - w: 3200
+          vac: 200-207
+          hz: 50-60
+        - w: 3200
+          vac: 207.1-219
+          hz: 50-60
+        - w: 3200
+          vac: 219.1-240
+          hz: 50-60
+        - w: 3200
+          vdc: '240'
+          note: for CQC only
+        output: +12 V max 116.6 A (100-127 VAC) to 266.6 A (219.1-240 VAC); 12 VSB max 4 A
+      efficiency: Titanium level (96%)
+      model: null
+      inlet: null
+      input_voltage_range: '2700 W: 200-240 VAC; 3200 W: 100-127 / 200-240 VAC'
+      quote: Six 2700 W redundant (4+2)... Six 3200 W redundant (3+3) titanium level (96%) power supplies
+      page: 223
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 438
+      h_mm: 222.5
+      d_mm: 786.1
+      inches: 17.2 x 8.76 x 31 in. (WxHxD)
+      rack_units: 5U
+      chassis: CSE-528G2TS-R000NDP
+      quote: 5U rackmount 17.2" x 8.76" x 31" (438 x 222.5 x 786.1 mm) (WxHxD)
+      page: 222
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      fan_count: 10
+      fan_detail: Ten hot-swappable system fans, front (p15); one air shroud
+      quote: Ten heavy-duty fans with optimal fan speed control
+      page: 222
+    gpus:
+      model: NVIDIA RTX PRO 6000 (named only in the temperature note); otherwise generic
+      count: 8
+      quote: Eight double-width full-length GPUs with a TDP of up to 600 W
+      page: 21
+    cpus:
+      family: Intel Xeon 6900 Series with P-Cores, LGA-7529, TDP up to 500 W
+      count: 2
+      page: 222
+    memory:
+      slots: 24
+      type: '1DPC up to 6 TB: 6400 MT/s DDR5 RDIMM or 8800 MT/s MRDIMM'
+      page: 222
+    liquid:
+      cooling: none stated
+      coolant: null
+      connectors: null
+      flow: null
+      temperatures: null
+      note: JLCS1/JLCS2 leakage sensor headers 'reserved for liquid cooling support'
+      page: 82
+    ports:
+    - group: LAN
+      count: 2
+      speed: 10GbE
+      connector: RJ45
+      nic: Intel X710
+      location: rear
+      quote: Two RJ45 10 GbE LAN ports (Intel X710)
+      page: 222
+    - group: AIOM
+      count: 1
+      speed: null
+      connector: PCIe 5.0 AIOM (OCP 3.0) slot A1
+      nic: null
+      location: rear
+      page: 19
+    - group: expansion
+      count: 13
+      speed: null
+      connector: PCIe 5.0 x16 FHFL
+      nic: null
+      location: rear
+      page: 19
+    bmc:
+      count: 1
+      speed: null
+      connector: RJ45
+      location: rear
+      quote: One RJ45 dedicated BMC LAN port
+      page: 19
+    environment:
+      operating_temp_c: 10 to 35 (10 to 30 with eight NVIDIA RTX PRO 6000 GPUs)
+      non_operating_temp_c: -40 to 60
+      operating_rh: 8% to 90% non-condensing
+      non_operating_rh: 5% to 95% non-condensing
+      quote: With eight NVIDIA RTX PRO 6000 GPUs, the operating temperature is 10°C to 30°C
+      page: 223
+  notes:
+  - Motherboard X14DBG-AP; safety model given as 528G-H27X14 (p14) vs 528G-Q27X14 (p223), plus 528G-27.
+  - 24 front hot-swap 2.5in PCIe 5.0 NVMe bays.
+- product: ARS-121GL-NBO-LCC
+  manual: MNL-2508
+  rev: 1.1b
+  url: https://www.supermicro.com/manuals/superserver/1U/MNL-2508.pdf
+  index_mismatch: true
+  actual_product_in_manual: SYS-121H-TNR
+  facts:
+    psu:
+      count: 2
+      rating_w: 1200
+      rating_by_input:
+        100-127 Vac: 800
+        200-240 Vac: 1200
+      redundancy: redundant
+      model: PWS-1K24A-1R
+      inlet: null
+      inlet_note: not stated
+      input_voltage: 100-127 / 200-240 Vac, 50-60 Hz
+      page: 149
+      page_count: 10
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 437
+      h_mm: 43
+      d_mm: 746
+      w_in: 17.2
+      h_in: 1.7
+      d_in: 29.3
+      form: 1U rackmount
+      chassis: CSE-HS119-R1K24P2
+      page: 149
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      direction_note: not stated
+      fan_count: 8
+      fans: Eight 4-cm heavy duty fans
+      page: 149
+    gpus:
+      model: null
+      count: 0
+      note: no GPU stated; air-cooled 1U CPU server
+      page: 149
+    cpus:
+      family: 4th/5th Gen Intel Xeon Scalable (LGA 4677), TDP up to 350 W
+      count: 2
+      page: 149
+    memory:
+      v: Up to 8 TB DDR5 3DS RDIMM/RDIMM, 16 DIMM slots
+      page: 149
+    liquid:
+      present: false
+      note: not stated; air-cooled (fans, two air shrouds)
+      page: 149
+    ports:
+    - group: AIOM (Slim) OCP 3.0 slot
+      count: 1
+      speed: null
+      connector: null
+      nic_model: null
+      location: null
+      note: flexible networking; speed not stated
+      page: 149
+    bmc:
+      count: 1
+      speed: null
+      connector: RJ45
+      location: rear
+      quote: One RJ45 Dedicated BMC LAN port
+      page: 149
+    environment:
+      op_temp_c: 10 to 35
+      nonop_temp_c: -40 to 60
+      op_rh: 8-90% non-condensing
+      nonop_rh: 5-95% non-condensing
+      page: 150
+  notes:
+  - index.json lists ARS-121GL-NBO-LCC but the cover (p1) is SYS-121H-TNR, Revision 1.1b. Wrong manual for the GB200 tray; facts above are for
+    SYS-121H-TNR.
+  - Use MNL-2846 for ARS-121GL-NBO-LCC.
+- product: ARS-121GL-NBO-LCC
+  manual: MNL-2846
+  rev: '1.0'
+  url: https://www.supermicro.com/manuals/superserver/1U/MNL-2846.pdf
+  facts:
+    psu:
+      count: null
+      rating_w: null
+      redundancy: null
+      model: null
+      inlet: 48 VDC rack busbar connection (rear), busbar cable to PDB
+      input_voltage: 48 VDC
+      quote: 48 V OCP power busbar
+      pdb: converts 48 VDC down to 12 V and lower
+      page: 8
+      pages_also:
+      - 13
+      - 14
+      - 16
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 438.4
+      h_mm: 43.6
+      d_mm: 766
+      w_in: 17.2
+      h_in: 1.72
+      d_in: 30.2
+      form: 1U rackmount tray
+      chassis: CSE-MG104TS-R000NDP (p96); CSE-MG104TS-R000NDFP (p8)
+      page: 96
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      direction_note: not stated; fans at front of chassis per top view
+      fan_count: 8
+      fans: Eight 40-mm counter-rotating PWM fans
+      page: 96
+      fan_location_page: 14
+    gpus:
+      model: NVIDIA Blackwell B200
+      count: 4
+      quote: Each baseboard contains two NVIDIA Blackwell B200 GPUs
+      page: 8
+      conflict: Appendix B p96 says 'One Blackwell GPU on each baseboard'
+    cpus:
+      family: NVIDIA Grace (one per GPU-NVGB200-12 baseboard, CLink 300 GB/s)
+      count: 2
+      page: 8
+    memory:
+      v: 480 GB ECC LPDDR5X per baseboard (up to 500 GB/s); HBM 186 GB HBM3e (p8) / 180 GB HBM3 (p96) per baseboard
+      page: 8
+      page_alt: 96
+    liquid:
+      cooled_parts: CPUs, GPUs and CX-7 via cold plates and manifolds
+      coolant_type: null
+      connectors:
+        type: null
+        size: null
+        location: rear
+        quote: Connections for liquid coolant
+        page: 13
+      supply_return: two liquid cooling connections shown on rear view; supply/return not labelled
+      flow_lpm: null
+      inlet_temp_c: null
+      pressure: null
+      heat_to_liquid_share: null
+      note: flow, temperature, pressure, coolant type not stated
+      page: 14
+    ports:
+    - group: BlueField-3 DPU
+      count: 2
+      ports_each: 2
+      speed: 400G
+      connector: QSFP112
+      nic_model: NVIDIA BlueField-3
+      location: front
+      quote: Two 400G NVIDIA BlueField-3 Ethernet/InfiniBand Networking
+      page: 10
+      count_page: 39
+    - group: OSFP card (ConnectX-7 SuperNIC, Mirror Mezz)
+      count: 2
+      ports_each: 2
+      speed: 400G
+      connector: OSFP
+      nic_model: NVIDIA ConnectX-7
+      location: front
+      page: 11
+      count_page: 16
+    - group: 1G LAN (NIC / BF-3 card)
+      count: 1
+      speed: 1G
+      connector: null
+      nic_model: null
+      location: front
+      page: 9
+    - group: NVLink
+      count: null
+      speed: null
+      connector: null
+      location: rear
+      quote: NVLink connections
+      page: 13
+    bmc:
+      count: 1
+      speed: 1G
+      connector: RJ45
+      location: front I/O panel
+      quote: One dedicated RJ45 1G BMC LAN port
+      page: 96
+      location_page: 11
+    environment:
+      op_temp_c: 10 to 35
+      nonop_temp_c: -40 to 60
+      op_rh: 8-90% non-condensing
+      nonop_rh: 5-95% non-condensing
+      page: 96
+  notes:
+  - 'Internal inconsistency: GPU count per baseboard (2 on p8/p16 vs 1 on p96) and HBM size (186 GB HBM3e vs 180 GB HBM3).'
+  - Busbar power rating / current not stated. UL/CSA safety model MG104-GB200 (p8).
+  - Manual does not say NVL72 explicitly; it covers a 2x GPU-NVGB200-12 baseboard tray.
+- product: ARS-121GL-NB2B-LCC
+  manual: MNL-2880
+  rev: 1.0a
+  url: https://www.supermicro.com/manuals/superserver/1U/MNL-2880.pdf
+  facts:
+    psu:
+      count: null
+      rating_w: null
+      redundancy: null
+      model: null
+      inlet: rear busbar connection; busbar cable from rack to PDB
+      input_voltage: 48 to 52 VDC
+      quote: 48 to 52 VDC busbar power connection
+      page: 15
+      pages_also:
+      - 8
+      - 16
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 438.4
+      h_mm: 43.6
+      d_mm: 766
+      w_in: 17.2
+      h_in: 1.72
+      d_in: 30.2
+      form: 1U rackmount tray
+      chassis: CSE-MG104TS-V000DP-NVL4
+      page: 125
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      direction_note: not stated
+      fan_count: 8
+      fans: Eight 4-cm 28,000 RPM counter-rotating fans
+      page: 16
+      page_alt: 125
+    gpus:
+      model: NVIDIA Blackwell B200 186 GB HBM3E, 1200 W TDP
+      count: 4
+      quote: Two Blackwell B200 186 GB HBM3E 1200 W TDP GPUs on each HPM
+      page: 125
+    cpus:
+      family: NVIDIA Grace, 72 Arm Neoverse V2 cores (one per GPU-NVGB200-NVL4 HPM)
+      count: 2
+      page: 125
+    memory:
+      v: 960 GB total ECC LPDDR5X (480 GB per HPM), up to 384 GB/s
+      page: 125
+    liquid:
+      cooled_parts: CPU and GPUs via LCC cold plates and manifolds
+      coolant_type: null
+      connectors:
+        type: Quick disconnect (QD)
+        size: null
+        location: rear
+        supply: Cold (rear)
+        return: Hot (rear)
+        page: 15
+      flow_lpm: null
+      inlet_temp_c: null
+      pressure: null
+      heat_to_liquid_share: null
+      note: flow, temperature, pressure, coolant type, QD size not stated
+      page: 15
+    ports:
+    - group: CX-8 800G Mezz OSFP card (Option A)
+      count: 2
+      ports_each: 2
+      speed: 800G
+      connector: OSFP
+      nic_model: NVIDIA ConnectX-8
+      location: front
+      slots: 2 and 4
+      quote: Two 800G NVIDIA ConnectX-8 Ethernet/InfiniBand Networking
+      page: 13
+      slot_page: 12
+    - group: BlueField-3 DPU (PCIe CEM slots 1 and 3, Option A)
+      count: 2
+      ports_each: 2
+      speed: 400G
+      connector: QSFP112
+      nic_model: NVIDIA BlueField-3 GPU-NVDPU-BA3240-C-CA (optional part)
+      location: front
+      page: 13
+      model_page: 50
+    - group: 1G LAN (Option A only)
+      count: 1
+      speed: 1G
+      connector: null
+      location: null
+      page: 125
+    - group: Option B MCIO
+      count: 4
+      note: four PCIe 5.0 x16 CEM slots, no CX-8; NICs not specified
+      page: 14
+    bmc:
+      count: 1
+      speed: 1G
+      connector: RJ45
+      location: front I/O panel
+      quote: One dedicated RJ45 1G BMC LAN port
+      page: 125
+      location_page: 11
+    environment:
+      op_temp_c: 10 to 35
+      nonop_temp_c: -40 to 60
+      op_rh: 8-90% non-condensing
+      nonop_rh: 5-95% non-condensing
+      page: 125
+  notes:
+  - This is a GB200 NVL4 (two GPU-NVGB200-NVL4 HPMs, 4 GPUs), not an NVL72 compute tray.
+  - Figure 1-6 labels the CX-8 card ports 'QSFP Ports' while the table says OSFP; BF-3 table (p13) calls its LAN port 'One 1G RJ45 BMC port'.
+  - Busbar current/power rating not stated.
+- product: AS-4125GS-TNHR2-LCC
+  manual: MNL-2704
+  rev: 1.0a
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2704.pdf
+  facts:
+    psu:
+      count: 4
+      rating_w: 5250
+      rating_by_input:
+        200-240 Vac: 5250
+      redundancy: 2+2
+      model: null
+      efficiency: Titanium
+      inlet: null
+      inlet_note: not stated
+      input_voltage: 200-240 Vac, 50-60 Hz
+      plus12v_max_a: 125
+      quote: Four 5250 W (2+2) Redundant Titanium Level power supplies
+      page: 86
+      location: rear (p12)
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 449
+      h_mm: 174
+      d_mm: 842
+      w_in: 17.7
+      h_in: 6.85
+      d_in: 33.2
+      form: 4U rackmount
+      chassis: CSE-GP401TS-R000NP
+      page: 86
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated; 'chassis is heavy and requires two to three people'
+      page: 28
+    airflow:
+      direction: null
+      direction_note: not stated
+      fan_count: 4
+      fans: Four 8-cm heavy duty fans (mid-fans per p8)
+      page: 86
+    gpus:
+      model: NVIDIA HGX H100 8-GPU SXM (80 GB)
+      count: 8
+      page: 86
+    cpus:
+      family: AMD EPYC 9005/9004 (SP5), TDP up to 400 W
+      count: 2
+      page: 86
+    memory:
+      v: 24 DIMM slots, up to 6 TB DDR5 RDIMM (4800 MT/s 9004; 6000 MT/s 9005)
+      page: 86
+    liquid:
+      cooled_parts: Direct to Chip (D2C) cold plate (listed as optional in Appendix B)
+      coolant_type: null
+      connectors:
+        type: null
+        size: null
+        location: front
+        quote: ports used to attach hoses to circulate liquid coolant
+        page: 9
+      supply_return: to/from external CDU (hot out, cooled return); not labelled per port
+      flow_lpm: null
+      inlet_temp_c: null
+      pressure: null
+      heat_to_liquid_share: null
+      page: 28
+    ports:
+    - group: PCIe 5.0 x16 LP slots (from PLX switches linked to GPUs)
+      count: 8
+      speed: null
+      connector: null
+      nic_model: null
+      location: rear
+      note: no NICs specified
+      page: 13
+    - group: PCIe 5.0 x16 FHHL slots
+      count: 2 (+2 optional)
+      location: rear
+      page: 13
+    bmc:
+      count: 1
+      speed: 1 GbE
+      connector: RJ45
+      location: rear I/O panel
+      quote: One RJ45 1 GbE dedicated IPMI LAN port
+      page: 8
+      location_page: 13
+    environment:
+      op_temp_c: 10 to 35
+      nonop_temp_c: -40 to 60
+      op_rh: 8-90% non-condensing
+      nonop_rh: 5-95% non-condensing
+      page: 86
+  notes:
+  - No onboard data LAN; front panel NIC1/NIC2 LEDs exist (p10) but no LAN ports listed.
+  - Two M.2 slots on p14 vs one M.2 on p8/p86.
+- product: SYS-221GE-TNHT-LCC
+  manual: MNL-2695
+  rev: 1.0b
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2695.pdf
+  facts:
+    psu:
+      count: 2
+      rating_w: 5250
+      rating_by_input:
+        200-207 Vac: 2880
+        207.1-240 Vac: 3000
+        240 Vdc: 3000
+      redundancy: 1+1
+      model: PWS-5K25G-2R
+      efficiency: Titanium
+      inlet: null
+      inlet_note: not stated
+      input_voltage: 200-240 Vac 50-60 Hz or 240 Vdc
+      dc_output: +54 V 45 A; +12 V 91.66 A; +12 Vsb 3 A
+      page: 107
+      location: rear (p12)
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 437
+      h_mm: 89
+      d_mm: 830.3
+      w_in: 17.2
+      h_in: 3.5
+      d_in: 32.7
+      form: 2U rackmount
+      chassis: CSE-228G2
+      page: 107
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated; 'chassis is heavy and requires two to three people'
+      page: 32
+    airflow:
+      direction: null
+      direction_note: not stated; fans at front, PSUs at rear
+      fan_count: 4
+      fans: Four hot-swap 80-mm counter-rotating PWM fans
+      page: 107
+      fan_location_page: 10
+    gpus:
+      model: NVIDIA HGX H100 4-GPU SXM5 (up to 700 W)
+      count: 4
+      page: 107
+    cpus:
+      family: 4th/5th Gen Intel Xeon Scalable (LGA 4677), up to 64 cores, TDP up to 385 W
+      count: 2
+      page: 107
+    memory:
+      v: Up to 8 TB DDR5 3DS RDIMM/RDIMM, 32 DIMM slots, 5600 MT/s 1DPC
+      page: 107
+    liquid:
+      cooled_parts: CPUs and GPUs via cold plates
+      coolant_type: null
+      connectors:
+        type: null
+        size: null
+        location: rear
+        quote: Liquid-cooling ports
+        page: 12
+      supply_return: to/from external CDU; not labelled per port
+      flow_lpm: null
+      inlet_temp_c: null
+      pressure: null
+      heat_to_liquid_share: null
+      leak_detection: four Leakage Sensor Board connectors LCSEN1-4, monitored by BMC (p60)
+      page: 32
+    ports:
+    - group: LAN 1, LAN 2 via I/O board AOM-PTG-I2T
+      count: 2
+      speed: 10G
+      connector: null
+      nic_model: AOM-PTG-I2T
+      location: rear
+      quote: Two 10 Gigabit-aggregate Ethernet LAN ports
+      page: 12
+    - group: PCIe 5.0 x16 slots
+      count: 4
+      note: no NICs specified
+      location: rear
+      page: 12
+    bmc:
+      count: 1
+      speed: null
+      connector: null
+      location: rear
+      quote: One dedicated BMC LAN port
+      page: 107
+      location_page: 12
+    environment:
+      op_temp_c: 10 to 35
+      nonop_temp_c: -40 to 60
+      op_rh: 8-90% non-condensing
+      nonop_rh: 5-95% non-condensing
+      page: 108
+  notes:
+  - PSU labelled 5250 W but listed AC input ratings top out at 3000 W (as printed).
+  - CPU TDP 350 W in overview (p9) vs 385 W in Appendix B (p107).
+  - index.json URL path is /4U/ although product is 2U.
+- product: SYS-221GE-TNHT-LCC
+  manual: MNL-2762
+  rev: 1.0b
+  url: https://www.supermicro.com/manuals/superserver/2U/MNL-2762.pdf
+  index_mismatch: true
+  actual_product_in_manual: ARS-221GL-NHIR
+  facts:
+    psu:
+      count: 4
+      rating_w: 2000
+      rating_by_input:
+        100-127 Vac: 1000
+        200-220 Vac: 1800
+        220-230 Vac: 1980
+        230-240 Vac: 2000
+        230-240 Vdc (CQC only): 2000
+      redundancy: 2+2
+      model: PWS-2K09A-1R
+      efficiency: Titanium
+      inlet: null
+      inlet_note: not stated
+      page: 109
+      count_page: 8
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 438.4
+      h_mm: 87
+      d_mm: 900
+      w_in: 17.26
+      h_in: 3.43
+      d_in: 35.43
+      form: 2U rackmount
+      chassis: CSE-MG202TS
+      page: 109
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated
+      page: null
+    airflow:
+      direction: null
+      direction_note: not stated
+      fan_count: 6
+      fans: Six heavy-duty 6-cm fans
+      page: 8
+    gpus:
+      model: NVIDIA GH200 NVL2 Grace Hopper Superchip
+      count: 2
+      page: 109
+    cpus:
+      family: Grace (in GH200 superchips)
+      count: 2
+      page: 109
+    memory:
+      v: 960 GB ECC LPDDR5 + 288 GB HBM3e embedded
+      page: 109
+    liquid:
+      present: false
+      note: no liquid cooling content; air-cooled
+      page: null
+    ports:
+    - group: PCIe 5.0 x16 slots
+      count: 4
+      note: no NICs specified; BF-3 NCSI header JNCSIBF3 on board (p18)
+      page: 109
+    bmc:
+      count: 1
+      speed: 1 GbE
+      connector: RJ45
+      location: null
+      quote: One RJ45 1GbE Dedicated IPMI LAN port
+      page: 109
+    environment:
+      op_temp_c: 10 to 30
+      nonop_temp_c: -40 to 60
+      op_rh: 8-90% non-condensing
+      nonop_rh: 5-95% non-condensing
+      page: 109
+  notes:
+  - index.json lists SYS-221GE-TNHT-LCC but the cover (p1) is ARS-221GL-NHIR, Revision 1.0b. Wrong manual; facts above are for ARS-221GL-NHIR.
+    Use MNL-2695/MNL-2824 for the 221GE-TNHT family.
+- product: SYS-221GE-TNHT-LC1
+  manual: MNL-2824
+  rev: '1.0'
+  url: https://www.supermicro.com/manuals/superserver/2U/MNL-2824.pdf
+  facts:
+    psu:
+      count: 2
+      rating_w: 5250
+      rating_by_input:
+        200-207 Vac: 2880
+        207.1-240 Vac: 3000
+        240 Vdc: 3000
+      redundancy: 1+1
+      model: PWS-5K25G-2R
+      efficiency: Titanium
+      inlet: null
+      inlet_note: not stated
+      input_voltage: 200-240 Vac 50-60 Hz or 240 Vdc
+      dc_output: +54 V 45 A; +12 V 91.66 A; +12 Vsb 3 A
+      page: 107
+      location: rear (p12)
+    max_system_w:
+      v: null
+      quote: not stated
+      page: null
+    dimensions:
+      w_mm: 437
+      h_mm: 89
+      d_mm: 830.3
+      w_in: 17.2
+      h_in: 3.5
+      d_in: 32.7
+      form: 2U rackmount
+      chassis: CSE-228G2TS-R5K25P
+      page: 107
+    weight:
+      net_kg: null
+      gross_kg: null
+      note: not stated; 'chassis is heavy and requires two to three people'
+      page: 32
+    airflow:
+      direction: null
+      direction_note: not stated; fans at front, PSUs at rear
+      fan_count: 4
+      fans: Four hot-swap 80-mm counter-rotating PWM fans
+      page: 107
+      fan_location_page: 10
+    gpus:
+      model: NVIDIA HGX H100 4-GPU SXM5 (up to 700 W)
+      count: 4
+      page: 107
+    cpus:
+      family: 4th/5th Gen Intel Xeon Scalable (LGA 4677), up to 64 cores, TDP up to 385 W
+      count: 2
+      page: 107
+    memory:
+      v: Up to 8 TB DDR5 3DS RDIMM/RDIMM, 32 DIMM slots, 5600 MT/s 1DPC
+      page: 107
+    liquid:
+      cooled_parts: CPUs and GPUs via cold plates
+      coolant_type: null
+      connectors:
+        type: null
+        size: null
+        location: rear
+        quote: Liquid-cooling ports
+        page: 12
+      supply_return: to/from external CDU; not labelled per port
+      flow_lpm: null
+      inlet_temp_c: null
+      pressure: null
+      heat_to_liquid_share: null
+      leak_detection: four Leakage Sensor Board connectors LCSEN1-4, monitored by BMC (p60)
+      page: 32
+    ports:
+    - group: LAN 1, LAN 2 via I/O board AOM-PTG-I2T
+      count: 2
+      speed: 10G
+      connector: null
+      nic_model: AOM-PTG-I2T
+      location: rear
+      page: 12
+    - group: PCIe 5.0 x16 slots
+      count: 4
+      note: no NICs specified
+      location: rear
+      page: 12
+    bmc:
+      count: 1
+      speed: null
+      connector: null
+      location: rear
+      quote: One dedicated BMC LAN port
+      page: 107
+      location_page: 12
+    environment:
+      op_temp_c: 10 to 35
+      nonop_temp_c: -40 to 60
+      op_rh: 8-90% non-condensing
+      nonop_rh: 5-95% non-condensing
+      page: 108
+  notes:
+  - Text is effectively identical to MNL-2695 (SYS-221GE-TNHT-LCC) except product name and chassis part number.
+  - Same 5250 W label vs 3000 W max AC input, and 350 W vs 385 W CPU TDP inconsistencies as MNL-2695.
+- product: SYS-821GE-TNMR2
+  manual: MNL-2718
+  rev: '1.0'
+  url: https://www.supermicro.com/manuals/superserver/8U/MNL-2718.pdf
+  facts:
+    gpus:
+      model: AMD Instinct MI300X
+      count: 8
+      page: 9
+      page_also: 120
+  notes:
+  - non-NVIDIA, skipped

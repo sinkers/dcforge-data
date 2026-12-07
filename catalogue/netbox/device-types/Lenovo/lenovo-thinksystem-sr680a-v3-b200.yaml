@@ -1,0 +1,38 @@
+---
+manufacturer: Lenovo
+model: ThinkSystem SR680a V3 with B200
+slug: lenovo-thinksystem-sr680a-v3-b200
+part_number: 7DM9CTO1WW
+u_height: 8
+is_full_depth: true
+airflow: front-to-rear
+weight: 116.0
+weight_unit: kg
+comments: 'Air-cooled 8U HGX B200 server: 2x 5th Gen Intel Xeon Scalable (Emerald
+  Rapids, up to 350 W), 32 DDR5 RDIMM slots, eight B200 1000 W SXM6 GPUs (180 GB HBM3e).
+  All cabled I/O at the FRONT: 8x PCIe 5.0 x16 FHHL GPU Direct slots (up to 8 NICs,
+  e.g. ConnectX-7 NDR400 OSFP or BlueField-3 B3140H), 2x upper PCIe 5.0 x16 FHHL slots
+  (BlueField-3 B3220 user/control plane or management NIC), 16x 2.5in NVMe bays, XCC2
+  RJ45, USB and VGA. Rear has only 8x 3200 W PSUs (N+N, C20) and 15 fans. Machine
+  type 7DM9 (separate product guide from the H100/H200 SR680a V3, 7DHE).
+
+
+  Sources: https://lenovopress.lenovo.com/lp2247-thinksystem-sr680a-v3-with-b200,
+  https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm'
+power-ports:
+- name: PSU1
+  type: iec-60320-c20
+- name: PSU2
+  type: iec-60320-c20
+- name: PSU3
+  type: iec-60320-c20
+- name: PSU4
+  type: iec-60320-c20
+- name: PSU5
+  type: iec-60320-c20
+- name: PSU6
+  type: iec-60320-c20
+- name: PSU7
+  type: iec-60320-c20
+- name: PSU8
+  type: iec-60320-c20

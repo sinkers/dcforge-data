@@ -1,0 +1,96 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: nvidia-mgx-vera-c2
+category: it.server.cpu
+vendor: NVIDIA
+model: MGX Vera C2 (reference platform, air-cooled)
+family: MGX
+part_numbers: []
+aliases: []
+platform: vera-cpu
+cooling_variant: air
+form: 2RU chassis (partner-built to NVIDIA reference design)
+status: announced
+announced: '2026-03-16'
+description: 'NVIDIA MGX reference platform used by the Vera Rubin NVL72 RA as the agentic CPU sandbox tier: 2RU, air-cooled, two Vera CPUs (88 cores each)
+  on one host processing motherboard, one OS domain controlled by a BlueField-3 B3220 DPU. RA ratio: one chassis per VR NVL72 compute tray, 18 chassis per
+  rack, each rack with a 70 kW cooling sidecar. Partners deliver systems (e.g. HPE DL394 Gen12, Supermicro ARS-222GL-NR are 2U air Vera C2 servers).'
+lod: 0
+public: true
+confidence: published
+ru: 2
+mount: rack
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - nv-vr-ra-ext
+    note: chassis power not published; RA pairs each 18-chassis rack with a 70 kW cooling sidecar
+  basis: not published
+cooling:
+  method: air
+  airflow: null
+ports:
+- group: north-south
+  count: 2
+  speed_gbps: 200
+  connector: QSFP112
+  nic: BlueField-3 B3220
+  fabric_role: converged
+  note: 'RA services-pod text: 54 chassis provide 108 x 200GbE (derived 2 per chassis); RA BOM table 12 lists 36 x QSFP112 400GbE transceivers per SU for
+    ''MGX Vera C2 DPU-to-switch'' (document disagrees with itself)'
+- group: bmc
+  count: null
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+  note: count not published
+compute:
+  src:
+  - nv-vr-ra-ext
+  conf: published
+  cpu:
+    model: NVIDIA Vera (88 Olympus cores, 176 threads)
+    count: 2
+  memory:
+    v: null
+    conf: not_published
+    src:
+    - nv-vr-ra-ext
+  dpus:
+  - model: BlueField-3 B3220
+    count: 1
+    ports_each: 2
+    speed_gbps: 200
+workload_roles:
+- agent-sandbox
+- tool-execution
+- rl-environments
+- data-processing
+- control-plane
+sources:
+- key: nv-vr-ra-ext
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Workload-specific Cluster Extensions'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/workload-specific-cluster-extensions
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-logical
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Network Logical Architecture'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/network-logical-architecture
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-dc
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Data Center Design'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/data-center-design
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-appb
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Appendix B, Compute Node Configurations'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/appendix-compute-node-configurations
+  accessed: '2026-12-07'
+  public: true

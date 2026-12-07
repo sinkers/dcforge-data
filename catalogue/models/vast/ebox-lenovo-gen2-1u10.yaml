@@ -1,0 +1,165 @@
+# stream G (7 Dec 2026) storage node; usable capacity derived (formula in capacity.usable_tb.note).
+schema: sd-dc/equipment@0.2
+id: vast-ebox-lenovo-gen2-1u10
+category: it.storage.node
+vendor: VAST Data
+model: EBox Lenovo Gen2 (Lenovo ThinkSystem SR635 V3)
+family: EBox
+part_numbers: []
+aliases:
+- LENOVO GEN2 EBOX
+platform: none
+cooling_variant: air
+form: 1U server (CNode + DNode in one)
+status: shipping
+announced: null
+description: 'VAST EBox on Lenovo ThinkSystem SR635 V3: 1x AMD EPYC 9555P 64C, 384 GB, 3x 1.6 TB SCM + 7x 61.44 TB QLC/TLC; 430.08 TB raw (QLC
+  only). VAST publishes no per-EBox GB/s. Minimum 11 EBoxes per cluster; survives any 2 EBoxes offline. Power TBC on the VAST page.'
+lod: 0
+public: true
+confidence: not_published
+ru: 1
+mount: rack
+envelope_mm:
+  w: 447
+  d: 823
+  h: 43
+depth_mm: 823
+weight_kg:
+  v: 20.2
+  conf: not_published
+  src:
+  - ds
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - ds
+  typical_kw: null
+  basis: VAST spec page active / max
+  psu:
+    count: 2
+    rating_w: null
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 430.08
+    conf: derived
+    src:
+    - ds
+    note: '7x 61.44 TB (SCM excluded: write buffer / metadata)'
+  usable_tb:
+    v: 320.4
+    conf: derived
+    src:
+    - vast-capacity
+    - vast-52
+    note: 'raw x 0.745 at 11 EBoxes = (22-4)/22 x 0.91 (DBox-HA layout: <=2 drives per box per stripe, 4 parity, 9 % reserve); 0.758 at 12, 0.886
+      at >=75; Cisco tables give 0.727 at 11'
+  data_reduction: none assumed (VAST publishes no default ratio)
+performance:
+  read_gbs:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    - cisco-ebox-ncp-hgx
+    note: Cisco NCP sizing implies ~13.3-15.3 GB/s read and ~6.7-7.6 write per EBox (guidance, not a measured max)
+  write_gbs:
+    v: null
+    conf: not_published
+    src:
+    - ds
+  min_nodes:
+    v: 11
+    conf: published
+    src:
+    - vast-52
+    - cisco-ebox-foundation
+  ha:
+    v: any 2 EBoxes offline (metadata triplication); or 1 EBox + 1 SCM, or 1 EBox + 2 QLC
+    conf: published
+    src:
+    - vast-ebox-add
+  nvidia_cert:
+    v: 'VAST EBox Reference Design (Genoa): Foundation, Enterprise, NCP; (Turin): Foundation'
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 2
+  speed_gbps: 400
+  connector: OSFP
+  nic: CX-7 NDR400 1-port
+  fabric_role: converged
+  note: alt 2x CX-7 2-port 200G
+- group: mgmt
+  count: 4
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+sources:
+- key: ds
+  kind: datasheet
+  title: VAST Lenovo Gen2 EBox specification
+  url: https://docs.vastdata.com/reference/docs/lenovo-gen2-ebox-1u10drive
+  date: '2026-11-04'
+  accessed: '2026-12-07'
+  public: true
+- key: vast-capacity
+  kind: kb
+  title: Understanding VAST Capacity
+  url: https://docs.vastdata.com/docs/understanding-vast-capacity
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: data layout and reserve
+- key: vast-52
+  kind: blog
+  title: VAST Data introduces version 5.2 (EBox)
+  url: https://www.vastdata.com/blog/vast-data-introduces-version-5-2
+  date: '2024-10-31'
+  accessed: '2026-12-07'
+  public: true
+  note: '''EBox clusters use the DBox-HA data layout ... minimum of 11 EBoxes per cluster'''
+- key: vast-ebox-add
+  kind: docs
+  title: Adding CBoxes, DBoxes or EBoxes to a cluster (5.5)
+  url: https://docs.vastdata.com/docs-5-5/docs/adding-cboxes-dboxes-or-eboxes-to-a-cluster
+  date: '2026-10-27'
+  accessed: '2026-12-07'
+  public: true
+  section: DBox HA and Metadata Triplication Requirements
+- key: cisco-ebox-foundation
+  kind: reference_architecture
+  title: Cisco EBox Foundation HPS RA
+  url: https://www.cisco.com/c/dam/en/us/solutions/collateral/artificial-intelligence/cisco-ebox-foundation-hps-ra.pdf
+  date: '2026-03-11'
+  accessed: '2026-12-07'
+  public: true
+  section: Deployment with 256 GPUs, Table 2 (11 EBox = 982 / 1,965 / 3,439 TB)
+- key: cisco-ebox-ncp-hgx
+  kind: reference_architecture
+  title: Cisco EBox NCP HGX HPS RA
+  url: https://www.cisco.com/c/dam/en/us/solutions/collateral/artificial-intelligence/cisco-ebox-ncp-hgx-hps-ra.pdf
+  date: '2026-03-10'
+  accessed: '2026-12-07'
+  public: true
+  section: Table 1 p3-4; Storage Sizing Table 2 p6 (1,024 GPUs = 160/80 GB/s, 12 EBox)
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

@@ -1,0 +1,25 @@
+---
+manufacturer: Supermicro
+model: SYS-422GA-NRT
+slug: supermicro-sys-422ga-nrt
+part_number: SYS-422GA-NRT
+u_height: 4
+is_full_depth: true
+airflow: front-to-rear
+weight: 29.7
+weight_unit: kg
+comments: 'Dual Intel Xeon 6900 4U dual-root PCIe-switch system (X14DBG-AP) for up
+  to 8 double-width GPUs (RTX PRO 6000 Blackwell SE; Supermicro: 8 RTX PRO 6000 +
+  5 BlueField-3 at 35 C), 24 DIMMs, 8 front E3.S/E3.L/2.5in NVMe, 4x 3200 W (3+1).
+
+
+  Sources: https://www.supermicro.com/en/products/system/datasheet/sys-422ga-nrt,
+  https://www.supermicro.com/datasheet/datasheet_Supermicro_RTX_PRO_BSE.pdf, https://www.supermicro.com/en/support/BMC_Unique_Password,
+  https://www.supermicro.com/en/support/security_center, https://www.supermicro.com/manuals/other/redfish-ref-guide-html'
+interfaces:
+- name: eth0
+  label: 10GbE LAN1 (Intel X710)
+  type: 10gbase-t
+- name: eth1
+  label: 10GbE LAN2 (Intel X710)
+  type: 10gbase-t

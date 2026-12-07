@@ -1,0 +1,94 @@
+id: supermicro-supercluster-b300-72n-lc
+title: Supermicro SuperCluster, 72-node liquid-cooled HGX B300 (4U front I/O), Quantum-X800 or Spectrum-4
+publisher: Supermicro
+doc: Datasheet, Air and Liquid-Cooled B300 Systems (Front I/O)
+version: null
+date: '2025'
+status: published
+url: https://www.supermicro.com/datasheet/datasheet_SuperCluster_B300_Front_IO.pdf
+scale: {su_nodes: 72, note: "OEM design on the DGX SuperPOD 72-node SU, not the ERA 4-node SU; not NVIDIA-endorsed"}
+su: {nodes: 72, gpus: 576}
+node: {default_equipment: supermicro-as-4126gs-nb3rt-lcc, options: [supermicro-as-4126gs-nb3rt-lcc, supermicro-sys-422gs-nb3rt-lcc], bf3_mode_default: nic}
+fabrics:
+- id: ib
+  role: compute
+  tech: Quantum-X800 InfiniBand or Spectrum-4 800G (up to 8 leaf + 4 spine)
+  topology: rail-optimised
+  roles: {leaf: ib-leaf, spine: ib-spine}
+  node_ports: 8
+  node_port_speed_gbps: 800
+  leaf_downlinks: 72
+  leaf_uplinks: 72
+  scaling: [{su: 1, leaf: 8, spine: 4}]
+- id: inband
+  role: inband
+  tech: 3x SN4600 100GbE in-band
+  roles: {leaf: inband-leaf}
+  scaling: [{su: 1, leaf: 3}]
+oob: {equipment: nvidia-sn2201, note: "datasheet: 2x 1G + 1x 10G Supermicro ToR; SN2201 substituted"}
+fixed: [{role: ufm, qty: 2, note: "'UFM node optional'"}, {role: mgmt-node, qty: 2, note: "'login node may be required'; count not published"}]
+role_equipment: {ib-leaf: nvidia-q3400-ra, ib-spine: nvidia-q3400-ra, inband-leaf: nvidia-sn5600, ufm: nvidia-ufm-appliance-3.5, mgmt-node: generic-mgmt-server-1u}
+facility:
+  rack_u: 48
+  nodes_per_rack: 8
+  compute_rack_kw: 130
+  compute_rack_extra: [{equipment: supermicro-lcs-scdu-250l4001, ru: 4, role: cdu}]
+  rack_kw_stated: "not published; 11x 48U 800x1470 racks, 56x 415V 60A 3-phase PDUs, 9x 250 kW in-rack CDUs per 72 nodes"
+  cooling: DLC with in-rack CDU (in-row 1.3/1.8 MW options)
+  liquid_fraction: 0.65
+software: [SuperCloud Composer, NVIDIA AI Enterprise, Run:ai]
+integrator_choices: [storage, control-plane design, facility water]
+sources:
+- {key: smc-b300-front-io, url: "https://www.supermicro.com/datasheet/datasheet_SuperCluster_B300_Front_IO.pdf", date: '2025'}
+control_plane:
+  stack:   # functions the RA's wording ties to a named tool (UFM = IB fabric, Slurm = scheduler, NMX = NVLink, ...)
+    fabric-ib: ufm
+    cluster-mgmt: supercloud_composer
+    ai-platform: nvaie
+  source: smc-sc-b300
+  note: 'What the RA publishes for its control plane (TOOLKIT.md section 9). tools[].quote = the RA''s wording as recorded
+    in this file''s software:/fixed: entries; layers are derived in the core from catalogue/software.'
+  tools:
+  - tool: supercloud_composer
+    quote: SuperCloud Composer
+  - tool: nvaie
+    quote: NVIDIA AI Enterprise
+  - tool: runai
+    quote: Run:ai
+  - tool: ufm
+    quote: '''UFM node optional'''
+  hosts:
+  - host_role: ufm
+    qty: 2
+    device_role: ufm
+    services:
+    - ufm
+    spec: '''UFM node optional'''
+  - host_role: login
+    qty: 2
+    device_role: mgmt-node
+    services: []
+    spec: '''login node may be required''; count not published'
+workload:
+  classes:
+  - training
+  - inference
+  - inference-agentic
+  basis: stated (RA wording)
+  ra_terms:
+  - training
+  - reasoning
+  - agentic
+  - inference
+  - physical-ai
+  quotes:
+  - The Supermicro NVIDIA HGX platform is the building block of the world's largest AI training clusters
+  - Supermicro's NVIDIA HGX B300 solutions enable rapid deployment of the industry's highest-performing AI infrastructure
+    to tackle the largest-scale AI training, real-time AI reasoning, agentic AI applications, multimodal AI inference, and
+    physical AI applications.
+  src:
+    url: https://www.supermicro.com/datasheet/datasheet_SuperCluster_B300_Front_IO.pdf
+    section: 'Intro: ''The Proven Platform for Large-Scale AI Workloads, Upgraded with Ultra Performance'''
+    accessed: '2026-12-07'
+  note: Document title is 'Air & Liquid-Cooled B300 Systems' (HGX B300 8U air / 4U liquid), not 'SuperCluster'. curl got 403;
+    fetched via WebFetch (identical bytes to an earlier scratchpad copy).

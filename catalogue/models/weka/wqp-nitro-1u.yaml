@@ -1,0 +1,118 @@
+# stream G (7 Dec 2026) storage node; usable capacity derived (formula in capacity.usable_tb.note).
+schema: sd-dc/equipment@0.2
+id: weka-wqp-nitro-1u
+category: it.storage.node
+vendor: WEKA
+model: WEKA Qualified Program Nitro reference server (1U)
+family: NeuralMesh / WQP
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 1U server, 14+ E3.S Gen5 NVMe TLC
+status: shipping
+announced: null
+description: 'WEKA WQP Nitro reference design server (NCP validation spec): 1x AMD EPYC 9534 64C, 768 GB, 14 or more E3.S Gen5 NVMe TLC, 2x 400G
+  CX-7 OSFP, 800 W max. Any WEKA-qualified 1U platform (e.g. Supermicro ASG-1115S-NE316R per a search summary). Minimum 8 servers; protection
+  N+2/3/4; net = raw x (FD-HS)/FD x D/(D+P) x 0.9.'
+lod: 0
+public: true
+confidence: estimate
+ru: 1
+mount: rack
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - weka-ncp-hgx
+power:
+  nameplate_kw:
+    v: 0.8
+    conf: published
+    src:
+    - weka-ncp-hgx
+    note: max per server (RD)
+  typical_kw: null
+  basis: WEKA RD
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: null
+    conf: not_published
+    src:
+    - weka-ncp-hgx
+    note: drive size order-dependent
+  usable_fraction:
+    v: 0.5625 at 8 servers 5+2 HS1; 0.72 at 20 servers 16+2 HS2 (published example)
+    conf: derived
+    src:
+    - weka-capacity
+performance:
+  read_gbs:
+    v: 69.7
+    conf: derived
+    src:
+    - weka-ncp-hgx
+    note: 'sizing ratio: 41,472 GPUs = 6,480 GB/s read on 93 servers (Table 2); not a measured max'
+  write_gbs:
+    v: 34.8
+    conf: derived
+    src:
+    - weka-ncp-hgx
+    note: 3,240 / 93
+  min_nodes:
+    v: 8
+    conf: published
+    src:
+    - wekapod-overview
+  nvidia_cert:
+    v: 'WQP Nitro RD: Foundation, Enterprise, NCP'
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 2
+  speed_gbps: 400
+  connector: OSFP
+  nic: 2x CX-7 1-port
+  fabric_role: storage
+sources:
+- key: weka-ncp-hgx
+  kind: reference_architecture
+  title: WEKA NCP reference architecture for NVIDIA HGX H100/H200/B200
+  url: https://www.weka.io/resources/reference-architecture/nvidia-hgx-h100-h200-and-b200-reference-architecture-for-cloud-partners/
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: Table 1 server; Table 2 standard sizing; Table 7 1.0 GB/s/GPU
+- key: weka-capacity
+  kind: docs
+  title: WEKA cluster capacity and redundancy management
+  url: https://docs.weka.io/weka-system-overview/cluster-capacity-and-redundancy-management
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: SSD net storage capacity calculation
+- key: wekapod-overview
+  kind: docs
+  title: WEKApod overview
+  url: https://docs.weka.io/wekapod/overview
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  note: '''starts with a minimum of 8 servers'''
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

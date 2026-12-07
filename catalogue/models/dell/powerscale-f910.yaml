@@ -1,0 +1,122 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: dell-powerscale-f910
+category: it.storage.node
+vendor: Dell
+model: PowerScale F910
+family: PowerScale (OneFS)
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 2U node, 24x 2.5in NVMe
+status: shipping
+announced: null
+description: 'Dell PowerScale F910: 2U OneFS scale-out node, 24x NVMe (3.84, 122.88 TB drives), up to 2900 TB raw; front-end 2x 100GbE (or 2x
+  25GbE), back-end 2x 100GbE; 2x 1,400 W PSUs; max 877 W at 25 C / 913 W at 35 C; minimum 3 nodes per cluster. Per-node GB/s not published on
+  pages reached.'
+lod: 0
+public: true
+confidence: published
+ru: 2
+mount: rack
+envelope_mm:
+  w: 447
+  d: 772
+  h: 88
+depth_mm: 772
+weight_kg:
+  v: 32.75
+  conf: published
+  src:
+  - dell-f910-shop
+power:
+  nameplate_kw:
+    v: 0.913
+    conf: published
+    src:
+    - dell-f910-shop
+    note: max at 35 C; 877 W at 25 C; spec-sheet extract says 769/887 W (conflict)
+  typical_kw: null
+  basis: Dell max power
+  psu:
+    count: 2
+    rating_w: 1400
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 2900
+    conf: published
+    src:
+    - dell-f910-shop
+    note: max
+  drive_configs:
+  - count: 24
+    tb: 3.84
+  - count: 24
+    tb: 122.88
+  usable_tb:
+    v: null
+    conf: not_published
+    src:
+    - dell-f910-shop
+    note: OneFS protection-policy dependent
+performance:
+  read_gbs:
+    v: null
+    conf: not_published
+    src:
+    - dell-f910-shop
+  write_gbs:
+    v: null
+    conf: not_published
+    src:
+    - dell-f910-shop
+  min_nodes:
+    v: 3
+    conf: published
+    src:
+    - dell-f910-shop
+  nvidia_cert:
+    v: not listed (only F710 is)
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 2
+  speed_gbps: 100
+  connector: QSFP28
+  fabric_role: storage
+  note: front-end 40/100GbE (alt 2x 10/25 SFP28)
+- group: backend
+  count: 2
+  speed_gbps: 100
+  connector: QSFP28
+  fabric_role: storage-backend
+  note: inter-node
+sources:
+- key: dell-f910-shop
+  kind: web
+  title: Dell PowerScale F910 product page tech specs
+  url: https://www.dell.com/en-us/shop/povw/powerscale-f910
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  note: spec-sheet PDF h18248 403
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

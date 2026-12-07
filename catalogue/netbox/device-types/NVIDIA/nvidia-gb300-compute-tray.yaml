@@ -1,0 +1,51 @@
+---
+manufacturer: NVIDIA
+model: DGX GB300 compute tray
+slug: nvidia-gb300-compute-tray
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+comments: '1RU tray of the DGX GB300 NVL72 rack: 2 Grace CPUs + 4 Blackwell Ultra
+  GPUs; 4x ConnectX-8 single-port 800G OSFP; ONE BlueField-3 dual-port (right bay;
+  left bay holds two of the cluster OSFPs) - the user guide table still says ''2x
+  BlueField-3'' but its GB300 interface table, figure and the product page (18x BF3
+  per rack) show one; 4x E1.S, 1x M.2 boot, BMC + HMC; liquid-cooled GPUs/CPUs, blind-mate
+  NVLink, bus bar and liquid at the rear.
+
+
+  Sources: https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf,
+  https://www.nvidia.com/en-us/data-center/dgx-gb300/'
+interfaces:
+- name: ib0
+  label: Left Bay OSFP P3
+  type: 800gbase-x-osfp
+- name: ib1
+  label: Left Bay OSFP P4
+  type: 800gbase-x-osfp
+- name: ib2
+  label: Right Bay OSFP P3
+  type: 800gbase-x-osfp
+- name: ib3
+  label: Right Bay OSFP P4
+  type: 800gbase-x-osfp
+- name: bf1p1
+  label: Right Bay BF3 P1
+  type: 400gbase-x-qsfp112
+- name: bf1p2
+  label: Right Bay BF3 P2
+  type: 400gbase-x-qsfp112
+- name: bf1-bmc
+  label: BF3 RJ45
+  type: 1000base-t
+  mgmt_only: true
+- name: enP5p9s0
+  label: LAN
+  type: 10gbase-t
+- name: bmc
+  label: BMC
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: busbar
+  label: rear bus bar connector
+  type: busbar-clip-nvl

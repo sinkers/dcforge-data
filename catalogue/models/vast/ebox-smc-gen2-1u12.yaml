@@ -1,0 +1,237 @@
+schema: sd-dc/equipment@0.2
+id: vast-ebox-smc-gen2-1u12
+category: it.storage.node
+vendor: VAST Data
+model: EBox Gen2 1U12Drive (Supermicro AS-1116CS-TN)
+family: EBox
+part_numbers:
+- AS-1116CS-TN
+aliases:
+- SMC GEN2 EBOX
+- VAST Gen2 EBox
+platform: none
+cooling_variant: air
+form: 1U server (CNode + DNode in one)
+status: shipping
+announced: null
+description: 'VAST EBox (combined CNode and DNode) on Supermicro AS-1116CS-TN (H14 CloudDC, DC-MHS): 1x AMD EPYC 9555P 64C, 384 GB DDR5-6400,
+  12x U.2 bays (3x SCM + 9x QLC/TLC: 15, 30 or 60 TB class), 2x ConnectX-7 400G single-port (OSFP/QSFP112, NCP validated) or 2x CX-7 dual-port
+  200G QSFP112, 4x 1GbE AIOM, 2x Titanium PSUs, 700 W active / 900 W max.'
+lod: 100
+public: true
+confidence: published
+ru: 1
+mount: rack
+envelope_mm:
+  w: 437
+  d: 747
+  h: 43
+depth_mm: 747
+weight_kg:
+  v: 14.5
+  conf: published
+  note: VAST net weight 32 lb; ref-arch catalogue item has 15.4 kg from older KB revision
+power:
+  nameplate_kw: 0.9
+  typical_kw: 0.7
+  basis: 'VAST datasheet: Active 700 W, Max 900 W'
+  psu:
+    count: 2
+    rating_w: 1200
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 552.96
+    conf: derived
+    note: 9x 61.44 TB QLC (largest config, BOM Solidigm D5-P5336); 9x 30.72 = 276.48; 9x 15.36 = 138.24; SCM 3x 0.8/1.6/3.2 TB extra
+ports:
+- group: data
+  count: 2
+  speed_gbps: 400
+  connector: OSFP or QSFP112
+  nic: ConnectX-7 MCX75310AAS-NEAT
+  fabric_role: converged
+  note: 'alt: 2x CX-7 MCX755106AS-HEAT = 4x 200G QSFP112 for separated networks'
+- group: mgmt
+  count: 4
+  speed_gbps: 1
+  connector: RJ45
+  nic: AIOM AOC-AG-i4M-P (i350)
+  fabric_role: oob
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+  note: Supermicro BMC port, per SMC manual MNL-2761 (not in VAST sheet)
+physical:
+  src:
+  - vast-ebox-gen2
+  conf: published
+  body:
+    w_mm: 437
+    d_mm: 747
+    h_mm: 43
+  weight:
+    net_kg: 14.5
+    shipping_kg: 23.1
+  shipping:
+    w_mm: 605
+    d_mm: 1031
+    h_mm: 206
+    note: package 23.8 x 40.6 x 8.1 in
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name:
+        v: null
+        conf: not_published
+        src:
+        - vast-ebox-gen2
+        note: not in VAST BOM; see SMC manual
+electrical:
+  src:
+  - vast-ebox-gen2
+  conf: published
+  max_system_w: 900
+  typical_system_w: 700
+  psu:
+    count: 2
+    rating_w:
+      v: 1200
+      conf: published
+      note: VAST spec table says 2x 1200 W Titanium; VAST BOM lists PWS-2K09A-1R (2000 W Titanium CRPS) - conflicting in source
+    efficiency: 80 PLUS Titanium
+    redundancy: 1+1
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    inlet: iec-60320-c14
+    cord_connector: C13
+    max_input_a:
+      v: 7.5
+      note: 7.5-6 A at 200-240 Vac (1200 W rating)
+    per_psu_draw_w:
+      at_max:
+        v: 450
+        conf: derived
+        note: 900 W / 2 sharing; 900 W on one after failure
+      at_typical:
+        v: 350
+        conf: derived
+        note: 700 / 2
+  power_cords_supplied: 2x CBL-PWCD-0579-1 C14 to C13 6 ft (BOM)
+thermal:
+  src:
+  - vast-ebox-gen2
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: VAST says 'Airflow TBC'; PSU BOM is 'forward airflow'
+  inlet_c:
+    min: 10
+    max: 35
+  humidity: 8-90 % RH non-condensing
+  acoustics:
+    v: null
+    conf: not_published
+    src:
+    - vast-ebox-gen2
+    note: TBC
+  fans:
+    count: 2
+    hot_swap: false
+    note: FAN-0216L4-2 40x40x56 mm counter-rotating (BOM)
+compute:
+  cpu:
+    model: AMD EPYC 9555P (Turin) 64C
+    count: 1
+    tdp_w: 360
+  memory:
+    dimm_slots: 12
+    max_gb: 384
+    type: DDR5-6400 RDIMM
+  storage:
+    os: 2x 960 GB NVMe (M.2 per BOM; spec table says U.2)
+    data: 3x SCM U.2 + 9x QLC/TLC U.2
+    bays:
+    - form: U.2
+      count: 12
+      face: front
+  nics:
+  - model: ConnectX-7 MCX75310AAS-NEAT
+    count: 2
+    ports_each: 1
+    speed_gbps: 400
+    connector: OSFP/QSFP112
+    form: PCIe
+management:
+  src:
+  - vast-ebox-gen2
+  conf: published
+  bmc:
+    type:
+      v: Supermicro BMC
+      conf: estimate
+      note: VAST sheet does not describe the BMC; Supermicro H14 platform
+    redfish:
+      v: null
+      conf: not_published
+      src:
+      - vast-ebox-gen2
+    default_credentials: not_published
+    licence: SFT-DCMS-SINGLE node licence included in VAST BOM
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: VAST publishes none; Supermicro product page may
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - vast-ebox-gen2
+  warranty: 3 yr parts and labour, 3 yr onsite NBD (Supermicro EWCSC + OSNBD3 in VAST BOM)
+compliance:
+  certifications:
+  - FCC
+  - ICES
+  - CE
+  - VCCI
+  - RCM
+  - UKCA
+  - NRTL
+  - CB
+  - UL/CSA 62368-1
+  - IEC/EN 62368-1
+sources:
+- key: vast-ebox-gen2
+  kind: datasheet
+  title: SMC GEN2 EBOX - 1U12Drive
+  url: https://docs.vastdata.com/reference/docs/smc-gen1-ebox-1u12drive-1
+  date: 2026-12-01
+  accessed: 2026-12-06
+  public: true
+- key: smc-mnl-2761
+  kind: user_guide
+  title: Supermicro AS-1116CS-TN manual MNL-2761
+  url: https://www.supermicro.com/manuals/superserver/1U/MNL-2761.pdf
+  accessed: null
+  public: true
+  note: linked from VAST sheet; not read

@@ -1,0 +1,473 @@
+schema: sd-dc/equipment@0.2
+id: lenovo-gb300-nvl72-compute-tray
+category: it.gpu_server
+vendor: Lenovo
+model: Lenovo NVIDIA GB300 Compute Tray
+family: Lenovo Rack Scale AI
+part_numbers: [7DLZCTO2WW]
+aliases: ["7DLZ", "feature CAAX"]
+platform: gb300-nvl72
+cooling_variant: hybrid
+form: 1U compute tray in NVL72 MGX rack
+status: shipping
+description: >-
+  1U hybrid-cooled GB300 tray: 2x NVIDIA Grace (72 Arm V2 cores, 300 W) + 4x B300 GPUs (288 GB HBM3e), up to 960 GB
+  LPDDR5X, 8 internal E1.S NVMe bays (4 populated in reference config) + M.2 boot, 4x OSFP 800G ConnectX-8 (two
+  2-port CX8 boards), one PCIe Gen5 x16 slot for BlueField-3, AST2600 BMC + HMC, 1 GbE debug port. 50 V input from
+  the rack bus bar; CPU/GPU/HBM cold plates with rear QD in/out, 8x 40x56 mm fans for front components, PDB, M.2.
+lod: 100
+public: true
+confidence: estimate
+ru: 1
+mount: rack
+envelope_mm: {w: 438, d: 766, h: 43.6}
+depth_mm: 766
+weight_kg: 29
+power:
+  nameplate_kw: {v: 8.6, conf: estimate, src: [lp2357], note: "155 kW rack peak / 18 trays = 8.6 kW is an UPPER allocation incl. switch trays and ToR share; tray max not published"}
+  basis: "rack peak divided by 18 (estimate)"
+  psu: {count: 0, rating_w: null, redundancy: "busbar-fed, 50 V"}
+cooling: {method: hybrid, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: B300 (GB300), count: 4, hbm_gb: 288, tdp_w: null}
+ports:
+  - {group: east-west, count: 4, speed_gbps: 800, connector: OSFP, nic: "ConnectX-8 (2x 2-port boards)", fabric_role: compute}
+  - {group: north-south, count: 1, speed_gbps: null, connector: "BlueField-3 in PCIe Gen5 x16 slot", fabric_role: converged}
+  - {group: bmc, count: 1, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+  - {group: debug, count: 1, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+physical:
+  src: [lp2357]
+  conf: published
+  body: {w_mm: 438, d_mm: 766, h_mm: 43.6}
+  overall: {w_mm: 438, d_mm: 799, h_mm: 43.6, note: "799 mm including rear water connections"}
+  weight: {net_kg: 29}
+  rack: {standard: NVIDIA NVL rack}
+electrical:
+  src: [lp2357]
+  conf: published
+  busbar: {voltage_v: 50, kind: NVL, clip: "busbar clip at rear centre", note: "input range 47.5-51.5 V"}
+thermal:
+  src: [lp2357]
+  conf: published
+  cooling_method: hybrid
+  airflow: front-to-rear
+  inlet_c: {min: 10, max: 35}
+  inlet_derating: "1 C per 300 m to 1371 m"
+  ashrae_class: A2
+  fans: {count: 8, location: internal, note: "1U dual-rotor 40x56 mm, up to 34k/32.5k rpm"}
+  liquid:
+    cooled_components: [CPU, GPU, HBM]
+    connectors:
+      - {id: lq-in, type: UQDB04, location: rear right (QD in, water inlet as seen from rear)}
+      - {id: lq-out, type: UQDB04, location: rear left (QD out, water outlet as seen from rear)}
+    flow_lpm: {v: null, conf: not_published, src: [lp2357]}
+compute:
+  cpu: {model: NVIDIA Grace (72-core Arm Neoverse V2), count: 2, tdp_w: 300, cooling: liquid}
+  memory: {max_gb: 960, type: LPDDR5X-4266}
+  gpu_interconnect: {kind: NVLink 5 via rear cable cartridge, bandwidth_gbps: 1800}
+  storage: {os: "1x 1.92 TB M.2 NVMe", bays: [{form: E1.S, count: 8, face: internal, note: "non-hot-swap"}]}
+  nics: [{model: ConnectX-8, count: 4, ports_each: 1, speed_gbps: 800, connector: OSFP, form: "I/O board 900-9X86E-00CX-SP0"}]
+  dpus: [{model: BlueField-3, count: 1}]
+management:
+  src: [lp2357]
+  conf: published
+  bmc: {type: AST2600 + HMC, redfish: {supported: true}, ipmi: true, port: {interface: bmc, face: front, speed: 1000base-t}, default_credentials: {v: null, conf: not_published, src: [lp2357]}}
+  leds: ["system identification, reset, system power"]
+faces:
+  front:
+    src:
+    - lp2357
+    inventory:
+    - kind: port
+      label: OSFP (CX8)
+      count: 4
+    - kind: pcie_slot
+      label: PCIe Gen5 x16 (BlueField-3)
+      count: 1
+    - kind: port
+      label: BMC RJ45
+      count: 1
+    - kind: usb
+      label: USB 3.0 + USB 2.0 debug
+      count: 2
+    - kind: video
+      label: Mini DisplayPort
+      count: 1
+    figure:
+      src: lp2357
+      ref: Figure 3. Front view of the GB300 Compute Tray (p.6)
+      url: https://lenovopress.lenovo.com/lp2357.pdf
+      px_per_mm:
+        x: 2.2397
+        y: 2.5
+      scale_ref: body width 438 mm = 981 px (x 86-1067, black ears excluded); height 43.6 mm = 109 px (y 112-221)
+      check: x/y scales differ 11.6 % (rendered, not a true elevation); OSFP cage 26 x 11.3 mm (cage ~24); vs NVIDIA Fig. 12 same features dx
+        -1 to -2 mm, dy +0 to +3 mm
+    method: scaled-figure
+    tol_mm: 4
+    src_3d: catalogue/models3d/specs/lenovo-gb300-nvl72-compute-tray.yaml
+    zones:
+    - id: z-left-bay
+      kind: io_zone
+      label: 'Left bay: PCIe blank above, CX-8 OSFP x2 + 1G RJ45 below'
+      x_mm: 69
+      y_mm: 21.8
+      w_mm: 138
+      h_mm: 43.6
+    - id: z-e1s
+      kind: drive_zone
+      label: Up to 8x E1.S NVMe
+      x_mm: 200.5
+      y_mm: 24.1
+      w_mm: 126
+      h_mm: 33
+    - id: z-mgmt
+      kind: io_zone
+      label: Front I/O board
+      x_mm: 284
+      y_mm: 21.8
+      w_mm: 36
+      h_mm: 43.6
+    - id: z-right-bay
+      kind: io_zone
+      label: 'Right bay: BlueField-3 (PCIe Gen5 x16), CX-8 OSFP x2'
+      x_mm: 370
+      y_mm: 21.8
+      w_mm: 134
+      h_mm: 43.6
+    features:
+    - id: osfp-l1
+      kind: port
+      label: CX-8 NIC OSFP (left bay, 1)
+      x_mm: 28.2
+      y_mm: 14.1
+      w_mm: 26.0
+      h_mm: 11.3
+      connector: osfp
+      tol_mm: 4
+    - id: osfp-l2
+      kind: port
+      label: CX-8 NIC OSFP (left bay, 2)
+      x_mm: 74.0
+      y_mm: 14.1
+      w_mm: 25.3
+      h_mm: 11.3
+      connector: osfp
+      tol_mm: 4
+    - id: rj45-1g
+      kind: port
+      label: 1x 1G RJ45
+      x_mm: 111.2
+      y_mm: 13.7
+      w_mm: 17.9
+      h_mm: 10.7
+      connector: rj45
+      tol_mm: 4
+    - id: led-sys
+      kind: led
+      label: System LED (power)
+      x_mm: 271.9
+      y_mm: 33.7
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      tol_mm: 4
+    - id: led-2
+      kind: led
+      label: System LED 2 (reset/ID)
+      x_mm: 282.0
+      y_mm: 33.7
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      colour: white
+      tol_mm: 4
+    - id: led-3
+      kind: led
+      label: System LED 3 (reset/ID)
+      x_mm: 292.4
+      y_mm: 33.7
+      w_mm: 3.0
+      h_mm: 3.0
+      shape: round
+      colour: white
+      tol_mm: 4
+    - id: bmc
+      kind: port
+      label: Management port (BMC)
+      x_mm: 277.5
+      y_mm: 23.9
+      w_mm: 15.6
+      h_mm: 9.6
+      connector: rj45
+      port: bmc
+      tol_mm: 4
+    - id: usb3
+      kind: usb
+      label: 1x USB 3 (5Gb/s)
+      x_mm: 276.7
+      y_mm: 13.7
+      w_mm: 14.2
+      h_mm: 6.7
+      connector: usb-a
+      tol_mm: 4
+    - id: usb2-debug
+      kind: usb
+      label: USB 2.0 debug (small port)
+      x_mm: 292.8
+      y_mm: 27.5
+      w_mm: 7.5
+      h_mm: 2.3
+      tol_mm: 4
+      note: LP2357 lists USB 3.0 + USB 2.0 debug; small upper port assigned by elimination
+    - id: minidp
+      kind: video
+      label: Mini DisplayPort
+      x_mm: 292.4
+      y_mm: 12.7
+      w_mm: 8.2
+      h_mm: 4.7
+      connector: mini-dp
+      tol_mm: 4
+    - id: bf3-rj45
+      kind: port
+      label: BlueField-3 RJ45
+      x_mm: 336.6
+      y_mm: 33.4
+      w_mm: 17.9
+      h_mm: 11.3
+      connector: rj45
+      tol_mm: 4
+    - id: bf3-p1
+      kind: port
+      label: BlueField-3 port 1
+      x_mm: 373.5
+      y_mm: 32.4
+      w_mm: 20.1
+      h_mm: 9.3
+      connector: qsfp112
+      tol_mm: 4
+    - id: bf3-p2
+      kind: port
+      label: BlueField-3 port 2
+      x_mm: 395.5
+      y_mm: 32.4
+      w_mm: 20.9
+      h_mm: 9.3
+      connector: qsfp112
+      tol_mm: 4
+    - id: osfp-r1
+      kind: port
+      label: CX-8 NIC OSFP (right bay, 1)
+      x_mm: 331.8
+      y_mm: 13.7
+      w_mm: 24.6
+      h_mm: 10.7
+      connector: osfp
+      tol_mm: 4
+    - id: osfp-r2
+      kind: port
+      label: CX-8 NIC OSFP (right bay, 2)
+      x_mm: 377.2
+      y_mm: 13.7
+      w_mm: 24.6
+      h_mm: 10.7
+      connector: osfp
+      tol_mm: 4
+    - id: e1s-1
+      kind: drive_bay
+      label: E1.S bay 1
+      x_mm: 145.8
+      y_mm: 24.1
+      w_mm: 14.7
+      h_mm: 31.3
+      tol_mm: 4
+    - id: e1s-2
+      kind: drive_bay
+      label: E1.S bay 2
+      x_mm: 161.43
+      y_mm: 24.1
+      w_mm: 14.7
+      h_mm: 31.3
+      tol_mm: 4
+    - id: e1s-3
+      kind: drive_bay
+      label: E1.S bay 3
+      x_mm: 177.06
+      y_mm: 24.1
+      w_mm: 14.7
+      h_mm: 31.3
+      tol_mm: 4
+    - id: e1s-4
+      kind: drive_bay
+      label: E1.S bay 4
+      x_mm: 192.69
+      y_mm: 24.1
+      w_mm: 14.7
+      h_mm: 31.3
+      tol_mm: 4
+    - id: e1s-5
+      kind: drive_bay
+      label: E1.S bay 5
+      x_mm: 208.32
+      y_mm: 24.1
+      w_mm: 14.7
+      h_mm: 31.3
+      tol_mm: 4
+    - id: e1s-6
+      kind: drive_bay
+      label: E1.S bay 6
+      x_mm: 223.95
+      y_mm: 24.1
+      w_mm: 14.7
+      h_mm: 31.3
+      tol_mm: 4
+    - id: e1s-7
+      kind: drive_bay
+      label: E1.S bay 7
+      x_mm: 239.58
+      y_mm: 24.1
+      w_mm: 14.7
+      h_mm: 31.3
+      tol_mm: 4
+    - id: e1s-8
+      kind: drive_bay
+      label: E1.S bay 8
+      x_mm: 255.21
+      y_mm: 24.1
+      w_mm: 14.7
+      h_mm: 31.3
+      tol_mm: 4
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -11.15
+      y_mm: 21.8
+      w_mm: 22.3
+      h_mm: 43.6
+      z_mm: 3.0
+      tol_mm: 5
+      note: '[x -36.5..0.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 449.15
+      y_mm: 21.8
+      w_mm: 22.3
+      h_mm: 43.6
+      z_mm: 3.0
+      tol_mm: 5
+      note: '[x 438.0..474.5 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+  rear:
+    src:
+    - lp2357
+    inventory:
+    - kind: liquid_connector
+      label: QD out (water outlet)
+      count: 1
+    - kind: liquid_connector
+      label: QD in (water inlet)
+      count: 1
+    - kind: power_inlet
+      label: busbar clip
+      count: 1
+    - kind: port
+      label: NVLink cable cartridge connectors
+      count: 4
+    figure:
+      src: lp2357
+      ref: Figure 4. Rear view of the GB300 Compute Tray (p.7)
+      url: https://lenovopress.lenovo.com/lp2357.pdf
+      px_per_mm:
+        x: 2.7466
+        y: 2.8211
+      scale_ref: body width 438 mm = 1203 px (x 22-1225); height 43.6 mm = 123 px (y 63-186)
+      check: sx/sy differ 2.7 %; busbar clip centre 217.7 mm vs W/2 219 (-1.3 mm); NVLink connector pairs centred at 217.3 and 217.8
+    method: scaled-figure
+    tol_mm: 3.5
+    src_3d: catalogue/models3d/specs/lenovo-gb300-nvl72-compute-tray.yaml
+    zones:
+    - id: z-nvlink
+      kind: io_zone
+      label: NVLink cable-cartridge connector field
+      x_mm: 218
+      y_mm: 23.2
+      w_mm: 362
+      h_mm: 31
+    features:
+    - id: lq-supply
+      kind: liquid_connector
+      label: QD in (water inlet, supply)
+      x_mm: 420.2
+      y_mm: 27.8
+      w_mm: 21.8
+      h_mm: 19.5
+      shape: round
+      z_mm: 33
+      connector: uqd04
+      port: supply
+      tol_mm: 3.5
+      note: UQDB04; proud 33 mm (799 - 766)
+    - id: lq-return
+      kind: liquid_connector
+      label: QD out (water outlet, return)
+      x_mm: 16.9
+      y_mm: 27.1
+      w_mm: 20.8
+      h_mm: 19.5
+      shape: round
+      z_mm: 33
+      connector: uqd04
+      port: return
+      tol_mm: 3.5
+      note: UQDB04
+    - id: busbar-clip
+      kind: other
+      label: Busbar clip (50 V DC)
+      x_mm: 217.7
+      y_mm: 25.5
+      w_mm: 25.9
+      h_mm: 33.0
+      tol_mm: 3.5
+    - id: nvlink-1
+      kind: port
+      label: NVLink cable cartridge connector 1
+      x_mm: 73.5
+      y_mm: 23.2
+      w_mm: 63.7
+      h_mm: 30.5
+      tol_mm: 3.5
+    - id: nvlink-2
+      kind: port
+      label: NVLink cable cartridge connector 2
+      x_mm: 147.3
+      y_mm: 23.2
+      w_mm: 64.1
+      h_mm: 30.5
+      tol_mm: 3.5
+    - id: nvlink-3
+      kind: port
+      label: NVLink cable cartridge connector 3
+      x_mm: 287.3
+      y_mm: 23.2
+      w_mm: 64.4
+      h_mm: 30.5
+      tol_mm: 3.5
+    - id: nvlink-4
+      kind: port
+      label: NVLink cable cartridge connector 4
+      x_mm: 362.1
+      y_mm: 23.2
+      w_mm: 64.8
+      h_mm: 30.5
+      tol_mm: 3.5
+liquid_ports:
+  - {name: supply, type: UQDB04, direction: in, face: rear}
+  - {name: return, type: UQDB04, direction: out, face: rear}
+geometry:
+  cad: [{format: STEP, url: null, access: none}]
+  drawings: [{title: "Front / rear / internal labelled", src: lp2357, ref: "Figures 3-5", orthographic: true, labelled: true}]
+commercial:
+  list_price: {v: null, conf: not_published}
+  warranty: "3- or 5-year CRU + onsite 9x5 NBD"
+sources:
+  - {key: lp2357, kind: product_guide, title: "Lenovo NVIDIA GB300 NVL72 Rack Scale AI Product Guide (LP2357)", url: "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai", version: LP2357, accessed: 2026-12-06, public: true}

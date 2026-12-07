@@ -1,0 +1,30 @@
+id: generic-mgmt-server-1u
+category: it.server.management
+vendor: generic
+model: Management / control-plane server, 1U (BCM head node, Kubernetes or Slurm control, login)
+description: Placeholder for the RA's control-plane nodes; the RAs specify roles and counts, not a model.
+ru: 1
+weight_kg: 20
+power:
+  nameplate_kw: 0.6
+  basis: estimate
+  1U single/dual-socket with 1+1 PSU: null
+cooling:
+  method: air
+ports:
+- group: inband
+  count: 2
+  speed_gbps: 200
+  connector: QSFP112
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+confidence: estimate
+public: true
+sources:
+- key: estimate
+  title: placeholder
+  public: true

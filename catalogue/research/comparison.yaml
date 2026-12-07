@@ -1,0 +1,3291 @@
+_note: 'Attribute x architecture matrix. Cell: v = value as published, s = source numbers (data/sources.yaml). ''not published''
+  = looked for and absent; ''not stated in the sources read'' = not found in what was read. [INF] = arithmetic on published
+  figures; DERIVED = judgement where the source is not public. No ranking.'
+date: '2026-12-07'
+architectures:
+- id: sp-b300-xdr
+  label: SuperPOD B300 XDR
+  group: NVIDIA SuperPOD / BasePOD
+  publisher: NVIDIA
+  catalogue: nvidia-dgx-superpod-b300-xdr
+- id: sp-b300-sx
+  label: SuperPOD B300 Spectrum-4
+  group: NVIDIA SuperPOD / BasePOD
+  publisher: NVIDIA
+  catalogue: nvidia-dgx-superpod-b300-spectrum-x
+- id: sp-b200
+  label: SuperPOD B200
+  group: NVIDIA SuperPOD / BasePOD
+  publisher: NVIDIA
+  catalogue: nvidia-dgx-superpod-b200
+- id: sp-h100-h200
+  label: SuperPOD H100 / H200
+  group: NVIDIA SuperPOD / BasePOD
+  publisher: NVIDIA
+  catalogue: null
+- id: sp-gb200
+  label: SuperPOD GB200
+  group: NVIDIA SuperPOD / BasePOD
+  publisher: NVIDIA
+  catalogue: null
+- id: sp-gb300
+  label: SuperPOD GB300
+  group: NVIDIA SuperPOD / BasePOD
+  publisher: NVIDIA
+  catalogue: nvidia-dgx-superpod-gb300
+- id: sp-vr
+  label: SuperPOD Vera Rubin NVL72
+  group: NVIDIA SuperPOD / BasePOD
+  publisher: NVIDIA
+  catalogue: null
+- id: basepod
+  label: BasePOD
+  group: NVIDIA SuperPOD / BasePOD
+  publisher: NVIDIA
+  catalogue: nvidia-dgx-basepod
+- id: era-hgx-b300
+  label: ERA HGX B300 (2-8-9-800)
+  group: NVIDIA Enterprise RA / NCP
+  publisher: NVIDIA
+  catalogue: nvidia-enterprise-ra-hgx-b300
+- id: era-hgx-b200
+  label: ERA HGX H/B200 (2-8-9-400)
+  group: NVIDIA Enterprise RA / NCP
+  publisher: NVIDIA
+  catalogue: null
+- id: era-rtx
+  label: ERA RTX PRO (2-8-5-200)
+  group: NVIDIA Enterprise RA / NCP
+  publisher: NVIDIA
+  catalogue: null
+- id: era-nvl72
+  label: ERA GB300 NVL72 (2-4-5-800)
+  group: NVIDIA Enterprise RA / NCP
+  publisher: NVIDIA
+  catalogue: nvidia-enterprise-ra-gb300-nvl72
+- id: era-vr
+  label: ERA Vera Rubin NVL72
+  group: NVIDIA Enterprise RA / NCP
+  publisher: NVIDIA
+  catalogue: null
+- id: smc-era
+  label: Supermicro SRS-48UAC-B300SX
+  group: Server OEMs
+  publisher: Supermicro
+  catalogue: null
+- id: smc-72lc
+  label: Supermicro 72-node LC B300
+  group: Server OEMs
+  publisher: Supermicro
+  catalogue: supermicro-supercluster-b300-72n-lc
+- id: smc-gb300
+  label: Supermicro GB300 NVL72
+  group: Server OEMs
+  publisher: Supermicro
+  catalogue: null
+- id: dell
+  label: Dell AI Factory H04688
+  group: Server OEMs
+  publisher: Dell
+  catalogue: null
+- id: hpe
+  label: HPE XD690 / NVL72
+  group: Server OEMs
+  publisher: HPE
+  catalogue: null
+- id: lenovo-289
+  label: Lenovo Hybrid AI 289
+  group: Server OEMs
+  publisher: Lenovo
+  catalogue: null
+- id: lenovo-gb300
+  label: Lenovo GB300 NVL72 (LP2357)
+  group: Server OEMs
+  publisher: Lenovo
+  catalogue: null
+- id: gigabyte
+  label: Gigabyte GIGAPOD B300
+  group: Server OEMs
+  publisher: Gigabyte
+  catalogue: null
+- id: asus
+  label: ASUS AI POD
+  group: Server OEMs
+  publisher: ASUS
+  catalogue: null
+- id: cisco-b300
+  label: Cisco N9000 HGX B300 ERA
+  group: Network OEM
+  publisher: Cisco
+  catalogue: null
+- id: cisco-gb300
+  label: Cisco N9000 GB300 NVL72 ERA
+  group: Network OEM
+  publisher: Cisco
+  catalogue: null
+- id: cisco-ncp
+  label: Cisco N9000 Cloud (NCP) B300
+  group: Network OEM
+  publisher: Cisco
+  catalogue: null
+- id: vertiv-rd027
+  label: Vertiv RD027 (GB300)
+  group: Power / cooling
+  publisher: Vertiv
+  catalogue: null
+- id: se-rd110
+  label: Schneider RD110/111 (GB300)
+  group: Power / cooling
+  publisher: Schneider Electric
+  catalogue: null
+- id: eaton-rd505
+  label: Eaton RD505
+  group: Power / cooling
+  publisher: Eaton / Trane
+  catalogue: null
+attributes:
+- group: Document
+  id: doc
+  label: Document, version
+  cells:
+    sp-b300-xdr:
+      v: RA-11339-001 V01, 2025-07-23
+      s:
+      - 1
+    sp-b300-sx:
+      v: RA-11337-001 V01, 2025-05-29
+      s:
+      - 2
+    sp-b200:
+      v: RA-11334-001 V08, 2025-04-24
+      s:
+      - 4
+    sp-h100-h200:
+      v: RA-11333-001 V11 (2023-09-22); RA-11336-001 V2 (2025-04-14)
+      s:
+      - 6
+    sp-gb200:
+      v: RA-11338-001 V01, 2025-06-16
+      s:
+      - 7
+    sp-gb300:
+      v: unnumbered PDF, 2025-11-07
+      s:
+      - 8
+    sp-vr:
+      v: unnumbered PDFs (IB, Spectrum-X), 2026-09-15
+      s:
+      - 9
+    basepod:
+      v: RA-11127-001 V5, 2025-08-06
+      s:
+      - 11
+    era-hgx-b300:
+      v: no number or version; © 2025-2026
+      s:
+      - 13
+    era-hgx-b200:
+      v: no number or version; © 2025-2026
+      s:
+      - 14
+    era-rtx:
+      v: no number or version; © 2025-2026
+      s:
+      - 15
+    era-nvl72:
+      v: no number or version; © 2025-2026
+      s:
+      - 16
+    era-vr:
+      v: no number or version; © 2026
+      s:
+      - 17
+    smc-era:
+      v: datasheet © 2026
+      s:
+      - 29
+    smc-72lc:
+      v: datasheet © 2025
+      s:
+      - 30
+    smc-gb300:
+      v: product page, undated
+      s:
+      - 31
+    dell:
+      v: H04688.1, Jul 2026
+      s:
+      - 33
+    hpe:
+      v: RA a00157780enw (not retrieved); QuickSpecs
+      s:
+      - 35
+      - 34
+    lenovo-289:
+      v: LP2286, 2026-09-09
+      s:
+      - 36
+    lenovo-gb300:
+      v: LP2357, 2026-08-30
+      s:
+      - 37
+    gigabyte:
+      v: product pages, undated
+      s:
+      - 38
+    asus:
+      v: AI Factory page, undated
+      s:
+      - 39
+    cisco-b300:
+      v: '2026-09-08'
+      s:
+      - 40
+    cisco-gb300:
+      v: '2026-10-19'
+      s:
+      - 41
+    cisco-ncp:
+      v: '2026-09-08'
+      s:
+      - 42
+    vertiv-rd027:
+      v: RD027, 2025
+      s:
+      - 43
+    se-rd110:
+      v: RD110DSR0 / RD111DSR0 (press release 2025-09-18; PDF not retrieved)
+      s:
+      - 45
+    eaton-rd505:
+      v: RD505, 2026-08
+      s:
+      - 46
+- group: Document
+  id: status
+  label: Standing relative to NVIDIA
+  cells:
+    sp-b300-xdr:
+      v: NVIDIA RA
+      s: []
+    sp-b300-sx:
+      v: NVIDIA RA
+      s: []
+    sp-b200:
+      v: NVIDIA RA
+      s: []
+    sp-h100-h200:
+      v: NVIDIA RA
+      s: []
+    sp-gb200:
+      v: NVIDIA RA
+      s: []
+    sp-gb300:
+      v: NVIDIA RA
+      s: []
+    sp-vr:
+      v: NVIDIA RA
+      s: []
+    basepod:
+      v: NVIDIA RA
+      s: []
+    era-hgx-b300:
+      v: NVIDIA RA
+      s: []
+    era-hgx-b200:
+      v: NVIDIA RA
+      s: []
+    era-rtx:
+      v: NVIDIA RA
+      s: []
+    era-nvl72:
+      v: NVIDIA RA
+      s: []
+    era-vr:
+      v: NVIDIA RA
+      s: []
+    smc-era:
+      v: NVIDIA-endorsed ERA implementation
+      s:
+      - 12
+      - 29
+    smc-72lc:
+      v: OEM design on a 72-node SU; not on NVIDIA's ERA index
+      s:
+      - 30
+    smc-gb300:
+      v: OEM rack product
+      s:
+      - 31
+    dell:
+      v: ERA implementation (XE9780 listed on NVIDIA index)
+      s:
+      - 33
+    hpe:
+      v: ERA implementation (XD690, 128 nodes, on NVIDIA index)
+      s:
+      - 35
+    lenovo-289:
+      v: ERA implementation, NVIDIA Design Review Board certified to 32 SU
+      s:
+      - 36
+    lenovo-gb300:
+      v: OEM rack product guide
+      s:
+      - 37
+    gigabyte:
+      v: OEM design; not on NVIDIA's ERA index
+      s:
+      - 38
+    asus:
+      v: '''validated by NVIDIA''; not on NVIDIA''s ERA index'
+      s:
+      - 39
+    cisco-b300:
+      v: ERA implementation
+      s:
+      - 40
+    cisco-gb300:
+      v: ERA implementation
+      s:
+      - 41
+    cisco-ncp:
+      v: states 'NCP compliant'
+      s:
+      - 42
+    vertiv-rd027:
+      v: facility reference design for NVIDIA GB300 SuperPOD
+      s:
+      - 43
+    se-rd110:
+      v: facility reference design for GB300 NVL72
+      s:
+      - 45
+    eaton-rd505:
+      v: facility reference design (gigawatt campus)
+      s:
+      - 46
+- group: Document
+  id: workload
+  label: Workload (RA's own wording; class only where its words say so)
+  cells:
+    sp-b300-xdr:
+      v: 'no training/inference/agentic wording: "The NVIDIA DGX SuperPOD architecture has been designed to power the next-generation
+        AI factories with unparalleled performance, scalability, and innovation that supports all customers in the enterprise,
+        higher education, research, and the public sector."'
+      s:
+      - 1
+    sp-b300-sx:
+      v: 'no training/inference/agentic wording: "The NVIDIA DGX SuperPOD architecture has been designed to power the next-generation
+        AI factories with unparalleled performance, scalability, and innovation that supports all customers in the enterprise,
+        higher education, research, and the public sector."'
+      s:
+      - 2
+    sp-b200:
+      v: 'no training/inference/agentic wording: "Designed to provide the levels of computing performance required to solve
+        advanced computational challenges in AI, high performance computing (HPC), and hybrid applications where the two are
+        combined to improve prediction performance and time-to-solution."'
+      s:
+      - 4
+    sp-h100-h200:
+      v: 'no training/inference/agentic wording: "Designed to provide the levels of computing performance required to solve
+        advanced computational challenges in AI, high performance computing (HPC), and hybrid applications where the two are
+        combined to improve prediction performance and time-to-solution."'
+      s:
+      - 6
+    sp-gb200:
+      v: 'no training/inference/agentic wording: "The NVIDIA DGX SuperPOD architecture has been designed to power the next-generation
+        AI factories with unparalleled performance, scalability, and innovation that supports all customers in the enterprise,
+        higher education, research, and the public sector."'
+      s:
+      - 7
+    sp-gb300:
+      v: 'inference: "The NVIDIA DGX SuperPOD architecture has been designed to power the next-generation AI factories with
+        unparalleled performance, scalability, and innovation that supports all customers in the enterprise, higher education,
+        research, and the public sector."'
+      s:
+      - 8
+    sp-vr:
+      v: 'inference: "The NVIDIA DGX SuperPOD architecture has been designed to power next-generation AI factories with unparalleled
+        performance, scalability, and innovation that supports all customers in the enterprise, finance, higher education,
+        research, and th[e public sector]"'
+      s:
+      - 9
+    basepod:
+      v: 'training, inference: "The system required to process, train, and serve these next generation models must also grow.
+        Training models commonly use dozens of GPUs for evaluating and optimizing different model configurations and parameters."'
+      s:
+      - 11
+    era-hgx-b300:
+      v: 'training, inference: "The NVIDIA HGX AI Factory is designed to support enterprise AI inference workloads with industry-leading
+        performance in an air-cooled form factor, AI training and fine-tuning, and high-performance computing (HPC) applications."'
+      s:
+      - 13
+    era-hgx-b200:
+      v: 'training, inference: "The NVIDIA HGX AI Factory is designed to support enterprise AI training, fine-tuning, and
+        inference workloads with industry-leading performance in an air-cooled form factor, as well as high-performance computing
+        (HPC) applications."'
+      s:
+      - 14
+    era-rtx:
+      v: 'inference, inference-agentic: "The NVIDIA RTX PRO AI Factory supports a range of enterprise workloads, including
+        agentic AI inference, physical and industrial AI, visual computing, and high-performance computing for data analytics
+        and simulation."'
+      s:
+      - 15
+    era-nvl72:
+      v: 'training, inference: "The NVIDIA Enterprise Reference Architecture (Enterprise RA) with NVIDIA GB300 NVL72 and NVIDIA
+        Spectrum-X Networking powers enterprise data centers for AI training and inference at massive scale, enabling real-time
+        applications and trillion-parameter models."'
+      s:
+      - 16
+    era-vr:
+      v: 'inference, inference-agentic: "Enterprise AI is moving from pilots to production as reasoning models and long-running
+        agents increase demand for inference, context retrieval, and tool execution."'
+      s:
+      - 17
+    smc-era:
+      v: 'training, inference, inference-agentic: "Target Deployment Use Cases High-volume AI inference, foundation AI model
+        training, FP32 HPC, large scale Agentic AI workloads"'
+      s:
+      - 29
+    smc-72lc:
+      v: 'training, inference, inference-agentic: "The Supermicro NVIDIA HGX platform is the building block of the world''s
+        largest AI training clusters"'
+      s:
+      - 30
+    smc-gb300:
+      v: 'training, inference: "AI/Deep Learning Training and Inference"'
+      s:
+      - 31
+    dell:
+      v: 'training: "the solution enables enterprises to efficiently train, fine‑tune, and deploy LLMs using resilient, predictable,
+        cost‑effective, on‑premises infrastructure."'
+      s:
+      - 33
+    hpe:
+      v: not stated in the sources read (not checked for workload)
+      s: []
+    lenovo-289:
+      v: 'training, inference: "is ideally suited for model training and large-scale inference use cases."'
+      s:
+      - 36
+    lenovo-gb300:
+      v: 'training, inference: "The NVIDIA GB300 NVL72 is a platform designed for AI reasoning performance and efficiency,
+        a scalable building block approach design"'
+      s:
+      - 37
+    gigabyte:
+      v: 'not stated (Page would not load: HTTP 403 via curl and via WebFetch. Not stated / not verified.)'
+      s:
+      - 38
+    asus:
+      v: 'inference-agentic: "The AI Factory with ASUS AI POD, validated by NVIDIA, provides guidance for developing, deploying,
+        and managing agentic AI, physical AI, and HPC workloads on the NVIDIA Blackwell platform on-premises."'
+      s:
+      - 39
+    cisco-b300:
+      v: 'not stated; tested use cases: "a number of enterprise-centric customer use cases around fine-tuning, inferencing,
+        and RAG"'
+      s:
+      - 40
+    cisco-gb300:
+      v: 'not stated; tested use cases: "several enterprise-centric customer use cases around fine-tuning, inferencing, and
+        RAG"'
+      s:
+      - 41
+    cisco-ncp:
+      v: 'not stated; tested use cases: "meant for collective communications between the GPUs while solving a scientific problem
+        or executing AI training"'
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read (not checked for workload)
+      s: []
+    se-rd110:
+      v: not stated in the sources read (not checked for workload)
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read (not checked for workload)
+      s: []
+- group: Scale
+  id: su
+  label: Scalable unit (SU)
+  cells:
+    sp-b300-xdr:
+      v: 72 DGX B300 / 576 GPUs
+      s:
+      - 1
+    sp-b300-sx:
+      v: 64 DGX B300 / 512 GPUs
+      s:
+      - 2
+    sp-b200:
+      v: '32 DGX B200 / 256 GPUs (31 usable: one port to UFM)'
+      s:
+      - 4
+    sp-h100-h200:
+      v: 32 DGX / 256 GPUs (31 usable)
+      s:
+      - 6
+    sp-gb200:
+      v: 8 NVL72 racks / 576 GPUs
+      s:
+      - 7
+    sp-gb300:
+      v: 8 NVL72 racks / 576 GPUs
+      s:
+      - 8
+    sp-vr:
+      v: 'IB: 8 racks / 576 GPUs; Spectrum-X: 3 racks / 216 GPUs'
+      s:
+      - 9
+    basepod:
+      v: none (2-8 nodes)
+      s:
+      - 11
+    era-hgx-b300:
+      v: 4 nodes / 32 GPUs
+      s:
+      - 13
+    era-hgx-b200:
+      v: 4 nodes / 32 GPUs
+      s:
+      - 14
+    era-rtx:
+      v: 4 nodes / 32 GPUs
+      s:
+      - 15
+    era-nvl72:
+      v: 1 rack / 72 GPUs
+      s:
+      - 16
+    era-vr:
+      v: 3 racks / 216 GPUs (partial fSU of 1-2 racks allowed)
+      s:
+      - 17
+    smc-era:
+      v: 4 / 8 / 32 nodes
+      s:
+      - 29
+    smc-72lc:
+      v: 72 nodes / 576 GPUs
+      s:
+      - 30
+    smc-gb300:
+      v: 1 rack
+      s:
+      - 31
+    dell:
+      v: cluster of 2-16 XE9780 (no SU named)
+      s:
+      - 33
+    hpe:
+      v: ERA 4-node SU, 128 nodes
+      s:
+      - 35
+    lenovo-289:
+      v: 4 nodes / 32 GPUs (1 rack, or 2 if power-limited)
+      s:
+      - 36
+    lenovo-gb300:
+      v: single rack
+      s:
+      - 37
+    gigabyte:
+      v: '72 servers / 576 GPUs; GB300: 16 racks / 1,152 GPUs'
+      s:
+      - 38
+    asus:
+      v: HGX B300 LC 72 (Quantum) or 32 (Spectrum) nodes; NVL72 16 racks
+      s:
+      - 39
+    cisco-b300:
+      v: design points 16/32/64/128 nodes
+      s:
+      - 40
+    cisco-gb300:
+      v: 2/4/8/16 racks
+      s:
+      - 41
+    cisco-ncp:
+      v: 32 nodes / 256 GPUs; SU group 4 SU
+      s:
+      - 42
+    vertiv-rd027:
+      v: 2 SuperPODs (pods) of 8 NVL72
+      s:
+      - 43
+    se-rd110:
+      v: three 1,152-GPU GB300 clusters in one hall
+      s:
+      - 45
+    eaton-rd505:
+      v: 8 modules of 102.4 MW
+      s:
+      - 46
+- group: Scale
+  id: range
+  label: Scale range stated
+  cells:
+    sp-b300-xdr:
+      v: 1-18 SU tabled (10,368 GPUs); 'beyond 72 SU'; focus 8 SU
+      s:
+      - 1
+    sp-b300-sx:
+      v: 1-16 SU tabled; 'beyond 64 SU, 2000+ nodes'; focus 4 SU
+      s:
+      - 2
+    sp-b200:
+      v: 1-4 SU; core tier from 512 nodes; 'beyond 64 SU'
+      s:
+      - 4
+    sp-h100-h200:
+      v: as B200
+      s:
+      - 6
+    sp-gb200:
+      v: to 16 SU / 9,216 GPUs; contact NVIDIA from 4 SU
+      s:
+      - 7
+    sp-gb300:
+      v: to 16 SU / 9,216 GPUs; contact NVIDIA from 4 SU
+      s:
+      - 8
+    sp-vr:
+      v: IB to 18 SU / 10,368; SX to 32 SU / 6,912
+      s:
+      - 9
+    basepod:
+      v: 2-8 DGX
+      s:
+      - 11
+    era-hgx-b300:
+      v: tables at 32/64/128 nodes; max 128 nodes / 1,024 GPUs
+      s:
+      - 13
+    era-hgx-b200:
+      v: 32/64/128 nodes
+      s:
+      - 14
+    era-rtx:
+      v: 16 and 32 nodes (1-8 SU, 256 GPUs)
+      s:
+      - 15
+    era-nvl72:
+      v: 1-8 racks / 576 GPUs
+      s:
+      - 16
+    era-vr:
+      v: 1-9 SU / 1,944 GPUs
+      s:
+      - 17
+    smc-era:
+      v: up to 32 nodes / 256 GPUs
+      s:
+      - 29
+    smc-72lc:
+      v: 72 nodes
+      s:
+      - 30
+    smc-gb300:
+      v: 1 rack
+      s:
+      - 31
+    dell:
+      v: 2-16 XE9780 (128 GPUs)
+      s:
+      - 33
+    hpe:
+      v: 128 nodes
+      s:
+      - 35
+    lenovo-289:
+      v: 3/4, 8, 32 SU (to 1,024 GPUs)
+      s:
+      - 36
+    lenovo-gb300:
+      v: 1 rack
+      s:
+      - 37
+    gigabyte:
+      v: 72 nodes; 16 NVL72 racks
+      s:
+      - 38
+    asus:
+      v: not published
+      s: []
+    cisco-b300:
+      v: 128-1,024 GPUs
+      s:
+      - 40
+    cisco-gb300:
+      v: 144-1,152 GPUs
+      s:
+      - 41
+    cisco-ncp:
+      v: 2-tier to 1,024 nodes / 8,192 GPUs; 3-tier to 65,536
+      s:
+      - 42
+    vertiv-rd027:
+      v: 2.5 MW
+      s:
+      - 43
+    se-rd110:
+      v: 7.5 MW
+      s:
+      - 45
+    eaton-rd505:
+      v: 1 GW
+      s:
+      - 46
+- group: Node
+  id: node
+  label: Compute node / system
+  cells:
+    sp-b300-xdr:
+      v: 'DGX B300 (AC): 8x B300, 2x Xeon 6776P, 2 TB'
+      s:
+      - 1
+      - 3
+    sp-b300-sx:
+      v: DGX B300 (DC busbar)
+      s:
+      - 2
+    sp-b200:
+      v: 'DGX B200: 8x B200, 2x Xeon 8570'
+      s:
+      - 4
+    sp-h100-h200:
+      v: 'DGX H100 / H200: 2x Xeon 8480C'
+      s:
+      - 6
+    sp-gb200:
+      v: 'DGX GB200 NVL72: 18 trays x (2 Grace + 4 B200) + 9 NVSwitch trays'
+      s:
+      - 7
+    sp-gb300:
+      v: DGX GB300 NVL72
+      s:
+      - 8
+    sp-vr:
+      v: 'DGX VR NVL72: 18 trays x (2 Vera + 4 Rubin)'
+      s:
+      - 9
+    basepod:
+      v: DGX B200 / H200 / H100
+      s:
+      - 11
+    era-hgx-b300:
+      v: OEM HGX B300, 2-socket 48-56 cores, >=2 TB
+      s:
+      - 13
+    era-hgx-b200:
+      v: OEM HGX H100/H200/B200
+      s:
+      - 14
+    era-rtx:
+      v: OEM 8x RTX PRO 6000 BSE (96 GB)
+      s:
+      - 15
+    era-nvl72:
+      v: 'GB300 NVL72 rack: tray 2 Grace + 4 B300'
+      s:
+      - 16
+    era-vr:
+      v: 'VR NVL72: tray 2 Vera + 4 Rubin'
+      s:
+      - 17
+    smc-era:
+      v: SYS-822GS-NB3RT 8U air, 15 kW max
+      s:
+      - 29
+    smc-72lc:
+      v: AS-4126GS-NB3RT-LCC / SYS-422GS-NB3RT-LCC 4U DLC
+      s:
+      - 30
+      - 32
+    smc-gb300:
+      v: 18x ARS-121GL-NB3 trays
+      s:
+      - 31
+    dell:
+      v: XE9780 (8x B300, Xeon 6 6767P)
+      s:
+      - 33
+    hpe:
+      v: Compute XD690 (B300, air); GB200/GB300 NVL72 by HPE
+      s:
+      - 34
+    lenovo-289:
+      v: SR680a V4 (B300); V3 400G versions SR680a/SR685a/SR780a
+      s:
+      - 36
+    lenovo-gb300:
+      v: GB300 NVL72, 18 trays
+      s:
+      - 37
+    gigabyte:
+      v: G4L4 4U or TO46 4OU (DLC); 8U (air)
+      s:
+      - 38
+    asus:
+      v: 5RU (LC) / 9RU (air) HGX B300
+      s:
+      - 39
+    cisco-b300:
+      v: UCS C880A M8 or Supermicro NB3RT
+      s:
+      - 40
+    cisco-gb300:
+      v: Supermicro SRS-GB300-NVL72
+      s:
+      - 41
+    cisco-ncp:
+      v: HGX B300
+      s:
+      - 42
+    vertiv-rd027:
+      v: GB300 NVL72
+      s:
+      - 43
+    se-rd110:
+      v: GB300 NVL72
+      s:
+      - 45
+    eaton-rd505:
+      v: GB200/GB300/VR NVL72 and beyond
+      s:
+      - 46
+- group: Node
+  id: pattern
+  label: Node pattern (C-G-N-B)
+  cells:
+    sp-b300-xdr:
+      v: not used (DGX)
+      s: []
+    sp-b300-sx:
+      v: not used (DGX)
+      s: []
+    sp-b200:
+      v: not used
+      s: []
+    sp-h100-h200:
+      v: not used
+      s: []
+    sp-gb200:
+      v: not used
+      s: []
+    sp-gb300:
+      v: not used
+      s: []
+    sp-vr:
+      v: not used
+      s: []
+    basepod:
+      v: not used
+      s: []
+    era-hgx-b300:
+      v: 2-8-9-800
+      s:
+      - 13
+      - 12
+    era-hgx-b200:
+      v: 2-8-9-400
+      s:
+      - 14
+    era-rtx:
+      v: 2-8-5-200 (also 2-4-3-200, 2-X-1-NA)
+      s:
+      - 15
+      - 12
+    era-nvl72:
+      v: 2-4-5-800 per tray
+      s:
+      - 16
+    era-vr:
+      v: not published
+      s:
+      - 17
+    smc-era:
+      v: 2-8-9-800
+      s:
+      - 29
+    smc-72lc:
+      v: not published
+      s: []
+    smc-gb300:
+      v: not published
+      s: []
+    dell:
+      v: 2-8-9-800 / 2-8-9-400
+      s:
+      - 33
+    hpe:
+      v: 2-8-9-800
+      s:
+      - 35
+    lenovo-289:
+      v: 2-8-9-400 (V3) / 2-8-9-800 (V4)
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: not published
+      s: []
+    cisco-b300:
+      v: 2-8-9-800 or 2-8-10-800
+      s:
+      - 40
+    cisco-gb300:
+      v: 2-4-5-800
+      s:
+      - 41
+    cisco-ncp:
+      v: 2-8-9-800 or 2-8-10-800
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Node
+  id: ew_nic
+  label: East-west NICs per node / tray
+  cells:
+    sp-b300-xdr:
+      v: 8x CX-8 800G (8 OSFP)
+      s:
+      - 1
+    sp-b300-sx:
+      v: 8x CX-8; each GPU 2x400G into two planes
+      s:
+      - 2
+    sp-b200:
+      v: 8x CX-7 400G (4 twin-port OSFP)
+      s:
+      - 4
+    sp-h100-h200:
+      v: 8x CX-7 400G
+      s:
+      - 6
+    sp-gb200:
+      v: 4x CX-7 NDR 400G per tray (72 per rack)
+      s:
+      - 7
+    sp-gb300:
+      v: 4x CX-8 XDR 800G per tray
+      s:
+      - 8
+    sp-vr:
+      v: 8x CX-9 per tray (2x 800G per GPU, 2 planes)
+      s:
+      - 9
+    basepod:
+      v: 8x 400G NDR
+      s:
+      - 11
+    era-hgx-b300:
+      v: 8x CX-8, 1:1 GPU, 800G as 2x400G dual plane
+      s:
+      - 13
+    era-hgx-b200:
+      v: 8x B3140H 400G (CX-7 or CX-8 C8240 allowed)
+      s:
+      - 14
+    era-rtx:
+      v: 4x B3140H 400G
+      s:
+      - 15
+    era-nvl72:
+      v: 4x CX-8, 800G as 2x400G
+      s:
+      - 16
+    era-vr:
+      v: 8x CX-9, 1.6 Tb/s per GPU
+      s:
+      - 17
+    smc-era:
+      v: 8x CX-8
+      s:
+      - 29
+    smc-72lc:
+      v: 8x OSFP 800G CX-8
+      s:
+      - 32
+    smc-gb300:
+      v: CX-8
+      s:
+      - 31
+    dell:
+      v: 8x CX-8 800G
+      s:
+      - 33
+    hpe:
+      v: 8x CX-8 (XDR or Spectrum-X)
+      s:
+      - 34
+    lenovo-289:
+      v: 8x CX-8 (V4); per server 2 solo + 8 twin transceivers
+      s:
+      - 36
+    lenovo-gb300:
+      v: 4x 800G CX-8 per tray
+      s:
+      - 37
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: not published
+      s: []
+    cisco-b300:
+      v: 8x CX-8 as 2x400G
+      s:
+      - 40
+    cisco-gb300:
+      v: 4x CX-8 per tray
+      s:
+      - 41
+    cisco-ncp:
+      v: 8x CX-8 2x400G
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Node
+  id: ns_nic
+  label: North-south / storage adapters
+  cells:
+    sp-b300-xdr:
+      v: 2x BlueField-3 dual-port 400G
+      s:
+      - 1
+    sp-b300-sx:
+      v: 2x BlueField-3
+      s:
+      - 2
+    sp-b200:
+      v: 2x BlueField-3 dual-port 400G
+      s:
+      - 4
+    sp-h100-h200:
+      v: 2x dual-port CX-7
+      s:
+      - 6
+    sp-gb200:
+      v: 2x BlueField-3 per tray (2x 200G)
+      s:
+      - 7
+    sp-gb300:
+      v: 1x BlueField-3 B3240 per tray
+      s:
+      - 8
+    sp-vr:
+      v: 1x BlueField-4 B4240V per tray
+      s:
+      - 9
+    basepod:
+      v: 2x BlueField-3 (B200) / 2x CX-7
+      s:
+      - 11
+    era-hgx-b300:
+      v: 1x BlueField-3 B3240, 2x400G
+      s:
+      - 13
+    era-hgx-b200:
+      v: 1x BlueField-3 B3220
+      s:
+      - 14
+    era-rtx:
+      v: 1x B3220 (2x200G)
+      s:
+      - 15
+    era-nvl72:
+      v: 1x B3240 per tray
+      s:
+      - 16
+    era-vr:
+      v: 1x BlueField-4 B4240V
+      s:
+      - 17
+    smc-era:
+      v: BlueField-3
+      s:
+      - 29
+    smc-72lc:
+      v: not published
+      s: []
+    smc-gb300:
+      v: BF-3 up to 200G
+      s:
+      - 31
+    dell:
+      v: B3240 400GbE (CX-7 alternative)
+      s:
+      - 33
+    hpe:
+      v: not published
+      s: []
+    lenovo-289:
+      v: B3240
+      s:
+      - 36
+    lenovo-gb300:
+      v: BF-3 per tray
+      s:
+      - 37
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: not published
+      s: []
+    cisco-b300:
+      v: 1-2x B3240
+      s:
+      - 40
+    cisco-gb300:
+      v: 36x 400G DPU ports per rack
+      s:
+      - 41
+    cisco-ncp:
+      v: 1-2x B3240
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Node
+  id: node_kw
+  label: Node power
+  cells:
+    sp-b300-xdr:
+      v: 'AC: 15 kW average, 19.7 kW peak; 12x 3.3 kW PSU N+N'
+      s:
+      - 3
+    sp-b300-sx:
+      v: 'DC: 14.5 kW, 19 kW peak'
+      s:
+      - 3
+    sp-b200:
+      v: 14.3 kW max; 6x 3.3 kW PSU 5+1
+      s:
+      - 4
+    sp-h100-h200:
+      v: 10.2 kW max
+      s:
+      - 6
+    sp-gb200:
+      v: rack ~120 kW
+      s:
+      - 10
+    sp-gb300:
+      v: not published
+      s: []
+    sp-vr:
+      v: rack up to 227 kW (ERA VR)
+      s:
+      - 17
+    basepod:
+      v: as the DGX node used
+      s: []
+    era-hgx-b300:
+      v: not published
+      s: []
+    era-hgx-b200:
+      v: B200 'up to 1 kW per GPU'
+      s:
+      - 14
+    era-rtx:
+      v: not published
+      s: []
+    era-nvl72:
+      v: rack up to 142 kW
+      s:
+      - 16
+    era-vr:
+      v: rack up to 227 kW TDP
+      s:
+      - 17
+    smc-era:
+      v: 15 kW max (50,000 BTU/h)
+      s:
+      - 29
+    smc-72lc:
+      v: max not published; 4x 6600 W 2+2
+      s:
+      - 32
+    smc-gb300:
+      v: 132 kW of power shelves
+      s:
+      - 31
+    dell:
+      v: not published
+      s: []
+    hpe:
+      v: XD690 14.3 kW continuous / 16.4 kW peak; NVL72 132 kW TDP, EDPp ~155-192 kW
+      s:
+      - 34
+    lenovo-289:
+      v: SR680a V3 8,996 W; SR780a V3 8,555 W
+      s:
+      - 36
+    lenovo-gb300:
+      v: rack 135 kW TDP, up to 155 kW peak
+      s:
+      - 37
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: not published
+      s: []
+    cisco-b300:
+      v: not published
+      s: []
+    cisco-gb300:
+      v: not published
+      s: []
+    cisco-ncp:
+      v: not published
+      s: []
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Node
+  id: node_phys
+  label: Node RU / weight
+  cells:
+    sp-b300-xdr:
+      v: 10U, 168 kg (AC)
+      s:
+      - 3
+    sp-b300-sx:
+      v: 10U, 123 kg (DC)
+      s:
+      - 3
+    sp-b200:
+      v: 10U, 142.4 kg
+      s:
+      - 4
+    sp-h100-h200:
+      v: 8U, 130.45 kg
+      s:
+      - 6
+    sp-gb200:
+      v: 'rack: not published by NVIDIA'
+      s:
+      - 7
+    sp-gb300:
+      v: 'rack: not published by NVIDIA'
+      s:
+      - 8
+    sp-vr:
+      v: not published
+      s: []
+    basepod:
+      v: as the DGX node used
+      s: []
+    era-hgx-b300:
+      v: not published by NVIDIA (OEM's node)
+      s: []
+    era-hgx-b200:
+      v: not published by NVIDIA (OEM's node)
+      s: []
+    era-rtx:
+      v: not published by NVIDIA (OEM's node)
+      s: []
+    era-nvl72:
+      v: 48U MGX rack
+      s:
+      - 16
+    era-vr:
+      v: 48U MGX 1.2 rack
+      s:
+      - 17
+    smc-era:
+      v: 8U
+      s:
+      - 29
+    smc-72lc:
+      v: 4U, 174x448x897 mm, 92 / 84.6 kg
+      s:
+      - 32
+    smc-gb300:
+      v: 48U, 600x1068x2236 mm; weight not published
+      s:
+      - 31
+    dell:
+      v: XE9780 10U (air)
+      s:
+      - 33
+    hpe:
+      v: 'XD690: 10U vs 4U conflicting'
+      s:
+      - 34
+    lenovo-289:
+      v: 8U (SR680a), 5U (SR780a LC)
+      s:
+      - 36
+    lenovo-gb300:
+      v: 48U MGX
+      s:
+      - 37
+    gigabyte:
+      v: 4U/4OU DLC; 8U air
+      s:
+      - 38
+    asus:
+      v: 5RU LC, 9RU air
+      s:
+      - 39
+    cisco-b300:
+      v: not stated in the sources read
+      s: []
+    cisco-gb300:
+      v: not stated in the sources read
+      s: []
+    cisco-ncp:
+      v: not stated in the sources read
+      s: []
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Compute fabric
+  id: cf_tech
+  label: Technology and switch
+  cells:
+    sp-b300-xdr:
+      v: InfiniBand XDR, Q3400-RA (144x 800G)
+      s:
+      - 1
+    sp-b300-sx:
+      v: Spectrum-X Ethernet, SN5600
+      s:
+      - 2
+    sp-b200:
+      v: InfiniBand NDR, QM9700 (64x 400G)
+      s:
+      - 4
+    sp-h100-h200:
+      v: InfiniBand NDR, QM9700
+      s:
+      - 6
+    sp-gb200:
+      v: InfiniBand NDR, QM9700
+      s:
+      - 7
+    sp-gb300:
+      v: InfiniBand XDR, Q3400-RD
+      s:
+      - 8
+    sp-vr:
+      v: IB XDR (Q3400) or Spectrum-X SN6600-LD
+      s:
+      - 9
+    basepod:
+      v: 2x QM9700
+      s:
+      - 11
+    era-hgx-b300:
+      v: Spectrum-X SN5600 (SN5610 interchangeable)
+      s:
+      - 13
+    era-hgx-b200:
+      v: Spectrum-X SN5600
+      s:
+      - 14
+    era-rtx:
+      v: SN5610 or SN5600
+      s:
+      - 15
+    era-nvl72:
+      v: Spectrum-X SN5600
+      s:
+      - 16
+    era-vr:
+      v: SN6600-LD / SN6600 / SN6810-LD
+      s:
+      - 17
+    smc-era:
+      v: SN5610
+      s:
+      - 29
+    smc-72lc:
+      v: Quantum-X800 or Spectrum-4
+      s:
+      - 30
+    smc-gb300:
+      v: Q-X800 or Spectrum-X
+      s:
+      - 31
+    dell:
+      v: SN5610, Enterprise SONiC
+      s:
+      - 33
+    hpe:
+      v: XDR IB or Spectrum-X
+      s:
+      - 34
+    lenovo-289:
+      v: SN5610
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: '''IB or Ethernet flexible'''
+      s:
+      - 38
+    asus:
+      v: 'NVL72: Q3400-RA; GB200: QM9700'
+      s:
+      - 39
+    cisco-b300:
+      v: N9364E-SG2X-O (Silicon One) or N9164E-NS4-O (Spectrum-4)
+      s:
+      - 40
+    cisco-gb300:
+      v: N9364E / N9164E
+      s:
+      - 41
+    cisco-ncp:
+      v: N9164E-NS4-O for NCP compliance
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Compute fabric
+  id: cf_topo
+  label: Topology and planes
+  cells:
+    sp-b300-xdr:
+      v: rail-optimised fat tree, 2-tier, 1 plane of 800G
+      s:
+      - 1
+    sp-b300-sx:
+      v: rail-optimised, twin plane (planes not joined), 2-tier
+      s:
+      - 2
+    sp-b200:
+      v: rail-optimised, 2-tier; core tier from 512 nodes
+      s:
+      - 4
+    sp-h100-h200:
+      v: as B200
+      s:
+      - 6
+    sp-gb200:
+      v: rail-optimised (4 rails), 3-tier with core groups at multi-SU
+      s:
+      - 7
+    sp-gb300:
+      v: 2-tier, 8 leaves per SU
+      s:
+      - 8
+    sp-vr:
+      v: IB 2 planes, 16 leaves per SU; SX 4 leaves per plane per SU
+      s:
+      - 9
+    basepod:
+      v: each DGX dual-connected to each switch
+      s:
+      - 11
+    era-hgx-b300:
+      v: rail-optimised, dual plane, non-blocking, end-of-row; rail groups 1+5, 2+6, 3+7, 4+8 per leaf
+      s:
+      - 13
+    era-hgx-b200:
+      v: rail-optimised, single fabric
+      s:
+      - 14
+    era-rtx:
+      v: single tier to 32 nodes
+      s:
+      - 15
+    era-nvl72:
+      v: dual plane; one leaf per GPU position per plane; leaf serves 2 racks
+      s:
+      - 16
+    era-vr:
+      v: dual plane
+      s:
+      - 17
+    smc-era:
+      v: rail-optimised
+      s:
+      - 29
+    smc-72lc:
+      v: not published
+      s: []
+    smc-gb300:
+      v: not published
+      s: []
+    dell:
+      v: rail-optimised, single tier, EVPN-VXLAN
+      s:
+      - 33
+    hpe:
+      v: ERA dual plane
+      s:
+      - 35
+    lenovo-289:
+      v: rail-optimised; dual plane (port 1 plane 1, port 2 plane 2)
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: not published
+      s: []
+    cisco-b300:
+      v: single or dual plane (dual recommended)
+      s:
+      - 40
+    cisco-gb300:
+      v: single or dual plane
+      s:
+      - 41
+    cisco-ncp:
+      v: dual plane; VXLAN/BGP EVPN overlay
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Compute fabric
+  id: cf_counts
+  label: Leaf / spine (/ core) counts
+  cells:
+    sp-b300-xdr:
+      v: 1 SU 8/4; 2 SU 16/8; 4 SU 32/18; 8 SU 64/36; 18 SU 144/72
+      s:
+      - 1
+    sp-b300-sx:
+      v: per SU 16/8, linear to 16 SU
+      s:
+      - 2
+    sp-b200:
+      v: 1 SU 8/4; 2 SU 16/8; 3 SU 24/16; 4 SU 32/16; 512 nodes 128/128/64 core
+      s:
+      - 4
+    sp-h100-h200:
+      v: as B200
+      s:
+      - 6
+    sp-gb200:
+      v: 1 SU 32 leaf / 9 spine (figure); 2 SU 64/48/18 core; 4 SU 128/96/36; 8 SU 256/192/72
+      s:
+      - 7
+    sp-gb300:
+      v: 2 SU 16/8; 4 SU 32/18; 8 SU 64/36; 16 SU 128/72; 1 SU not published
+      s:
+      - 8
+    sp-vr:
+      v: 'IB: 2 SU 32/18, 4 SU 64/36, 8 SU 128/72; SX: per SU 8/4, 32 SU 256/128'
+      s:
+      - 9
+    basepod:
+      v: 2 leaf, no spine
+      s:
+      - 11
+    era-hgx-b300:
+      v: 32 nodes 8/4; 64 nodes 16/8; 128 nodes 32/16
+      s:
+      - 13
+    era-hgx-b200:
+      v: 32 nodes 4/2; 64 8/4; 128 16/8
+      s:
+      - 14
+    era-rtx:
+      v: '16 and 32 nodes: 2/0'
+      s:
+      - 15
+    era-nvl72:
+      v: 2 racks 8/4; 4 racks 16/8; 8 racks 32/12
+      s:
+      - 16
+    era-vr:
+      v: SU 1-9 leaf 8-72, spine 4/8/12/14/18/22/28/28/36
+      s:
+      - 17
+    smc-era:
+      v: up to 12x SN5610 at 32 nodes
+      s:
+      - 29
+    smc-72lc:
+      v: 8 leaf + 4 spine
+      s:
+      - 30
+    smc-gb300:
+      v: not published
+      s: []
+    dell:
+      v: 2x SN5610 E-W (dedicated) or converged pair; no spines
+      s:
+      - 33
+    hpe:
+      v: not retrieved
+      s: []
+    lenovo-289:
+      v: '800G: 4 SU 4/0; 8 SU 8/4; 32 SU 32/16 (49 SN5610 in BoM). 400G: 3 SU 2/0; 8 SU 4/2; 32 SU 16/8'
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: 'NVL72: 16 Q3400 leaf, 9 spine'
+      s:
+      - 39
+    cisco-b300:
+      v: 'dual plane: 16n 4/0; 32n 8/4; 64n 16/8; 128n 32/16 (single plane half)'
+      s:
+      - 40
+    cisco-gb300:
+      v: 'dual plane: 2 racks 8/4; 4 16/6; 8 32/12; 16 64/18'
+      s:
+      - 41
+    cisco-ncp:
+      v: SU 32 nodes; to 1,024 nodes 2-tier
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Compute fabric
+  id: cf_cables
+  label: Compute cables / optics
+  cells:
+    sp-b300-xdr:
+      v: 576 node-leaf + 576 leaf-spine per SU; switch 2x800G OSFP DR4, node 800G DR4, MPO12 APC SMF <500 m
+      s:
+      - 1
+      - 3
+    sp-b300-sx:
+      v: 512 + 512 per SU (400G)
+      s:
+      - 2
+    sp-b200:
+      v: '4 SU: 1,020 + 1,024 cables; 1,536 switch twin-port + 508 system transceivers; 2,044 NDR fibres'
+      s:
+      - 4
+    sp-h100-h200:
+      v: not published
+      s: []
+    sp-gb200:
+      v: '[INF] 576 node + 576 uplinks per SU'
+      s:
+      - 7
+    sp-gb300:
+      v: not published
+      s: []
+    sp-vr:
+      v: '[INF] VR-IB 1,152 + 1,152 per SU'
+      s:
+      - 9
+    basepod:
+      v: '8 DGX: 32 NDR fibres, 32 flat + 32 finned twin OSFP, 16 NDR DAC ISL'
+      s:
+      - 11
+    era-hgx-b300:
+      v: 32n 512/512; 64n 1,024/1,024; 128n 2,048/2,048
+      s:
+      - 13
+    era-hgx-b200:
+      v: 32n 256/256; 64n 512/512; 128n 1,024/1,024
+      s:
+      - 14
+    era-rtx:
+      v: '16n: 96 node QSFP, 40 switch OSFP; 32n: 192/80'
+      s:
+      - 15
+    era-nvl72:
+      v: 2 racks 288/288; 4 576/576; 8 1,152/1,152; per rack 144 SuperNIC + 36 DPU fibres, 71 Cat6
+      s:
+      - 16
+    era-vr:
+      v: not published
+      s: []
+    smc-era:
+      v: not published
+      s: []
+    smc-72lc:
+      v: not published
+      s: []
+    smc-gb300:
+      v: not published
+      s: []
+    dell:
+      v: not published
+      s: []
+    hpe:
+      v: not published
+      s: []
+    lenovo-289:
+      v: 'per server (800G): 2 solo + 8 twin server-side, 9 twin switch-side, 18 fibres; 32 SU 1,024/1,024/2,048 transceivers
+        (400G)'
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: not published
+      s: []
+    cisco-b300:
+      v: 'single plane 128-1,024 GPUs: OSFP-800G-DR8 174/466/992/1,996; MPO-12 264/640/1,336/2,696; dual plane 1,024 GPUs
+        3,532 OSFP'
+      s:
+      - 40
+    cisco-gb300:
+      v: single plane OSFP 310/680/1,344/2,684; dual plane 526/1,112/2,208/4,412; SMF dual 724/1,496/2,960/5,920
+      s:
+      - 41
+    cisco-ncp:
+      v: not published
+      s: []
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Other fabrics
+  id: ns_fabric
+  label: North-south / converged / in-band
+  cells:
+    sp-b300-xdr:
+      v: 'in-band SN5610: 8 SU 6 leaf + 2 spine'
+      s:
+      - 1
+    sp-b300-sx:
+      v: in-band SN5600D 200G bonded, VXLAN/EVPN; 4 SU 4 leaf + 2 spine
+      s:
+      - 2
+    sp-b200:
+      v: SN5600 2 leaf + 2 spine + SN2201 (4 SU)
+      s:
+      - 4
+    sp-h100-h200:
+      v: SN4600C 100G
+      s:
+      - 6
+    sp-gb200:
+      v: 'converged SN5600: 4 compute leaves per SU, 2 spines; 5:3 blocked'
+      s:
+      - 7
+    sp-gb300:
+      v: 'converged SN5600: 2 SU 8 compute + 2 storage leaves, 4 spines; 8 SU 32 + 4, 12'
+      s:
+      - 8
+    sp-vr:
+      v: 'SX: 2 compute leaves per 3-rack SU'
+      s:
+      - 9
+    basepod:
+      v: 2x SN4600C in-band and storage
+      s:
+      - 11
+    era-hgx-b300:
+      v: 'converged (storage, in-band, customer by VLAN): 32n 2/0; 64n 4/2; 128n 8/4'
+      s:
+      - 13
+    era-hgx-b200:
+      v: 2/0, 2/0, 6/4
+      s:
+      - 14
+    era-rtx:
+      v: shares E-W switches to 16 nodes; 2 leaves at 32
+      s:
+      - 15
+    era-nvl72:
+      v: 2/0, 4/2, 7/4
+      s:
+      - 16
+    era-vr:
+      v: SN5610
+      s:
+      - 17
+    smc-era:
+      v: up to 2x SN5610
+      s:
+      - 29
+    smc-72lc:
+      v: 3x SN4600 100GbE
+      s:
+      - 30
+    smc-gb300:
+      v: BF-3 up to 200G
+      s:
+      - 31
+    dell:
+      v: converged 2x SN5610, or dedicated 2x SN5610 N-S
+      s:
+      - 33
+    hpe:
+      v: not published
+      s: []
+    lenovo-289:
+      v: shares compute switches to 5 SU, separate beyond
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: 'NVL72: 8 SN5610 leaf + 4 spine'
+      s:
+      - 39
+    cisco-b300:
+      v: '12.5 Gb/s per GPU storage; 128n: 8 leaf / 4 spine / 4 storage leaf'
+      s:
+      - 40
+    cisco-gb300:
+      v: 2 ToR per rack; 2:1 at 16 racks
+      s:
+      - 41
+    cisco-ncp:
+      v: 50 Gb/s per GPU; per-tenant VRFs
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Other fabrics
+  id: stor_fabric
+  label: Storage fabric
+  cells:
+    sp-b300-xdr:
+      v: '>80 GBps per node; IB MQM9700 or Ethernet SN5610: 8 SU 16 + 4 leaves, 12 spines'
+      s:
+      - 1
+    sp-b300-sx:
+      v: '>40 GBps per node; IB or SN5600: 4 SU 8 + 2 leaves, 4 spines'
+      s:
+      - 2
+    sp-b200:
+      v: QM9700, 16 switches at 4 SU
+      s:
+      - 4
+    sp-h100-h200:
+      v: QM9700, 16 at 4 SU
+      s:
+      - 6
+    sp-gb200:
+      v: in converged fabric
+      s:
+      - 7
+    sp-gb300:
+      v: in converged fabric
+      s:
+      - 8
+    sp-vr:
+      v: in converged fabric
+      s:
+      - 9
+    basepod:
+      v: shared SN4600C
+      s:
+      - 11
+    era-hgx-b300:
+      v: converged
+      s: []
+    era-hgx-b200:
+      v: converged
+      s: []
+    era-rtx:
+      v: converged
+      s: []
+    era-nvl72:
+      v: converged
+      s: []
+    era-vr:
+      v: converged
+      s: []
+    smc-era:
+      v: '''dedicated storage fabric options'''
+      s:
+      - 29
+    smc-72lc:
+      v: not published
+      s: []
+    smc-gb300:
+      v: not published
+      s: []
+    dell:
+      v: converged or dedicated
+      s:
+      - 33
+    hpe:
+      v: not published
+      s: []
+    lenovo-289:
+      v: converged
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: WEKA nodes 2x 400G IB
+      s:
+      - 39
+    cisco-b300:
+      v: storage leaves 4 at 128 nodes
+      s:
+      - 40
+    cisco-gb300:
+      v: not published
+      s: []
+    cisco-ncp:
+      v: per-tenant storage VLAN
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Other fabrics
+  id: oob
+  label: OOB management
+  cells:
+    sp-b300-xdr:
+      v: SN2201; 8 SU 69 switches, 3,290 Cat6
+      s:
+      - 1
+    sp-b300-sx:
+      v: SN2201
+      s:
+      - 2
+    sp-b200:
+      v: 17 SN2201 at 4 SU
+      s:
+      - 4
+    sp-h100-h200:
+      v: 8 SN2201 at 4 SU
+      s:
+      - 6
+    sp-gb200:
+      v: 2 SN2201 per rack; 3x 1G per tray
+      s:
+      - 7
+    sp-gb300:
+      v: 2 SN2201 per rack
+      s:
+      - 8
+    sp-vr:
+      v: 2 per rack
+      s:
+      - 9
+    basepod:
+      v: 1 SN2201 at 4 DGX, 2 at 8
+      s:
+      - 11
+    era-hgx-b300:
+      v: SN2201; 6x 1G per node; BOM 4/8/16 at 32/64/128 nodes
+      s:
+      - 13
+    era-hgx-b200:
+      v: SN2201; 12x 1G per node; 4/8/16
+      s:
+      - 14
+    era-rtx:
+      v: SN2201; 6x 1G per node
+      s:
+      - 15
+    era-nvl72:
+      v: 2 SN2201 per rack
+      s:
+      - 16
+    era-vr:
+      v: SN2201
+      s:
+      - 17
+    smc-era:
+      v: up to 4 SN2201
+      s:
+      - 29
+    smc-72lc:
+      v: 2x 1G + 1x 10G Supermicro ToR
+      s:
+      - 30
+    smc-gb300:
+      v: 1G/10G
+      s:
+      - 31
+    dell:
+      v: 1-2 SN2201
+      s:
+      - 33
+    hpe:
+      v: not published
+      s: []
+    lenovo-289:
+      v: SN2201
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: not published
+      s: []
+    cisco-b300:
+      v: N93108TC-FX3, 3-14
+      s:
+      - 40
+    cisco-gb300:
+      v: not published
+      s: []
+    cisco-ncp:
+      v: OOB VRF, not exposed to tenants
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Control plane and storage
+  id: ctrl
+  label: Control-plane nodes
+  cells:
+    sp-b300-xdr:
+      v: 7 (2 BCM HA, 3 K8s, 2 Slurm) + 2 UFM
+      s:
+      - 1
+    sp-b300-sx:
+      v: 7 + 2 storage UFM
+      s:
+      - 2
+    sp-b200:
+      v: 7 + 4 UFM
+      s:
+      - 4
+    sp-h100-h200:
+      v: 5 + 4 UFM
+      s:
+      - 6
+    sp-gb200:
+      v: 10 (Mission Control 2.5) + 2 UFM; NMX
+      s:
+      - 21
+    sp-gb300:
+      v: 10 + 2 UFM; NMX
+      s:
+      - 21
+    sp-vr:
+      v: 10 (2 BCM, 3 admin K8s, 3 user K8s, 2 Slurm)
+      s:
+      - 9
+    basepod:
+      v: 5 (2 BCM + 3 Slurm/K8s)
+      s:
+      - 11
+    era-hgx-b300:
+      v: up to 8; example 7 (2 BCM, 2 Slurm, 3 K8s)
+      s:
+      - 13
+    era-hgx-b200:
+      v: as HGX B300
+      s:
+      - 14
+    era-rtx:
+      v: up to 8; example 7
+      s:
+      - 15
+    era-nvl72:
+      v: '12'
+      s:
+      - 16
+    era-vr:
+      v: not published
+      s:
+      - 17
+    smc-era:
+      v: '''login node may be required; UFM optional'''
+      s:
+      - 29
+    smc-72lc:
+      v: not published
+      s: []
+    smc-gb300:
+      v: not published
+      s: []
+    dell:
+      v: 4 R6715 (3 K8s + 1 ESXi)
+      s:
+      - 33
+    hpe:
+      v: not published
+      s: []
+    lenovo-289:
+      v: 9 SR655 V3 (2 BCM, 3 K8s, 2 Slurm, 1 login, 1 NetQ)
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: RS700-E12 management nodes
+      s:
+      - 39
+    cisco-b300:
+      v: 8 support servers
+      s:
+      - 40
+    cisco-gb300:
+      v: 12 support servers
+      s:
+      - 41
+    cisco-ncp:
+      v: ~5 per 32 + 8
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Control plane and storage
+  id: storage
+  label: Storage sizing and certification
+  cells:
+    sp-b300-xdr:
+      v: 'per SU read/write: Standard 80/40 GB/s, Enhanced 250/124; 8 appliances per SU area'
+      s:
+      - 1
+    sp-b300-sx:
+      v: as XDR; 4 SU example 32 DDN AI400X3 + NetApp AFF A90A
+      s:
+      - 2
+    sp-b200:
+      v: per SU Standard 40/20, Enhanced 125/62
+      s:
+      - 4
+    sp-h100-h200:
+      v: Good/Better/Best per SU 15/40/125 GB/s read
+      s:
+      - 6
+    sp-gb200:
+      v: per SU Standard 40/20, Enhanced 125/62
+      s:
+      - 7
+    sp-gb300:
+      v: per SU Standard 90/45, Enhanced 280/140
+      s:
+      - 8
+    sp-vr:
+      v: as GB300
+      s:
+      - 9
+    basepod:
+      v: not published
+      s:
+      - 11
+    era-hgx-b300:
+      v: '>=12.5 Gb/s per GPU; certified Foundation (<=256 GPUs) or Enterprise (<=4,000)'
+      s:
+      - 19
+      - 20
+    era-hgx-b200:
+      v: as HGX B300
+      s:
+      - 19
+    era-rtx:
+      v: '>=12.5 Gb/s per GPU'
+      s:
+      - 15
+    era-nvl72:
+      v: certified partners
+      s:
+      - 20
+    era-vr:
+      v: CMX storage rack
+      s:
+      - 17
+    smc-era:
+      v: not published
+      s: []
+    smc-72lc:
+      v: not published
+      s: []
+    smc-gb300:
+      v: not published
+      s: []
+    dell:
+      v: PowerScale F710, 3-8 nodes
+      s:
+      - 33
+    hpe:
+      v: Alletra MP X10000 (press)
+      s:
+      - 35
+    lenovo-289:
+      v: not in BoM
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: not published
+      s: []
+    asus:
+      v: 'WEKA: GB 27 nodes / 10 PB; B 19 / 7 PB; HGX 8 / 2.2 PB'
+      s:
+      - 39
+    cisco-b300:
+      v: Cisco EBox (VAST), min 12 nodes
+      s:
+      - 40
+    cisco-gb300:
+      v: EBox 12 nodes (to 20 or 32)
+      s:
+      - 41
+    cisco-ncp:
+      v: EBox NCP-level certified
+      s:
+      - 42
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Control plane and storage
+  id: software
+  label: Software assumed
+  cells:
+    sp-b300-xdr:
+      v: Mission Control (BCM, Run:ai), Slurm, NVAIE
+      s:
+      - 1
+    sp-b300-sx:
+      v: Mission Control, Slurm, NVAIE
+      s:
+      - 2
+    sp-b200:
+      v: Mission Control
+      s:
+      - 4
+    sp-h100-h200:
+      v: BCM, NVAIE
+      s:
+      - 6
+    sp-gb200:
+      v: Mission Control, NMX, UFM
+      s:
+      - 7
+    sp-gb300:
+      v: Mission Control 2.5, NMX, UFM
+      s:
+      - 21
+    sp-vr:
+      v: Mission Control; NetQ
+      s:
+      - 9
+    basepod:
+      v: Base Command / BCM, NGC, NVAIE
+      s:
+      - 11
+    era-hgx-b300:
+      v: NVAIE (incl. BCM), Run:ai, NetQ
+      s:
+      - 13
+    era-hgx-b200:
+      v: NVAIE, Run:ai, NetQ
+      s:
+      - 14
+    era-rtx:
+      v: NVAIE, Run:ai, Omniverse, vGPU, NetQ
+      s:
+      - 15
+    era-nvl72:
+      v: Mission Control (highly recommended), NVAIE, Dynamo, Run:ai, NetQ
+      s:
+      - 16
+    era-vr:
+      v: Mission Control
+      s:
+      - 17
+    smc-era:
+      v: SuperCloud Composer, NVAIE, Run:ai
+      s:
+      - 29
+    smc-72lc:
+      v: SuperCloud Composer
+      s:
+      - 30
+    smc-gb300:
+      v: not published
+      s: []
+    dell:
+      v: Ubuntu 24.04, K8s 1.34.5, NVAIE 8.0, Dell Automation Platform 2.0, Run:ai 2.21
+      s:
+      - 33
+    hpe:
+      v: OpsRamp/Morpheus (press, unverified)
+      s:
+      - 35
+    lenovo-289:
+      v: XClarity One; BCM, K8s, Run:ai or OpenShift AI; NVAIE
+      s:
+      - 36
+    lenovo-gb300:
+      v: BCM, NVAIE, Confluent
+      s:
+      - 37
+    gigabyte:
+      v: GPM (GIGABYTE POD Manager)
+      s:
+      - 38
+    asus:
+      v: AIDC, ACC, UFM/NMX, Slurm/K8s
+      s:
+      - 39
+    cisco-b300:
+      v: Nexus Dashboard, Intersight
+      s:
+      - 40
+    cisco-gb300:
+      v: Mission Control + BCM; Nexus Dashboard
+      s:
+      - 41
+    cisco-ncp:
+      v: multi-tenant VXLAN EVPN
+      s:
+      - 42
+    se-rd110:
+      v: Mission Control integration over MQTT (CRD1DS)
+      s:
+      - 45
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Control plane and storage
+  id: tenancy
+  label: Tenancy
+  cells:
+    sp-b300-xdr:
+      v: single tenant
+      s: []
+    sp-b300-sx:
+      v: single tenant
+      s: []
+    sp-b200:
+      v: single tenant
+      s: []
+    sp-h100-h200:
+      v: single tenant
+      s: []
+    sp-gb200:
+      v: single tenant
+      s: []
+    sp-gb300:
+      v: single tenant
+      s: []
+    sp-vr:
+      v: single tenant
+      s: []
+    basepod:
+      v: single tenant
+      s: []
+    era-hgx-b300:
+      v: single tenant, VLANs
+      s:
+      - 18
+    era-hgx-b200:
+      v: single tenant
+      s:
+      - 18
+    era-rtx:
+      v: single tenant
+      s:
+      - 18
+    era-nvl72:
+      v: single tenant
+      s:
+      - 18
+    era-vr:
+      v: single tenant
+      s: []
+    cisco-ncp:
+      v: 'multi-tenant: per-tenant VRFs, storage VLAN and account'
+      s:
+      - 42
+    smc-era:
+      v: not stated in the sources read
+      s: []
+    smc-72lc:
+      v: not stated in the sources read
+      s: []
+    smc-gb300:
+      v: not stated in the sources read
+      s: []
+    dell:
+      v: not stated in the sources read
+      s: []
+    hpe:
+      v: not stated in the sources read
+      s: []
+    lenovo-289:
+      v: not stated in the sources read
+      s: []
+    lenovo-gb300:
+      v: not stated in the sources read
+      s: []
+    gigabyte:
+      v: not stated in the sources read
+      s: []
+    asus:
+      v: not stated in the sources read
+      s: []
+    cisco-b300:
+      v: not stated in the sources read
+      s: []
+    cisco-gb300:
+      v: not stated in the sources read
+      s: []
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Racks and facility
+  id: per_rack
+  label: Nodes per rack, rack type
+  cells:
+    sp-b300-xdr:
+      v: 4 DGX per 48U EIA rack, 3x 2U rPDUs
+      s:
+      - 1
+    sp-b300-sx:
+      v: 4 DGX per 48U MGX rack, 4x 33 kW shelves
+      s:
+      - 2
+      - 3
+    sp-b200:
+      v: 2 per 48U rack (4 per 52U 'extreme')
+      s:
+      - 4
+      - 5
+    sp-h100-h200:
+      v: H100 4 per rack; H200 2 per rack
+      s:
+      - 6
+    sp-gb200:
+      v: NVL72 rack, 8x 33 kW shelves, 50 V busbar
+      s:
+      - 7
+    sp-gb300:
+      v: NVL72 rack, 8x 33 kW shelves
+      s:
+      - 8
+    sp-vr:
+      v: 4x 110 kW shelves
+      s:
+      - 9
+    basepod:
+      v: not published
+      s:
+      - 11
+    era-hgx-b300:
+      v: not published ('depends on available rack power')
+      s:
+      - 13
+    era-hgx-b200:
+      v: not published
+      s: []
+    era-rtx:
+      v: not published
+      s: []
+    era-nvl72:
+      v: 48U MGX, 8x 33 kW shelves
+      s:
+      - 16
+    era-vr:
+      v: 48U MGX 1.1 (air) and 1.2 (liquid); network racks <=8 switches
+      s:
+      - 17
+    smc-era:
+      v: 4 per 48U 800x1200 rack
+      s:
+      - 29
+    smc-72lc:
+      v: 8 per 48U 800x1470 rack
+      s:
+      - 30
+    smc-gb300:
+      v: 1 NVL72 per 48U
+      s:
+      - 31
+    dell:
+      v: not published
+      s: []
+    hpe:
+      v: 'Cray XD685: 8 per rack (marketing)'
+      s:
+      - 34
+    lenovo-289:
+      v: 4 per rack
+      s:
+      - 36
+    lenovo-gb300:
+      v: 48U MGX, 6 or 8 x 33 kW shelves
+      s:
+      - 37
+    gigabyte:
+      v: DLC 8 per rack; air 4 per rack
+      s:
+      - 38
+    asus:
+      v: not published
+      s: []
+    cisco-b300:
+      v: not published
+      s: []
+    cisco-gb300:
+      v: not published
+      s: []
+    cisco-ncp:
+      v: not published
+      s: []
+    vertiv-rd027:
+      v: 16 NVL72 + 24 support racks
+      s:
+      - 43
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Racks and facility
+  id: racks_su
+  label: Racks per SU
+  cells:
+    sp-b300-xdr:
+      v: 18 compute (2 rows x 9) + 8 management area (BOM implies 6)
+      s:
+      - 1
+    sp-b300-sx:
+      v: 16 compute + 8 others (2 rows x 8 + 2 x 6 for 4 SU area)
+      s:
+      - 2
+      - 3
+    sp-b200:
+      v: '16 compute (2 x 8); 4 SU: 70 racks'
+      s:
+      - 4
+    sp-h100-h200:
+      v: H100 8 + 2 mgmt; 4 SU 38 racks
+      s:
+      - 6
+    sp-gb200:
+      v: '[INF] 8 NVL72 + ~10 non-compute in one row'
+      s:
+      - 7
+    sp-gb300:
+      v: not published
+      s: []
+    sp-vr:
+      v: not published
+      s: []
+    basepod:
+      v: not published
+      s: []
+    era-hgx-b300:
+      v: not published
+      s: []
+    era-hgx-b200:
+      v: not published
+      s: []
+    era-rtx:
+      v: not published
+      s: []
+    era-nvl72:
+      v: 1 rack per SU
+      s:
+      - 16
+    era-vr:
+      v: '1 SU: 3 NVL72 + 3 Vera CPU + 1 storage + 1 support + 2 E-W + 2 N-S switch racks'
+      s:
+      - 17
+    smc-era:
+      v: up to 8 compute + 1 networking (32 nodes)
+      s:
+      - 29
+    smc-72lc:
+      v: 11 racks (9 compute + 2) per 72 nodes
+      s:
+      - 30
+    smc-gb300:
+      v: not published
+      s: []
+    dell:
+      v: not published
+      s: []
+    hpe:
+      v: not published
+      s: []
+    lenovo-289:
+      v: '400G: 4/9/37 racks at 3/8/32 SU; 800G 4 SU: 5'
+      s:
+      - 36
+    lenovo-gb300:
+      v: not published
+      s: []
+    gigabyte:
+      v: DLC 9+3 or 9+4; air 18+2; GB300 16+8
+      s:
+      - 38
+    asus:
+      v: HGX B300 LC 9 (Quantum) / 4 (Spectrum); air 18 / 8; NVL72 16
+      s:
+      - 39
+    cisco-b300:
+      v: not published
+      s: []
+    cisco-gb300:
+      v: not published
+      s: []
+    cisco-ncp:
+      v: not published
+      s: []
+    vertiv-rd027:
+      v: per pod 8 compute + 12 support
+      s:
+      - 43
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Racks and facility
+  id: rack_kw
+  label: kW per compute rack
+  cells:
+    sp-b300-xdr:
+      v: ~56 kW
+      s:
+      - 1
+    sp-b300-sx:
+      v: '58 kW average, 76 kW peak (4 DC B300); 2 AC B300: 30 / 39.4 kW'
+      s:
+      - 3
+    sp-b200:
+      v: '>25 kW (2/rack); DCBP 28.6 kW (2/rack), 57.2 kW (4/rack)'
+      s:
+      - 4
+      - 5
+    sp-h100-h200:
+      v: H100 >40 kW; H200 >25 kW
+      s:
+      - 6
+    sp-gb200:
+      v: ~120 kW (user guide)
+      s:
+      - 10
+    sp-gb300:
+      v: not stated in RA
+      s:
+      - 8
+    sp-vr:
+      v: SU ~2 MW
+      s:
+      - 9
+    basepod:
+      v: not published
+      s: []
+    era-hgx-b300:
+      v: not published
+      s: []
+    era-hgx-b200:
+      v: not published
+      s: []
+    era-rtx:
+      v: not published
+      s: []
+    era-nvl72:
+      v: up to 142 kW
+      s:
+      - 16
+    era-vr:
+      v: up to 227 kW; network racks ~30 kW
+      s:
+      - 17
+    smc-era:
+      v: 60 kW
+      s:
+      - 29
+    smc-72lc:
+      v: not published
+      s:
+      - 30
+    smc-gb300:
+      v: 132 kW shelves; 125-135 kW operating (GB200 datasheet)
+      s:
+      - 31
+    dell:
+      v: not published
+      s: []
+    hpe:
+      v: NVL72 132 kW TDP; provision 192 kW
+      s:
+      - 34
+    lenovo-289:
+      v: ≈34 kW (4x SR680a V3)
+      s:
+      - 36
+    lenovo-gb300:
+      v: 135 kW TDP, 155 kW peak
+      s:
+      - 37
+    gigabyte:
+      v: DLC up to 109 kW (90/105 on other pages); air 70 kW; GB300 140 kW
+      s:
+      - 38
+    asus:
+      v: not published
+      s: []
+    cisco-b300:
+      v: not published
+      s: []
+    cisco-gb300:
+      v: not published
+      s: []
+    cisco-ncp:
+      v: not published
+      s: []
+    vertiv-rd027:
+      v: 142 kW (+24 at 10 kW)
+      s:
+      - 43
+    se-rd110:
+      v: up to 142 kW
+      s:
+      - 45
+    eaton-rd505:
+      v: GB300 ≈140 kW; VR 190-230 kW
+      s:
+      - 46
+- group: Racks and facility
+  id: cooling
+  label: Cooling, liquid fraction, CDU
+  cells:
+    sp-b300-xdr:
+      v: air
+      s:
+      - 1
+    sp-b300-sx:
+      v: air with active RDHx (6,200 CFM per rack); 2 CDUs per SU
+      s:
+      - 3
+    sp-b200:
+      v: air, 150 CFM/kW; RDHx/in-row 'not typically suitable'
+      s:
+      - 5
+    sp-h100-h200:
+      v: air
+      s: []
+    sp-gb200:
+      v: hybrid DLC; split not published (gated)
+      s:
+      - 7
+    sp-gb300:
+      v: hybrid DLC; split not published
+      s:
+      - 8
+    sp-vr:
+      v: 100% liquid, 45 °C inlet
+      s:
+      - 9
+    basepod:
+      v: air
+      s: []
+    era-hgx-b300:
+      v: air
+      s:
+      - 13
+    era-hgx-b200:
+      v: air
+      s: []
+    era-rtx:
+      v: air
+      s: []
+    era-nvl72:
+      v: liquid MGX
+      s:
+      - 16
+    era-vr:
+      v: liquid; CDUs 640 kW class (1 SU), 1,350 kW class (2 SU)
+      s:
+      - 17
+    smc-era:
+      v: air
+      s:
+      - 29
+    smc-72lc:
+      v: DLC; 9x 250 kW in-rack CDUs; node 'up to 87%' to liquid
+      s:
+      - 30
+      - 32
+    smc-gb300:
+      v: 250 kW in-rack / 1.8 MW in-row ('up to 8 racks') / 200 kW L2A
+      s:
+      - 31
+    dell:
+      v: not published
+      s: []
+    hpe:
+      v: NVL72 115 kW liquid / 17 kW air; XDU1350 1.3 MW <=8 racks
+      s:
+      - 34
+    lenovo-289:
+      v: air; SR780a V3 liquid variant
+      s:
+      - 36
+    lenovo-gb300:
+      v: ~90% liquid; DI water or PG25; inlet <=45 °C
+      s:
+      - 37
+    gigabyte:
+      v: 1,350 kW in-row CDU
+      s:
+      - 38
+    asus:
+      v: not published
+      s: []
+    vertiv-rd027:
+      v: 77% liquid / 23% air; 2x XDU1350 per pod N+1
+      s:
+      - 43
+    se-rd110:
+      v: Motivair L2L CDUs, high-temperature chillers
+      s:
+      - 45
+    eaton-rd505:
+      v: CDUs 1-2 MW now, 5-10 MW trend
+      s:
+      - 46
+    cisco-b300:
+      v: not stated in the sources read
+      s: []
+    cisco-gb300:
+      v: not stated in the sources read
+      s: []
+    cisco-ncp:
+      v: not stated in the sources read
+      s: []
+- group: Racks and facility
+  id: facility
+  label: Facility requirements / SU power
+  cells:
+    sp-b300-xdr:
+      v: not published
+      s: []
+    sp-b300-sx:
+      v: SU 975 kVA average, 1,450 kVA peak
+      s:
+      - 3
+    sp-b200:
+      v: 458 kW per SU
+      s:
+      - 5
+    sp-gb200:
+      v: Tier 3 / TIA-942 Rated 3 / EN 50600 Class 3; SU 1.2 MW
+      s:
+      - 7
+    sp-gb300:
+      v: Tier 3 equivalent
+      s:
+      - 8
+    sp-vr:
+      v: Tier 3 equivalent; SU ~2 MW
+      s:
+      - 9
+    era-nvl72:
+      v: NVL72 DC design guide gated (NVIDIA id 1119226)
+      s:
+      - 8
+    vertiv-rd027:
+      v: 2.5 MW; 4x 1,000 kVA UPS 4-make-3; 400 A busbar
+      s:
+      - 43
+    se-rd110:
+      v: 7.5 MW Tier III, chilled water
+      s:
+      - 45
+    eaton-rd505:
+      v: 800 VDC vs 480 VAC comparison; UPS on CDU pods
+      s:
+      - 46
+    sp-h100-h200:
+      v: not stated in the sources read
+      s: []
+    basepod:
+      v: not stated in the sources read
+      s: []
+    era-hgx-b300:
+      v: not stated in the sources read
+      s: []
+    era-hgx-b200:
+      v: not stated in the sources read
+      s: []
+    era-rtx:
+      v: not stated in the sources read
+      s: []
+    era-vr:
+      v: not stated in the sources read
+      s: []
+    smc-era:
+      v: not stated in the sources read
+      s: []
+    smc-72lc:
+      v: not stated in the sources read
+      s: []
+    smc-gb300:
+      v: not stated in the sources read
+      s: []
+    dell:
+      v: not stated in the sources read
+      s: []
+    hpe:
+      v: not stated in the sources read
+      s: []
+    lenovo-289:
+      v: not stated in the sources read
+      s: []
+    lenovo-gb300:
+      v: not stated in the sources read
+      s: []
+    gigabyte:
+      v: not stated in the sources read
+      s: []
+    asus:
+      v: not stated in the sources read
+      s: []
+    cisco-b300:
+      v: not stated in the sources read
+      s: []
+    cisco-gb300:
+      v: not stated in the sources read
+      s: []
+    cisco-ncp:
+      v: not stated in the sources read
+      s: []
+- group: Racks and facility
+  id: open
+  label: Left to the integrator
+  cells:
+    sp-b300-xdr:
+      v: storage product/count, rack/PDU make, cable lengths, edge, user NFS
+      s:
+      - 1
+    sp-b300-sx:
+      v: same; RDHx model not recommended
+      s:
+      - 3
+    sp-b200:
+      v: same
+      s:
+      - 4
+    sp-gb200:
+      v: BMS integration (customer); facility guide gated
+      s:
+      - 7
+    sp-gb300:
+      v: same
+      s:
+      - 8
+    era-hgx-b300:
+      v: node OEM and kW, rack elevation and kW, storage, cable lengths and part numbers
+      s:
+      - 13
+    era-nvl72:
+      v: facility, CDU, storage
+      s:
+      - 16
+    smc-72lc:
+      v: storage, control plane, facility water
+      s:
+      - 30
+    dell:
+      v: racks/kW (sold via IRSS)
+      s:
+      - 33
+    lenovo-289:
+      v: storage, CDU, elevations
+      s:
+      - 36
+    cisco-b300:
+      v: power, cooling, racks
+      s:
+      - 40
+    gigabyte:
+      v: fabric and storage detail
+      s:
+      - 38
+    sp-h100-h200:
+      v: not stated in the sources read
+      s: []
+    sp-vr:
+      v: not stated in the sources read
+      s: []
+    basepod:
+      v: not stated in the sources read
+      s: []
+    era-hgx-b200:
+      v: not stated in the sources read
+      s: []
+    era-rtx:
+      v: not stated in the sources read
+      s: []
+    era-vr:
+      v: not stated in the sources read
+      s: []
+    smc-era:
+      v: not stated in the sources read
+      s: []
+    smc-gb300:
+      v: not stated in the sources read
+      s: []
+    hpe:
+      v: not stated in the sources read
+      s: []
+    lenovo-gb300:
+      v: not stated in the sources read
+      s: []
+    asus:
+      v: not stated in the sources read
+      s: []
+    cisco-gb300:
+      v: not stated in the sources read
+      s: []
+    cisco-ncp:
+      v: not stated in the sources read
+      s: []
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []
+- group: Document
+  id: errors
+  label: Known errors in the document
+  cells:
+    sp-b300-xdr:
+      v: 18-SU GPUs printed 9,216 (10,368); 4-SU spine 18 breaks doubling
+      s:
+      - 1
+    sp-b300-sx:
+      v: Table 1 names Q3400 IB fabric (BOM SN5600)
+      s:
+      - 2
+    sp-b200:
+      v: Table 3 SU labels doubled; PDF still V07
+      s:
+      - 4
+    sp-h100-h200:
+      v: H200 rack BOM copied from H100
+      s:
+      - 6
+    sp-gb200:
+      v: power-shelf redundancy N (RA) vs N+N (user guide)
+      s:
+      - 7
+    sp-gb300:
+      v: '''NVL32'', ''NDR'', 1.2 MW copied from GB200'
+      s:
+      - 8
+    sp-vr:
+      v: NVSwitch chips 18 vs 36; max scale 16 vs 18 SU
+      s:
+      - 9
+    era-hgx-b300:
+      v: BOM switch and SN2201 counts disagree with tables
+      s:
+      - 13
+    era-rtx:
+      v: '''5 NICs at 200G'' wording'
+      s:
+      - 15
+    era-nvl72:
+      v: HBM 1,152 vs 720 GB; 'collapsed' vs 'dedicated'
+      s:
+      - 16
+    era-hgx-b200:
+      v: '''planes'' wording vs single-fabric counts'
+      s:
+      - 14
+    lenovo-289:
+      v: SR680a V4 power 1,238 W; 800G 4-SU transceiver row
+      s:
+      - 36
+    gigabyte:
+      v: brochure vs product-page rack counts and kW
+      s:
+      - 38
+    asus:
+      v: '''576 GPUs across eight racks'' vs 16-rack table'
+      s:
+      - 39
+    basepod:
+      v: not stated in the sources read
+      s: []
+    era-vr:
+      v: not stated in the sources read
+      s: []
+    smc-era:
+      v: not stated in the sources read
+      s: []
+    smc-72lc:
+      v: not stated in the sources read
+      s: []
+    smc-gb300:
+      v: not stated in the sources read
+      s: []
+    dell:
+      v: not stated in the sources read
+      s: []
+    hpe:
+      v: not stated in the sources read
+      s: []
+    lenovo-gb300:
+      v: not stated in the sources read
+      s: []
+    cisco-b300:
+      v: not stated in the sources read
+      s: []
+    cisco-gb300:
+      v: not stated in the sources read
+      s: []
+    cisco-ncp:
+      v: not stated in the sources read
+      s: []
+    vertiv-rd027:
+      v: not stated in the sources read
+      s: []
+    se-rd110:
+      v: not stated in the sources read
+      s: []
+    eaton-rd505:
+      v: not stated in the sources read
+      s: []

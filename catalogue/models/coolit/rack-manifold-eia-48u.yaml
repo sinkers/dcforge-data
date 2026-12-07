@@ -1,0 +1,56 @@
+# sd-dc/equipment@0.2 - written by rack-infra research agent 2026-12-06. See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: coolit-rack-manifold-eia-48u
+category: cooling.manifold.rack
+vendor: CoolIT Systems
+model: Rack Manifold, EIA Rack Series, 48U
+family: CoolIT Rack Manifolds
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: dlc
+form: 0U vertical rack manifold (installs like a PDU)
+status: shipping
+announced: null
+description: CoolIT EIA-rack vertical manifold (standard heights 42U/48U/52U; ORv3 44OU series also offered; MGX racks supported). Corrosion-resistant
+  treated stainless steel, zero-spill quick disconnects, validated for PG25; front or rear placement, top/bottom/rear feed. Vendor states virtually
+  every deployment is customised (port count, feed, connection type).
+lod: 0
+public: true
+confidence: not_published
+ru: 0
+mount: 0U-rear-vertical
+envelope_mm: null
+depth_mm: null
+weight_kg: null
+physical:
+  src:
+  - coolit-man-pp
+  conf: published
+  material: corrosion-resistant treated stainless steel
+  sizes:
+  - EIA 42U
+  - EIA 48U
+  - EIA 52U
+  - ORv3 44OU
+  - custom
+  mounting: mounts like a PDU, no special tools
+  dims: {v: null, conf: not_published, src: [coolit-man-pp]}
+thermal:
+  src:
+  - coolit-man-pp
+  conf: published
+  cooling_method: liquid
+  liquid:
+    coolant: PG25 (validated)
+    connectors:
+    - {id: server-ports, type: zero-spill quick disconnect, note: type/size not specified; count per server varies}
+    - {id: tcs-feed, type: FD83, note: 'page: ''FD83 quick-disconnect connectors are the most commonly used TCS connection type'''}
+    ports_per_side: {v: null, conf: not_published, src: [coolit-man-pp], note: '''connection points scaling from 42-52'''}
+geometry:
+  cad:
+  - {format: null, url: 'https://www.coolitsystems.com/products-services/server-products/rack-manifolds/', access: on-request}
+  bim: []
+sources:
+- {key: coolit-man-pp, kind: product_page, title: CoolIT Rack Manifolds, url: 'https://www.coolitsystems.com/products-services/server-products/rack-manifolds/',
+  version: null, date: null, accessed: '2026-12-06', public: true}

@@ -1,0 +1,51 @@
+# sd-dc/equipment@0.2 - written by rack-infra research agent 2026-12-06. See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: motivair-in-rack-manifold-48u
+category: cooling.manifold.rack
+vendor: Motivair (Schneider Electric)
+model: In-Rack Manifold 48U
+family: Motivair In-Rack Manifold
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: dlc
+form: 0U vertical rack manifold pair
+status: shipping
+announced: null
+description: 304 stainless-steel vertical in-rack supply/return manifold for Motivair Dynamic Cold Plates or third-party DLC servers; 42U/48U/50U/custom;
+  universal top/bottom feed.
+lod: 0
+public: true
+confidence: not_published
+ru: 0
+mount: 0U-rear-vertical
+envelope_mm: null
+depth_mm: null
+weight_kg: null
+physical:
+  src:
+  - mot-man-pp
+  conf: published
+  material: 304 stainless steel
+  sizes:
+  - 42U
+  - 48U
+  - 50U
+  - custom
+  dims: {v: null, conf: not_published, src: [mot-man-pp]}
+thermal:
+  src:
+  - mot-man-pp
+  conf: not_published
+  cooling_method: liquid
+  liquid:
+    connectors:
+    - {id: server-ports, type: {v: null, conf: not_published, src: [mot-man-pp], note: QD type/count per U not stated}}
+    - {id: feed, type: null, location: top or bottom (universal)}
+geometry:
+  cad:
+  - {format: null, url: 'https://www.motivaircorp.com/products/in-rack-manifold/', access: none}
+  bim: []
+sources:
+- {key: mot-man-pp, kind: product_page, title: Motivair In-Rack Manifold, url: 'https://www.motivaircorp.com/products/in-rack-manifold/', version: null,
+  date: null, accessed: '2026-12-06', public: true}

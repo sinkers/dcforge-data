@@ -1,0 +1,1644 @@
+{
+ "id": "lenovo-gb300-nvl72-rack",
+ "title": "Lenovo ThinkSystem GB300 NVL72 rack (assembled)",
+ "vendor": "Lenovo",
+ "category": "it.rack.nvl",
+ "ru": 48,
+ "lod": 200,
+ "lod_note": "OEM build of the NVIDIA MGX NVL72 reference: Lenovo GB300 compute trays (LP2357 figures), NVIDIA NVLink switch trays and 33 kW power shelves (Lenovo uses the reference trays), 2x SN2201 management ToR. U order follows the NVIDIA reference rack figure (estimate +/-1 U; Lenovo publishes no U map). Rear busbar/manifolds as in nvidia-dgx-gb300-nvl72.",
+ "tolerance_mm": 10.0,
+ "tolerance_min_mm": null,
+ "method": [],
+ "estimated": null,
+ "sources": [
+  {
+   "key": "lp2357",
+   "kind": "product_guide",
+   "title": "Lenovo Press LP2357 ThinkSystem GB300 NVL72",
+   "url": "https://lenovopress.lenovo.com/lp2357.pdf",
+   "accessed": "2026-12-07"
+  },
+  {
+   "key": "gb-ug-rack",
+   "kind": "user_guide",
+   "title": "NVIDIA DGX GB200/GB300 User Guide, Hardware: DGX GB300 rack configuration (front of four racks)",
+   "url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-rack-configuration-gb300.png",
+   "accessed": "2026-12-07"
+  },
+  {
+   "key": "lnv-ug",
+   "title": "Lenovo NVIDIA GB300 NVL72 User Guide (Mechanical specifications)",
+   "url": "https://pubs.lenovo.com/gb300-nvl72/gb300-nvl72_user_guide.pdf",
+   "date": "2026-08",
+   "accessed": "2026-12-07",
+   "kind": "user_guide"
+  }
+ ],
+ "spec": "catalogue/models3d/specs/lenovo-gb300-nvl72-rack.yaml",
+ "model_file": "catalogue/models/lenovo/gb300-nvl72-rack.yaml",
+ "aliases": [
+  "48U MGX Rack C5RK (6 shelves) / C5RJ (8 shelves)",
+  "GB300 NVL72 Rack Scale AI"
+ ],
+ "flange_setback_mm": null,
+ "mount": "floor",
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "bbox_mm": {
+  "W": 600.0,
+  "D": 1068.0,
+  "H": 2294.0,
+  "box": [
+   0,
+   0,
+   0,
+   600.0,
+   1068.0,
+   2294.0
+  ]
+ },
+ "generated": "2026-12-07",
+ "notes": null,
+ "warnings": [],
+ "files": {
+  "glb": "model.glb",
+  "step": null,
+  "front_png": "front.png",
+  "rear_png": "rear.png",
+  "3d_front_png": "3d-front.png",
+  "3d_rear_png": "3d-rear.png",
+  "3d_front_straight_png": "3d-front-straight.png",
+  "3d_side_png": "3d-side.png"
+ },
+ "assembly": {
+  "frame": "lenovo-gb300-nvl72-rack-frame",
+  "items": [
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT01",
+    "u": 35,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1591.7
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT02",
+    "u": 34,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1547.25
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT03",
+    "u": 33,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1502.8
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT04",
+    "u": 32,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1458.35
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT05",
+    "u": 31,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1413.9
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT06",
+    "u": 30,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1369.45
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT07",
+    "u": 29,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1325.0
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT08",
+    "u": 28,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1280.55
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT09",
+    "u": 27,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1236.1
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT10",
+    "u": 26,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1191.65
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT11",
+    "u": 16,
+    "translation_mm": [
+     81.0,
+     90.0,
+     747.15
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT12",
+    "u": 15,
+    "translation_mm": [
+     81.0,
+     90.0,
+     702.7
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT13",
+    "u": 14,
+    "translation_mm": [
+     81.0,
+     90.0,
+     658.25
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT14",
+    "u": 13,
+    "translation_mm": [
+     81.0,
+     90.0,
+     613.8
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT15",
+    "u": 12,
+    "translation_mm": [
+     81.0,
+     90.0,
+     569.35
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT16",
+    "u": 11,
+    "translation_mm": [
+     81.0,
+     90.0,
+     524.9
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT17",
+    "u": 10,
+    "translation_mm": [
+     81.0,
+     90.0,
+     480.45
+    ],
+    "lod": 300
+   },
+   {
+    "item": "lenovo-gb300-nvl72-compute-tray",
+    "name": "CT18",
+    "u": 9,
+    "translation_mm": [
+     81.0,
+     90.0,
+     436.0
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvlink-switch-tray",
+    "name": "NVS1",
+    "u": 25,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1147.2
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvlink-switch-tray",
+    "name": "NVS2",
+    "u": 24,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1102.75
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvlink-switch-tray",
+    "name": "NVS3",
+    "u": 23,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1058.3
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvlink-switch-tray",
+    "name": "NVS4",
+    "u": 22,
+    "translation_mm": [
+     81.0,
+     90.0,
+     1013.85
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvlink-switch-tray",
+    "name": "NVS5",
+    "u": 21,
+    "translation_mm": [
+     81.0,
+     90.0,
+     969.4
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvlink-switch-tray",
+    "name": "NVS6",
+    "u": 20,
+    "translation_mm": [
+     81.0,
+     90.0,
+     924.95
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvlink-switch-tray",
+    "name": "NVS7",
+    "u": 19,
+    "translation_mm": [
+     81.0,
+     90.0,
+     880.5
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvlink-switch-tray",
+    "name": "NVS8",
+    "u": 18,
+    "translation_mm": [
+     81.0,
+     90.0,
+     836.05
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvlink-switch-tray",
+    "name": "NVS9",
+    "u": 17,
+    "translation_mm": [
+     81.0,
+     90.0,
+     791.6
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-sn2201",
+    "name": "TOR1",
+    "u": 42,
+    "translation_mm": [
+     86.0,
+     90.0,
+     1902.85
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-sn2201",
+    "name": "TOR2",
+    "u": 41,
+    "translation_mm": [
+     86.0,
+     90.0,
+     1858.4
+    ],
+    "lod": 300
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U1",
+    "u": 1,
+    "translation_mm": [
+     58.7,
+     87.0,
+     80.4
+    ],
+    "lod": 200
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U2",
+    "u": 2,
+    "translation_mm": [
+     58.7,
+     87.0,
+     124.85
+    ],
+    "lod": 200
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U3",
+    "u": 3,
+    "translation_mm": [
+     58.7,
+     87.0,
+     169.3
+    ],
+    "lod": 200
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U4",
+    "u": 4,
+    "translation_mm": [
+     58.7,
+     87.0,
+     213.75
+    ],
+    "lod": 200
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U40",
+    "u": 40,
+    "translation_mm": [
+     58.7,
+     87.0,
+     1813.95
+    ],
+    "lod": 200
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U43",
+    "u": 43,
+    "translation_mm": [
+     58.7,
+     87.0,
+     1947.3
+    ],
+    "lod": 200
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U44",
+    "u": 44,
+    "translation_mm": [
+     58.7,
+     87.0,
+     1991.75
+    ],
+    "lod": 200
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U45",
+    "u": 45,
+    "translation_mm": [
+     58.7,
+     87.0,
+     2036.2
+    ],
+    "lod": 200
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U46",
+    "u": 46,
+    "translation_mm": [
+     58.7,
+     87.0,
+     2080.65
+    ],
+    "lod": 200
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U47",
+    "u": 47,
+    "translation_mm": [
+     58.7,
+     87.0,
+     2125.1
+    ],
+    "lod": 200
+   },
+   {
+    "item": "generic-blanking-panel-1u",
+    "name": "BLANK-U48",
+    "u": 48,
+    "translation_mm": [
+     58.7,
+     87.0,
+     2169.55
+    ],
+    "lod": 200
+   },
+   {
+    "item": "nvidia-nvl72-rack-manifold",
+    "name": "MANIFOLD-SUPPLY",
+    "u": 1,
+    "translation_mm": [
+     73.8,
+     890.0,
+     80.4
+    ],
+    "lod": 200
+   },
+   {
+    "item": "nvidia-nvl72-rack-manifold",
+    "name": "MANIFOLD-RETURN",
+    "u": 1,
+    "translation_mm": [
+     477.1,
+     890.0,
+     80.4
+    ],
+    "lod": 200
+   },
+   {
+    "item": "nvidia-nvl72-busbar",
+    "name": "BUSBAR",
+    "u": 1,
+    "translation_mm": [
+     276.3,
+     860.0,
+     80.4
+    ],
+    "lod": 200
+   },
+   {
+    "item": "nvidia-nvl72-power-shelf-33kw",
+    "name": "PS1",
+    "u": 39,
+    "translation_mm": [
+     76.0,
+     90.0,
+     1769.5
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvl72-power-shelf-33kw",
+    "name": "PS2",
+    "u": 38,
+    "translation_mm": [
+     76.0,
+     90.0,
+     1725.05
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvl72-power-shelf-33kw",
+    "name": "PS3",
+    "u": 37,
+    "translation_mm": [
+     76.0,
+     90.0,
+     1680.6
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvl72-power-shelf-33kw",
+    "name": "PS4",
+    "u": 36,
+    "translation_mm": [
+     76.0,
+     90.0,
+     1636.15
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvl72-power-shelf-33kw",
+    "name": "PS5",
+    "u": 8,
+    "translation_mm": [
+     76.0,
+     90.0,
+     391.55
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvl72-power-shelf-33kw",
+    "name": "PS6",
+    "u": 7,
+    "translation_mm": [
+     76.0,
+     90.0,
+     347.1
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvl72-power-shelf-33kw",
+    "name": "PS7",
+    "u": 6,
+    "translation_mm": [
+     76.0,
+     90.0,
+     302.65
+    ],
+    "lod": 300
+   },
+   {
+    "item": "nvidia-nvl72-power-shelf-33kw",
+    "name": "PS8",
+    "u": 5,
+    "translation_mm": [
+     76.0,
+     90.0,
+     258.2
+    ],
+    "lod": 300
+   }
+  ]
+ },
+ "nodes": {
+  "frame:lenovo-gb300-nvl72-rack-frame": {
+   "item": "lenovo-gb300-nvl72-rack-frame",
+   "kind": "rack_frame",
+   "bbox_mm": [
+    0,
+    0,
+    0,
+    600.0,
+    1068.0,
+    2294.0
+   ]
+  },
+  "item:CT01": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 35,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1591.7,
+    519.0,
+    856.0,
+    1635.3
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1591.7
+   ]
+  },
+  "item:CT02": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 34,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1547.25,
+    519.0,
+    856.0,
+    1590.85
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1547.25
+   ]
+  },
+  "item:CT03": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 33,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1502.8,
+    519.0,
+    856.0,
+    1546.3999999999999
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1502.8
+   ]
+  },
+  "item:CT04": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 32,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1458.35,
+    519.0,
+    856.0,
+    1501.9499999999998
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1458.35
+   ]
+  },
+  "item:CT05": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 31,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1413.9,
+    519.0,
+    856.0,
+    1457.5
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1413.9
+   ]
+  },
+  "item:CT06": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 30,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1369.45,
+    519.0,
+    856.0,
+    1413.05
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1369.45
+   ]
+  },
+  "item:CT07": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 29,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1325.0,
+    519.0,
+    856.0,
+    1368.6
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1325.0
+   ]
+  },
+  "item:CT08": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 28,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1280.55,
+    519.0,
+    856.0,
+    1324.1499999999999
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1280.55
+   ]
+  },
+  "item:CT09": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 27,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1236.1,
+    519.0,
+    856.0,
+    1279.6999999999998
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1236.1
+   ]
+  },
+  "item:CT10": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 26,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1191.65,
+    519.0,
+    856.0,
+    1235.25
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1191.65
+   ]
+  },
+  "item:CT11": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 16,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    747.15,
+    519.0,
+    856.0,
+    790.75
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    747.15
+   ]
+  },
+  "item:CT12": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 15,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    702.7,
+    519.0,
+    856.0,
+    746.3000000000001
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    702.7
+   ]
+  },
+  "item:CT13": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 14,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    658.25,
+    519.0,
+    856.0,
+    701.85
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    658.25
+   ]
+  },
+  "item:CT14": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 13,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    613.8,
+    519.0,
+    856.0,
+    657.4
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    613.8
+   ]
+  },
+  "item:CT15": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 12,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    569.35,
+    519.0,
+    856.0,
+    612.95
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    569.35
+   ]
+  },
+  "item:CT16": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 11,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    524.9,
+    519.0,
+    856.0,
+    568.5
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    524.9
+   ]
+  },
+  "item:CT17": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 10,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    480.45,
+    519.0,
+    856.0,
+    524.05
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    480.45
+   ]
+  },
+  "item:CT18": {
+   "item": "lenovo-gb300-nvl72-compute-tray",
+   "u": 9,
+   "ru": 1,
+   "role": "compute-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    436.0,
+    519.0,
+    856.0,
+    479.6
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    436.0
+   ]
+  },
+  "item:NVS1": {
+   "item": "nvidia-nvlink-switch-tray",
+   "u": 25,
+   "ru": 1,
+   "role": "nvlink-switch-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1147.2,
+    519.0,
+    860.0,
+    1190.8
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1147.2
+   ]
+  },
+  "item:NVS2": {
+   "item": "nvidia-nvlink-switch-tray",
+   "u": 24,
+   "ru": 1,
+   "role": "nvlink-switch-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1102.75,
+    519.0,
+    860.0,
+    1146.35
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1102.75
+   ]
+  },
+  "item:NVS3": {
+   "item": "nvidia-nvlink-switch-tray",
+   "u": 23,
+   "ru": 1,
+   "role": "nvlink-switch-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1058.3,
+    519.0,
+    860.0,
+    1101.8999999999999
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1058.3
+   ]
+  },
+  "item:NVS4": {
+   "item": "nvidia-nvlink-switch-tray",
+   "u": 22,
+   "ru": 1,
+   "role": "nvlink-switch-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    1013.85,
+    519.0,
+    860.0,
+    1057.45
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    1013.85
+   ]
+  },
+  "item:NVS5": {
+   "item": "nvidia-nvlink-switch-tray",
+   "u": 21,
+   "ru": 1,
+   "role": "nvlink-switch-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    969.4,
+    519.0,
+    860.0,
+    1013.0
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    969.4
+   ]
+  },
+  "item:NVS6": {
+   "item": "nvidia-nvlink-switch-tray",
+   "u": 20,
+   "ru": 1,
+   "role": "nvlink-switch-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    924.95,
+    519.0,
+    860.0,
+    968.5500000000001
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    924.95
+   ]
+  },
+  "item:NVS7": {
+   "item": "nvidia-nvlink-switch-tray",
+   "u": 19,
+   "ru": 1,
+   "role": "nvlink-switch-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    880.5,
+    519.0,
+    860.0,
+    924.1
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    880.5
+   ]
+  },
+  "item:NVS8": {
+   "item": "nvidia-nvlink-switch-tray",
+   "u": 18,
+   "ru": 1,
+   "role": "nvlink-switch-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    836.05,
+    519.0,
+    860.0,
+    879.65
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    836.05
+   ]
+  },
+  "item:NVS9": {
+   "item": "nvidia-nvlink-switch-tray",
+   "u": 17,
+   "ru": 1,
+   "role": "nvlink-switch-tray",
+   "bbox_mm": [
+    81.0,
+    90.0,
+    791.6,
+    519.0,
+    860.0,
+    835.2
+   ],
+   "translation_mm": [
+    81.0,
+    90.0,
+    791.6
+   ]
+  },
+  "item:TOR1": {
+   "item": "nvidia-sn2201",
+   "u": 42,
+   "ru": 1,
+   "role": "mgmt-tor",
+   "bbox_mm": [
+    86.0,
+    90.0,
+    1902.85,
+    514.0,
+    522.0,
+    1946.75
+   ],
+   "translation_mm": [
+    86.0,
+    90.0,
+    1902.85
+   ]
+  },
+  "item:TOR2": {
+   "item": "nvidia-sn2201",
+   "u": 41,
+   "ru": 1,
+   "role": "mgmt-tor",
+   "bbox_mm": [
+    86.0,
+    90.0,
+    1858.4,
+    514.0,
+    522.0,
+    1902.3000000000002
+   ],
+   "translation_mm": [
+    86.0,
+    90.0,
+    1858.4
+   ]
+  },
+  "item:BLANK-U1": {
+   "item": "generic-blanking-panel-1u",
+   "u": 1,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    80.4,
+    541.3000000000001,
+    102.0,
+    124.10000000000001
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    80.4
+   ]
+  },
+  "item:BLANK-U2": {
+   "item": "generic-blanking-panel-1u",
+   "u": 2,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    124.85,
+    541.3000000000001,
+    102.0,
+    168.55
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    124.85
+   ]
+  },
+  "item:BLANK-U3": {
+   "item": "generic-blanking-panel-1u",
+   "u": 3,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    169.3,
+    541.3000000000001,
+    102.0,
+    213.0
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    169.3
+   ]
+  },
+  "item:BLANK-U4": {
+   "item": "generic-blanking-panel-1u",
+   "u": 4,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    213.75,
+    541.3000000000001,
+    102.0,
+    257.45
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    213.75
+   ]
+  },
+  "item:BLANK-U40": {
+   "item": "generic-blanking-panel-1u",
+   "u": 40,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    1813.95,
+    541.3000000000001,
+    102.0,
+    1857.65
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    1813.95
+   ]
+  },
+  "item:BLANK-U43": {
+   "item": "generic-blanking-panel-1u",
+   "u": 43,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    1947.3,
+    541.3000000000001,
+    102.0,
+    1991.0
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    1947.3
+   ]
+  },
+  "item:BLANK-U44": {
+   "item": "generic-blanking-panel-1u",
+   "u": 44,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    1991.75,
+    541.3000000000001,
+    102.0,
+    2035.45
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    1991.75
+   ]
+  },
+  "item:BLANK-U45": {
+   "item": "generic-blanking-panel-1u",
+   "u": 45,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    2036.2,
+    541.3000000000001,
+    102.0,
+    2079.9
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    2036.2
+   ]
+  },
+  "item:BLANK-U46": {
+   "item": "generic-blanking-panel-1u",
+   "u": 46,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    2080.65,
+    541.3000000000001,
+    102.0,
+    2124.35
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    2080.65
+   ]
+  },
+  "item:BLANK-U47": {
+   "item": "generic-blanking-panel-1u",
+   "u": 47,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    2125.1,
+    541.3000000000001,
+    102.0,
+    2168.7999999999997
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    2125.1
+   ]
+  },
+  "item:BLANK-U48": {
+   "item": "generic-blanking-panel-1u",
+   "u": 48,
+   "ru": 1,
+   "role": "blank",
+   "bbox_mm": [
+    58.7,
+    87.0,
+    2169.55,
+    541.3000000000001,
+    102.0,
+    2213.25
+   ],
+   "translation_mm": [
+    58.7,
+    87.0,
+    2169.55
+   ]
+  },
+  "item:MANIFOLD-SUPPLY": {
+   "item": "nvidia-nvl72-rack-manifold",
+   "u": 1,
+   "ru": 0,
+   "role": "manifold",
+   "bbox_mm": [
+    73.8,
+    890.0,
+    80.4,
+    123.8,
+    940.0,
+    2214.0
+   ],
+   "translation_mm": [
+    73.8,
+    890.0,
+    80.4
+   ]
+  },
+  "item:MANIFOLD-RETURN": {
+   "item": "nvidia-nvl72-rack-manifold",
+   "u": 1,
+   "ru": 0,
+   "role": "manifold",
+   "bbox_mm": [
+    477.1,
+    890.0,
+    80.4,
+    527.1,
+    940.0,
+    2214.0
+   ],
+   "translation_mm": [
+    477.1,
+    890.0,
+    80.4
+   ]
+  },
+  "item:BUSBAR": {
+   "item": "nvidia-nvl72-busbar",
+   "u": 1,
+   "ru": 0,
+   "role": "busbar",
+   "bbox_mm": [
+    276.3,
+    860.0,
+    80.4,
+    326.3,
+    920.0,
+    2214.0
+   ],
+   "translation_mm": [
+    276.3,
+    860.0,
+    80.4
+   ]
+  },
+  "item:PS1": {
+   "item": "nvidia-nvl72-power-shelf-33kw",
+   "u": 39,
+   "ru": 1,
+   "role": "power-shelf",
+   "bbox_mm": [
+    76.0,
+    90.0,
+    1769.5,
+    524.0,
+    808.5,
+    1813.1
+   ],
+   "translation_mm": [
+    76.0,
+    90.0,
+    1769.5
+   ]
+  },
+  "item:PS2": {
+   "item": "nvidia-nvl72-power-shelf-33kw",
+   "u": 38,
+   "ru": 1,
+   "role": "power-shelf",
+   "bbox_mm": [
+    76.0,
+    90.0,
+    1725.05,
+    524.0,
+    808.5,
+    1768.6499999999999
+   ],
+   "translation_mm": [
+    76.0,
+    90.0,
+    1725.05
+   ]
+  },
+  "item:PS3": {
+   "item": "nvidia-nvl72-power-shelf-33kw",
+   "u": 37,
+   "ru": 1,
+   "role": "power-shelf",
+   "bbox_mm": [
+    76.0,
+    90.0,
+    1680.6,
+    524.0,
+    808.5,
+    1724.1999999999998
+   ],
+   "translation_mm": [
+    76.0,
+    90.0,
+    1680.6
+   ]
+  },
+  "item:PS4": {
+   "item": "nvidia-nvl72-power-shelf-33kw",
+   "u": 36,
+   "ru": 1,
+   "role": "power-shelf",
+   "bbox_mm": [
+    76.0,
+    90.0,
+    1636.15,
+    524.0,
+    808.5,
+    1679.75
+   ],
+   "translation_mm": [
+    76.0,
+    90.0,
+    1636.15
+   ]
+  },
+  "item:PS5": {
+   "item": "nvidia-nvl72-power-shelf-33kw",
+   "u": 8,
+   "ru": 1,
+   "role": "power-shelf",
+   "bbox_mm": [
+    76.0,
+    90.0,
+    391.55,
+    524.0,
+    808.5,
+    435.15000000000003
+   ],
+   "translation_mm": [
+    76.0,
+    90.0,
+    391.55
+   ]
+  },
+  "item:PS6": {
+   "item": "nvidia-nvl72-power-shelf-33kw",
+   "u": 7,
+   "ru": 1,
+   "role": "power-shelf",
+   "bbox_mm": [
+    76.0,
+    90.0,
+    347.1,
+    524.0,
+    808.5,
+    390.70000000000005
+   ],
+   "translation_mm": [
+    76.0,
+    90.0,
+    347.1
+   ]
+  },
+  "item:PS7": {
+   "item": "nvidia-nvl72-power-shelf-33kw",
+   "u": 6,
+   "ru": 1,
+   "role": "power-shelf",
+   "bbox_mm": [
+    76.0,
+    90.0,
+    302.65,
+    524.0,
+    808.5,
+    346.25
+   ],
+   "translation_mm": [
+    76.0,
+    90.0,
+    302.65
+   ]
+  },
+  "item:PS8": {
+   "item": "nvidia-nvl72-power-shelf-33kw",
+   "u": 5,
+   "ru": 1,
+   "role": "power-shelf",
+   "bbox_mm": [
+    76.0,
+    90.0,
+    258.2,
+    524.0,
+    808.5,
+    301.8
+   ],
+   "translation_mm": [
+    76.0,
+    90.0,
+    258.2
+   ]
+  }
+ },
+ "triangles": 0,
+ "rack": {
+  "u": 48,
+  "u1_z_mm": 80.0,
+  "rail_front_y_mm": 90.0,
+  "rail_rear_y_mm": 880.0,
+  "post_mm": 40,
+  "side_panels": true,
+  "opening_x0_mm": 75.0,
+  "opening_w_mm": 450.0,
+  "top_u_z_mm": 2213.6000000000004,
+  "zero_u_channels": {
+   "rear_left_x_mm": [
+    40.0,
+    58.7
+   ],
+   "rear_right_x_mm": [
+    541.3,
+    560.0
+   ]
+  }
+ },
+ "step_note": "assembly: use the item STEP files at the translations above"
+}

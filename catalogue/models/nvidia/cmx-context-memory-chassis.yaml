@@ -1,0 +1,105 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: nvidia-cmx-context-memory-chassis
+category: it.storage.node
+vendor: NVIDIA
+model: CMX context memory storage chassis (STX reference, partner-built)
+family: BlueField-4 STX / CMX
+part_numbers: []
+aliases:
+- Inference Context Memory Storage (ICMS, CES 2026 name)
+- BlueField-4 STX CMX
+platform: none
+form: storage chassis; rack-scale, air- or liquid-cooled options
+status: announced
+announced: '2026-01-05'
+description: 'G3.5 tier: shared pod-level Ethernet-attached flash for KV cache, built by storage partners on the BlueField-4 STX reference architecture
+  (storage processor = Vera CPU + ConnectX-9). Each chassis connects to the converged network with 8 x 400GbE. Chassis count set by workload. Accessed over
+  RDMA (Spectrum-X RoCE) from BlueField-4 DPUs in compute trays; software DOCA Memos, Dynamo/NIXL KV managers.'
+lod: 0
+public: true
+confidence: estimate
+ru:
+  v: null
+  conf: not_published
+  src:
+  - nv-vr-ra-ext
+  - nv-cmx
+  note: chassis height not published
+mount: rack
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - nv-vr-ra-ext
+    - nv-cmx
+  basis: not published
+cooling:
+  method: null
+  note: air-cooled or liquid-cooled options; liquid versions align with the VR NVL72 envelope (RA)
+capacity:
+  raw_tb:
+    v: null
+    conf: not_published
+    src:
+    - nv-cmx
+    - nv-stx-pr
+    note: no capacity, drive count or bandwidth published by NVIDIA
+ports:
+- group: north-south
+  count: 8
+  speed_gbps: 400
+  connector: null
+  fabric_role: converged
+  note: 'RA: 8 x 400GbE per CMX chassis'
+compute:
+  src:
+  - nv-stx-pr
+  - sth-stx
+  conf: published
+  cpu:
+    model: BlueField-4 STX storage processor (Vera CPU based); OCP 2026 board showed one Vera package, soldered LPDDR5X, one M.2
+    count: null
+workload_roles:
+- kv-cache-tier
+- context-memory
+sources:
+- key: nv-vr-ra-ext
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Workload-specific Cluster Extensions'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/workload-specific-cluster-extensions
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-logical
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Network Logical Architecture'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/network-logical-architecture
+  accessed: '2026-12-07'
+  public: true
+- key: nv-cmx
+  kind: product_page
+  title: NVIDIA CMX context memory storage platform
+  url: https://www.nvidia.com/en-us/data-center/ai-storage/cmx/
+  accessed: '2026-12-07'
+  public: true
+- key: nv-stx-pr
+  kind: press
+  title: NVIDIA Launches BlueField-4 STX Storage Architecture With Broad Industry Adoption
+  date: '2026-03-16'
+  url: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-BlueField-4-STX-Storage-Architecture-With-Broad-Industry-Adoption/default.aspx
+  accessed: '2026-12-07'
+  public: true
+- key: sth-stx
+  kind: press
+  title: 'ServeTheHome: NVIDIA BlueField-4 STX server for CMX at OCP 2026'
+  date: '2026-10-19'
+  url: https://www.servethehome.com/nvidia-bluefield-4-stx-server-for-cmx-at-ocp-2026/
+  accessed: '2026-12-07'
+  public: true
+- key: nv-bf-page
+  kind: product_page
+  title: NVIDIA BlueField platform page (BlueField-4, BlueField-4 STX)
+  url: https://www.nvidia.com/en-us/networking/products/data-processing-unit/
+  accessed: '2026-12-07'
+  public: true

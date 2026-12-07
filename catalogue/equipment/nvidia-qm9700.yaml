@@ -1,0 +1,32 @@
+id: nvidia-qm9700
+category: it.network.switch.infiniband
+vendor: NVIDIA
+model: Quantum-2 QM9700
+description: 64x NDR 400G over 32 OSFP, 1U. SuperPOD H100/H200/B200/GB200 compute fabric, BasePOD.
+ru: 1
+weight_kg: null
+power:
+  nameplate_kw: 1.72
+  basis: estimate, not captured from a source in this pass
+cooling:
+  method: air
+ports:
+- group: ndr
+  count: 32
+  connector: OSFP
+  speed_gbps: 800
+  logical:
+    count: 64
+    speed_gbps: 400
+roles:
+- leaf
+- spine
+- core
+confidence: estimate
+public: true
+sources:
+- key: nv-sp-b200
+  title: DGX SuperPOD B200 RA
+  url: https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/index.html
+  date: '2025-04-24'
+  public: true

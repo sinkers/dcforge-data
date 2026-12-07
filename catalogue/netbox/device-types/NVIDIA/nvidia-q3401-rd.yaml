@@ -1,0 +1,469 @@
+---
+manufacturer: NVIDIA
+model: Quantum-X800 Q3401-RD
+slug: nvidia-q3401-rd
+part_number: 920-9B36P-00RX-8S0
+u_height: 4
+is_full_depth: true
+airflow: front-to-rear
+weight: 57.2
+weight_unit: kg
+comments: 'Q3400-RA variant for MGX racks: same 144x XDR on 72 OSFP cages and FNM
+  port, fed from a 48-54 V DC busbar instead of AC PSUs, 8 fans, C2P airflow, NVOS.
+
+
+  Sources: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/, https://dam-cdn.nvd.orangelogic.com/AssetLink/35m40gksfm2l23257j071cjd655b37w0.pdf'
+interfaces:
+- name: sw1p1
+  label: OSFP 1 port 1
+  type: 800gbase-x-osfp
+- name: sw1p2
+  label: OSFP 1 port 2
+  type: 800gbase-x-osfp
+- name: sw2p1
+  label: OSFP 2 port 1
+  type: 800gbase-x-osfp
+- name: sw2p2
+  label: OSFP 2 port 2
+  type: 800gbase-x-osfp
+- name: sw3p1
+  label: OSFP 3 port 1
+  type: 800gbase-x-osfp
+- name: sw3p2
+  label: OSFP 3 port 2
+  type: 800gbase-x-osfp
+- name: sw4p1
+  label: OSFP 4 port 1
+  type: 800gbase-x-osfp
+- name: sw4p2
+  label: OSFP 4 port 2
+  type: 800gbase-x-osfp
+- name: sw5p1
+  label: OSFP 5 port 1
+  type: 800gbase-x-osfp
+- name: sw5p2
+  label: OSFP 5 port 2
+  type: 800gbase-x-osfp
+- name: sw6p1
+  label: OSFP 6 port 1
+  type: 800gbase-x-osfp
+- name: sw6p2
+  label: OSFP 6 port 2
+  type: 800gbase-x-osfp
+- name: sw7p1
+  label: OSFP 7 port 1
+  type: 800gbase-x-osfp
+- name: sw7p2
+  label: OSFP 7 port 2
+  type: 800gbase-x-osfp
+- name: sw8p1
+  label: OSFP 8 port 1
+  type: 800gbase-x-osfp
+- name: sw8p2
+  label: OSFP 8 port 2
+  type: 800gbase-x-osfp
+- name: sw9p1
+  label: OSFP 9 port 1
+  type: 800gbase-x-osfp
+- name: sw9p2
+  label: OSFP 9 port 2
+  type: 800gbase-x-osfp
+- name: sw10p1
+  label: OSFP 10 port 1
+  type: 800gbase-x-osfp
+- name: sw10p2
+  label: OSFP 10 port 2
+  type: 800gbase-x-osfp
+- name: sw11p1
+  label: OSFP 11 port 1
+  type: 800gbase-x-osfp
+- name: sw11p2
+  label: OSFP 11 port 2
+  type: 800gbase-x-osfp
+- name: sw12p1
+  label: OSFP 12 port 1
+  type: 800gbase-x-osfp
+- name: sw12p2
+  label: OSFP 12 port 2
+  type: 800gbase-x-osfp
+- name: sw13p1
+  label: OSFP 13 port 1
+  type: 800gbase-x-osfp
+- name: sw13p2
+  label: OSFP 13 port 2
+  type: 800gbase-x-osfp
+- name: sw14p1
+  label: OSFP 14 port 1
+  type: 800gbase-x-osfp
+- name: sw14p2
+  label: OSFP 14 port 2
+  type: 800gbase-x-osfp
+- name: sw15p1
+  label: OSFP 15 port 1
+  type: 800gbase-x-osfp
+- name: sw15p2
+  label: OSFP 15 port 2
+  type: 800gbase-x-osfp
+- name: sw16p1
+  label: OSFP 16 port 1
+  type: 800gbase-x-osfp
+- name: sw16p2
+  label: OSFP 16 port 2
+  type: 800gbase-x-osfp
+- name: sw17p1
+  label: OSFP 17 port 1
+  type: 800gbase-x-osfp
+- name: sw17p2
+  label: OSFP 17 port 2
+  type: 800gbase-x-osfp
+- name: sw18p1
+  label: OSFP 18 port 1
+  type: 800gbase-x-osfp
+- name: sw18p2
+  label: OSFP 18 port 2
+  type: 800gbase-x-osfp
+- name: sw19p1
+  label: OSFP 19 port 1
+  type: 800gbase-x-osfp
+- name: sw19p2
+  label: OSFP 19 port 2
+  type: 800gbase-x-osfp
+- name: sw20p1
+  label: OSFP 20 port 1
+  type: 800gbase-x-osfp
+- name: sw20p2
+  label: OSFP 20 port 2
+  type: 800gbase-x-osfp
+- name: sw21p1
+  label: OSFP 21 port 1
+  type: 800gbase-x-osfp
+- name: sw21p2
+  label: OSFP 21 port 2
+  type: 800gbase-x-osfp
+- name: sw22p1
+  label: OSFP 22 port 1
+  type: 800gbase-x-osfp
+- name: sw22p2
+  label: OSFP 22 port 2
+  type: 800gbase-x-osfp
+- name: sw23p1
+  label: OSFP 23 port 1
+  type: 800gbase-x-osfp
+- name: sw23p2
+  label: OSFP 23 port 2
+  type: 800gbase-x-osfp
+- name: sw24p1
+  label: OSFP 24 port 1
+  type: 800gbase-x-osfp
+- name: sw24p2
+  label: OSFP 24 port 2
+  type: 800gbase-x-osfp
+- name: sw25p1
+  label: OSFP 25 port 1
+  type: 800gbase-x-osfp
+- name: sw25p2
+  label: OSFP 25 port 2
+  type: 800gbase-x-osfp
+- name: sw26p1
+  label: OSFP 26 port 1
+  type: 800gbase-x-osfp
+- name: sw26p2
+  label: OSFP 26 port 2
+  type: 800gbase-x-osfp
+- name: sw27p1
+  label: OSFP 27 port 1
+  type: 800gbase-x-osfp
+- name: sw27p2
+  label: OSFP 27 port 2
+  type: 800gbase-x-osfp
+- name: sw28p1
+  label: OSFP 28 port 1
+  type: 800gbase-x-osfp
+- name: sw28p2
+  label: OSFP 28 port 2
+  type: 800gbase-x-osfp
+- name: sw29p1
+  label: OSFP 29 port 1
+  type: 800gbase-x-osfp
+- name: sw29p2
+  label: OSFP 29 port 2
+  type: 800gbase-x-osfp
+- name: sw30p1
+  label: OSFP 30 port 1
+  type: 800gbase-x-osfp
+- name: sw30p2
+  label: OSFP 30 port 2
+  type: 800gbase-x-osfp
+- name: sw31p1
+  label: OSFP 31 port 1
+  type: 800gbase-x-osfp
+- name: sw31p2
+  label: OSFP 31 port 2
+  type: 800gbase-x-osfp
+- name: sw32p1
+  label: OSFP 32 port 1
+  type: 800gbase-x-osfp
+- name: sw32p2
+  label: OSFP 32 port 2
+  type: 800gbase-x-osfp
+- name: sw33p1
+  label: OSFP 33 port 1
+  type: 800gbase-x-osfp
+- name: sw33p2
+  label: OSFP 33 port 2
+  type: 800gbase-x-osfp
+- name: sw34p1
+  label: OSFP 34 port 1
+  type: 800gbase-x-osfp
+- name: sw34p2
+  label: OSFP 34 port 2
+  type: 800gbase-x-osfp
+- name: sw35p1
+  label: OSFP 35 port 1
+  type: 800gbase-x-osfp
+- name: sw35p2
+  label: OSFP 35 port 2
+  type: 800gbase-x-osfp
+- name: sw36p1
+  label: OSFP 36 port 1
+  type: 800gbase-x-osfp
+- name: sw36p2
+  label: OSFP 36 port 2
+  type: 800gbase-x-osfp
+- name: sw37p1
+  label: OSFP 37 port 1
+  type: 800gbase-x-osfp
+- name: sw37p2
+  label: OSFP 37 port 2
+  type: 800gbase-x-osfp
+- name: sw38p1
+  label: OSFP 38 port 1
+  type: 800gbase-x-osfp
+- name: sw38p2
+  label: OSFP 38 port 2
+  type: 800gbase-x-osfp
+- name: sw39p1
+  label: OSFP 39 port 1
+  type: 800gbase-x-osfp
+- name: sw39p2
+  label: OSFP 39 port 2
+  type: 800gbase-x-osfp
+- name: sw40p1
+  label: OSFP 40 port 1
+  type: 800gbase-x-osfp
+- name: sw40p2
+  label: OSFP 40 port 2
+  type: 800gbase-x-osfp
+- name: sw41p1
+  label: OSFP 41 port 1
+  type: 800gbase-x-osfp
+- name: sw41p2
+  label: OSFP 41 port 2
+  type: 800gbase-x-osfp
+- name: sw42p1
+  label: OSFP 42 port 1
+  type: 800gbase-x-osfp
+- name: sw42p2
+  label: OSFP 42 port 2
+  type: 800gbase-x-osfp
+- name: sw43p1
+  label: OSFP 43 port 1
+  type: 800gbase-x-osfp
+- name: sw43p2
+  label: OSFP 43 port 2
+  type: 800gbase-x-osfp
+- name: sw44p1
+  label: OSFP 44 port 1
+  type: 800gbase-x-osfp
+- name: sw44p2
+  label: OSFP 44 port 2
+  type: 800gbase-x-osfp
+- name: sw45p1
+  label: OSFP 45 port 1
+  type: 800gbase-x-osfp
+- name: sw45p2
+  label: OSFP 45 port 2
+  type: 800gbase-x-osfp
+- name: sw46p1
+  label: OSFP 46 port 1
+  type: 800gbase-x-osfp
+- name: sw46p2
+  label: OSFP 46 port 2
+  type: 800gbase-x-osfp
+- name: sw47p1
+  label: OSFP 47 port 1
+  type: 800gbase-x-osfp
+- name: sw47p2
+  label: OSFP 47 port 2
+  type: 800gbase-x-osfp
+- name: sw48p1
+  label: OSFP 48 port 1
+  type: 800gbase-x-osfp
+- name: sw48p2
+  label: OSFP 48 port 2
+  type: 800gbase-x-osfp
+- name: sw49p1
+  label: OSFP 49 port 1
+  type: 800gbase-x-osfp
+- name: sw49p2
+  label: OSFP 49 port 2
+  type: 800gbase-x-osfp
+- name: sw50p1
+  label: OSFP 50 port 1
+  type: 800gbase-x-osfp
+- name: sw50p2
+  label: OSFP 50 port 2
+  type: 800gbase-x-osfp
+- name: sw51p1
+  label: OSFP 51 port 1
+  type: 800gbase-x-osfp
+- name: sw51p2
+  label: OSFP 51 port 2
+  type: 800gbase-x-osfp
+- name: sw52p1
+  label: OSFP 52 port 1
+  type: 800gbase-x-osfp
+- name: sw52p2
+  label: OSFP 52 port 2
+  type: 800gbase-x-osfp
+- name: sw53p1
+  label: OSFP 53 port 1
+  type: 800gbase-x-osfp
+- name: sw53p2
+  label: OSFP 53 port 2
+  type: 800gbase-x-osfp
+- name: sw54p1
+  label: OSFP 54 port 1
+  type: 800gbase-x-osfp
+- name: sw54p2
+  label: OSFP 54 port 2
+  type: 800gbase-x-osfp
+- name: sw55p1
+  label: OSFP 55 port 1
+  type: 800gbase-x-osfp
+- name: sw55p2
+  label: OSFP 55 port 2
+  type: 800gbase-x-osfp
+- name: sw56p1
+  label: OSFP 56 port 1
+  type: 800gbase-x-osfp
+- name: sw56p2
+  label: OSFP 56 port 2
+  type: 800gbase-x-osfp
+- name: sw57p1
+  label: OSFP 57 port 1
+  type: 800gbase-x-osfp
+- name: sw57p2
+  label: OSFP 57 port 2
+  type: 800gbase-x-osfp
+- name: sw58p1
+  label: OSFP 58 port 1
+  type: 800gbase-x-osfp
+- name: sw58p2
+  label: OSFP 58 port 2
+  type: 800gbase-x-osfp
+- name: sw59p1
+  label: OSFP 59 port 1
+  type: 800gbase-x-osfp
+- name: sw59p2
+  label: OSFP 59 port 2
+  type: 800gbase-x-osfp
+- name: sw60p1
+  label: OSFP 60 port 1
+  type: 800gbase-x-osfp
+- name: sw60p2
+  label: OSFP 60 port 2
+  type: 800gbase-x-osfp
+- name: sw61p1
+  label: OSFP 61 port 1
+  type: 800gbase-x-osfp
+- name: sw61p2
+  label: OSFP 61 port 2
+  type: 800gbase-x-osfp
+- name: sw62p1
+  label: OSFP 62 port 1
+  type: 800gbase-x-osfp
+- name: sw62p2
+  label: OSFP 62 port 2
+  type: 800gbase-x-osfp
+- name: sw63p1
+  label: OSFP 63 port 1
+  type: 800gbase-x-osfp
+- name: sw63p2
+  label: OSFP 63 port 2
+  type: 800gbase-x-osfp
+- name: sw64p1
+  label: OSFP 64 port 1
+  type: 800gbase-x-osfp
+- name: sw64p2
+  label: OSFP 64 port 2
+  type: 800gbase-x-osfp
+- name: sw65p1
+  label: OSFP 65 port 1
+  type: 800gbase-x-osfp
+- name: sw65p2
+  label: OSFP 65 port 2
+  type: 800gbase-x-osfp
+- name: sw66p1
+  label: OSFP 66 port 1
+  type: 800gbase-x-osfp
+- name: sw66p2
+  label: OSFP 66 port 2
+  type: 800gbase-x-osfp
+- name: sw67p1
+  label: OSFP 67 port 1
+  type: 800gbase-x-osfp
+- name: sw67p2
+  label: OSFP 67 port 2
+  type: 800gbase-x-osfp
+- name: sw68p1
+  label: OSFP 68 port 1
+  type: 800gbase-x-osfp
+- name: sw68p2
+  label: OSFP 68 port 2
+  type: 800gbase-x-osfp
+- name: sw69p1
+  label: OSFP 69 port 1
+  type: 800gbase-x-osfp
+- name: sw69p2
+  label: OSFP 69 port 2
+  type: 800gbase-x-osfp
+- name: sw70p1
+  label: OSFP 70 port 1
+  type: 800gbase-x-osfp
+- name: sw70p2
+  label: OSFP 70 port 2
+  type: 800gbase-x-osfp
+- name: sw71p1
+  label: OSFP 71 port 1
+  type: 800gbase-x-osfp
+- name: sw71p2
+  label: OSFP 71 port 2
+  type: 800gbase-x-osfp
+- name: sw72p1
+  label: OSFP 72 port 1
+  type: 800gbase-x-osfp
+- name: sw72p2
+  label: OSFP 72 port 2
+  type: 800gbase-x-osfp
+- name: fnm1
+  label: FNM 1
+  type: 400gbase-x-osfp
+  mgmt_only: true
+- name: eth0
+  label: MGT (upper RJ45)
+  type: 1000base-t
+  mgmt_only: true
+- name: eth1
+  label: MGT (lower RJ45)
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: busbar
+  label: DC busbar
+  type: dc-terminal
+  maximum_draw: 6327
+console-ports:
+- name: con0
+  label: Console
+  type: rj-45

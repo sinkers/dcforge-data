@@ -1,0 +1,84 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: netapp-nx224
+category: it.storage.node
+vendor: NetApp
+model: NX224 NVMe enclosure
+family: AFX
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 2U 24-bay NVMe enclosure
+status: shipping
+announced: null
+description: 'NetApp NX224: 2U 24x 2.5in NVMe enclosure for AFX; drives 7.6/15.3/30.7/61.4 TB (182.4-1,473.6 TB raw full). Protection overhead
+  ''as low as 10%''; power ''TBD'' in datasheet.'
+lod: 0
+public: true
+confidence: not_published
+ru: 2
+mount: rack
+weight_kg:
+  v: 27.3
+  conf: published
+  src:
+  - netapp-afx-ds
+  note: max
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - netapp-afx-ds
+    note: datasheet says TBD
+  typical_kw: null
+  basis: not published
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 1473.6
+    conf: published
+    src:
+    - netapp-afx-ds
+    note: 24x 61.4 TB; options 24x 7.6/15.3/30.7/61.4 = 182.4/367.2/736.8/1473.6
+  drive_configs:
+  - count: 24
+    tb: 7.6
+  - count: 24
+    tb: 15.3
+  - count: 24
+    tb: 30.7
+  - count: 24
+    tb: 61.4
+  usable_tb:
+    v: null
+    conf: not_published
+    src:
+    - netapp-afx-ds
+    note: protection overhead 'as low as 10%' (no table)
+performance:
+  read_gbs:
+    v: null
+    conf: not_published
+    src:
+    - netapp-afx-ds
+    note: performance quoted per controller
+ports: []
+sources:
+- key: netapp-afx-ds
+  kind: datasheet
+  title: NetApp AFX datasheet DS-3466-0326
+  url: https://www.netapp.com/media/142853-ds-3466-netapp-afx-datasheet.pdf
+  date: 2026-03
+  accessed: '2026-12-07'
+  public: true
+  section: p3-4
+  note: read via reseller mirror

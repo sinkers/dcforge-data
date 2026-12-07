@@ -1,0 +1,120 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: ddn-ai400x3
+category: it.storage.node
+vendor: DDN
+model: AI400X3
+family: AI400X3 (EXAScaler)
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 2U appliance, active/active controllers (SFA400X3)
+status: shipping
+announced: null
+description: 'DDN AI400X3: 2U EXAScaler appliance on SFA400X3 all-flash, 2x AMD Genoa (48- or 64-core SKUs). Up to 145 GB/s read, 95-116 GB/s
+  write, 1.5M/5M IOPS (launch figures as reported). Host ports 4x NDR/400GbE (QSFP112 or OSFP) or 8x 200G. Drive count, capacity and power not
+  published in sources reached.'
+lod: 0
+public: true
+confidence: estimate
+ru: 2
+mount: rack
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - bf-ai400x3
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - bf-ai400x3
+  typical_kw: null
+  basis: not published; DDN PR 2025-08-04 says '2U 2400 W' for the platform (rated, not measured)
+  rated_w_reported:
+    v: 2400
+    conf: estimate
+    src:
+    - ddn-pr-mlperf
+    note: press release figure
+  psu:
+    count: 2
+    rating_w: null
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: null
+    conf: not_published
+    src:
+    - bf-ai400x3
+  usable_tb:
+    v: null
+    conf: not_published
+    src:
+    - bf-ai400x3
+    note: 'AI400X3M successor: 120/250/500 TB usable options'
+performance:
+  read_gbs:
+    v: 145
+    conf: estimate
+    src:
+    - bf-ai400x3
+    note: launch 'up to', third-party report (Blocks & Files)
+  write_gbs:
+    v: 116
+    conf: estimate
+    src:
+    - bf-ai400x3
+    note: 95-116 by SKU, third-party report
+  iops:
+    v: 5000000
+    conf: estimate
+    src:
+    - bf-ai400x3
+    note: 64-core SKU; 48-core 1.5M
+  measured: MLPerf Storage v2 single node 30.6 GB/s read / 15.3 GB/s write (DDN PR 2025-08-04)
+  nvidia_cert:
+    v: Foundation, Enterprise, NCP, DGX SuperPOD
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 4
+  speed_gbps: 400
+  connector: QSFP112 or OSFP
+  fabric_role: storage
+  note: IB NDR / 400GbE; alt 8x 200G QSFP112
+sources:
+- key: bf-ai400x3
+  kind: press
+  title: DDN boosts AI IO speeds and IOPS (Blocks & Files)
+  url: https://www.blocksandfiles.com/ai-ml/2024/11/18/ddn-boosts-ai-io-speeds-and-iops-for-nvidia-ai-workloads/1594391
+  date: '2024-11-18'
+  accessed: '2026-12-07'
+  public: true
+- key: ddn-pr-mlperf
+  kind: press
+  title: DDN press release, MLPerf Storage v2
+  url: https://www.ddn.com/press-releases/ddn-powers-the-ai-factory-of-the-future-with-record-breaking-performance-density/
+  date: '2025-08-04'
+  accessed: '2026-12-07'
+  public: true
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

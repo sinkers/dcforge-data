@@ -1,0 +1,19 @@
+---
+manufacturer: Lenovo
+model: Lenovo NVIDIA GB300 Compute Tray
+slug: lenovo-gb300-nvl72-compute-tray
+part_number: 7DLZCTO2WW
+u_height: 1
+is_full_depth: true
+airflow: front-to-rear
+weight: 29.0
+weight_unit: kg
+comments: '1U hybrid-cooled GB300 tray: 2x NVIDIA Grace (72 Arm V2 cores, 300 W) +
+  4x B300 GPUs (288 GB HBM3e), up to 960 GB LPDDR5X, 8 internal E1.S NVMe bays (4
+  populated in reference config) + M.2 boot, 4x OSFP 800G ConnectX-8 (two 2-port CX8
+  boards), one PCIe Gen5 x16 slot for BlueField-3, AST2600 BMC + HMC, 1 GbE debug
+  port. 50 V input from the rack bus bar; CPU/GPU/HBM cold plates with rear QD in/out,
+  8x 40x56 mm fans for front components, PDB, M.2.
+
+
+  Sources: https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai'

@@ -1,0 +1,775 @@
+schema: sd-dc/equipment@0.2
+id: supermicro-ars-121gl-nbo
+category: it.gpu_server
+vendor: Supermicro
+model: ARS-121GL-NBO
+family: SuperCluster NVL72 compute tray
+part_numbers:
+- ARS-121GL-NBO
+aliases:
+- ARS-121GL-NBO-LCC
+platform: gb200-nvl72
+cooling_variant: dlc
+form: 1U compute tray in NVL72 rack
+status: shipping
+announced: null
+description: 1U liquid-cooled compute tray with 2 NVIDIA GB200 superchips (4 B200 GPUs, 2 Grace CPUs), up to 744 GB HBM3e
+  and 960 GB LPDDR5X per tray, 4 single-port ConnectX-7 (front), up to 2 BlueField-3 (front), up to 8 E1.S, 4 NVLink switch
+  ports (rear); powered from rack power shelves (4+4).
+lod: 0
+public: true
+confidence: not_published
+ru: 1
+mount: rack
+envelope_mm:
+  w: 438.4
+  d: 766
+  h: 43.6
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - sc-gb200
+  - pp
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - sc-gb200
+    note: shared power through 4+4 rack power shelves; rack operating power / 18 is not a tray rating
+  basis: not published
+  psu: {}
+cooling:
+  method: dlc
+  airflow: front-to-rear
+  liquid_fraction: null
+gpus:
+  model: B200
+  count: 4
+  hbm_gb: 186
+ports:
+- group: east-west
+  count: 4
+  speed_gbps: 400
+  connector: null
+  nic: ConnectX-7 single-port
+  fabric_role: compute
+  face: front
+- group: north-south
+  count:
+    v: 2
+    conf: published
+    src:
+    - sc-gb200
+    note: up to 2 BlueField-3 DPUs
+  nic: BlueField-3
+  fabric_role: converged
+  face: front
+- group: nvlink
+  count: 4
+  connector: NVLink switch port
+  fabric_role: nvlink
+  face: rear
+electrical:
+  src:
+  - sc-gb200
+  conf: published
+  busbar:
+    voltage_v:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb200
+    kind: NVL
+  power_shelf:
+    item: supermicro-power-shelf-33kw
+    count: 8
+    redundancy: 4+4
+  psu:
+    inlet_manual:
+      v: 48 VDC rack busbar connection (rear), busbar cable to PDB
+      conf: published
+      src:
+      - mnl-2846
+      note: p.8
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - mnl-2846
+    note: no maximum system power in the user manual; no maximum system power in the user manual
+thermal:
+  src:
+  - sc-gb200
+  conf: published
+  cooling_method: dlc
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb200
+    connectors:
+    - id: lq
+      type:
+        v: null
+        conf: not_published
+        src:
+        - sc-gb200
+    manual_connections:
+      v:
+        connectors:
+          type: null
+          size: null
+          location: rear
+          quote: Connections for liquid coolant
+          page: 13
+      conf: published
+      src:
+      - mnl-2846
+      note: p.14
+  fans_manual:
+    v:
+      count: 8
+      text: Eight 40-mm counter-rotating PWM fans
+    conf: published
+    src:
+    - mnl-2846
+    note: p.96
+compute:
+  cpu:
+    model: NVIDIA Grace 72-core Arm Neoverse V2
+    count: 2
+  memory:
+    max_gb: 960
+    type: LPDDR5X
+  gpu_interconnect:
+    kind: NVLink 5 via 9 NVLink switch trays
+    bandwidth_gbps: 14400
+    note: 1.8 TB/s per GPU
+  storage:
+    bays:
+    - form: E1.S PCIe 5.0
+      count: 8
+      face: null
+  nics:
+  - model: ConnectX-7
+    count: 4
+    ports_each: 1
+    speed_gbps: 400
+  dpus:
+  - model: BlueField-3
+    count: 2
+management:
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb200
+    redfish:
+      supported: null
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb200
+      note: tray BMC is NVIDIA MGX/NVL reference; Supermicro unique-password policy not confirmed for this tray
+  bmc_port_manual:
+    v:
+      count: 1
+      speed: 1G
+      connector: RJ45
+      location: front I/O panel
+    conf: published
+    src:
+    - mnl-2846
+    note: p.96; One dedicated RJ45 1G BMC LAN port
+faces:
+  front:
+    src:
+    - sc-gb200
+    inventory:
+    - kind: port
+      label: ConnectX-7 single-port
+      count: 4
+      conf: published
+    - kind: pcie_slot
+      label: BlueField-3 DPU
+      count: 2
+    figure:
+      src: mnl-2846
+      ref: 'MNL-2846 rev 1.0 p9 Figure 1-1 System: Front View; p11 Figure 1-5 Front I/O Panel'
+      url: https://www.supermicro.com/manuals/superserver/1U/MNL-2846.pdf
+      orthographic: false
+      labelled: true
+      px_per_mm:
+        x: 4.295
+        y: 4.358
+      scale_ref: front face 31..1914 px = 438.4 mm (300 dpi page render)
+      check: height 112..302 px = 44.2 mm vs 43.6; E1.S pitch 15.8 mm (15 mm carrier + wall); OSFP cage 25.1 mm wide incl. bezel
+    method: scaled-figure
+    tol_mm: 4
+    src_3d: catalogue/models3d/specs/supermicro-ars-121gl-nbo.yaml
+    zones:
+    - id: z-net-l
+      kind: io_zone
+      label: BlueField-3 (upper) + CX-7 OSFP card and 1G NIC (lower), left
+      x_mm: 63.8
+      y_mm: 21.3
+      w_mm: 123.4
+      h_mm: 41.8
+    - id: z-drives
+      kind: drive_zone
+      label: E1.S bays 0-7
+      x_mm: 199.4
+      y_mm: 21.6
+      w_mm: 126.9
+      h_mm: 42.2
+    - id: z-net-r
+      kind: io_zone
+      label: BlueField-3 (upper) + CX-7 OSFP card (lower), right
+      x_mm: 369.4
+      y_mm: 21.3
+      w_mm: 133.9
+      h_mm: 41.8
+    features:
+    - id: bf3l-mgmt
+      kind: port
+      label: BlueField-3 DPU (left) 1GbE OOB RJ45
+      x_mm: 35.3
+      y_mm: 33.3
+      w_mm: 15.1
+      h_mm: 10.6
+      connector: rj45
+      tol_mm: 4
+    - id: bf3l-led1
+      kind: led
+      label: BlueField-3 (left) LAN LED
+      x_mm: 48.7
+      y_mm: 30.3
+      w_mm: 3.3
+      h_mm: 3.2
+      shape: round
+      colour: green
+      tol_mm: 4
+    - id: bf3l-led2
+      kind: led
+      label: BlueField-3 (left) BF-3 LED
+      x_mm: 54.7
+      y_mm: 30.3
+      w_mm: 3.3
+      h_mm: 3.2
+      shape: round
+      colour: green
+      tol_mm: 4
+    - id: bf3l-q1
+      kind: port
+      label: BlueField-3 (left) 400G QSFP112 port 1
+      x_mm: 70.7
+      y_mm: 31.8
+      w_mm: 19.8
+      h_mm: 9.9
+      connector: qsfp112
+      tol_mm: 4
+    - id: bf3l-q2
+      kind: port
+      label: BlueField-3 (left) 400G QSFP112 port 2
+      x_mm: 92.7
+      y_mm: 31.8
+      w_mm: 20.5
+      h_mm: 9.9
+      connector: qsfp112
+      tol_mm: 4
+    - id: cx7l-1
+      kind: port
+      label: ConnectX-7 OSFP card (left) 400G OSFP port 1
+      x_mm: 29.6
+      y_mm: 11.5
+      w_mm: 25.1
+      h_mm: 11.0
+      connector: osfp
+      tol_mm: 4
+    - id: cx7l-2
+      kind: port
+      label: ConnectX-7 OSFP card (left) 400G OSFP port 2
+      x_mm: 74.7
+      y_mm: 11.5
+      w_mm: 24.2
+      h_mm: 11.0
+      connector: osfp
+      tol_mm: 4
+    - id: bf3r-mgmt
+      kind: port
+      label: BlueField-3 DPU (right) 1GbE OOB RJ45
+      x_mm: 336.8
+      y_mm: 32.1
+      w_mm: 17.0
+      h_mm: 10.6
+      connector: rj45
+      tol_mm: 4
+    - id: bf3r-led1
+      kind: led
+      label: BlueField-3 (right) LAN LED
+      x_mm: 349.5
+      y_mm: 30.3
+      w_mm: 3.3
+      h_mm: 3.2
+      shape: round
+      colour: green
+      tol_mm: 4
+    - id: bf3r-led2
+      kind: led
+      label: BlueField-3 (right) BF-3 LED
+      x_mm: 354.8
+      y_mm: 30.3
+      w_mm: 3.3
+      h_mm: 3.2
+      shape: round
+      colour: green
+      tol_mm: 4
+    - id: bf3r-q1
+      kind: port
+      label: BlueField-3 (right) 400G QSFP112 port 1
+      x_mm: 373.2
+      y_mm: 31.8
+      w_mm: 22.4
+      h_mm: 9.9
+      connector: qsfp112
+      tol_mm: 4
+    - id: bf3r-q2
+      kind: port
+      label: BlueField-3 (right) 400G QSFP112 port 2
+      x_mm: 396.5
+      y_mm: 31.8
+      w_mm: 22.4
+      h_mm: 9.9
+      connector: qsfp112
+      tol_mm: 4
+    - id: cx7r-1
+      kind: port
+      label: ConnectX-7 OSFP card (right) 400G OSFP port 1
+      x_mm: 331.4
+      y_mm: 11.5
+      w_mm: 25.4
+      h_mm: 11.0
+      connector: osfp
+      tol_mm: 4
+    - id: cx7r-2
+      kind: port
+      label: ConnectX-7 OSFP card (right) 400G OSFP port 2
+      x_mm: 376.9
+      y_mm: 11.5
+      w_mm: 25.6
+      h_mm: 11.0
+      connector: osfp
+      tol_mm: 4
+    - id: lan1g
+      kind: port
+      label: 1GbE LAN port (NIC card)
+      x_mm: 111.4
+      y_mm: 11.2
+      w_mm: 18.9
+      h_mm: 12.4
+      connector: rj45
+      tol_mm: 4
+    - id: bay0
+      kind: drive_bay
+      label: E1.S PCIe 5.0 hot-swap bay 0
+      x_mm: 143.9
+      y_mm: 21.6
+      w_mm: 14.9
+      h_mm: 41.3
+      tol_mm: 4
+    - id: bay1
+      kind: drive_bay
+      label: E1.S PCIe 5.0 hot-swap bay 1
+      x_mm: 159.7
+      y_mm: 21.6
+      w_mm: 14.9
+      h_mm: 41.3
+      tol_mm: 4
+    - id: bay2
+      kind: drive_bay
+      label: E1.S PCIe 5.0 hot-swap bay 2
+      x_mm: 175.5
+      y_mm: 21.6
+      w_mm: 14.9
+      h_mm: 41.3
+      tol_mm: 4
+    - id: bay3
+      kind: drive_bay
+      label: E1.S PCIe 5.0 hot-swap bay 3
+      x_mm: 191.4
+      y_mm: 21.6
+      w_mm: 14.9
+      h_mm: 41.3
+      tol_mm: 4
+    - id: bay4
+      kind: drive_bay
+      label: E1.S PCIe 5.0 hot-swap bay 4
+      x_mm: 207.2
+      y_mm: 21.6
+      w_mm: 14.9
+      h_mm: 41.3
+      tol_mm: 4
+    - id: bay5
+      kind: drive_bay
+      label: E1.S PCIe 5.0 hot-swap bay 5
+      x_mm: 223.0
+      y_mm: 21.6
+      w_mm: 14.9
+      h_mm: 41.3
+      tol_mm: 4
+    - id: bay6
+      kind: drive_bay
+      label: E1.S PCIe 5.0 hot-swap bay 6
+      x_mm: 238.9
+      y_mm: 21.6
+      w_mm: 14.9
+      h_mm: 41.3
+      tol_mm: 4
+    - id: bay7
+      kind: drive_bay
+      label: E1.S PCIe 5.0 hot-swap bay 7
+      x_mm: 254.7
+      y_mm: 21.6
+      w_mm: 14.9
+      h_mm: 41.3
+      tol_mm: 4
+    - id: io
+      kind: other
+      label: Front I/O panel
+      x_mm: 282.2
+      y_mm: 21.2
+      w_mm: 34.9
+      h_mm: 42.9
+      tol_mm: 4
+    - id: pwr
+      kind: button
+      label: Power button
+      x_mm: 271.0
+      y_mm: 31.2
+      w_mm: 3.3
+      h_mm: 3.2
+      shape: round
+      tol_mm: 4
+    - id: led-uid
+      kind: led
+      label: UID LED
+      x_mm: 281.5
+      y_mm: 31.2
+      w_mm: 3.3
+      h_mm: 3.2
+      shape: round
+      colour: blue
+      tol_mm: 4
+    - id: reset
+      kind: button
+      label: BMC reset button
+      x_mm: 291.5
+      y_mm: 31.2
+      w_mm: 3.3
+      h_mm: 3.2
+      shape: round
+      tol_mm: 4
+    - id: bmc
+      kind: port
+      label: Dedicated BMC LAN RJ45
+      x_mm: 276.5
+      y_mm: 22.8
+      w_mm: 17.0
+      h_mm: 10.3
+      connector: rj45
+      tol_mm: 4
+    - id: led-bmc1
+      kind: led
+      label: BMC LAN LED (left)
+      x_mm: 268.9
+      y_mm: 26.8
+      w_mm: 1.9
+      h_mm: 1.4
+      colour: green
+      tol_mm: 4
+    - id: led-bmc2
+      kind: led
+      label: BMC LAN LED (right)
+      x_mm: 282.6
+      y_mm: 26.8
+      w_mm: 1.9
+      h_mm: 1.4
+      colour: amber
+      tol_mm: 4
+    - id: usb
+      kind: usb
+      label: USB 3.0 Type-A
+      x_mm: 275.9
+      y_mm: 11.8
+      w_mm: 15.8
+      h_mm: 5.3
+      colour: blue
+      tol_mm: 4
+    - id: microusb
+      kind: usb
+      label: Micro USB
+      x_mm: 291.8
+      y_mm: 26.4
+      w_mm: 9.5
+      h_mm: 3.2
+      tol_mm: 4
+    - id: led-nvl
+      kind: led
+      label: NVLink LED
+      x_mm: 294.3
+      y_mm: 20.7
+      w_mm: 2.8
+      h_mm: 2.8
+      shape: round
+      tol_mm: 4
+    - id: led-fault
+      kind: led
+      label: System fault LED
+      x_mm: 294.3
+      y_mm: 16.5
+      w_mm: 2.8
+      h_mm: 2.8
+      shape: round
+      colour: red
+      tol_mm: 4
+    - id: minidp
+      kind: video
+      label: Mini DisplayPort
+      x_mm: 291.1
+      y_mm: 10.8
+      w_mm: 6.3
+      h_mm: 5.0
+      tol_mm: 4
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left, generic EIA-310 flange)
+      x_mm: -11.05
+      y_mm: 21.8
+      w_mm: 22.1
+      h_mm: 43.6
+      z_mm: 3.0
+      tol_mm: 5
+      conf: estimate
+      note: ears not in the measured figure; drawn as flanges to the 482.6 mm panel width
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right, generic EIA-310 flange)
+      x_mm: 449.45
+      y_mm: 21.8
+      w_mm: 22.1
+      h_mm: 43.6
+      z_mm: 3.0
+      tol_mm: 5
+      conf: estimate
+      note: ears not in the measured figure; drawn as flanges to the 482.6 mm panel width
+  rear:
+    src:
+    - sc-gb200
+    inventory:
+    - kind: port
+      label: NVLink switch port
+      count: 4
+    method: scaled-figure
+    tol_mm: 4
+    figure:
+      src: mnl-2846
+      ref: 'MNL-2846 rev 1.0 p13 Figure 1-7 System: Rear View'
+      url: https://www.supermicro.com/manuals/superserver/1U/MNL-2846.pdf
+      orthographic: false
+      labelled: true
+      px_per_mm:
+        x: 4.231
+        y: 4.22
+      scale_ref: rear face 45..1900 px = 438.4 mm; 106..290 px = 43.6 mm
+      check: x 4.23 vs y 4.22 px/mm; NVLink pair pitch symmetric about the busbar (+/- 2 mm)
+    src_3d: catalogue/models3d/specs/supermicro-ars-121gl-nbo.yaml
+    zones:
+    - id: z-nvl
+      kind: io_zone
+      label: NVLink connections 1-4 + busbar
+      x_mm: 221.0
+      y_mm: 20.7
+      w_mm: 354.5
+      h_mm: 39.1
+    features:
+    - id: lq-l
+      kind: liquid_connector
+      label: Liquid cooling connection (left)
+      x_mm: 11.8
+      y_mm: 25.4
+      w_mm: 21.3
+      h_mm: 21.3
+      shape: round
+      tol_mm: 4
+      note: blind-mate QD to the rack manifold; supply/return and QD type not stated in MNL-2846
+    - id: lq-r
+      kind: liquid_connector
+      label: Liquid cooling connection (right)
+      x_mm: 426.3
+      y_mm: 25.4
+      w_mm: 21.3
+      h_mm: 21.3
+      shape: round
+      tol_mm: 4
+      note: blind-mate QD to the rack manifold; supply/return and QD type not stated in MNL-2846
+    - id: nvlink1
+      kind: port
+      label: NVLink spine connection 1 (2 cable-cartridge connectors)
+      x_mm: 76.5
+      y_mm: 12.9
+      w_mm: 62.2
+      h_mm: 14.9
+      tol_mm: 4
+    - id: nvlink2
+      kind: port
+      label: NVLink spine connection 2 (2 cable-cartridge connectors)
+      x_mm: 149.8
+      y_mm: 12.9
+      w_mm: 59.6
+      h_mm: 14.9
+      tol_mm: 4
+    - id: nvlink3
+      kind: port
+      label: NVLink spine connection 3 (2 cable-cartridge connectors)
+      x_mm: 289.5
+      y_mm: 12.9
+      w_mm: 62.4
+      h_mm: 14.9
+      tol_mm: 4
+    - id: nvlink4
+      kind: port
+      label: NVLink spine connection 4 (2 cable-cartridge connectors)
+      x_mm: 364.8
+      y_mm: 12.9
+      w_mm: 63.6
+      h_mm: 14.9
+      tol_mm: 4
+    - id: busbar
+      kind: power_inlet
+      label: 48 VDC busbar connection
+      x_mm: 220.6
+      y_mm: 19.5
+      w_mm: 25.8
+      h_mm: 34.4
+      tol_mm: 4
+      note: blind-mate busbar clip
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: 'No STEP/IGES/Revit download found: product pages, Product Resources, Manuals and Quick-Reference index pages checked
+      2026-12-06; Supermicro publishes none publicly. CAD may be available on request via sales/rack integration (not confirmed).'
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pp
+notes: Product page lists '18x 1U ARS-121GL-NBO'; '-LCC' suffix used in some Supermicro material not confirmed. No standalone
+  product page/datasheet found (1U URL redirects to rackmount landing page).
+sources:
+- key: sc-gb200
+  kind: datasheet
+  title: Supermicro NVIDIA GB200 NVL72 datasheet
+  url: https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf
+  version: null
+  date: '2025-09-12'
+  accessed: '2026-12-06'
+  public: true
+- key: pp
+  kind: product_page
+  title: Supermicro SRS-GB200-NVL72 product page
+  url: https://www.supermicro.com/en/products/system/gpu/48u/srs-gb200-nvl72
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: mnl-2846
+  kind: user_guide
+  title: Supermicro ARS-121GL-NBO-LCC User's Manual MNL-2846
+  url: https://www.supermicro.com/manuals/superserver/1U/MNL-2846.pdf
+  version: Revision 1.0
+  accessed: '2026-12-07'
+  public: true
+  local: vendor-docs/supermicro/MNL-2846.pdf
+physical:
+  manual_dimensions:
+    v:
+      w_mm: 438.4
+      h_mm: 43.6
+      d_mm: 766
+    conf: published
+    src:
+    - mnl-2846
+    note: p.96; CSE-MG104TS-R000NDP (p96); CSE-MG104TS-R000NDFP (p8)
+  body:
+    w_mm: 438.4
+    h_mm: 43.6
+    d_mm: 766
+depth_mm: 766
+manual_ports:
+  v:
+  - group: BlueField-3 DPU
+    count: 2
+    ports_each: 2
+    speed: 400G
+    connector: QSFP112
+    nic_model: NVIDIA BlueField-3
+    location: front
+    quote: Two 400G NVIDIA BlueField-3 Ethernet/InfiniBand Networking
+    page: 10
+    count_page: 39
+  - group: OSFP card (ConnectX-7 SuperNIC, Mirror Mezz)
+    count: 2
+    ports_each: 2
+    speed: 400G
+    connector: OSFP
+    nic_model: NVIDIA ConnectX-7
+    location: front
+    page: 11
+    count_page: 16
+  - group: 1G LAN (NIC / BF-3 card)
+    count: 1
+    speed: 1G
+    connector: null
+    nic_model: null
+    location: front
+    page: 9
+  - group: NVLink
+    count: null
+    speed: null
+    connector: null
+    location: rear
+    quote: NVLink connections
+    page: 13
+  conf: published
+  src:
+  - mnl-2846
+  note: network and expansion ports as listed in the manual (page per entry)
+gpus_manual:
+  v:
+    model: NVIDIA Blackwell B200
+    count: 4
+    quote: Each baseboard contains two NVIDIA Blackwell B200 GPUs
+    conflict: Appendix B p96 says 'One Blackwell GPU on each baseboard'
+  conf: published
+  src:
+  - mnl-2846
+  note: p.8
+manual_notes:
+  src:
+  - mnl-2846
+  notes:
+  - 'Internal inconsistency: GPU count per baseboard (2 on p8/p16 vs 1 on p96) and HBM size (186 GB HBM3e vs 180 GB HBM3).'
+  - Busbar power rating / current not stated. UL/CSA safety model MG104-GB200 (p8).
+  - Manual does not say NVL72 explicitly; it covers a 2x GPU-NVGB200-12 baseboard tray.

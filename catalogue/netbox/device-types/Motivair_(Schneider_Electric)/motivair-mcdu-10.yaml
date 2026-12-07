@@ -1,0 +1,14 @@
+---
+manufacturer: Motivair (Schneider Electric)
+model: MCDU-10
+slug: motivair-mcdu-10
+part_number: MCDU-10
+u_height: 5
+is_full_depth: true
+airflow: passive
+comments: 'Motivair in-rack CDU rated 203 kW (32 C facility water, 45 C secondary),
+  48 VDC powered (busbar/ORv3-style), pump-level internal redundancy, secondary strainer
+  standard. RU not stated: 7.36 in = 186.9 mm > 4U (177.8 mm), so 5U is assumed (derived).
+
+
+  Sources: https://www.motivaircorp.com/uploads/files/brochures/CDU%20Nov2026%20Motivair%20by%20SE.pdf'

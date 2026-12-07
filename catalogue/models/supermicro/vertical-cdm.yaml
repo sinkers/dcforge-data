@@ -1,0 +1,102 @@
+# sd-dc/equipment@0.2 model file. Supermicro figures from supermicro.com datasheets/product pages (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: supermicro-vertical-cdm
+category: cooling.manifold.rack
+vendor: Supermicro
+model: Vertical Coolant Distribution Manifold (CDM)
+family: DCBBS liquid cooling
+part_numbers: []
+aliases:
+- vertical CDM
+platform: none
+cooling_variant: dlc
+form: 0U vertical rack manifold
+status: shipping
+announced: null
+description: Vertical CDM placed at the front or back of the rack and hosed to the CDU; delivers coolant to server cold-plate
+  loops via single-handed, zero-drip quick-disconnect couplings. Horizontal 1U CDMs are used at the rack front for 8-GPU servers
+  and SuperBlade. No model number, port count, connector type or dimensions published.
+lod: 0
+public: true
+confidence: not_published
+ru: 0
+mount: 0U-rear-vertical
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - lc-guide
+  - lc-page
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - lc-guide
+power:
+  nameplate_kw: null
+  basis: passive
+cooling:
+  method: liquid
+  airflow: null
+  liquid_fraction: null
+thermal:
+  src:
+  - lc-guide
+  conf: published
+  cooling_method: liquid
+  liquid:
+    connectors:
+    - id: server-qd
+      type:
+        v: null
+        conf: not_published
+        src:
+        - lc-guide
+        note: '''single handed, zero drip and quick-disconnect'' couplings; type/size not named'
+    ports_per_side:
+      v: null
+      conf: not_published
+      src:
+      - lc-guide
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: 'No STEP/IGES/Revit download found: product pages, Product Resources, Manuals and Quick-Reference index pages checked
+      2026-12-06; Supermicro publishes none publicly. CAD may be available on request via sales/rack integration (not confirmed).'
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+notes: GB200 NVL72 BOM in the liquid cooling guide lists 2 vertical CDM per rack; 4U HGX B300 rack config lists vertical CDMs.
+sources:
+- key: lc-guide
+  kind: other
+  title: Supermicro Rack Scale Liquid Cooling Solutions guide (March 2025)
+  url: https://www.supermicro.com/solutions/Solution-Brief_Supermicro_Liquid_Cooling_Solution_Guide.pdf
+  version: null
+  date: 2025-03
+  accessed: '2026-12-06'
+  public: true
+  note: 'GB200 NVL72 sample BOM: 18 compute, 8x 33 kW power shelves, 1 CDU, 2 vertical CDM, 9 NVLink switch, 1 mgmt switch;
+    ''in a 52U rack'''
+- key: lc-page
+  kind: product_page
+  title: Supermicro Liquid Cooling (DLC-2) solutions page
+  url: https://www.supermicro.com/en/solutions/liquid-cooling
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: 'In-rack CDU: 4U, up to 250 kW, redundant pumps and PSUs, warm water to 45 C'
+- key: sc-b300
+  kind: datasheet
+  title: Supermicro NVIDIA HGX B300 8-GPU Systems datasheet (8U air / 4U liquid)
+  url: https://www.supermicro.com/datasheet/datasheet_SuperCluster_B300_Front_IO.pdf
+  version: null
+  date: '2026-08-07'
+  accessed: '2026-12-06'
+  public: true
+  note: states 8U and 4U B300 systems are front I/O (NICs, DPUs, storage, management); rack configs 4x 8U or 8x 4U per 48U
+    rack

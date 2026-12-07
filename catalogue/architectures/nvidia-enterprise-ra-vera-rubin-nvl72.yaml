@@ -1,0 +1,169 @@
+# stream D (agentic research), 7 Dec 2026. Every count below is from the RA's own tables unless marked derived.
+id: nvidia-enterprise-ra-vera-rubin-nvl72
+title: NVIDIA RA, Vera Rubin NVL72 AI Factory, Spectrum-X dual plane, with agentic extensions (MGX Vera C2 sandboxes, CMX context memory)
+publisher: NVIDIA
+doc: NVIDIA Reference Architecture (docs.nvidia.com; no document number or version published; an NVOnline partner version also exists)
+version: "not stated"
+date: 'not stated (accessed 2026-12-07)'
+status: published
+url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/
+scale: {su_min: 1, design_points_racks: [3, 6, 9, 12, 15, 18, 21, 24, 27], max_racks: 27, max_gpus: 1944,
+        note: "SU = 3 VR NVL72 racks (54 trays, 216 GPUs); partial 1- and 2-rack SUs (fSU) supported and planned against the next 3-rack boundary"}
+su: {nodes: 3, gpus: 216, note: "node here = one VR NVL72 rack (as in nvidia-enterprise-ra-gb300-nvl72); RA SU = 3 racks"}
+node:
+  default_equipment: nvidia-vera-rubin-nvl72
+  options: [nvidia-vera-rubin-nvl72]
+  pattern: "tray: 2 Vera, 4 Rubin, 8 ConnectX-9 (800G, 2 per GPU, one per plane), 1 BlueField-4 B4240V (2x 400G N/S)"
+  bf3_mode_default: dpu
+  note: "U positions of trays, switch trays and power shelves are not published; rack_system below is an ESTIMATE (stream A)"
+  rack_system:          # stream A, 2026-12-07: ESTIMATE so the rack can be drawn and wired
+    source: "estimate: VR NVL72 tray, switch-tray and power-shelf U positions are not published. Compute and switch trays at the
+      published GB300 NVL72 positions (ASUS XA GB721-E2, same 18 + 9 tray MGX layout); the 4 x 110 kW shelves 2 at the top and 2 at the
+      bottom of the GB300 shelf zones, 1U each (shelf height not published)."
+    estimate: true
+    tray_role: compute-tray
+    nvlink_switch_role: nvlink-switch-tray
+    nvlink_links_per_pair: null   # NVLink 6 link split per tray/switch-tray pair not published
+    port_map: {compute: 4, converged: 2}   # per tray: 4 GPU rails (x 2 planes = 8 CX-9 ports), 2 BF-4 ports
+    items:
+    - {role: oob-leaf, equipment: nvidia-sn2201, u: [46, 45]}
+    - {role: power-shelf, equipment: nvidia-vr-nvl72-power-shelf-110kw, u: [42, 41, 7, 6]}
+    - {role: compute-tray, equipment: nvidia-vera-rubin-compute-tray, u: [37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 18, 17, 16, 15, 14, 13, 12, 11]}
+    - {role: nvlink-switch-tray, equipment: nvidia-nvlink6-switch-tray, u: [27, 26, 25, 24, 23, 22, 21, 20, 19]}
+    zero_u:
+    - {role: busbar, equipment: nvidia-nvl72-busbar, qty: 1}
+    - {role: dlc-manifold, equipment: nvidia-nvl72-rack-manifold, qty: 2}
+fabrics:
+- id: ew
+  role: compute
+  tech: Spectrum-X Ethernet, SN6600-LD / SN6600 (AC) / SN6810-LD (CPO), 800G, rail-optimised, dual plane, non-blocking fat tree
+  topology: rail-optimised
+  planes: 2
+  roles: {leaf: ew-leaf, spine: ew-spine}
+  node_ports: 72           # per rack: 72 GPU rails x 2 planes = 144 x 800GbE (18 trays x 8 CX-9); stream A: was 144, which the generator doubled by planes
+  plane_link_speed_gbps: 800
+  node_port_speed_gbps: 800
+  leaf_downlinks: 54        # 54 of 64 compute-facing positions used (9 SU text)
+  scaling:                  # RA Table 5; su = SU count (3 racks), racks = RA column (stream A)
+  - {su: 1, racks: 3,  leaf: 8,  spine: 4,  isl_pattern: 54x1, source: "Table 5: 216 node-leaf, 432 switch-switch cables"}
+  - {su: 2, racks: 6,  leaf: 16, spine: 8,  isl_pattern: 56x2}
+  - {su: 3, racks: 9,  leaf: 24, spine: 12, isl_pattern: 54x3}
+  - {su: 4, racks: 12, leaf: 32, spine: 14, isl_pattern: 56x4}
+  - {su: 5, racks: 15, leaf: 40, spine: 18, isl_pattern: 54x5}
+  - {su: 6, racks: 18, leaf: 48, spine: 22, isl_pattern: 55x6}
+  - {su: 7, racks: 21, leaf: 56, spine: 28, isl_pattern: 56x7}
+  - {su: 8, racks: 24, leaf: 64, spine: 28, isl_pattern: 56x8}
+  - {su: 9, racks: 27, leaf: 72, spine: 36, isl_pattern: 54x9}
+- id: conv
+  role: converged
+  tech: "Spectrum SN5610 converged scale-in (N/S): dedicated CPU N/S pod (BlueField-4 trays) + services pod (MGX Vera C2, CMX, storage, customer, support, OOB uplinks), common spine; VLAN/VRF/VNI isolation"
+  topology: leaf-spine
+  roles: {leaf: conv-leaf, spine: conv-spine}
+  node_ports: 36           # per rack: 18 trays x B4240V 2x 400GbE
+  node_port_speed_gbps: 400
+  scaling:                  # RA Table 7: leaf = CPU-pod leaf + services-pod leaf (counts include optional C2 and CMX)
+  - {su: 1, racks: 3,  leaf: 7,  spine: 4,  cpu_pod_leaf: 2,  services_leaf: 5}
+  - {su: 2, racks: 6,  leaf: 10, spine: 8,  cpu_pod_leaf: 4,  services_leaf: 6}
+  - {su: 3, racks: 9,  leaf: 14, spine: 8,  cpu_pod_leaf: 6,  services_leaf: 8}
+  - {su: 4, racks: 12, leaf: 16, spine: 8,  cpu_pod_leaf: 7,  services_leaf: 9}
+  - {su: 5, racks: 15, leaf: 20, spine: 16, cpu_pod_leaf: 9,  services_leaf: 11}
+  - {su: 6, racks: 18, leaf: 26, spine: 16, cpu_pod_leaf: 11, services_leaf: 15}
+  - {su: 7, racks: 21, leaf: 28, spine: 16, cpu_pod_leaf: 12, services_leaf: 16}
+  - {su: 8, racks: 24, leaf: 32, spine: 16, cpu_pod_leaf: 14, services_leaf: 18}
+  - {su: 9, racks: 27, leaf: 36, spine: 32, cpu_pod_leaf: 16, services_leaf: 20}
+oob:
+  equipment: nvidia-sn2201
+  note: "2 SN2201 per rack (all rack types, incl. the 2 DC-powered ones inside each VR NVL72 rack); RA Table 11: 24/40/56/70/90/108/124/138/160 at 1-9 SU; each SN2201 2x 100GbE uplinks to the services pod"
+extensions:                # optional workload-specific racks (RA 'Workload-specific Cluster Extensions'); new key, stream A to wire
+- role: cpu-sandbox
+  equipment: nvidia-mgx-vera-c2
+  ratio: "1 MGX Vera C2 chassis per VR NVL72 compute tray (18 per VR rack)"
+  per_rack: 18
+  rack: "MGX 1.1 48U air-cooled AC rack + 70 kW cooling sidecar per 18-chassis rack"
+  network: "services pod; RA text 108 x 200GbE per SU (2 x 200G per chassis, B3220); RA Table 12 lists 36 x 400G QSFP112 per SU (conflict, see known_errors)"
+  use: "tool calls, code execution, retrieval, evaluation, data processing, orchestration; RL environments; AI-factory control plane"
+- role: cmx
+  equipment: nvidia-cmx-context-memory-chassis
+  ratio: "chassis count set by workload; converged fabric reserves 64 x 800GbE (128 x 400GbE) CMX attachments for 1-15 racks, 128 x 800GbE (256 x 400GbE) for 16-27 racks"
+  per_chassis_ports: "8 x 400GbE"
+  rack: "1 CMX rack in the 1-SU and 2-SU sample layouts"
+  use: "G3.5 shared KV-cache / context tier"
+fixed:
+- {role: support-node, qty: 10, note: "'up to 10 support nodes', 20 x 200GbE; Vera C2 Arm (2x 88c, 1.5 TB, BF3 B3220 or BF4 B4240) or x86 (2x 32c, >=512 GB, BF3 B3220) control nodes"}
+unsized_services:          # published as port/bandwidth rules only (no quantity); kept out of fixed: so the sizer skips them
+- {role: hp-storage, note: "14 x 200GbE per SU, >=12.5 Gb/s per GPU; vendor not specified"}
+- {role: customer-uplink, note: "54 x 100GbE per SU = 5.4 Tb/s, >=25 Gb/s per GPU"}
+role_equipment: {ew-leaf: nvidia-sn6600-ld, ew-spine: nvidia-sn6600-ld, conv-leaf: nvidia-sn5610, conv-spine: nvidia-sn5610,
+  cpu-sandbox: nvidia-mgx-vera-c2, cmx: nvidia-cmx-context-memory-chassis, support-node: generic-mgmt-server-1u}
+role_equipment_alternatives: {ew-leaf: [nvidia-sn6600, nvidia-sn6810-ld], ew-spine: [nvidia-sn6600, nvidia-sn6810-ld],
+  cpu-sandbox: [hpe-proliant-compute-dl394-gen12, supermicro-ars-222gl-nr, dell-poweredge-r8822]}
+racks_sample:              # RA Data Center Design, sample 1-SU and 2-SU layouts (not prescriptive)
+  su1: {total: 12, vr_nvl72: 3, mgx_vera_c2: 3, cmx: 1, support: 1, ew_switch: 2, ns_switch: 2, cdu_class_kw: 640}
+  su2: {vr_nvl72: 6, mgx_vera_c2: 6, cmx: 1, support: null, ew_switch: 3, ns_switch: 3, cdu_class_kw: 1350,
+        note: "2-SU support rack count not stated in the text"}
+facility:
+  rack_u: 48
+  nodes_per_rack: 1
+  compute_rack_kw: null   # stream A: no rack power limit published; 227 kW is the VR NVL72 rack TDP (was set as the limit, which flagged every rack)
+  rack_kw_stated: "VR NVL72 'up to 227kW Thermal Design Power'; 4 x 110 kW power shelves; MGX 1.2 liquid DC-busbar rack. Network racks 'around the typical 30 kW enterprise planning threshold' (up to 8 switches per rack). MGX Vera C2 racks: MGX 1.1 air AC rack + 70 kW cooling sidecar each"
+  network_rack_kw: 30
+  cooling: DLC (VR NVL72, SN6600-LD/SN6810-LD), air (Vera C2, SN5610, SN6600 AC)
+  liquid_fraction: null
+storage: {bandwidth: ">=12.5 Gb/s per GPU (14 x 200GbE per SU)", context_tier: "CMX G3.5 (optional)", capacity: not specified}
+software: [NVIDIA AI Enterprise (NIM, NeMo, Run:ai, Kubernetes operators, Base Command Manager), Mission Control / DSX software / Red Hat (provisioning), Kubernetes + NeMo Framework + NeMo Agent Toolkit (orchestration)]
+integrator_choices: [OEM rack integration and elevations, E-W switch model (LD / AC / CPO), CMX chassis count and vendor, HP storage vendor, Vera C2 OEM server, support-node count, CDU size and topology]
+known_errors:
+- "MGX Vera C2 N/S links: services-pod text gives 108 x 200GbE per SU; Table 12 gives 36 x 400G QSFP112 DPU transceivers and 20 cables per SU"
+- "Compute tray boot drive: System Hardware page 1 E1.S boot SSD; Appendix B 1 x 2 TB Gen4 M.2"
+- "BlueField-4 described as having an embedded 'NVIDIA Grace CPU subsystem' (RA networking text)"
+- "Table 8 (optional services) column headers and values do not align in the published Markdown"
+sources:
+- {key: nv-vr-ra, url: "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/", accessed: '2026-12-07'}
+- {key: nv-vr-ra-logical, url: "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/network-logical-architecture", accessed: '2026-12-07'}
+- {key: nv-vr-ra-ext, url: "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/workload-specific-cluster-extensions", accessed: '2026-12-07'}
+- {key: nv-vr-ra-dc, url: "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/data-center-design", accessed: '2026-12-07'}
+- {key: nv-vr-ra-appb, url: "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/appendix-compute-node-configurations", accessed: '2026-12-07'}
+control_plane:
+  source: nv-vr-ra
+  note: 'stream A from this file''s software: and fixed: entries (RA wording)'
+  stack:
+    fabric-eth: netq_nvue
+    ai-platform: nvaie
+    kubernetes: kubernetes
+  tools:
+  - tool: nvaie
+    quote: NVIDIA AI Enterprise (NIM, NeMo, Run:ai, Kubernetes operators, Base Command Manager)
+  - tool: bcm
+    quote: NVIDIA AI Enterprise (... Base Command Manager)
+  - tool: runai
+    quote: NVIDIA AI Enterprise (... Run:ai ...)
+  - tool: nv_operators
+    quote: NVIDIA AI Enterprise (... Kubernetes operators ...)
+  - tool: mission_control
+    quote: Mission Control / DSX software / Red Hat (provisioning)
+  - tool: kubernetes
+    quote: Kubernetes + NeMo Framework + NeMo Agent Toolkit (orchestration)
+  hosts:
+  - host_role: support
+    qty: null
+    device_role: support-node
+    services:
+    - bcm
+    - kubernetes
+    - runai
+    spec: '''up to 10 support nodes'', 20 x 200GbE; Vera C2 Arm (2x 88c, 1.5 TB) or x86 (2x 32c, >=512 GB, BF3 B3220)'
+    cpu_cores: 64
+    ram_gb: 512
+    spec_published: 'x86 option: 2x 32c, >=512 GB, BF3 B3220 (RA, as recorded in fixed:)'
+workload:
+  classes: [training, inference, inference-agentic]   # stream A: class name aligned with the workload taxonomy
+  basis: stated (RA wording)
+  ra_terms: [pre-training, post-training, reinforcement-learning, large-model-inference, agentic-ai, data-analytics, hpc]
+  quotes:
+  - "This reference architecture uses NVIDIA Vera Rubin NVL72 and NVIDIA Spectrum-X Ethernet to support enterprise AI workloads across pre-training, post-training, inference, agentic AI, and accelerated computing"
+  - "For the Agentic AI sandbox use case, this RA uses one MGX Vera C2 chassis per Vera Rubin NVL72 compute tray."
+  - "Vera CPU and CMX resources support tool calling, rapid retrieval, shared context, orchestration, evaluation, and other latency-sensitive agentic services."
+  src:
+    url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/
+    section: Overview; Workload-specific Cluster Extensions; Summary
+    accessed: '2026-12-07'

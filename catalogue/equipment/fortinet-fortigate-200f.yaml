@@ -1,0 +1,21 @@
+id: fortinet-fortigate-200f
+category: it.network.firewall
+vendor: Fortinet
+model: FortiGate 200F
+ru: 1
+weight_kg: 4.5
+power:
+  nameplate_kw: 0.119
+  basis: 118.9 W max (datasheet)
+cooling:
+  method: air
+lifecycle:
+  end_of_order: '2026-03-01'
+  successor: FortiGate 200G
+confidence: published
+public: true
+sources:
+- key: fortinet-200f-ds
+  title: FortiGate 200F datasheet
+  note: URL not recorded
+  public: true

@@ -1,0 +1,45 @@
+id: supermicro-sys-822gs-nb3rt
+category: it.gpu_server
+vendor: Supermicro
+model: SYS-822GS-NB3RT
+description: 8U air-cooled HGX B300 server (2x Xeon 6), 8x ConnectX-8 800G + BlueField-3; the node in Supermicro's NVIDIA-endorsed
+  Enterprise RA design SRS-48UAC-B300SX (4 nodes per 48U rack).
+ru: 8
+depth_mm: null
+weight_kg: null
+power:
+  nameplate_kw: 15.0
+  basis: 'Supermicro AI Factories HGX B300 datasheet: node max 15 kW / 50,000 BTU/h; 60 kW per 4-node rack'
+cooling:
+  method: air
+  airflow: front-to-rear
+gpus:
+  model: B300 SXM
+  count: 8
+  hbm_gb: 288
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  nic: ConnectX-8 SuperNIC
+  connector: OSFP
+  fabric_role: compute
+- group: north-south
+  count: 2
+  speed_gbps: 400
+  nic: BlueField-3 B3240
+  connector: QSFP112
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+confidence: published
+public: true
+sources:
+- key: smc-ai-factories-b300-ds
+  title: Supermicro datasheet, AI Factory Solutions with NVIDIA HGX B300
+  url: https://www.supermicro.com/datasheet/Datasheet_Supermicro_NVIDIA_AI_Factories_HGX_B300.pdf
+  date: '2026'
+  public: true

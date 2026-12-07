@@ -1,0 +1,1538 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-sn5400
+category: it.network.switch.ethernet
+vendor: NVIDIA
+model: Spectrum-4 SN5400
+family: Spectrum-4 SN5000
+part_numbers:
+- 920-9N42C-00RB-7C0
+- 920-9N42C-00FB-7C0
+aliases: []
+platform: none
+cooling_variant: air
+form: 2U switch
+status: shipping
+announced: null
+description: '2U Spectrum-4 Ethernet switch (25.6 Tb/s): 64x 400GbE QSFP56-DD (split 128x 200G / 256x 10-100G) + 2x SFP28, 2 hot-swap 3 kW AC
+  PSUs (1+1), 4 fans, C2P (00RB) or P2C (00FB) airflow, Cumulus Linux / SONiC. Lifecycle P-Rel per sn5k-um.'
+lod: 100
+public: true
+confidence: published
+ru: 2
+mount: rack
+envelope_mm:
+  w: 438
+  d: 745
+  h: 88
+depth_mm: 745
+weight_kg: 23.5
+power:
+  nameplate_kw: 3.0
+  typical_kw: 0.67
+  basis: max not published; nameplate = derived single-PSU capacity (1+1, 3000 W). Typical passive (ATIS) 670 W
+  psu:
+    count: 2
+    rating_w: 3000
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+ports:
+- group: north-south
+  count: 64
+  speed_gbps: 400
+  connector: QSFP56-DD
+  fabric_role: converged
+  note: Spectrum-X east-west or N-S; 2x400G per OSFP with twin-port optics
+- group: north-south
+  count: 2
+  speed_gbps: 25
+  connector: SFP28
+  fabric_role: uplink
+- group: mgmt
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: console
+  count: 1
+  speed_gbps: null
+  connector: RJ45 RS-232
+  fabric_role: console
+roles:
+- en-spine
+- en-leaf
+physical:
+  src:
+  - sn5k-um
+  conf: published
+  body:
+    w_mm: 438
+    d_mm: 720
+    h_mm: 88
+  overall:
+    w_mm: 438
+    d_mm: 745
+    h_mm: 88
+    note: depth with fan levers
+  datasheet_dims:
+    v:
+      w_mm: 438
+      d_mm: 788
+      h_mm: 86.2
+    conf: published
+    src:
+    - sn5k-ds
+    note: SN5000 datasheet (Jul 2025) gives 86.2 x 438 x 788 mm for all SN5000 models; the user manual values are used above
+  weight:
+    net_kg: 23.5
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: NVIDIA tool-less rail kit for 64x400G and 64x800G switch
+      part_number: 930-9SKIT-00L0-00A
+      type: tool-less
+      adjust_mm:
+        min: 600
+        max: 800
+    rack_depth_min_mm: 600
+    post_spacing_mm:
+      min: 600
+      max: 800
+electrical:
+  src:
+  - sn5k-um
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - sn5k-um
+    note: only typical published
+  typical_system_w:
+    v: 670
+    note: typical passive (ATIS)
+  psu:
+    count: 2
+    rating_w: 3000
+    rating_by_input:
+    - input: 200-264 Vac (rated 220-240)
+      w: 3000
+    - input: 210-300 VDC (China model)
+      w: null
+    redundancy: 1+1
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 264
+      kind: ac
+    phase: 1ph
+    max_input_a: 16
+    inlet:
+      v: iec-60320-c20
+      conf: derived
+      src:
+      - sn5k-um
+      note: rail-kit package includes 4x 'Power cables - Type C20-C19' and ACC000734 C19-to-C20 16A cord; PSU end C19 -> C20 inlet
+    cord_connector: C19 (PSU end) / C20 (PDU end) as supplied
+    part_number: 930-9SPSU-00RA-00B (C2P) / 930-9SPSU-00FA-00B (P2C)
+    per_psu_draw_w:
+      at_typical:
+        v: 335
+        conf: derived
+        src:
+        - sn5k-um
+        note: 670 W / 2
+  optics_power:
+    v: 12
+    note: max high-power support per QSFP-DD port 12 W
+thermal:
+  src:
+  - sn5k-um
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_note: SN5400 offered C2P (00RB, red) or P2C (00FB, blue); value is for C2P. front = port side
+  inlet_c:
+    min: 0
+    max: 40
+  humidity: 10-85 % RH non-condensing
+  altitude_m_max: 3050
+  fans:
+    count: 4
+    redundancy: N+1
+    hot_swap: true
+    location: rear
+    part_number: 930-9SFAN-00RM-00A (C2P) / 930-9SFAN-00FM-00A (P2C)
+compute:
+  cpu:
+    model: Intel Xeon E-2276ME 6-core
+    count: 1
+  memory:
+    max_gb: 32
+    type: DDR4
+  storage:
+    os: 160 GB SSD (SATA)
+  switch_asic:
+    model: Spectrum-4
+    count: 1
+    buffer_mb:
+      v: 160
+      src:
+      - sn5k-ds
+      note: manual intro says 128 MB
+  throughput_tbps: 25.6
+management:
+  src:
+  - sn5k-um
+  conf: published
+  nos:
+  - Cumulus Linux
+  - SONiC
+  onie: true
+  secure_boot: true
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - sn5k-um
+      note: no BMC described
+    port:
+      interface: eth0
+      face: front
+      speed: 1000base-t
+    default_credentials: fixed-default (Cumulus 'cumulus' user, change on first login)
+  buttons:
+  - reset (tool)
+  - power button / lane-select (front)
+  leds:
+  - system status
+  - fan
+  - PSU
+  - UID
+  - port LEDs
+  - lane select LEDs
+  usb: USB 3.0 Type A front
+faces:
+  front:
+    src:
+    - sn5k-um
+    inventory:
+    - kind: port
+      label: QSFP56-DD 1-64
+      count: 64
+    - kind: port
+      label: SFP28 65-66
+      count: 2
+    - kind: port
+      label: MGT RJ45
+      count: 1
+    - kind: serial
+      label: Console RS-232 RJ45
+      count: 1
+    - kind: usb
+      label: USB 3.0 A
+      count: 1
+    - kind: button
+      label: Reset
+      count: 1
+    - kind: led
+      label: status LEDs
+      count: 4
+    figure:
+      src: sn5k-um
+      ref: Introduction, 'SN5400 Front View'
+      url: https://networking-docs.nvidia.com/sn5000hw/introduction
+      orthographic: true
+      labelled: false
+  rear:
+    src:
+    - sn5k-um
+    inventory:
+    - kind: psu
+      label: PSU
+      count: 2
+    - kind: fan
+      label: fan modules
+      count: 4
+    figure:
+      src: sn5k-um
+      ref: Introduction, 'SN5400 and SN5600 Rear View'
+      url: https://networking-docs.nvidia.com/sn5000hw/introduction
+      orthographic: true
+      labelled: false
+interfaces:
+- name: swp1
+  label: QSFP-DD 1
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp1
+    sonic: Ethernet0
+  breakout:
+    max: 4
+    child_names:
+    - swp1s0
+    - swp1s1
+    - swp1s2
+    - swp1s3
+  note: Cumulus swp1..swp64 (sn5k-um naming scheme); split names swpNs0.. per Cumulus convention
+- name: swp2
+  label: QSFP-DD 2
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp2
+    sonic: Ethernet8
+  breakout:
+    max: 4
+    child_names:
+    - swp2s0
+    - swp2s1
+    - swp2s2
+    - swp2s3
+- name: swp3
+  label: QSFP-DD 3
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp3
+    sonic: Ethernet16
+  breakout:
+    max: 4
+    child_names:
+    - swp3s0
+    - swp3s1
+    - swp3s2
+    - swp3s3
+- name: swp4
+  label: QSFP-DD 4
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp4
+    sonic: Ethernet24
+  breakout:
+    max: 4
+    child_names:
+    - swp4s0
+    - swp4s1
+    - swp4s2
+    - swp4s3
+- name: swp5
+  label: QSFP-DD 5
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp5
+    sonic: Ethernet32
+  breakout:
+    max: 4
+    child_names:
+    - swp5s0
+    - swp5s1
+    - swp5s2
+    - swp5s3
+- name: swp6
+  label: QSFP-DD 6
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp6
+    sonic: Ethernet40
+  breakout:
+    max: 4
+    child_names:
+    - swp6s0
+    - swp6s1
+    - swp6s2
+    - swp6s3
+- name: swp7
+  label: QSFP-DD 7
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp7
+    sonic: Ethernet48
+  breakout:
+    max: 4
+    child_names:
+    - swp7s0
+    - swp7s1
+    - swp7s2
+    - swp7s3
+- name: swp8
+  label: QSFP-DD 8
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp8
+    sonic: Ethernet56
+  breakout:
+    max: 4
+    child_names:
+    - swp8s0
+    - swp8s1
+    - swp8s2
+    - swp8s3
+- name: swp9
+  label: QSFP-DD 9
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp9
+    sonic: Ethernet64
+  breakout:
+    max: 4
+    child_names:
+    - swp9s0
+    - swp9s1
+    - swp9s2
+    - swp9s3
+- name: swp10
+  label: QSFP-DD 10
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp10
+    sonic: Ethernet72
+  breakout:
+    max: 4
+    child_names:
+    - swp10s0
+    - swp10s1
+    - swp10s2
+    - swp10s3
+- name: swp11
+  label: QSFP-DD 11
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp11
+    sonic: Ethernet80
+  breakout:
+    max: 4
+    child_names:
+    - swp11s0
+    - swp11s1
+    - swp11s2
+    - swp11s3
+- name: swp12
+  label: QSFP-DD 12
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp12
+    sonic: Ethernet88
+  breakout:
+    max: 4
+    child_names:
+    - swp12s0
+    - swp12s1
+    - swp12s2
+    - swp12s3
+- name: swp13
+  label: QSFP-DD 13
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp13
+    sonic: Ethernet96
+  breakout:
+    max: 4
+    child_names:
+    - swp13s0
+    - swp13s1
+    - swp13s2
+    - swp13s3
+- name: swp14
+  label: QSFP-DD 14
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp14
+    sonic: Ethernet104
+  breakout:
+    max: 4
+    child_names:
+    - swp14s0
+    - swp14s1
+    - swp14s2
+    - swp14s3
+- name: swp15
+  label: QSFP-DD 15
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp15
+    sonic: Ethernet112
+  breakout:
+    max: 4
+    child_names:
+    - swp15s0
+    - swp15s1
+    - swp15s2
+    - swp15s3
+- name: swp16
+  label: QSFP-DD 16
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp16
+    sonic: Ethernet120
+  breakout:
+    max: 4
+    child_names:
+    - swp16s0
+    - swp16s1
+    - swp16s2
+    - swp16s3
+- name: swp17
+  label: QSFP-DD 17
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp17
+    sonic: Ethernet128
+  breakout:
+    max: 4
+    child_names:
+    - swp17s0
+    - swp17s1
+    - swp17s2
+    - swp17s3
+- name: swp18
+  label: QSFP-DD 18
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp18
+    sonic: Ethernet136
+  breakout:
+    max: 4
+    child_names:
+    - swp18s0
+    - swp18s1
+    - swp18s2
+    - swp18s3
+- name: swp19
+  label: QSFP-DD 19
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp19
+    sonic: Ethernet144
+  breakout:
+    max: 4
+    child_names:
+    - swp19s0
+    - swp19s1
+    - swp19s2
+    - swp19s3
+- name: swp20
+  label: QSFP-DD 20
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp20
+    sonic: Ethernet152
+  breakout:
+    max: 4
+    child_names:
+    - swp20s0
+    - swp20s1
+    - swp20s2
+    - swp20s3
+- name: swp21
+  label: QSFP-DD 21
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp21
+    sonic: Ethernet160
+  breakout:
+    max: 4
+    child_names:
+    - swp21s0
+    - swp21s1
+    - swp21s2
+    - swp21s3
+- name: swp22
+  label: QSFP-DD 22
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp22
+    sonic: Ethernet168
+  breakout:
+    max: 4
+    child_names:
+    - swp22s0
+    - swp22s1
+    - swp22s2
+    - swp22s3
+- name: swp23
+  label: QSFP-DD 23
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp23
+    sonic: Ethernet176
+  breakout:
+    max: 4
+    child_names:
+    - swp23s0
+    - swp23s1
+    - swp23s2
+    - swp23s3
+- name: swp24
+  label: QSFP-DD 24
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp24
+    sonic: Ethernet184
+  breakout:
+    max: 4
+    child_names:
+    - swp24s0
+    - swp24s1
+    - swp24s2
+    - swp24s3
+- name: swp25
+  label: QSFP-DD 25
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp25
+    sonic: Ethernet192
+  breakout:
+    max: 4
+    child_names:
+    - swp25s0
+    - swp25s1
+    - swp25s2
+    - swp25s3
+- name: swp26
+  label: QSFP-DD 26
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp26
+    sonic: Ethernet200
+  breakout:
+    max: 4
+    child_names:
+    - swp26s0
+    - swp26s1
+    - swp26s2
+    - swp26s3
+- name: swp27
+  label: QSFP-DD 27
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp27
+    sonic: Ethernet208
+  breakout:
+    max: 4
+    child_names:
+    - swp27s0
+    - swp27s1
+    - swp27s2
+    - swp27s3
+- name: swp28
+  label: QSFP-DD 28
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp28
+    sonic: Ethernet216
+  breakout:
+    max: 4
+    child_names:
+    - swp28s0
+    - swp28s1
+    - swp28s2
+    - swp28s3
+- name: swp29
+  label: QSFP-DD 29
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp29
+    sonic: Ethernet224
+  breakout:
+    max: 4
+    child_names:
+    - swp29s0
+    - swp29s1
+    - swp29s2
+    - swp29s3
+- name: swp30
+  label: QSFP-DD 30
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp30
+    sonic: Ethernet232
+  breakout:
+    max: 4
+    child_names:
+    - swp30s0
+    - swp30s1
+    - swp30s2
+    - swp30s3
+- name: swp31
+  label: QSFP-DD 31
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp31
+    sonic: Ethernet240
+  breakout:
+    max: 4
+    child_names:
+    - swp31s0
+    - swp31s1
+    - swp31s2
+    - swp31s3
+- name: swp32
+  label: QSFP-DD 32
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp32
+    sonic: Ethernet248
+  breakout:
+    max: 4
+    child_names:
+    - swp32s0
+    - swp32s1
+    - swp32s2
+    - swp32s3
+- name: swp33
+  label: QSFP-DD 33
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp33
+    sonic: Ethernet256
+  breakout:
+    max: 4
+    child_names:
+    - swp33s0
+    - swp33s1
+    - swp33s2
+    - swp33s3
+- name: swp34
+  label: QSFP-DD 34
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp34
+    sonic: Ethernet264
+  breakout:
+    max: 4
+    child_names:
+    - swp34s0
+    - swp34s1
+    - swp34s2
+    - swp34s3
+- name: swp35
+  label: QSFP-DD 35
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp35
+    sonic: Ethernet272
+  breakout:
+    max: 4
+    child_names:
+    - swp35s0
+    - swp35s1
+    - swp35s2
+    - swp35s3
+- name: swp36
+  label: QSFP-DD 36
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp36
+    sonic: Ethernet280
+  breakout:
+    max: 4
+    child_names:
+    - swp36s0
+    - swp36s1
+    - swp36s2
+    - swp36s3
+- name: swp37
+  label: QSFP-DD 37
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp37
+    sonic: Ethernet288
+  breakout:
+    max: 4
+    child_names:
+    - swp37s0
+    - swp37s1
+    - swp37s2
+    - swp37s3
+- name: swp38
+  label: QSFP-DD 38
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp38
+    sonic: Ethernet296
+  breakout:
+    max: 4
+    child_names:
+    - swp38s0
+    - swp38s1
+    - swp38s2
+    - swp38s3
+- name: swp39
+  label: QSFP-DD 39
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp39
+    sonic: Ethernet304
+  breakout:
+    max: 4
+    child_names:
+    - swp39s0
+    - swp39s1
+    - swp39s2
+    - swp39s3
+- name: swp40
+  label: QSFP-DD 40
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp40
+    sonic: Ethernet312
+  breakout:
+    max: 4
+    child_names:
+    - swp40s0
+    - swp40s1
+    - swp40s2
+    - swp40s3
+- name: swp41
+  label: QSFP-DD 41
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp41
+    sonic: Ethernet320
+  breakout:
+    max: 4
+    child_names:
+    - swp41s0
+    - swp41s1
+    - swp41s2
+    - swp41s3
+- name: swp42
+  label: QSFP-DD 42
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp42
+    sonic: Ethernet328
+  breakout:
+    max: 4
+    child_names:
+    - swp42s0
+    - swp42s1
+    - swp42s2
+    - swp42s3
+- name: swp43
+  label: QSFP-DD 43
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp43
+    sonic: Ethernet336
+  breakout:
+    max: 4
+    child_names:
+    - swp43s0
+    - swp43s1
+    - swp43s2
+    - swp43s3
+- name: swp44
+  label: QSFP-DD 44
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp44
+    sonic: Ethernet344
+  breakout:
+    max: 4
+    child_names:
+    - swp44s0
+    - swp44s1
+    - swp44s2
+    - swp44s3
+- name: swp45
+  label: QSFP-DD 45
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp45
+    sonic: Ethernet352
+  breakout:
+    max: 4
+    child_names:
+    - swp45s0
+    - swp45s1
+    - swp45s2
+    - swp45s3
+- name: swp46
+  label: QSFP-DD 46
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp46
+    sonic: Ethernet360
+  breakout:
+    max: 4
+    child_names:
+    - swp46s0
+    - swp46s1
+    - swp46s2
+    - swp46s3
+- name: swp47
+  label: QSFP-DD 47
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp47
+    sonic: Ethernet368
+  breakout:
+    max: 4
+    child_names:
+    - swp47s0
+    - swp47s1
+    - swp47s2
+    - swp47s3
+- name: swp48
+  label: QSFP-DD 48
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp48
+    sonic: Ethernet376
+  breakout:
+    max: 4
+    child_names:
+    - swp48s0
+    - swp48s1
+    - swp48s2
+    - swp48s3
+- name: swp49
+  label: QSFP-DD 49
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp49
+    sonic: Ethernet384
+  breakout:
+    max: 4
+    child_names:
+    - swp49s0
+    - swp49s1
+    - swp49s2
+    - swp49s3
+- name: swp50
+  label: QSFP-DD 50
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp50
+    sonic: Ethernet392
+  breakout:
+    max: 4
+    child_names:
+    - swp50s0
+    - swp50s1
+    - swp50s2
+    - swp50s3
+- name: swp51
+  label: QSFP-DD 51
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp51
+    sonic: Ethernet400
+  breakout:
+    max: 4
+    child_names:
+    - swp51s0
+    - swp51s1
+    - swp51s2
+    - swp51s3
+- name: swp52
+  label: QSFP-DD 52
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp52
+    sonic: Ethernet408
+  breakout:
+    max: 4
+    child_names:
+    - swp52s0
+    - swp52s1
+    - swp52s2
+    - swp52s3
+- name: swp53
+  label: QSFP-DD 53
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp53
+    sonic: Ethernet416
+  breakout:
+    max: 4
+    child_names:
+    - swp53s0
+    - swp53s1
+    - swp53s2
+    - swp53s3
+- name: swp54
+  label: QSFP-DD 54
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp54
+    sonic: Ethernet424
+  breakout:
+    max: 4
+    child_names:
+    - swp54s0
+    - swp54s1
+    - swp54s2
+    - swp54s3
+- name: swp55
+  label: QSFP-DD 55
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp55
+    sonic: Ethernet432
+  breakout:
+    max: 4
+    child_names:
+    - swp55s0
+    - swp55s1
+    - swp55s2
+    - swp55s3
+- name: swp56
+  label: QSFP-DD 56
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp56
+    sonic: Ethernet440
+  breakout:
+    max: 4
+    child_names:
+    - swp56s0
+    - swp56s1
+    - swp56s2
+    - swp56s3
+- name: swp57
+  label: QSFP-DD 57
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp57
+    sonic: Ethernet448
+  breakout:
+    max: 4
+    child_names:
+    - swp57s0
+    - swp57s1
+    - swp57s2
+    - swp57s3
+- name: swp58
+  label: QSFP-DD 58
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp58
+    sonic: Ethernet456
+  breakout:
+    max: 4
+    child_names:
+    - swp58s0
+    - swp58s1
+    - swp58s2
+    - swp58s3
+- name: swp59
+  label: QSFP-DD 59
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp59
+    sonic: Ethernet464
+  breakout:
+    max: 4
+    child_names:
+    - swp59s0
+    - swp59s1
+    - swp59s2
+    - swp59s3
+- name: swp60
+  label: QSFP-DD 60
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp60
+    sonic: Ethernet472
+  breakout:
+    max: 4
+    child_names:
+    - swp60s0
+    - swp60s1
+    - swp60s2
+    - swp60s3
+- name: swp61
+  label: QSFP-DD 61
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp61
+    sonic: Ethernet480
+  breakout:
+    max: 4
+    child_names:
+    - swp61s0
+    - swp61s1
+    - swp61s2
+    - swp61s3
+- name: swp62
+  label: QSFP-DD 62
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp62
+    sonic: Ethernet488
+  breakout:
+    max: 4
+    child_names:
+    - swp62s0
+    - swp62s1
+    - swp62s2
+    - swp62s3
+- name: swp63
+  label: QSFP-DD 63
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp63
+    sonic: Ethernet496
+  breakout:
+    max: 4
+    child_names:
+    - swp63s0
+    - swp63s1
+    - swp63s2
+    - swp63s3
+- name: swp64
+  label: QSFP-DD 64
+  type: 400gbase-x-qsfpdd
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp64
+    sonic: Ethernet504
+  breakout:
+    max: 4
+    child_names:
+    - swp64s0
+    - swp64s1
+    - swp64s2
+    - swp64s3
+- name: swp65
+  label: SFP28 65
+  type: 25gbase-x-sfp28
+  group: north-south
+  class: uplink
+  speed_gbps: 25
+  lanes: 1
+  face: front
+  os_names:
+    cumulus: swp65
+- name: swp66
+  label: SFP28 66
+  type: 25gbase-x-sfp28
+  group: north-south
+  class: uplink
+  speed_gbps: 25
+  lanes: 1
+  face: front
+  os_names:
+    cumulus: swp66
+- name: eth0
+  label: MGT
+  type: 1000base-t
+  group: mgmt
+  class: oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+power_ports:
+- name: PSU1
+  label: PSU 1
+  type: iec-60320-c20
+  maximum_draw_w: 3000
+  allocated_draw_w: 335
+  face: rear
+- name: PSU2
+  label: PSU 2
+  type: iec-60320-c20
+  maximum_draw_w: 3000
+  allocated_draw_w: 335
+  face: rear
+console_ports:
+- name: con0
+  type: rj-45
+  label: Console
+  face: front
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: on-request
+    note: No STEP/CAD, Revit/BIM or 3D viewer for NVIDIA switches found on networking-docs.nvidia.com, the product page or the datasheet (checked
+      2026-12-06); NVIDIA networking mechanical drawings/3D models are only via the NVIDIA sales/partner channel (NVOnline / enterprise support
+      portal); web search was unavailable to this agent, so a partner-portal offering is unverified
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: none found (BIMobject / vendor pages not searchable this session)
+  viewer: []
+  drawings:
+  - title: Front/rear renderings
+    src: sn5k-um
+    ref: Introduction
+    orthographic: true
+    labelled: false
+  - title: OSFP connector numbering / breakout reflection in NOS
+    src: sn5k-um
+    ref: Cable Installation > Splitting options
+    orthographic: true
+    labelled: true
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - sn5k-ds
+  warranty:
+    v: null
+    conf: not_published
+    src:
+    - sn5k-ds
+  support: minimum 1 year Enterprise Business-Standard Support required (sn5k-ds)
+compliance:
+  certifications:
+  - CB
+  - cTUVus
+  - CE
+  - CU
+  - S-Mark
+  - FCC
+  - VCCI
+  - ICES
+  - RCM
+  - BSMI
+  - KCC
+  - CCC
+  - RoHS
+sources:
+- key: sn5k-um
+  kind: user_guide
+  title: NVIDIA Spectrum-4 SN5000 2U Switch Systems Hardware User Manual
+  url: https://networking-docs.nvidia.com/sn5000hw/
+  version: null
+  date: '2026-08-25'
+  accessed: '2026-12-06'
+  public: true
+  note: specifications page 2026-06-15; ordering 2026-03-23; parts 2025-12-07
+- key: sn5k-ds
+  kind: datasheet
+  title: NVIDIA Spectrum SN5000 Series Switches datasheet
+  url: https://dam-cdn.nvd.orangelogic.com/AssetLink/hm86386g5i27tj0g7ax45on587s03hb6.pdf
+  version: '4072600'
+  date: 2025-07
+  accessed: '2026-12-06'
+  public: true

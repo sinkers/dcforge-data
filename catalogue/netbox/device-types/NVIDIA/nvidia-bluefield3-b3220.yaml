@@ -1,0 +1,28 @@
+---
+manufacturer: NVIDIA
+model: BlueField-3 B3220
+slug: nvidia-bluefield3-b3220
+part_number: 900-9D3B6-00CV-AA0
+u_height: 0
+is_full_depth: false
+airflow: passive
+comments: 'BlueField-3 DPU B3220: FHHL single-slot, 2x QSFP112 up to 200 Gb/s, PCIe
+  Gen5 x16, P-Series 16 Arm A78 cores 560/2133 MHz, 32 GB DDR5 dual channel + eMMC
+  + 128 GB SSD, integrated BMC with 1GbE RJ45 OOB port, NC-SI 20-pin. 2x QSFP112 200GbE
+  default (NDR200 IB); 00CV crypto enabled, 00SV crypto disabled; PCIe x16 extension
+  option via Cabline CA-II Plus aux card. Role: north-south / converged DPU in DGX
+  B200/B300 and HGX RAs (2 per node).
+
+
+  Sources: https://networking-docs.nvidia.com/bf3dpu/'
+interfaces:
+- name: p0
+  label: Port 1 (QSFP112)
+  type: 200gbase-x-qsfp112
+- name: p1
+  label: Port 2 (QSFP112)
+  type: 200gbase-x-qsfp112
+- name: oob_net0
+  label: 1GbE OOB MGMT (RJ45)
+  type: 1000base-t
+  mgmt_only: true

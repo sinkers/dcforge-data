@@ -1,0 +1,23 @@
+---
+manufacturer: Supermicro
+model: SYS-821GE-TNHR
+slug: supermicro-sys-821ge-tnhr
+part_number: SYS-821GE-TNHR
+u_height: 8
+is_full_depth: true
+airflow: front-to-rear
+weight: 75.3
+weight_unit: kg
+comments: 'Dual 5th/4th Gen Intel Xeon Scalable 8U air-cooled rear-I/O system with
+  NVIDIA HGX H100/H200 8-GPU, 32 DIMMs, 8x LP + 2(+2) FHHL PCIe 5.0, 12+4 NVMe and
+  3 SATA front bays, 6x 3000 W (4+2) (option 8x 3000 W 4+4). Onsite service required.
+
+
+  Sources: https://www.supermicro.com/en/products/system/datasheet/sys-821ge-tnhr,
+  https://www.supermicro.com/en/products/system/gpu/8u/sys-821ge-tnhr, https://www.supermicro.com/en/support/BMC_Unique_Password,
+  https://www.supermicro.com/en/support/security_center, https://www.supermicro.com/manuals/other/redfish-ref-guide-html'
+interfaces:
+- name: bmc
+  label: Dedicated BMC LAN (IPMI)
+  type: 1000base-t
+  mgmt_only: true

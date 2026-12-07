@@ -1,0 +1,30 @@
+# Software layers on a GPU cluster's management servers (TOOLKIT.md section 9).
+# `capabilities` are capability ids in ../../../cluster-ops/data/features.yaml; a tool fills a layer where one of
+# these cells is yes (partial where only partial). `required` = the layout check warns when the layer has no tool.
+schema: sd-dc/software-layers@0.1
+layers:
+- {id: boot, name: "Network boot: PXE / iPXE / UEFI HTTP, DHCP, TFTP", required: true,
+   capabilities: [img_pxe_ipxe, img_uefi_http, ipam_dhcp]}
+- {id: provisioning, name: "Bare-metal provisioning and OS imaging", required: true,
+   capabilities: [img_diskful, img_stateless, img_image_build, disc_auto_pxe]}
+- {id: cluster-mgmt, name: "Cluster management, health checks and remediation", required: true,
+   capabilities: [bi_node_health_checks, bi_dcgm_diag, bi_auto_remediation]}
+- {id: oob, name: "Out-of-band / BMC (Redfish, IPMI)", required: true, capabilities: [bmc_redfish, bmc_ipmi]}
+- {id: fabric-ib, name: "InfiniBand fabric manager (subnet manager, telemetry)", required: when-ib,
+   capabilities: [ib_subnet_manager, ib_telemetry]}
+- {id: fabric-eth, name: "Ethernet fabric: switch configuration, Spectrum-X / RoCE, telemetry", required: when-ethernet,
+   capabilities: [net_switch_config, net_spectrumx]}
+- {id: fabric-nvlink, name: "NVLink / NVSwitch fabric management (NVL72)", required: when-nvl72,
+   capabilities: [gpu_nvlink_mgmt]}
+- {id: config-mgmt, name: "Configuration management of nodes", required: false, capabilities: [lc_config_mgmt]}
+- {id: virtualisation, name: "Virtual machines", required: false, capabilities: [sch_vms]}
+- {id: kubernetes, name: "Kubernetes deployment and management", required: false, capabilities: [sch_k8s_deploy]}
+- {id: scheduler, name: "Batch workload scheduler (Slurm)", required: false, capabilities: [sch_slurm_deploy]}
+- {id: ai-platform, name: "AI platform: GPU scheduling, inference serving, NVIDIA AI Enterprise / Run:ai / NIM",
+   required: false, capabilities: [sch_gpu_sched, sch_inference_serving, sch_fractional_gpu]}
+- {id: observability, name: "Metrics, dashboards, alerting", required: true,
+   capabilities: [obs_metrics, obs_dashboards, obs_alerting]}
+- {id: storage-client, name: "Storage clients (parallel file system / NFS clients)", required: false, capabilities: []}
+- {id: source-of-truth, name: "Inventory and source of truth (racks, cables, IPAM)", required: false,
+   capabilities: [sot_rack_model, sot_cables]}
+workload_layer_rule: "at least one of kubernetes or scheduler (layout check 'workload layer')"

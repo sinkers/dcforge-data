@@ -1,0 +1,64 @@
+id: supermicro-as-4126gs-nb3rt-lcc
+category: it.gpu_server
+vendor: Supermicro
+model: AS-4126GS-NB3RT-LCC
+description: '4U liquid-cooled HGX B300 server: 8x B300 SXM 288 GB, 2x AMD EPYC 9005 (to 500 W, liquid cooled), 8x ConnectX-8
+  800G (east-west rails), 2x BlueField-3 dual-port 400G (north-south/storage), 4x 6600 W Titanium PSU 2+2. Product page: 174
+  x 448 x 896.8 mm, 92 kg net / 115 kg gross; system max power not published.'
+ru: 4
+weight_kg: 92
+power:
+  nameplate_kw: 13.2
+  typical_kw: 12.7
+  basis: nameplate = node EDPp (2 of 4 x 6600 W in 2+2); typical = TDP 12.7 kW
+  psu:
+    count: 4
+    rating_w: 6600
+    redundancy: 2+2
+    inputs_per_psu: 2
+    cords: 8
+    phase: 1ph
+    note: 6600 W published at 239-240 Vac only; 6000 W at 208-219.9 Vac. 230 V not covered.
+cooling:
+  method: dlc
+  liquid_fraction: null
+  airflow: front-to-rear
+gpus:
+  model: B300 SXM
+  count: 8
+  hbm_gb: 288
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  nic: ConnectX-8 SuperNIC
+  connector: OSFP
+  fabric_role: compute
+- group: north-south
+  count: 4
+  speed_gbps: 400
+  nic: BlueField-3 B3240 dual-port x2
+  connector: QSFP112
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: power
+  count: 8
+  kind: electrical
+  connector: IEC C20 (assumed)
+confidence: quoted
+public: true
+sources:
+- key: smc-as-4126gs-page
+  title: Supermicro AS-4126GS-NB3RT-LCC product page
+  url: https://www.supermicro.com/en/products/system/gpu/4u/as-4126gs-nb3rt-lcc
+  date: '2026-08-12'
+  public: true
+envelope_mm:
+  w: 448
+  d: 897
+  h: 174
+depth_mm: 897

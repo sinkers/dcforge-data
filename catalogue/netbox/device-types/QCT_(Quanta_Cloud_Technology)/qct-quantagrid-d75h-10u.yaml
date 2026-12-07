@@ -1,0 +1,14 @@
+---
+manufacturer: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75H-10U
+slug: qct-quantagrid-d75h-10u
+u_height: 10
+is_full_depth: true
+airflow: front-to-rear
+comments: '10U air-cooled HGX B300 8-GPU server, dual Intel Xeon 6 (350 W), 32 DDR5-6400
+  DIMMs, 8x ConnectX-8 OSFP 800G on board, 12x 3200 W PSUs N+N, 20x 8080 fans, front-accessible
+  PSUs and E1.S SSDs, tool-less CPU and GPU sleds.
+
+
+  Sources: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-D75H-10U,
+  https://www.qct.io/Download/index, https://www.qct.io/Press-Releases/index/PR/Server/QCT-Brings-Extensive-Line-up-of-NVIDIA-Accelerated-Infrastructure-to-COMPUTEX-2025/3/0'

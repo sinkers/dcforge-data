@@ -1,0 +1,44 @@
+---
+manufacturer: ASUS
+model: ESC8000-E12P
+slug: asus-esc8000-e12p
+u_height: 4
+is_full_depth: true
+airflow: front-to-rear
+weight: 45.0
+weight_unit: kg
+comments: '4U air-cooled 8-GPU PCIe server (NVIDIA MGX-compatible) for up to 8 dual-slot
+  GPUs at up to 600 W each: RTX PRO 6000 Blackwell Server Edition, RTX PRO 4500 BSE,
+  H200 NVL or Intel Gaudi 3. Dual Intel Xeon 6 (350 W), 32 DDR5 DIMMs, PCIe switch
+  board, 5 FHHL Gen5 x16 slots for NICs/BlueField-3 plus a front Gen5 x8 slot, 8x
+  2.5in NVMe, 2x M.2, dual 10GbE, ASMB12-iKVM, 3+1 3200 W PSUs.
+
+
+  Sources: https://servers.asus.com/products/servers/gpu-servers/ESC8000-E12P, https://dlcdnets.asus.com/pub/ASUS/server/ESC8000-E12P/DataSheet/Datasheet_ESC8000-E12P_NVIDIA_RTX_PRO_6000_H200_NVL_V1.pdf,
+  https://dlcdnets.asus.com/pub/ASUS/server/ESC8000-E12/Manual/E28929_ESC8000-E12_Series_UM_V4_WEB.pdf,
+  https://dlcdnets.asus.com/pub/ASUS/server/ESC8000A-E13/Manual/4U_Height_Full_Extension_Ball_bearing_Type_Rail_Kit_Instruction.pdf,
+  https://dlcdnets.asus.com/pub/ASUS/server/RS700-E12-RS4U/Manual/E26428_ASMB12-iKVM_Intel_UM_WEB.pdf'
+interfaces:
+- name: lan1
+  label: LAN 1
+  type: 10gbase-t
+- name: lan2
+  label: LAN 2
+  type: 10gbase-t
+- name: bmc
+  label: DM port
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1
+  type: iec-60320-c20
+  maximum_draw: 3200
+- name: PSU2
+  type: iec-60320-c20
+  maximum_draw: 3200
+- name: PSU3
+  type: iec-60320-c20
+  maximum_draw: 3200
+- name: PSU4
+  type: iec-60320-c20
+  maximum_draw: 3200

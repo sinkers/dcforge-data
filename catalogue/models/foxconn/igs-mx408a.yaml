@@ -1,0 +1,156 @@
+schema: sd-dc/equipment@0.2
+id: foxconn-igs-mx408a
+category: it.gpu_server
+vendor: Ingrasys (Foxconn)
+model: IGS-MX408A (GSV4220)
+family: NVIDIA MGX Systems
+part_numbers:
+- IGS-MX408A
+- GSV4220
+aliases:
+- Ingrasys GSV4220
+platform: rtx-pro-6000-bse
+cooling_variant: air
+form: 4U chassis
+status: shipping
+announced: null
+description: Ingrasys 4U NVIDIA MGX server with 8x RTX PRO 6000 Blackwell Server Edition, dual Intel Xeon 6, 32 DDR5 RDIMM slots, 16x E1.S + 2x
+  M.2 NVMe, 1x PCIe 5.0 x16 FHFL slot for BlueField-3, (3+1) x 3200 W CRPS, air cooled. Ingrasys publishes no dimensions, weight, power or I/O
+  for it.
+lod: 0
+public: true
+confidence: not_published
+ru: 4
+mount: rack
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - igs-mgx
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - igs-mgx
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - igs-mgx
+    note: N capacity of PSUs 3x3200 W = 9.6 kW (not a draw figure)
+  basis: not published
+  psu:
+    count: 4
+    rating_w: 3200
+    redundancy: 3+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition
+  count: 8
+  hbm_gb: null
+  tdp_w: null
+ports: []
+physical:
+  src:
+  - igs-mgx
+  conf: not_published
+  rack:
+    standard: EIA-310 19in
+electrical:
+  src:
+  - igs-mgx
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - igs-mgx
+  psu:
+    count: 4
+    rating_w: 3200
+    redundancy: 3+1
+    form: CRPS
+    input_v:
+      v: null
+      conf: not_published
+      src:
+      - igs-mgx
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - igs-mgx
+thermal:
+  src:
+  - igs-mgx
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated
+  inlet_c:
+    v: null
+    conf: not_published
+    src:
+    - igs-mgx
+compute:
+  cpu:
+    model: Intel Xeon 6
+    count: 2
+  memory:
+    dimm_slots: 32
+    type: DDR5 RDIMM, 8 ch/CPU, 6400 MT/s 1DPC, 5200 MT/s 2DPC
+  storage:
+    os: 2x M.2 NVMe
+    bays:
+    - form: E1.S
+      count: 16
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHFL single-width
+    count: 1
+    note: supports BlueField-3 DPU
+  nics:
+    v: null
+    conf: not_published
+    src:
+    - igs-mgx
+management:
+  src:
+  - igs-mgx
+  conf: not_published
+  bmc:
+    type: null
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: none on ingrasys.com 2026-12-06
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - igs-mgx
+compliance:
+  certifications: []
+sources:
+- key: igs-mgx
+  kind: product_page
+  title: Ingrasys NVIDIA MGX Systems (4U) solution page
+  url: https://www.ingrasys.com/solutions/NVIDIA/nvidia_mgx_systems/
+  accessed: 2026-12-06
+  public: true

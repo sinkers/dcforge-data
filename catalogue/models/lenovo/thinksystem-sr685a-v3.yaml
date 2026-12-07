@@ -1,0 +1,366 @@
+schema: sd-dc/equipment@0.2
+id: lenovo-thinksystem-sr685a-v3
+category: it.gpu_server
+vendor: Lenovo
+model: ThinkSystem SR685a V3
+family: ThinkSystem V3
+part_numbers:
+- 7DHCCTO1WW
+aliases:
+- SR685a V3
+- 7DHC
+platform: hgx-h200
+cooling_variant: air
+form: 8U chassis
+status: withdrawn
+announced: null
+description: 'Air-cooled 8U server with 2x AMD EPYC 9005 (Turin) or 9004 (Genoa), up to 400 W, 24 DDR5 RDIMM slots and eight GPUs: NVIDIA H100
+  or H200 700 W SXM5 (HGX) or AMD MI300X 750 W OAM, behind Broadcom PEX89144 switches. Front: 8x PCIe 5.0 x16 FHHL GPU Direct NIC slots, 16x 2.5in
+  NVMe, 5 fans, USB, VGA, diagnostics panel. Rear: 2x FHHL or 1x FHHL + 1x OCP 3.0, 3x USB, VGA, XCC2 RJ45, 8x 2600 W PSUs (N+N, C20), 10 fans.
+  Product guide marked withdrawn from marketing. This file models the NVIDIA H200 configuration.'
+lod: 100
+public: true
+confidence: derived
+ru: 8
+mount: rack
+envelope_mm:
+  w: 447
+  d: 924
+  h: 351
+depth_mm: 924
+weight_kg:
+  v: 104.4
+  conf: published
+  src:
+  - lp1910
+  note: max with NVIDIA H100/H200; 109.4 kg with AMD MI300X
+power:
+  nameplate_kw:
+    v: 10.4
+    conf: derived
+    src:
+    - lp1910
+    note: 8x 2600 W N+N -> 4 x 2600 = 10.4 kW bound; vendor max not published
+  typical_kw:
+    v: null
+    conf: not_published
+    src:
+    - lp1910
+  basis: derived PSU-capacity bound
+  psu:
+    count: 8
+    rating_w: 2600
+    redundancy: N+N
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: H200 SXM5 (alt H100 SXM5
+  AMD MI300X OAM): null
+  count: 8
+  hbm_gb: 141
+  tdp_w: 700
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 400
+  connector: adapter-dependent
+  nic: 8 front GPU Direct slots
+  fabric_role: compute
+- group: north-south
+  count: 2
+  speed_gbps: 200
+  connector: QSFP112
+  nic: BlueField-3 B3220 (rear)
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - lp1910
+  conf: published
+  body:
+    w_mm: 447
+    d_mm: 924
+    h_mm: 351
+  overall:
+    w_mm: 483
+    d_mm:
+      v: 996
+      conf: derived
+      note: Ze 71 + Zc 925
+    h_mm: 351
+  depth_breakdown:
+    behind_flange_mm: 889
+    front_of_flange_mm: 35
+  depth_note: 'Table 33: Xa 483, Xb 447, Xc 447, Ya 351, Za 861, Zb 889, Zc 925, Zd 35, Ze 71'
+  weight:
+    net_kg: 104.4
+    max_config_kg: 109.4
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - lp1910
+  shipping:
+    w_mm: 600
+    d_mm: 1200
+    h_mm: 740
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: ThinkSystem Toolless Fixed Rail Kit (L-shelf)
+      part_number: 4XF7A16545
+      feature_code: A4AA
+      type: shelf
+      adjust_mm:
+        min: 613
+        max: 774
+    post_spacing_mm:
+      min: 613
+      max: 774
+    flange_setback_mm:
+      v: 35
+      conf: derived
+      note: Zd
+    cable_mgmt_arm: not supported
+    max_per_rack: 5 per 42U or 48U rack
+electrical:
+  src:
+  - lp1910
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - lp1910
+  psu:
+    count: 8
+    rating_w: 2600
+    part_numbers:
+    - 4P57A72667
+    efficiency: 80 PLUS Titanium
+    redundancy: N+N
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet: iec-60320-c20
+    cord_connector: C19
+    max_input_a: 13.2
+    per_psu_draw_w:
+      at_max:
+        v: 1300
+        conf: derived
+        note: 10.4 kW / 8
+thermal:
+  src:
+  - lp1910
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_cfm:
+    max: 1457
+    note: H100/H200; 1417 CFM with MI300X
+  inlet_c:
+    min: 10
+    max: 35
+  ashrae_class: A2
+  acoustics:
+    v: null
+    conf: not_published
+    src:
+    - lp1910
+  fans:
+    count: 15
+    redundancy: N+1 rotor
+    hot_swap: true
+    location: front and rear
+    note: 5x front 80 mm (16.3k rpm) + 10x rear 80 mm (19.5k rpm) + 1 per PSU
+compute:
+  cpu:
+    model: AMD EPYC 9005 (Turin) / 9004 (Genoa)
+    count: 2
+    tdp_w: 400
+  memory:
+    dimm_slots: 24
+    max_gb: 3072
+    type: DDR5-6400 RDIMM / 3DS RDIMM
+  gpu_interconnect:
+    kind: NVLink 4 (HGX H200)
+    bandwidth_gbps: 900
+  storage:
+    os: 2x M.2 NVMe, RAID-1 adapter
+    bays:
+    - form: 2.5in NVMe
+      count: 16
+      face: front
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 8
+    face: front
+  - gen: 5
+    lanes: 16
+    form: FHHL x2, or FHHL + OCP 3.0
+    count: 2
+    face: rear
+management:
+  src:
+  - lp1910
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: XClarity Controller 2 (XCC2)
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    shared_nic:
+      v: true
+      note: OCP 3.0 port can be shared with XCC2 (NC-SI)
+    default_credentials:
+      v: fixed-default
+      conf: published
+      src:
+      - xcc-login
+      note: USERID / PASSW0RD (zero)
+  buttons:
+  - 'System I/O board: NMI'
+faces:
+  front:
+    src:
+    - lp1910
+    inventory:
+    - kind: fan
+      label: hot-swap front fans
+      count: 5
+    - kind: display
+      label: pull-out diagnostics panel
+      count: 1
+    - kind: video
+      label: video port
+      count: 1
+    - kind: usb
+      label: USB 2.0 + USB 3.2 G1
+      count: 2
+    - kind: drive_bay
+      label: hot-swap NVMe drive bays
+      count: 16
+    - kind: pcie_slot
+      label: PCIe 5.0 x16 slots for networking
+      count: 8
+    figure:
+      src: lp1910
+      ref: Figure 2. Front view of the ThinkSystem SR685a V3 (p.6)
+      url: https://lenovopress.lenovo.com/lp1910.pdf
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - lp1910
+    inventory:
+    - kind: pcie_slot
+      label: 2x PCIe 5.0 x16 slots (or 1 + OCP)
+      count: 2
+    - kind: ocp_slot
+      label: OCP slot
+      count: 1
+    - kind: port
+      label: Remote management RJ45
+      count: 1
+    - kind: usb
+      label: USB 3.2 G1
+      count: 3
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: psu
+      label: hot-swap power supplies
+      count: 8
+    - kind: fan
+      label: hot-swap rear fans
+      count: 10
+    figure:
+      src: lp1910
+      ref: Figure 3. Rear view (p.7); Figure 5 System I/O board (NMI, USB, VGA, serial header, XCC RJ45, MicroSD)
+      url: https://lenovopress.lenovo.com/lp1910.pdf
+      orthographic: true
+      labelled: true
+power_ports:
+- name: PSU1
+  type: iec-60320-c20
+  face: rear
+- name: PSU2
+  type: iec-60320-c20
+  face: rear
+- name: PSU3
+  type: iec-60320-c20
+  face: rear
+- name: PSU4
+  type: iec-60320-c20
+  face: rear
+- name: PSU5
+  type: iec-60320-c20
+  face: rear
+- name: PSU6
+  type: iec-60320-c20
+  face: rear
+- name: PSU7
+  type: iec-60320-c20
+  face: rear
+- name: PSU8
+  type: iec-60320-c20
+  face: rear
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  viewer:
+  - kind: 3D viewer
+    url: https://lenovopress.lenovo.com/lp1910-thinksystem-sr685a-v3-server
+    note: 360 View / Full 3D Tour link in guide
+  drawings:
+  - title: Front / rear views, labelled
+    src: lp1910
+    ref: Figures 2, 3, 5
+    orthographic: true
+    labelled: true
+  - title: Enclosure dimensions
+    src: lp1910
+    ref: Figure 8 + Table 33
+    orthographic: true
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: 3-year (7DHC), 9x5 NBD
+sources:
+- key: lp1910
+  kind: product_guide
+  title: Lenovo ThinkSystem SR685a V3 Server Product Guide (withdrawn product) (LP1910)
+  url: https://lenovopress.lenovo.com/lp1910-thinksystem-sr685a-v3-server
+  version: LP1910
+  date: null
+  accessed: 2026-12-06
+  public: true
+- key: xcc-login
+  kind: user_guide
+  title: 'Lenovo XClarity Controller user guide: Logging in'
+  url: https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm
+  accessed: 2026-12-06
+  public: true

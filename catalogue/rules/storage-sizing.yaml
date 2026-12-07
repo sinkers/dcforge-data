@@ -1,0 +1,179 @@
+# Storage sizing rule and system data (stream G, 7 Dec 2026). TOOLKIT.md section 11.
+# Facts only; no system is recommended. Equipment facts live in equipment/models/<vendor>/*.yaml (equipment@0.2,
+# blocks `capacity` and `performance`); this file holds the sizing guidance, defaults, rule and per-system sizing inputs.
+# conf: published | vendor (search snippet / third-party report of a vendor figure) | derived | estimate | community.
+schema: sd-dc/storage-sizing@0.1
+collected: 2026-12-07
+
+# ------------------------------------------------------------------ NVIDIA guidance (per GPU)
+# Derived per-GPU = published per-SU figure / GPUs per SU. Capacity: no NVIDIA RA publishes TB per GPU (all SuperPOD and
+# Enterprise RAs checked; BasePOD and AI Data Platform publish no storage numbers).
+guidance:
+  superpod_tiers:   # read / write GB/s
+  - {ra: dgx-superpod-b200, su_gpus: 256, standard: [40, 20], enhanced: [125, 62], per_gpu_standard: [0.156, 0.078], per_gpu_enhanced: [0.488, 0.242], conf: published, src: nv-sp-b200-stor, section: "Storage Architecture, Table 6"}
+  - {ra: dgx-superpod-b300-spectrum-x, su_gpus: 512, standard: [80, 40], enhanced: [250, 124], per_gpu_standard: [0.156, 0.078], per_gpu_enhanced: [0.488, 0.242], conf: published, src: nv-sp-b300-stor, section: "Table 5"}
+  - {ra: dgx-superpod-b300-xdr, su_gpus: 576, standard: [80, 40], enhanced: [250, 124], per_gpu_standard: [0.139, 0.069], per_gpu_enhanced: [0.434, 0.215], conf: published, src: nv-sp-b300xdr-stor, section: "Table 5",
+     note: "per-SU values identical to the 64-DGX Spectrum-X RA while the XDR SU is 72 DGX: the only RA below 0.156 per GPU (possible copy-over in the NVIDIA doc)"}
+  - {ra: dgx-superpod-gb300, su_gpus: 576, standard: [90, 45], enhanced: [280, 140], per_gpu_standard: [0.156, 0.078], per_gpu_enhanced: [0.486, 0.243], conf: published, src: nv-sp-gb300, section: "Table 5, pp. 30-31"}
+  - {ra: dgx-superpod-rubin-nvl8, per_dgx_read: {standard: 1.25, enhanced: 3.91}, per_gpu_standard: [0.156, null], per_gpu_enhanced: [0.489, null], conf: published, src: nv-sp-rubin-stor, section: "Table 6"}
+  superpod_rules:
+  - {rule: "write = 0.5 x read", conf: published, src: nv-sp-b300-stor}
+  - {rule: "workload-specific: up to ~4 GB/s per GPU for some vision/automotive datasets; datasets 'easily exceed 30 TB'", conf: published, src: nv-sp-b300xdr-stor}
+  enterprise_ra:
+  - {ra: "Enterprise RA (HGX B300, HGX H200/B200, RTX PRO, GB300 NVL72, Vera Rubin NVL72)", metric: "storage network bandwidth >= 12.5 Gb/s per GPU (= 1.5625 GB/s)",
+     note: "a network provisioning floor (ports x speed), not a filesystem throughput target", capacity: not_published, conf: published, src: nv-era-storage}
+  certified_storage:
+  - {level: Foundation, max_gpus: 256, src: nv-cert, conf: published}
+  - {level: Enterprise, max_gpus: 4000, src: nv-cert, conf: published}
+  - {level: NCP, scale: "on the order of 100,000 GPUs", src: nv-cert, conf: published}
+  - {level: "DGX SuperPOD", note: "listed per product", src: nv-cert-list, conf: published}
+  - {note: "no per-GPU throughput threshold published for any level", conf: published, src: nv-cert}
+  partner_ras:
+  - {ra: "Cisco EBox NCP HGX HPS RA", figure: "1,024 GPUs = 160 GB/s read / 80 write, 12 EBox (= SuperPOD standard 0.156/0.078)", conf: published, src: cisco-ebox-ncp-hgx}
+  - {ra: "Cisco EBox NCP NVL72 HPS RA", figure: "1,152 GPUs = 180 / 90 GB/s, 12 appliances", conf: published, src: cisco-ebox-ncp-nvl72}
+  - {ra: "WEKA NCP HGX RA", figure: "enhanced sizing 1.0 GB/s read per GPU (Table 7)", conf: published, src: weka-ncp-hgx}
+
+# ------------------------------------------------------------------ defaults (request.storage overrides)
+defaults:
+  tb_per_gpu: {v: null, unit: "TB usable per GPU", conf: not_published,
+    basis: "NVIDIA publishes no capacity per GPU, so there is no public default. Set request.storage.tb_per_gpu or a project overlay."}
+  tier: standard
+  perf_gbs_per_gpu:
+    standard: {read: 0.156, write: 0.078, conf: derived, src: [nv-sp-b200-stor, nv-sp-b300-stor, nv-sp-gb300], basis: "SuperPOD standard tier per SU / GPUs per SU (B200, B300 Spectrum-X, GB300, Rubin agree)"}
+    enhanced: {read: 0.488, write: 0.242, conf: derived, src: [nv-sp-b200-stor, nv-sp-b300-stor], basis: "SuperPOD enhanced tier"}
+  by_arch: {nvidia-dgx-superpod-b300-xdr: {standard: {read: 0.139, write: 0.069}, enhanced: {read: 0.434, write: 0.215}, src: nv-sp-b300xdr-stor}}
+  spare_nodes: 0
+  data_reduction: {v: 1.0, basis: "none assumed: vendor effective-capacity ratios (2:1 HPE, 3:1 IBM FCM) are labelled assumptions and never used for sizing by default; AI corpora reduce poorly (workbook S6)"}
+
+# ------------------------------------------------------------------ rule
+rule:
+  required: {usable_tb: "gpus * tb_per_gpu", read_gbs: "gpus * perf.read", write_gbs: "gpus * perf.write"}
+  per_node: "usable_tb(n) from systems.<id>.usable (fixed per node, or a function of cluster size n); read/write per node from systems.<id>.perf"
+  nodes: >-
+    n = max(vendor_min,
+            smallest n with n * usable_tb(n) >= required.usable_tb,
+            ceil(required.read_gbs / node_read_gbs), ceil(required.write_gbs / node_write_gbs));
+    round n up to the system's increment (from vendor_min); add spare_nodes.
+  unpublished_perf: "node perf null -> by_read/by_write null and check WARN 'throughput not published: vendor to commit'; size on capacity and minimum only"
+  redundancy: "usable figures already net of the system's protection (EC/RAID/mirroring) and reserve; failure tolerance reported from systems.<id>.ha; spare_nodes adds nodes beyond that"
+  racks: "ceil(n * ru / free_ru_per_storage_rack); free RU after the rack's switches/PDUs/mgmt items (A owns rack fill)"
+  ports: "n * ports per node at the node's speed, on the storage (or converged) fabric"
+  power: "n * typical_kw and n * nameplate_kw from the equipment file; null -> check WARN"
+  checks: [capacity >= required, read >= required, write >= required, n >= vendor_min, "GPU count within the system's NVIDIA-Certified level (Foundation <= 256, Enterprise <= 4,000)"]
+
+# ------------------------------------------------------------------ systems (sizing inputs)
+systems:
+  vast-ebox-smc-gen2:
+    equipment: vast-ebox-smc-gen2-1u12
+    ru: 1
+    drive_configs:
+    - {id: 9x15, raw_tb: 138.24}
+    - {id: 9x30, raw_tb: 276.48}
+    - {id: 9x61, raw_tb: 552.96}
+    usable:
+      fraction_of_raw: "min(2n - 4, 146) / min(2n, 150) * 0.91"
+      basis: "VAST DBox-HA layout applies to EBox: <= 2 drives per box per stripe, always 4 parity chunks, max stripe 150, ~9 % reserve (8 % initial + 1 %). 0.745 at n=11, 0.758 at 12, 0.886 at >= 75"
+      conf: derived
+      src: [vast-capacity, vast-52]
+      check_published: "Cisco Foundation/Enterprise RA tables give 0.727 at 11 and 0.743 at 12 EBoxes"
+    perf:
+      read_gbs: {v: 13.3, conf: derived, src: cisco-ebox-ncp-hgx, note: "Cisco NCP sizing ratio (160 GB/s / 12 EBox); 15.3 at 41,472 GPUs. Guidance, not a measured EBox maximum; VAST publishes none"}
+      write_gbs: {v: 6.7, conf: derived, src: cisco-ebox-ncp-hgx, note: "80 / 12"}
+    vendor_min: 11
+    increment: 1
+    expansion_note: "expansion needs >= 3 EBoxes added at a time (VAST 5.5 docs)"
+    ha: {failures_tolerated: "any 2 EBoxes, or 1 EBox + 1 SCM, or 1 EBox + 2 QLC", src: vast-ebox-add, conf: published}
+    ports: {count: 2, speed_gbps: 400, alt: "4x 200G"}
+    power_kw: {typical: 0.7, max: 0.9}
+  vast-ebox-cisco-gen2:
+    equipment: vast-ebox-cisco-gen2-1u10
+    ru: 1
+    drive_configs: [{id: 7x61, raw_tb: 430.08}, {id: "8x15 (Cisco RA)", raw_tb: 122.88}, {id: "8x30 (Cisco RA)", raw_tb: 245.76}]
+    usable: {fraction_of_raw: "as vast-ebox-smc-gen2", conf: derived}
+    perf: {read_gbs: {v: 13.3, conf: derived, src: cisco-ebox-ncp-hgx}, write_gbs: {v: 6.7, conf: derived, src: cisco-ebox-ncp-hgx}}
+    vendor_min: 11
+    ha: {failures_tolerated: "any 2 EBoxes", src: vast-ebox-add}
+    ports: {count: 2, speed_gbps: 400, alt: "4x 200G (BlueField-3 B3220L in Cisco RA)"}
+    power_kw: {typical: 0.7, max: 0.9, note: "Cisco RA: 1 kW per box under extreme load"}
+  vast-ebox-hpe-gen2: {equipment: vast-ebox-hpe-gen2-1u10, ru: 1, drive_configs: [{id: 7x61, raw_tb: 430.08}], usable: {fraction_of_raw: "as vast-ebox-smc-gen2"}, perf: {read_gbs: null, write_gbs: null, note: "not published; Cisco ratio may be applied only as labelled guidance"}, vendor_min: 11, ports: {count: 2, speed_gbps: 400}, power_kw: {typical: 0.7, max: 0.9}}
+  vast-ebox-lenovo-gen2: {equipment: vast-ebox-lenovo-gen2-1u10, ru: 1, drive_configs: [{id: 7x61, raw_tb: 430.08}], usable: {fraction_of_raw: "as vast-ebox-smc-gen2"}, perf: {read_gbs: null, write_gbs: null}, vendor_min: 11, ports: {count: 2, speed_gbps: 400}, power_kw: {typical: null, max: null}}
+  weka-wqp-nitro-1u:
+    equipment: weka-wqp-nitro-1u
+    ru: 1
+    drive_configs: [{id: "14x E3.S TLC", raw_tb: null, note: "drive size order-dependent; request must give raw_tb"}]
+    usable: {fraction_of_raw: "(n - hot_spares) / n * D / (D + P) * 0.90", stripe: "D+P with P in {2,3,4}, D+P < n (e.g. 5+2 at 8 servers, 16+2 at >= 19)", examples: {"8 servers 5+2 HS1": 0.5625, "20 servers 16+2 HS2": 0.72}, conf: published, src: weka-capacity}
+    perf: {read_gbs: {v: 69.7, conf: derived, src: weka-ncp-hgx, note: "6,480 GB/s / 93 servers (Table 2 sizing)"}, write_gbs: {v: 34.8, conf: derived, src: weka-ncp-hgx}}
+    vendor_min: 8
+    ha: {failures_tolerated: "P failure domains (2-4)", src: weka-capacity}
+    ports: {count: 2, speed_gbps: 400}
+    power_kw: {typical: null, max: 0.8}
+  ddn-ai400x3i:
+    equipment: ddn-ai400x3i
+    ru: 2
+    drive_configs: [{id: 120, usable_tb: 120}, {id: 250, usable_tb: 250}, {id: 500, usable_tb: 500}]
+    usable: {fixed_per_node: true, conf: published, src: ddn-ncp-ra}
+    perf: {read_gbs: {v: 140, conf: published, src: ddn-ncp-ra}, write_gbs: {v: 110, conf: published, src: ddn-ncp-ra}}
+    vendor_min: 2
+    ha: {failures_tolerated: "active/active controllers per appliance; scheme not published"}
+    ports: {count: 4, speed_gbps: 400}
+    power_kw: {typical: null, max: null}
+  ddn-ai400x3m:
+    equipment: ddn-ai400x3m
+    ru: 2
+    drive_configs: [{id: 120, usable_tb: 120}, {id: 250, usable_tb: 250}, {id: 500, usable_tb: 500}]
+    usable: {fixed_per_node: true, conf: published}
+    perf: {read_gbs: {v: 190, conf: published}, write_gbs: {v: 110, conf: published}}
+    vendor_min: 1
+    ports: {count: 4, speed_gbps: 400}
+    power_kw: {typical: null, max: null}
+  ibm-sss6000:
+    equipment: ibm-storage-scale-system-6000
+    ru: 4
+    drive_configs: [{id: "48x30", raw_tb: 1474.56}, {id: "24x30", raw_tb: 737.28}]
+    usable: {fraction_of_raw: "8+2P = 0.8 (or 8+3P = 0.727) before spare space", conf: derived, src: ibm-ss6000-ds, note: "IBM publishes no usable table for the scheme"}
+    perf: {read_gbs: {v: 310, conf: published, src: ibm-ss6000-basepod, note: "datasheet says 'up to' 340; measured 219 read to 8 DGX"}, write_gbs: {v: 144, conf: published, src: ibm-ss6000-basepod, note: measured}}
+    vendor_min: 1
+    ha: {failures_tolerated: "dual active-active canisters; 2-3 drives per stripe (8+2P/8+3P)"}
+    ports: {count: 8, speed_gbps: 400}
+    power_kw: {typical: 1.5, max: 4.8}
+  pure-flashblade-exa:
+    equipment: pure-flashblade-exa-data-node
+    ru: 1
+    drive_configs: [{id: "16x3.84 as tested", raw_tb: 61.45, usable_tb: 28.88}]
+    perf: {read_gbs: {v: 85, conf: published, src: pure-exa-tb}, write_gbs: null}
+    vendor_min: null
+    extra: "plus a FlashBlade//S500 metadata core (5U chassis, >= 7 blades, 2.6 kW typical)"
+    ports: {count: 2, speed_gbps: 400}
+  netapp-afx-1k:
+    equipment: [netapp-afx-1k, netapp-nx224]
+    ru: "2 per controller + 2 per NX224"
+    usable: {note: "protection overhead 'as low as 10 %'; no usable table", conf: published}
+    perf: {read_gbs: {v: 35, conf: vendor, note: "per controller, TR via search extract"}, write_gbs: {v: 10, conf: vendor}}
+    vendor_min: null
+    ports: {count: 8, speed_gbps: 400}
+  dell-powerscale-f710: {equipment: dell-powerscale-f710, ru: 1, drive_configs: [{id: 10x30, raw_tb: 307.2}], perf: {read_gbs: null, write_gbs: null}, vendor_min: 3, power_kw: {max: 0.887}}
+  dell-powerscale-f910: {equipment: dell-powerscale-f910, ru: 2, drive_configs: [{id: 24x122, raw_tb: 2949}], perf: {read_gbs: null, write_gbs: null}, vendor_min: 3, power_kw: {max: 0.913}}
+  hpe-alletra-mp-x10000: {equipment: hpe-alletra-mp-x10000, ru: "2 per controller pair or JBOF", perf: {read_gbs: {v: 20, conf: vendor, note: "per controller node, HPE-sponsored test"}, write_gbs: null}, vendor_min: 3}
+  hammerspace-ofp: {equipment: hammerspace-ofp-tray, ru: 1, status: "announced, ships H1 2027", drive_configs: [{id: 40x245, raw_tb: 9830, usable_tb: 4900, note: "2-way mirror"}],
+    perf: {read_gbs: {v: 400, conf: vendor, note: "third-party report; another reports 250"}, write_gbs: {v: 195, conf: vendor, note: "2-way mirror"}}, vendor_min: null}
+
+sources:
+  nv-sp-b200-stor: {url: "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/storage-architecture.html", date: "last updated 2026-09-02", section: "Table 6 Guidelines for storage performance"}
+  nv-sp-b300-stor: {url: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/storage-architecture.html", date: "last updated 2025-11-19", section: "High Performance Storage Architecture, Table 5"}
+  nv-sp-b300xdr-stor: {url: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300-xdr/latest/storage-architecture.html", date: "last updated 2026-09-02", section: "Table 5; text before Table 4"}
+  nv-sp-gb300: {url: "https://docs.nvidia.com/pdf/dgx-spod-gb300-ra.pdf", date: 2025-11-07, section: "Storage Architecture, Table 5, pp. 30-31"}
+  nv-sp-rubin-stor: {url: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-rubinx86/latest/storage-architecture.html", date: "last updated 2026-05-05", section: "Table 6"}
+  nv-era-storage: {url: "https://docs.nvidia.com/reference-architectures/hgx-ai-factory/nvidia-certified-storage", date: 2026-11-17, section: "NVIDIA-Certified Storage; Network Logical Architecture pages of each ERA"}
+  nv-cert: {url: "https://docs.nvidia.com/certification-technology/certified-storage", date: 2026-11-19, section: "Foundation / Enterprise / NCP levels"}
+  nv-cert-list: {url: "https://docs.nvidia.com/certification-technology/certified-storage/systems-list", date: "accessed 2026-12-07", section: "File-based systems"}
+  cisco-ebox-ncp-hgx: {url: "https://www.cisco.com/c/dam/en/us/solutions/collateral/artificial-intelligence/cisco-ebox-ncp-hgx-hps-ra.pdf", date: 2026-03-10, section: "Storage Sizing, Table 2, p. 6"}
+  cisco-ebox-ncp-nvl72: {url: "https://www.cisco.com/c/dam/en/us/solutions/collateral/artificial-intelligence/cisco-ebox-hcp-nvl72-hps-ra.pdf", date: 2026-03-10, section: "Table 2, p. 6"}
+  weka-ncp-hgx: {url: "https://www.weka.io/resources/reference-architecture/nvidia-hgx-h100-h200-and-b200-reference-architecture-for-cloud-partners/", date: undated, section: "Tables 1, 2, 7"}
+  weka-capacity: {url: "https://docs.weka.io/weka-system-overview/cluster-capacity-and-redundancy-management", date: "accessed 2026-12-07", section: "SSD net storage capacity calculation"}
+  vast-capacity: {url: "https://docs.vastdata.com/docs/understanding-vast-capacity", date: "accessed 2026-12-07", section: "data layout, reserve"}
+  vast-52: {url: "https://www.vastdata.com/blog/vast-data-introduces-version-5-2", date: 2024-10-31, section: EBox}
+  vast-ebox-add: {url: "https://docs.vastdata.com/docs-5-5/docs/adding-cboxes-dboxes-or-eboxes-to-a-cluster", date: 2026-10-27, section: "DBox HA and Metadata Triplication Requirements"}
+  ddn-ncp-ra: {url: "https://www.ddn.com/download/ddn-ai400x3i-with-nvidia-hgx-h200-b200-and-b300/", date: 2026-06-01, section: "s2.1 p8; Table 1 p11"}
+  ibm-ss6000-ds: {url: "https://www.ibm.com/downloads/cas/JBVQYVXB", date: 2025-12, section: "p4-5"}
+  ibm-ss6000-basepod: {url: "https://www.ibm.com/downloads/documents/ae-ar/1227cc9cfb4b9bf9", date: 2025-02-06, section: "p11 power, p12 performance"}
+  pure-exa-tb: {url: "https://www.everpuredata.com/content/dam/pdf/en/technical-briefs/tb-flashblade-exa.pdf", date: 2026-01, section: "p8-9"}

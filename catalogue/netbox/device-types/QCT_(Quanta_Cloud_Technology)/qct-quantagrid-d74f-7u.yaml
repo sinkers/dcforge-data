@@ -1,0 +1,16 @@
+---
+manufacturer: QCT (Quanta Cloud Technology)
+model: QuantaGrid D74F-7U
+slug: qct-quantagrid-d74f-7u
+u_height: 7
+is_full_depth: true
+airflow: front-to-rear
+weight: 116.58
+weight_unit: kg
+comments: '7U air-cooled HGX H200 8-GPU server, dual 5th/4th Gen Xeon Scalable (C741),
+  32 DDR5-5600 DIMMs, 10 OCP 3.0 TSFF NIC slots plus 1 FHHL (BlueField-3), 18x 2.5in
+  NVMe, 6x 4000 W PSUs 3+3.
+
+
+  Sources: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-D74F-7U,
+  https://www.qct.io/Download/index'

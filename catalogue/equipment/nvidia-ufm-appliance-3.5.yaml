@@ -1,0 +1,27 @@
+id: nvidia-ufm-appliance-3.5
+category: it.server.fabric_manager
+vendor: NVIDIA
+model: UFM Enterprise Appliance 3.5
+description: 1U UFM Enterprise Appliance, Gen 3.5 (XDR). Host spec in catalogue/software/sizing.yaml (ufm-gen35).
+ru: 1
+weight_kg: null
+power:
+  nameplate_kw: null
+  basis: not yet captured from the hardware user manual
+cooling:
+  method: air
+ports:
+- group: ib
+  count: 2
+  connector: OSFP
+  speed_gbps: null
+  fabric_role: compute
+  note: count and speed to be confirmed from the hardware user manual
+confidence: published
+public: true
+sources:
+- key: ufm-gen35
+  public: true
+  title: NVIDIA UFM Enterprise Appliance Gen 3.5 (XDR) HW user manual, Technical Specifications
+  url: https://networking-docs.nvidia.com/ufmenterprisexdrhw/technical-specifications
+note: ru from the HW user manual (see catalogue/software/sizing.yaml); weight, power and port detail still to capture.

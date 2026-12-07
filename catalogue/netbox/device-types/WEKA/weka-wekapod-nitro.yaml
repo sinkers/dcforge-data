@@ -1,0 +1,17 @@
+---
+manufacturer: WEKA
+model: WEKApod Nitro
+slug: weka-wekapod-nitro
+u_height: 2
+is_full_depth: false
+airflow: front-to-rear
+comments: 'WEKApod Nitro: WEKA-designed custom 2U chassis (2U, 4 servers) with PCIe
+  Gen6 internal fabric and cable-based backplane-free drive interconnect, 56 NVMe
+  slots (TLC), 1.72 PB raw per 2U; performance; 4 failure domains per 2U. Data network
+  NVIDIA ConnectX-8/9, NDR / 800GbE. Ships factory-installed (Ubuntu, NeuralMesh,
+  iDRAC pre-set). 56U rack: 48.2 PB raw / 40.7 PB usable / 122.0 PB effective; 10.2
+  TB/s, 210M IOPS. WEKA publishes no dimensions, weight, power, PSU or port counts.
+
+
+  Sources: https://www.weka.io/resources/datasheet/wekapod-next-generation-ai-storage-appliances/,
+  https://www.weka.io/product/wekapod/'

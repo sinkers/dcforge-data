@@ -1,0 +1,715 @@
+{
+ "id": "generic-rpdu-2u",
+ "title": "Horizontal rack PDU, 2U (generic, e.g. Raritan PX3-5091R class)",
+ "vendor": "generic",
+ "category": "power.rack_pdu",
+ "ru": 2,
+ "lod": 200,
+ "lod_note": "Generic horizontal 2U PDU: outlet count/layout is an estimate (12x C19 + 12x C13 assumed) for drawing; replace with the project's PDU part.",
+ "tolerance_mm": 20.0,
+ "tolerance_min_mm": 20.0,
+ "method": [
+  "estimate"
+ ],
+ "estimated": true,
+ "sources": [
+  {
+   "key": "generic",
+   "kind": "other",
+   "title": "Generic allowance (catalogue/equipment/generic-rpdu-2u.yaml)",
+   "accessed": "2026-12-07"
+  },
+  {
+   "key": "nv-sp-b300-xdr",
+   "title": "DGX SuperPOD B300 XDR RA RA-11339-001",
+   "url": "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300-xdr/latest/abstract.html",
+   "date": "2025-07-23"
+  }
+ ],
+ "spec": "catalogue/models3d/specs/generic-rpdu-2u.yaml",
+ "model_file": "catalogue/equipment/generic-rpdu-2u.yaml",
+ "aliases": [],
+ "flange_setback_mm": null,
+ "mount": null,
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "bbox_mm": {
+  "W": 440.0,
+  "D": 200.0,
+  "H": 88.0,
+  "box": [
+   0,
+   0,
+   0,
+   440.0,
+   200.0,
+   88.0
+  ]
+ },
+ "generated": "2026-12-07",
+ "notes": null,
+ "warnings": [],
+ "files": {
+  "glb": "model.glb",
+  "step": "model.step",
+  "front_png": "front.png",
+  "rear_png": "rear.png",
+  "3d_front_png": "3d-front.png",
+  "3d_rear_png": "3d-rear.png",
+  "3d_rear_io_png": "3d-rear-io.png"
+ },
+ "nodes": {
+  "chassis": {
+   "kind": "chassis",
+   "bbox_mm": [
+    0,
+    0,
+    0,
+    440.0,
+    200.0,
+    88.0
+   ]
+  },
+  "zone:rear:z-outlets": {
+   "face": "rear",
+   "kind": "io_zone",
+   "label": "Outlet field",
+   "zone": true,
+   "bbox_mm": [
+    10.0,
+    200.0,
+    4.0,
+    430.0,
+    200.2,
+    84.0
+   ]
+  },
+  "feat:rear:display": {
+   "face": "rear",
+   "feature": "rear.display",
+   "kind": "display",
+   "label": "Controller display",
+   "x_mm": 405.0,
+   "y_mm": 44.0,
+   "w_mm": 40.0,
+   "h_mm": 30.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    15.0,
+    200.0,
+    29.0,
+    55.0,
+    200.5,
+    59.0
+   ]
+  },
+  "feat:rear:c19-1": {
+   "face": "rear",
+   "feature": "rear.c19-1",
+   "kind": "port",
+   "label": "Outlet 1 (C19)",
+   "connector": "c19",
+   "x_mm": 40.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    385.8,
+    188.0,
+    53.8,
+    414.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-2": {
+   "face": "rear",
+   "feature": "rear.c19-2",
+   "kind": "port",
+   "label": "Outlet 2 (C19)",
+   "connector": "c19",
+   "x_mm": 70.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    355.8,
+    188.0,
+    53.8,
+    384.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-3": {
+   "face": "rear",
+   "feature": "rear.c19-3",
+   "kind": "port",
+   "label": "Outlet 3 (C19)",
+   "connector": "c19",
+   "x_mm": 100.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    325.8,
+    188.0,
+    53.8,
+    354.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-4": {
+   "face": "rear",
+   "feature": "rear.c19-4",
+   "kind": "port",
+   "label": "Outlet 4 (C19)",
+   "connector": "c19",
+   "x_mm": 130.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    295.8,
+    188.0,
+    53.8,
+    324.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-5": {
+   "face": "rear",
+   "feature": "rear.c19-5",
+   "kind": "port",
+   "label": "Outlet 5 (C19)",
+   "connector": "c19",
+   "x_mm": 160.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    265.8,
+    188.0,
+    53.8,
+    294.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-6": {
+   "face": "rear",
+   "feature": "rear.c19-6",
+   "kind": "port",
+   "label": "Outlet 6 (C19)",
+   "connector": "c19",
+   "x_mm": 190.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    235.8,
+    188.0,
+    53.8,
+    264.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-7": {
+   "face": "rear",
+   "feature": "rear.c19-7",
+   "kind": "port",
+   "label": "Outlet 7 (C19)",
+   "connector": "c19",
+   "x_mm": 220.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    205.8,
+    188.0,
+    53.8,
+    234.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-8": {
+   "face": "rear",
+   "feature": "rear.c19-8",
+   "kind": "port",
+   "label": "Outlet 8 (C19)",
+   "connector": "c19",
+   "x_mm": 250.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    175.8,
+    188.0,
+    53.8,
+    204.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-9": {
+   "face": "rear",
+   "feature": "rear.c19-9",
+   "kind": "port",
+   "label": "Outlet 9 (C19)",
+   "connector": "c19",
+   "x_mm": 280.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    145.8,
+    188.0,
+    53.8,
+    174.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-10": {
+   "face": "rear",
+   "feature": "rear.c19-10",
+   "kind": "port",
+   "label": "Outlet 10 (C19)",
+   "connector": "c19",
+   "x_mm": 310.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    115.8,
+    188.0,
+    53.8,
+    144.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-11": {
+   "face": "rear",
+   "feature": "rear.c19-11",
+   "kind": "port",
+   "label": "Outlet 11 (C19)",
+   "connector": "c19",
+   "x_mm": 340.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    85.8,
+    188.0,
+    53.8,
+    114.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c19-12": {
+   "face": "rear",
+   "feature": "rear.c19-12",
+   "kind": "port",
+   "label": "Outlet 12 (C19)",
+   "connector": "c19",
+   "x_mm": 370.0,
+   "y_mm": 64.0,
+   "w_mm": 30.0,
+   "h_mm": 22.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    55.8,
+    188.0,
+    53.8,
+    84.2,
+    189.0,
+    74.2
+   ]
+  },
+  "feat:rear:c13-13": {
+   "face": "rear",
+   "feature": "rear.c13-13",
+   "kind": "port",
+   "label": "Outlet 13 (C13)",
+   "connector": "c13",
+   "x_mm": 40.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    388.8,
+    188.0,
+    17.3,
+    411.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-14": {
+   "face": "rear",
+   "feature": "rear.c13-14",
+   "kind": "port",
+   "label": "Outlet 14 (C13)",
+   "connector": "c13",
+   "x_mm": 70.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    358.8,
+    188.0,
+    17.3,
+    381.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-15": {
+   "face": "rear",
+   "feature": "rear.c13-15",
+   "kind": "port",
+   "label": "Outlet 15 (C13)",
+   "connector": "c13",
+   "x_mm": 100.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    328.8,
+    188.0,
+    17.3,
+    351.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-16": {
+   "face": "rear",
+   "feature": "rear.c13-16",
+   "kind": "port",
+   "label": "Outlet 16 (C13)",
+   "connector": "c13",
+   "x_mm": 130.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    298.8,
+    188.0,
+    17.3,
+    321.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-17": {
+   "face": "rear",
+   "feature": "rear.c13-17",
+   "kind": "port",
+   "label": "Outlet 17 (C13)",
+   "connector": "c13",
+   "x_mm": 160.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    268.8,
+    188.0,
+    17.3,
+    291.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-18": {
+   "face": "rear",
+   "feature": "rear.c13-18",
+   "kind": "port",
+   "label": "Outlet 18 (C13)",
+   "connector": "c13",
+   "x_mm": 190.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    238.8,
+    188.0,
+    17.3,
+    261.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-19": {
+   "face": "rear",
+   "feature": "rear.c13-19",
+   "kind": "port",
+   "label": "Outlet 19 (C13)",
+   "connector": "c13",
+   "x_mm": 220.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    208.8,
+    188.0,
+    17.3,
+    231.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-20": {
+   "face": "rear",
+   "feature": "rear.c13-20",
+   "kind": "port",
+   "label": "Outlet 20 (C13)",
+   "connector": "c13",
+   "x_mm": 250.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    178.8,
+    188.0,
+    17.3,
+    201.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-21": {
+   "face": "rear",
+   "feature": "rear.c13-21",
+   "kind": "port",
+   "label": "Outlet 21 (C13)",
+   "connector": "c13",
+   "x_mm": 280.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    148.8,
+    188.0,
+    17.3,
+    171.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-22": {
+   "face": "rear",
+   "feature": "rear.c13-22",
+   "kind": "port",
+   "label": "Outlet 22 (C13)",
+   "connector": "c13",
+   "x_mm": 310.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    118.8,
+    188.0,
+    17.3,
+    141.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-23": {
+   "face": "rear",
+   "feature": "rear.c13-23",
+   "kind": "port",
+   "label": "Outlet 23 (C13)",
+   "connector": "c13",
+   "x_mm": 340.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    88.8,
+    188.0,
+    17.3,
+    111.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:rear:c13-24": {
+   "face": "rear",
+   "feature": "rear.c13-24",
+   "kind": "port",
+   "label": "Outlet 24 (C13)",
+   "connector": "c13",
+   "x_mm": 370.0,
+   "y_mm": 26.0,
+   "w_mm": 24.0,
+   "h_mm": 19.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    58.8,
+    188.0,
+    17.3,
+    81.2,
+    189.0,
+    34.7
+   ]
+  },
+  "feat:front:inlet": {
+   "face": "front",
+   "feature": "front.inlet",
+   "kind": "cable_exit",
+   "label": "Input cord exit",
+   "x_mm": 40.0,
+   "y_mm": 44.0,
+   "w_mm": 30.0,
+   "h_mm": 30.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    25.0,
+    -0.5,
+    29.0,
+    55.0,
+    0.0,
+    59.0
+   ]
+  },
+  "feat:front:ear-left": {
+   "face": "front",
+   "feature": "front.ear-left",
+   "kind": "ear",
+   "label": "Rack ear (left)",
+   "x_mm": -10.65,
+   "y_mm": 44.0,
+   "w_mm": 21.3,
+   "h_mm": 88.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "bbox_mm": [
+    -21.3,
+    -3.0,
+    0.0,
+    0.0,
+    0.0,
+    88.0
+   ]
+  },
+  "feat:front:ear-right": {
+   "face": "front",
+   "feature": "front.ear-right",
+   "kind": "ear",
+   "label": "Rack ear (right)",
+   "x_mm": 450.65,
+   "y_mm": 44.0,
+   "w_mm": 21.3,
+   "h_mm": 88.0,
+   "tol_mm": 20,
+   "method": "estimate",
+   "bbox_mm": [
+    440.0,
+    -3.0,
+    0.0,
+    461.3,
+    0.0,
+    88.0
+   ]
+  }
+ },
+ "triangles": 728,
+ "feature_count": 28,
+ "faces": {
+  "rear": {
+   "method": "estimate",
+   "tol_mm": 20,
+   "figure": null,
+   "features": 25,
+   "zones": 1
+  },
+  "front": {
+   "method": "estimate",
+   "tol_mm": 20,
+   "figure": null,
+   "features": 3,
+   "zones": 0
+  }
+ }
+}

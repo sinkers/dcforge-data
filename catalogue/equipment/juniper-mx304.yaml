@@ -1,0 +1,19 @@
+id: juniper-mx304
+category: it.network.router
+vendor: Juniper
+model: MX304 (1 RE, 1x LMIC16)
+description: Border router; 16x 100GbE / 4x 400GbE LMIC16.
+ru: 2
+weight_kg: 30
+power:
+  nameplate_kw: 0.97
+  basis: 'Juniper MX304 Power Planning at 46 C: RE 59 W + SFB/CB/PMB 228 W + LMIC16 with optics 410 W + fans 270 W'
+cooling:
+  method: air
+confidence: published
+public: true
+sources:
+- key: juniper-mx304-power
+  title: Juniper MX304 power planning
+  note: URL not recorded
+  public: true

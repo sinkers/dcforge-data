@@ -1,0 +1,1494 @@
+schema: sd-dc/equipment@0.2
+id: supermicro-sys-421ge-tnhr2-lcc
+category: it.gpu_server
+vendor: Supermicro
+model: SYS-421GE-TNHR2-LCC
+family: AI Training SuperServer
+part_numbers:
+- SYS-421GE-TNHR2-LCC
+aliases: []
+platform: hgx-h200
+cooling_variant: dlc
+form: 4U chassis
+status: shipping
+announced: null
+description: Dual 5th/4th Gen Intel Xeon Scalable (up to 385 W liquid) 4U DLC system with NVIDIA HGX H100/H200 8-GPU, 32 DIMMs,
+  8x LP + 2x FHHL PCIe 5.0, 8 front U.2 NVMe, 4x 5250 W (2+2). Complete liquid-cooled rack integration required.
+lod: 100
+public: true
+confidence: derived
+ru: 4
+mount: rack
+envelope_mm:
+  w: 449
+  d: 895.35
+  h: 174
+depth_mm: 895.35
+weight_kg: 80
+power:
+  nameplate_kw:
+    v: 10.5
+    conf: derived
+    src:
+    - ds
+    - pp
+    note: 2 active PSUs (2+2) x 5250 W top rating = 10500 W; Supermicro publishes no max system power
+  basis: 'PSU-limited: non-redundant PSU capacity at top input range'
+  typical_kw: null
+  psu:
+    count: 4
+    rating_w: 5250
+    redundancy: 2+2
+cooling:
+  method: dlc
+  airflow: front-to-rear
+  liquid_fraction: null
+gpus:
+  model: H200 SXM
+  count: 8
+  hbm_gb: 141
+  tdp_w: null
+ports:
+- group: east-west
+  count:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    note: compute NICs are add-in cards in 8x PCIe 5.0 x16 LP slots (1:1 GPU), not onboard
+  speed_gbps: null
+  connector: null
+  nic: add-in (AOC)
+  fabric_role: compute
+- group: north-south
+  count: 2
+  speed_gbps: 10
+  connector: RJ45
+  nic: Intel X710
+  fabric_role: frontend
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - ds
+  conf: published
+  body:
+    w_mm: 449
+    d_mm: 895.35
+    h_mm: 174
+  weight:
+    net_kg: 80
+    shipping_kg: 98
+  shipping:
+    w_mm: 730
+    d_mm: 1280
+    h_mm: 410
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: null
+      part_number:
+        v: null
+        conf: not_published
+        src: &id001
+        - pp
+        note: no MCP- rail kit part listed on product page or datasheet
+      type: sliding
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - ds
+  manual_dimensions:
+    v:
+      w_mm: 437
+      h_mm: 178
+      d_mm: 737
+    conf: published
+    src:
+    - mnl-2673
+    note: p.97; CSE-GP401; 4U Rackmount, 7.2 x 7 x 29 in. (437 x 178 x 737 mm) (W x H x D)
+electrical:
+  src:
+  - ds
+  - pp
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    - mnl-2673
+    - pp
+    note: no maximum system power in the user manual; no maximum system power in the user manual; Supermicro lists PSU ratings
+      only
+  psu:
+    count:
+      v: 4
+      conf: published
+      src:
+      - mnl-2673
+      note: 'p.97; Model: PWS-5K26G-2R, Four 5250 W (2+2) Titanium Level efficiency power supplies (80 Plus)'
+    rating_w:
+      v: 5250
+      conf: published
+      src:
+      - mnl-2673
+      note: p.97
+    rating_by_input:
+      v:
+      - input: 200-207 Vac
+        w: 2880
+      - input: 207.1-240 Vac
+        w: 3000
+      - input: None Vac
+        w: 3000
+      conf: published
+      src:
+      - mnl-2673
+      note: p.97
+    efficiency:
+      v: Titanium Level (80 Plus)
+      conf: published
+      src:
+      - mnl-2673
+      note: p.97
+    redundancy:
+      v: 2+2
+      conf: published
+      src:
+      - mnl-2673
+      note: p.97
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    model:
+      v: PWS-5K26G-2R
+      conf: published
+      src:
+      - mnl-2673
+      note: p.97
+    inlet:
+      v: iec-60320-c20
+      conf: published
+      src:
+      - mnl-2673
+      note: p.97; two C20 inlets per PSU
+    cord_connector:
+      v: C19
+      conf: published
+      src:
+      - mnl-2673
+      note: p.97
+    inlets_per_psu:
+      v: 2
+      conf: published
+      src:
+      - mnl-2673
+      note: p.97; both inlets must be energised for main output
+    per_psu_draw_w:
+      at_max:
+        v: null
+        conf: not_published
+        src:
+        - ds
+        note: no system max published; PSU-limited ceiling 5250 W per active PSU (2 active), 2625 W each if load shared over
+          all 4
+    inlet_manual:
+      v: Two C20 AC inlets per PSU; two C19 cords required; both must be energized for main output (one cord = standby only)
+      conf: published
+      src:
+      - mnl-2673
+      note: p.97
+thermal:
+  src:
+  - ds
+  conf: published
+  cooling_method: dlc
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated; Supermicro GPU servers draw cold-aisle air at the front
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - ds
+      - pp
+  inlet_c:
+    min: 10
+    max: 35
+  humidity: 8-80 % RH non-condensing (operating)
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    note: 10-35 C operating range quoted, no ASHRAE class named
+  acoustics: null
+  fans:
+    count: 4
+    hot_swap: null
+    location: null
+    note: up to 4x 80 mm
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src:
+      - ds
+      note: Supermicro sells SMC PG25-A coolant (25% propylene glycol) for its DLC racks
+    flow_lpm:
+      nominal:
+        v: null
+        conf: not_published
+        src:
+        - ds
+        - pp
+    supply_c:
+      max:
+        v: null
+        conf: not_published
+        src:
+        - ds
+        - pp
+        note: Supermicro CDUs are marketed for facility water up to 45 C; server coolant supply limit not published
+    pressure_drop_kpa:
+      v: null
+      conf: not_published
+      src:
+      - ds
+    heat_to_liquid_pct:
+      v: null
+      conf: published
+      src:
+      - ds
+      note: heat-capture % not published for this model
+    connectors:
+    - id: lq-supply
+      type:
+        v: null
+        conf: not_published
+        src:
+        - ds
+        note: quick-disconnects to vertical CDM; type/size not published
+    cooled_components:
+    - CPU
+    - GPU
+    manual_connections:
+      v:
+        connectors: Front 'Liquid Cooling Ports' to attach hoses to external CDU (type/size/count not stated)
+      conf: published
+      src:
+      - mnl-2673
+      note: p.29; ports used to attach hoses to circulate liquid coolant through the chassis and out to an external Coolant
+        Distribution Unit
+  fans_manual:
+    v:
+      count: 4
+      text: Four 8-cm heavy duty mid-fans in motherboard tray
+    conf: published
+    src:
+    - mnl-2673
+    note: p.15
+  environment_manual:
+    v:
+      operating_temp: 10-35 C (air)
+      non_operating_temp: -5 to 60 C
+      operating_rh: 8-80% non-condensing
+      non_operating_rh: 5-95% non-condensing
+      certifications: FCC, ICES, CE, VCCI, RCM, UKCA, NRTL, CB
+      safety_models: GP401LC-Q52X13 and GP401LC-52 (p9)
+      also_pages:
+      - 98
+    conf: published
+    src:
+    - mnl-2673
+    note: p.97
+compute:
+  cpu:
+    model: 5th/4th Gen Intel Xeon Scalable (LGA-4677), up to 64C
+    count: 2
+    tdp_w: 385
+    cooling: liquid
+  memory:
+    dimm_slots: 32
+    max_gb: 8192
+    type: DDR5 RDIMM 5600 (1DPC, 4 TB) / 4400 (2DPC, 8 TB)
+  gpu_interconnect:
+    kind: NVLink 4 with NVSwitch
+  storage:
+    os: 2x M.2 NVMe (front hot-swap)
+    bays:
+    - form: U.2 2.5in NVMe
+      count: 8
+      face: front
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: LP
+    count: 8
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 2
+  motherboard: Super X13DEG-M
+  chassis: CSE-GP403TS-R000NFP
+management:
+  src: *id001
+  conf: published
+  bmc:
+    type:
+      v: AST2600
+      conf: estimate
+      note: chip not named on this product's page; X13/X14/H13/H14 Supermicro boards use ASPEED AST2600
+    firmware: Supermicro BMC (IPMI 2.0, Redfish, web UI)
+    redfish:
+      supported: true
+      src:
+      - smc-redfish
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+      conf: estimate
+    shared_nic: null
+    default_credentials:
+      v: unique-per-unit
+      conf: published
+      src:
+      - smc-bmc-pw
+      - smc-security
+      note: user ADMIN/admin with factory-unique password since Nov 2019; reset-to-ADMIN script offered
+    credential_label:
+      v: null
+      conf: not_published
+      src:
+      - smc-bmc-pw
+      note: page says a notice is in the plastic wrap and the shipping label flags it; physical label location is in the BMC
+        Unique Password Guide (not retrieved)
+  buttons:
+  - Power on/off
+  - UID/Reset
+  leds:
+  - Network activity
+  - System information (overheat/UID)
+  - UID
+  software: SuperCloud Composer (SCC), Supermicro Server Manager (SSM), Supermicro Update Manager (SUM), SuperDoctor 5, SDO
+  bmc_port_manual:
+    v:
+      count: 1
+      speed: null
+      connector: RJ45
+      location: rear
+    conf: published
+    src:
+    - mnl-2673
+    note: p.14; Dedicated LAN/IPMI RJ45 connector for networking and remote management
+faces:
+  front:
+    src:
+    - ds
+    - pp
+    conf: published
+    inventory:
+    - kind: drive_bay
+      label: 2.5in U.2 NVMe hot-swap
+      count: 8
+    - kind: drive_bay
+      label: M.2 NVMe hot-swap
+      count: 2
+    - kind: button
+      label: Power on/off
+      count: 1
+    - kind: button
+      label: UID/Reset
+      count: 1
+    - kind: led
+      label: Network activity, system info (overheat/UID), UID
+      count: null
+    figure:
+      src: mnl-2673
+      ref: MNL-2673 rev 1.0b p10 Figure 1-1 Front View (photo 1954 x 1079 px); p11 Figure 1-2 Control Panel
+      url: https://www.supermicro.com/manuals/superserver/4U/MNL-2673.pdf
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 3.748
+        y: 3.736
+      scale_ref: body between ears 143..1826 px = 449 mm
+      check: height 38..688 px = 173.4 mm vs 174 (-0.6 %); drive carrier 17.9 mm wide (2.5in vertical carrier ~17-18)
+    method: scaled-figure
+    tol_mm: 3
+    src_3d: catalogue/models3d/specs/supermicro-sys-421ge-tnhr2-lcc.yaml
+    zones:
+    - id: z-gpu
+      kind: zone
+      label: 'GPU tray (HGX H100/H200, cold plates): vented front, 4 manifold plates'
+      x_mm: 224.5
+      y_mm: 132.9
+      w_mm: 449.0
+      h_mm: 82.2
+    - id: z-cpu
+      kind: zone
+      label: 'CPU tray: 8 drive bays, 2 manifold plates, vented centre'
+      x_mm: 224.5
+      y_mm: 45.9
+      w_mm: 449.0
+      h_mm: 91.8
+    - id: z-drives-l
+      kind: drive_zone
+      label: Bays 0-3
+      x_mm: 44.0
+      y_mm: 43.9
+      w_mm: 73.1
+      h_mm: 80.3
+    - id: z-drives-r
+      kind: drive_zone
+      label: Bays 4-7
+      x_mm: 399.8
+      y_mm: 43.9
+      w_mm: 75.0
+      h_mm: 80.3
+    features:
+    - id: lq-gpu1-red
+      kind: liquid_connector
+      label: GPU-tray coolant hose exit, plate 1 (red triangle)
+      x_mm: 80.6
+      y_mm: 130.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: red
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: lq-gpu1-blue
+      kind: liquid_connector
+      label: GPU-tray coolant hose exit, plate 1 (blue triangle)
+      x_mm: 99.2
+      y_mm: 130.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: blue
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: plate-gpu1
+      kind: other
+      label: GPU-tray manifold plate 1
+      x_mm: 89.9
+      y_mm: 139.5
+      w_mm: 66.7
+      h_mm: 40.2
+      tol_mm: 3
+    - id: lq-gpu2-red
+      kind: liquid_connector
+      label: GPU-tray coolant hose exit, plate 2 (red triangle)
+      x_mm: 165.1
+      y_mm: 130.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: red
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: lq-gpu2-blue
+      kind: liquid_connector
+      label: GPU-tray coolant hose exit, plate 2 (blue triangle)
+      x_mm: 185.4
+      y_mm: 130.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: blue
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: plate-gpu2
+      kind: other
+      label: GPU-tray manifold plate 2
+      x_mm: 175.3
+      y_mm: 139.5
+      w_mm: 68.3
+      h_mm: 40.2
+      tol_mm: 3
+    - id: lq-gpu3-red
+      kind: liquid_connector
+      label: GPU-tray coolant hose exit, plate 3 (red triangle)
+      x_mm: 260.6
+      y_mm: 130.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: red
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: lq-gpu3-blue
+      kind: liquid_connector
+      label: GPU-tray coolant hose exit, plate 3 (blue triangle)
+      x_mm: 280.9
+      y_mm: 130.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: blue
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: plate-gpu3
+      kind: other
+      label: GPU-tray manifold plate 3
+      x_mm: 270.8
+      y_mm: 139.5
+      w_mm: 68.3
+      h_mm: 40.2
+      tol_mm: 3
+    - id: lq-gpu4-red
+      kind: liquid_connector
+      label: GPU-tray coolant hose exit, plate 4 (red triangle)
+      x_mm: 347.4
+      y_mm: 130.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: red
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: lq-gpu4-blue
+      kind: liquid_connector
+      label: GPU-tray coolant hose exit, plate 4 (blue triangle)
+      x_mm: 367.4
+      y_mm: 130.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: blue
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: plate-gpu4
+      kind: other
+      label: GPU-tray manifold plate 4
+      x_mm: 357.4
+      y_mm: 139.5
+      w_mm: 68.0
+      h_mm: 40.2
+      tol_mm: 3
+    - id: lq-cpu1-red
+      kind: liquid_connector
+      label: CPU-tray coolant hose exit, plate 1 (red triangle)
+      x_mm: 127.3
+      y_mm: 36.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: red
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: lq-cpu1-blue
+      kind: liquid_connector
+      label: CPU-tray coolant hose exit, plate 1 (blue triangle)
+      x_mm: 146.5
+      y_mm: 36.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: blue
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: plate-cpu1
+      kind: other
+      label: CPU-tray manifold plate 1
+      x_mm: 136.9
+      y_mm: 45.5
+      w_mm: 67.2
+      h_mm: 40.2
+      tol_mm: 3
+    - id: lq-cpu2-red
+      kind: liquid_connector
+      label: CPU-tray coolant hose exit, plate 2 (red triangle)
+      x_mm: 299.6
+      y_mm: 36.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: red
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: lq-cpu2-blue
+      kind: liquid_connector
+      label: CPU-tray coolant hose exit, plate 2 (blue triangle)
+      x_mm: 318.8
+      y_mm: 36.1
+      w_mm: 17.1
+      h_mm: 17.1
+      shape: round
+      z_mm: 40
+      colour: blue
+      tol_mm: 3
+      note: hose through a grommet in a manifold plate, ending in a QD coupling for the rack manifold (red/blue marks; supply/return not stated
+        in MNL-2673)
+    - id: plate-cpu2
+      kind: other
+      label: CPU-tray manifold plate 2
+      x_mm: 309.2
+      y_mm: 45.5
+      w_mm: 67.2
+      h_mm: 40.2
+      tol_mm: 3
+    - id: bay0
+      kind: drive_bay
+      label: 2.5in NVMe/SATA hot-swap bay 0
+      x_mm: 16.4
+      y_mm: 43.9
+      w_mm: 17.9
+      h_mm: 80.3
+      tol_mm: 3
+    - id: bay1
+      kind: drive_bay
+      label: 2.5in NVMe/SATA hot-swap bay 1
+      x_mm: 35.2
+      y_mm: 43.9
+      w_mm: 17.6
+      h_mm: 80.3
+      tol_mm: 3
+    - id: bay2
+      kind: drive_bay
+      label: 2.5in NVMe/SATA hot-swap bay 2
+      x_mm: 53.8
+      y_mm: 43.9
+      w_mm: 17.3
+      h_mm: 80.3
+      tol_mm: 3
+    - id: bay3
+      kind: drive_bay
+      label: 2.5in NVMe/SATA hot-swap bay 3
+      x_mm: 72.2
+      y_mm: 43.9
+      w_mm: 16.8
+      h_mm: 80.3
+      tol_mm: 3
+    - id: bay4
+      kind: drive_bay
+      label: 2.5in NVMe/SATA hot-swap bay 4
+      x_mm: 371.6
+      y_mm: 43.9
+      w_mm: 18.7
+      h_mm: 80.3
+      tol_mm: 3
+    - id: bay5
+      kind: drive_bay
+      label: 2.5in NVMe/SATA hot-swap bay 5
+      x_mm: 391.2
+      y_mm: 43.9
+      w_mm: 16.8
+      h_mm: 80.3
+      tol_mm: 3
+    - id: bay6
+      kind: drive_bay
+      label: 2.5in NVMe/SATA hot-swap bay 6
+      x_mm: 409.9
+      y_mm: 43.9
+      w_mm: 16.8
+      h_mm: 80.3
+      tol_mm: 3
+    - id: bay7
+      kind: drive_bay
+      label: 2.5in NVMe/SATA hot-swap bay 7
+      x_mm: 428.6
+      y_mm: 43.9
+      w_mm: 17.3
+      h_mm: 80.3
+      tol_mm: 3
+    - id: service-tag
+      kind: label
+      label: Service tag pull-out
+      x_mm: 325.3
+      y_mm: 7.5
+      w_mm: 41.4
+      h_mm: 4.3
+      tol_mm: 3
+    - id: cp
+      kind: other
+      label: Control panel (on left ear)
+      x_mm: -8.9
+      y_mm: 101.9
+      w_mm: 14.1
+      h_mm: 52.2
+      tol_mm: 3
+      on_ear: true
+    - id: pwr
+      kind: button
+      label: Power button
+      x_mm: -8.8
+      y_mm: 122.3
+      w_mm: 6.4
+      h_mm: 6.4
+      shape: round
+      colour: red
+      tol_mm: 3
+      on_ear: true
+    - id: led-uid
+      kind: led
+      label: Universal Information (UID) LED
+      x_mm: -8.8
+      y_mm: 115.1
+      w_mm: 2.1
+      h_mm: 2.1
+      shape: round
+      colour: blue
+      tol_mm: 3
+      on_ear: true
+    - id: led-pwr
+      kind: led
+      label: Power LED
+      x_mm: -4.5
+      y_mm: 106.5
+      w_mm: 2.7
+      h_mm: 1.6
+      colour: green
+      tol_mm: 3
+      on_ear: true
+    - id: led-hdd
+      kind: led
+      label: Drive activity LED
+      x_mm: -4.5
+      y_mm: 101.2
+      w_mm: 2.7
+      h_mm: 1.6
+      colour: green
+      tol_mm: 3
+      on_ear: true
+    - id: led-nic1
+      kind: led
+      label: NIC1 LED
+      x_mm: -4.5
+      y_mm: 95.8
+      w_mm: 2.7
+      h_mm: 1.6
+      colour: green
+      tol_mm: 3
+      on_ear: true
+    - id: led-nic2
+      kind: led
+      label: NIC2 LED
+      x_mm: -4.5
+      y_mm: 90.5
+      w_mm: 2.7
+      h_mm: 1.6
+      colour: green
+      tol_mm: 3
+      on_ear: true
+    - id: led-info
+      kind: led
+      label: Information LED
+      x_mm: -4.5
+      y_mm: 85.1
+      w_mm: 2.7
+      h_mm: 1.6
+      colour: red
+      tol_mm: 3
+      on_ear: true
+    - id: led-pwrfail
+      kind: led
+      label: Power fail LED
+      x_mm: -4.5
+      y_mm: 79.8
+      w_mm: 2.7
+      h_mm: 1.6
+      colour: red
+      tol_mm: 3
+      on_ear: true
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -8.4
+      y_mm: 87.0
+      w_mm: 16.8
+      h_mm: 174.0
+      z_mm: 3.0
+      tol_mm: 3
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 457.4
+      y_mm: 87.0
+      w_mm: 16.8
+      h_mm: 174.0
+      z_mm: 3.0
+      tol_mm: 3
+  rear:
+    src:
+    - ds
+    - pp
+    conf: published
+    inventory:
+    - kind: psu
+      label: PSU 5250 W
+      count: 4
+      conf: estimate
+    - kind: port
+      label: RJ45 10GbE (X710-AT2)
+      count: 2
+      conf: estimate
+    - kind: port
+      label: BMC RJ45
+      count: 1
+      conf: estimate
+    - kind: video
+      label: VGA
+      count: 1
+      conf: estimate
+    - kind: liquid_connector
+      label: coolant supply/return
+      count: null
+      conf: estimate
+    figure:
+      src: mnl-2673
+      ref: MNL-2673 rev 1.0b p13 Figure 1-3 Rear View (photo 1939 x 804 px); p14 Figure 1-4 I/O panel
+      url: https://www.supermicro.com/manuals/superserver/4U/MNL-2673.pdf
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 3.875
+        y: 3.856
+      scale_ref: rear body 108..1848 px = 449 mm
+      check: height 97..768 px = 173.1 mm vs 174; LP slot pitch 20.1 mm (PCIe 20.32); PSU pitch 110 mm
+    method: scaled-figure
+    tol_mm: 3
+    src_3d: catalogue/models3d/specs/supermicro-sys-421ge-tnhr2-lcc.yaml
+    zones:
+    - id: z-psu
+      kind: psu_zone
+      label: PSU bays PWS1-4 (4x 5250 W, 2+2)
+      x_mm: 223.1
+      y_mm: 132.4
+      w_mm: 442.5
+      h_mm: 81.7
+    - id: z-pcie
+      kind: io_zone
+      label: 'Expansion: 8x LP (1-8), 4x FHHL (9-12), I/O panel'
+      x_mm: 225.7
+      y_mm: 44.9
+      w_mm: 409.0
+      h_mm: 80.4
+    features:
+    - id: psu1
+      kind: psu
+      label: 'PWS1: 5250 W Titanium PSU'
+      x_mm: 57.7
+      y_mm: 132.4
+      w_mm: 111.7
+      h_mm: 81.7
+      tol_mm: 3
+      psu_slot: 1
+    - id: psu1-inlet-a
+      kind: power_inlet
+      label: PWS1 AC inlet A (C20)
+      x_mm: 18.6
+      y_mm: 147.9
+      w_mm: 25.8
+      h_mm: 32.4
+      connector: c20
+      port: PSU1-A
+      tol_mm: 3
+      note: two stacked C20 inlets per PSU; upper = A assumed
+    - id: psu1-inlet-b
+      kind: power_inlet
+      label: PWS1 AC inlet B (C20)
+      x_mm: 18.6
+      y_mm: 111.6
+      w_mm: 25.8
+      h_mm: 32.4
+      connector: c20
+      port: PSU1-B
+      tol_mm: 3
+      note: two stacked C20 inlets per PSU; upper = A assumed
+    - id: psu1-handle
+      kind: handle
+      label: PWS1 release handle (red)
+      x_mm: 105.8
+      y_mm: 104.1
+      w_mm: 5.2
+      h_mm: 26.7
+      colour: red
+      tol_mm: 3
+    - id: psu1-led
+      kind: led
+      label: PWS1 status LED
+      x_mm: 16.6
+      y_mm: 166.5
+      w_mm: 3.9
+      h_mm: 3.1
+      colour: green
+      tol_mm: 3
+      note: green solid = on, amber = fault (MNL-2673 p14)
+    - id: psu2
+      kind: psu
+      label: 'PWS2: 5250 W Titanium PSU'
+      x_mm: 169.0
+      y_mm: 132.4
+      w_mm: 108.4
+      h_mm: 81.7
+      tol_mm: 3
+      psu_slot: 2
+    - id: psu2-inlet-a
+      kind: power_inlet
+      label: PWS2 AC inlet A (C20)
+      x_mm: 128.6
+      y_mm: 147.9
+      w_mm: 25.0
+      h_mm: 32.4
+      connector: c20
+      port: PSU2-A
+      tol_mm: 3
+      note: two stacked C20 inlets per PSU; upper = A assumed
+    - id: psu2-inlet-b
+      kind: power_inlet
+      label: PWS2 AC inlet B (C20)
+      x_mm: 128.6
+      y_mm: 111.6
+      w_mm: 25.0
+      h_mm: 32.4
+      connector: c20
+      port: PSU2-B
+      tol_mm: 3
+      note: two stacked C20 inlets per PSU; upper = A assumed
+    - id: psu2-handle
+      kind: handle
+      label: PWS2 release handle (red)
+      x_mm: 215.5
+      y_mm: 104.1
+      w_mm: 5.2
+      h_mm: 26.7
+      colour: red
+      tol_mm: 3
+    - id: psu2-led
+      kind: led
+      label: PWS2 status LED
+      x_mm: 127.1
+      y_mm: 166.5
+      w_mm: 3.9
+      h_mm: 3.1
+      colour: green
+      tol_mm: 3
+      note: green solid = on, amber = fault (MNL-2673 p14)
+    - id: psu3
+      kind: psu
+      label: 'PWS3: 5250 W Titanium PSU'
+      x_mm: 278.7
+      y_mm: 132.4
+      w_mm: 108.4
+      h_mm: 81.7
+      tol_mm: 3
+      psu_slot: 3
+    - id: psu3-inlet-a
+      kind: power_inlet
+      label: PWS3 AC inlet A (C20)
+      x_mm: 238.2
+      y_mm: 147.9
+      w_mm: 25.3
+      h_mm: 32.4
+      connector: c20
+      port: PSU3-A
+      tol_mm: 3
+      note: two stacked C20 inlets per PSU; upper = A assumed
+    - id: psu3-inlet-b
+      kind: power_inlet
+      label: PWS3 AC inlet B (C20)
+      x_mm: 238.2
+      y_mm: 111.6
+      w_mm: 25.3
+      h_mm: 32.4
+      connector: c20
+      port: PSU3-B
+      tol_mm: 3
+      note: two stacked C20 inlets per PSU; upper = A assumed
+    - id: psu3-handle
+      kind: handle
+      label: PWS3 release handle (red)
+      x_mm: 325.7
+      y_mm: 104.1
+      w_mm: 5.2
+      h_mm: 26.7
+      colour: red
+      tol_mm: 3
+    - id: psu3-led
+      kind: led
+      label: PWS3 status LED
+      x_mm: 236.5
+      y_mm: 166.5
+      w_mm: 3.9
+      h_mm: 3.1
+      colour: green
+      tol_mm: 3
+      note: green solid = on, amber = fault (MNL-2673 p14)
+    - id: psu4
+      kind: psu
+      label: 'PWS4: 5250 W Titanium PSU'
+      x_mm: 389.3
+      y_mm: 132.4
+      w_mm: 110.2
+      h_mm: 81.7
+      tol_mm: 3
+      psu_slot: 4
+    - id: psu4-inlet-a
+      kind: power_inlet
+      label: PWS4 AC inlet A (C20)
+      x_mm: 347.6
+      y_mm: 147.9
+      w_mm: 24.3
+      h_mm: 32.4
+      connector: c20
+      port: PSU4-A
+      tol_mm: 3
+      note: two stacked C20 inlets per PSU; upper = A assumed
+    - id: psu4-inlet-b
+      kind: power_inlet
+      label: PWS4 AC inlet B (C20)
+      x_mm: 347.6
+      y_mm: 111.6
+      w_mm: 24.3
+      h_mm: 32.4
+      connector: c20
+      port: PSU4-B
+      tol_mm: 3
+      note: two stacked C20 inlets per PSU; upper = A assumed
+    - id: psu4-handle
+      kind: handle
+      label: PWS4 release handle (red)
+      x_mm: 435.3
+      y_mm: 104.1
+      w_mm: 5.2
+      h_mm: 26.7
+      colour: red
+      tol_mm: 3
+    - id: psu4-led
+      kind: led
+      label: PWS4 status LED
+      x_mm: 346.4
+      y_mm: 166.5
+      w_mm: 3.9
+      h_mm: 3.1
+      colour: green
+      tol_mm: 3
+      note: green solid = on, amber = fault (MNL-2673 p14)
+    - id: pcie8
+      kind: pcie_slot
+      label: 'Slot 8: PCIe 5.0 x16 LP (from PLX, GPU-linked NIC)'
+      x_mm: 156.0
+      y_mm: 49.4
+      w_mm: 14.2
+      h_mm: 63.5
+      tol_mm: 3
+    - id: pcie7
+      kind: pcie_slot
+      label: 'Slot 7: PCIe 5.0 x16 LP (from PLX, GPU-linked NIC)'
+      x_mm: 176.4
+      y_mm: 49.4
+      w_mm: 13.7
+      h_mm: 63.5
+      tol_mm: 3
+    - id: pcie6
+      kind: pcie_slot
+      label: 'Slot 6: PCIe 5.0 x16 LP (from PLX, GPU-linked NIC)'
+      x_mm: 196.0
+      y_mm: 49.4
+      w_mm: 14.2
+      h_mm: 63.5
+      tol_mm: 3
+    - id: pcie5
+      kind: pcie_slot
+      label: 'Slot 5: PCIe 5.0 x16 LP (from PLX, GPU-linked NIC)'
+      x_mm: 216.4
+      y_mm: 49.4
+      w_mm: 14.7
+      h_mm: 63.5
+      tol_mm: 3
+    - id: pcie4
+      kind: pcie_slot
+      label: 'Slot 4: PCIe 5.0 x16 LP (from PLX, GPU-linked NIC)'
+      x_mm: 236.2
+      y_mm: 49.4
+      w_mm: 14.7
+      h_mm: 63.5
+      tol_mm: 3
+    - id: pcie3
+      kind: pcie_slot
+      label: 'Slot 3: PCIe 5.0 x16 LP (from PLX, GPU-linked NIC)'
+      x_mm: 256.6
+      y_mm: 49.4
+      w_mm: 14.2
+      h_mm: 63.5
+      tol_mm: 3
+    - id: pcie2
+      kind: pcie_slot
+      label: 'Slot 2: PCIe 5.0 x16 LP (from PLX, GPU-linked NIC)'
+      x_mm: 276.4
+      y_mm: 49.4
+      w_mm: 15.0
+      h_mm: 63.5
+      tol_mm: 3
+    - id: pcie1
+      kind: pcie_slot
+      label: 'Slot 1: PCIe 5.0 x16 LP (from PLX, GPU-linked NIC)'
+      x_mm: 296.6
+      y_mm: 49.4
+      w_mm: 14.2
+      h_mm: 63.5
+      tol_mm: 3
+    - id: pcie9
+      kind: pcie_slot
+      label: 'Slot 9: PCIe 5.0 x16 FHHL (optional)'
+      x_mm: 77.9
+      y_mm: 72.1
+      w_mm: 108.4
+      h_mm: 20.7
+      tol_mm: 3
+    - id: pcie10
+      kind: pcie_slot
+      label: 'Slot 10: PCIe 5.0 x16 FHHL (optional)'
+      x_mm: 77.9
+      y_mm: 34.7
+      w_mm: 108.4
+      h_mm: 17.6
+      tol_mm: 3
+    - id: pcie11
+      kind: pcie_slot
+      label: 'Slot 11: PCIe 5.0 x16 FHHL'
+      x_mm: 370.8
+      y_mm: 72.1
+      w_mm: 113.5
+      h_mm: 20.7
+      tol_mm: 3
+    - id: pcie12
+      kind: pcie_slot
+      label: 'Slot 12: PCIe 5.0 x16 FHHL'
+      x_mm: 370.8
+      y_mm: 35.8
+      w_mm: 113.5
+      h_mm: 18.2
+      tol_mm: 3
+    - id: bmc
+      kind: port
+      label: Dedicated LAN/IPMI RJ45
+      x_mm: 41.8
+      y_mm: 14.4
+      w_mm: 18.1
+      h_mm: 11.7
+      connector: rj45
+      port: bmc
+      tol_mm: 3
+    - id: usb1
+      kind: usb
+      label: USB 3.0 Type-A (upper)
+      x_mm: 60.0
+      y_mm: 20.1
+      w_mm: 13.2
+      h_mm: 4.9
+      colour: blue
+      tol_mm: 3
+    - id: usb2
+      kind: usb
+      label: USB 3.0 Type-A (lower)
+      x_mm: 60.0
+      y_mm: 11.0
+      w_mm: 13.2
+      h_mm: 4.9
+      colour: blue
+      tol_mm: 3
+    - id: vga
+      kind: video
+      label: VGA (DE-15)
+      x_mm: 87.1
+      y_mm: 15.0
+      w_mm: 15.7
+      h_mm: 8.8
+      tol_mm: 3
+    - id: uid
+      kind: button
+      label: UID switch
+      x_mm: 29.8
+      y_mm: 11.7
+      w_mm: 2.8
+      h_mm: 2.1
+      shape: obround
+      tol_mm: 3
+    - id: led-uid-rear
+      kind: led
+      label: Rear UID LED
+      x_mm: 26.6
+      y_mm: 11.4
+      w_mm: 1.5
+      h_mm: 2.1
+      shape: round
+      colour: blue
+      tol_mm: 3
+    - id: handle-l
+      kind: handle
+      label: Rear tray handle (left)
+      x_mm: 4.4
+      y_mm: 57.2
+      w_mm: 7.7
+      h_mm: 40.2
+      z_mm: 20
+      tol_mm: 3
+    - id: handle-r
+      kind: handle
+      label: Rear tray handle (right)
+      x_mm: 444.1
+      y_mm: 57.2
+      w_mm: 8.8
+      h_mm: 40.2
+      z_mm: 20
+      tol_mm: 3
+interfaces:
+- name: eth0
+  label: 10GbE LAN1 (Intel X710)
+  type: 10gbase-t
+  group: north-south
+  class: en-frontend
+  speed_gbps: 10
+  mgmt_only: false
+  face: rear
+  note: face estimate
+- name: eth1
+  label: 10GbE LAN2 (Intel X710)
+  type: 10gbase-t
+  group: north-south
+  class: en-frontend
+  speed_gbps: 10
+  mgmt_only: false
+  face: rear
+  note: face estimate
+- name: bmc
+  label: Dedicated BMC LAN (IPMI)
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  speed_gbps: 1
+  mgmt_only: true
+  face: rear
+power_ports:
+- name: PSU1-A
+  label: PSU1 input A
+  type: iec-60320-c20
+  maximum_draw_w: 2625
+  face: rear
+  note: 80 PLUS report lists input current '16-14.4 x2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate)
+- name: PSU1-B
+  label: PSU1 input B
+  type: iec-60320-c20
+  maximum_draw_w: 2625
+  face: rear
+  note: 80 PLUS report lists input current '16-14.4 x2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate)
+- name: PSU2-A
+  label: PSU2 input A
+  type: iec-60320-c20
+  maximum_draw_w: 2625
+  face: rear
+  note: 80 PLUS report lists input current '16-14.4 x2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate)
+- name: PSU2-B
+  label: PSU2 input B
+  type: iec-60320-c20
+  maximum_draw_w: 2625
+  face: rear
+  note: 80 PLUS report lists input current '16-14.4 x2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate)
+- name: PSU3-A
+  label: PSU3 input A
+  type: iec-60320-c20
+  maximum_draw_w: 2625
+  face: rear
+  note: 80 PLUS report lists input current '16-14.4 x2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate)
+- name: PSU3-B
+  label: PSU3 input B
+  type: iec-60320-c20
+  maximum_draw_w: 2625
+  face: rear
+  note: 80 PLUS report lists input current '16-14.4 x2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate)
+- name: PSU4-A
+  label: PSU4 input A
+  type: iec-60320-c20
+  maximum_draw_w: 2625
+  face: rear
+  note: 80 PLUS report lists input current '16-14.4 x2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate)
+- name: PSU4-B
+  label: PSU4 input B
+  type: iec-60320-c20
+  maximum_draw_w: 2625
+  face: rear
+  note: 80 PLUS report lists input current '16-14.4 x2 A' (two AC inputs per PSU); inlet connector type not published, C20
+    assumed (estimate)
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: 'No STEP/IGES/Revit download found: product pages, Product Resources, Manuals and Quick-Reference index pages checked
+      2026-12-06; Supermicro publishes none publicly. CAD may be available on request via sales/rack integration (not confirmed).'
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: no Revit family found on supermicro.com 2026-12-06
+  viewer: []
+  drawings:
+  - title: User manual front/rear figures
+    src: ds
+    ref: not located
+    note: 'User manual (MNL-xxxx) not located: product pages load Resources & Downloads by script and the manuals/quick-reference
+      indexes render no model list to a fetcher; web search budget for this session was exhausted. Supermicro GPU-system manuals
+      normally carry labelled front/rear isometric figures; locate via www.supermicro.com/support/manuals (SuperServer > GPU).'
+  photos:
+  - face: iso
+    url: https://www.supermicro.com/en/products/system/gpu/4u/sys-421ge-tnhr2-lcc
+    orthographic: false
+    note: product-page image gallery (front, rear, angled views); not dimensioned
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: *id001
+  warranty: null
+  support: Supermicro states onsite service required
+compliance:
+  certifications: []
+  nvidia_certified: null
+notes: 'Key features text says ''52500W'' PSUs: typo for 5250 W (spec table).'
+sources:
+- key: ds
+  kind: datasheet
+  title: SYS-421GE-TNHR2-LCC datasheet (generated PDF)
+  url: https://www.supermicro.com/en/products/system/datasheet/sys-421ge-tnhr2-lcc
+  version: null
+  date: '2026-12-02'
+  accessed: '2026-12-06'
+  public: true
+  note: PDF generated by supermicro.com from the live spec table on the date shown
+- key: pp
+  kind: product_page
+  title: Supermicro SYS-421GE-TNHR2-LCC product page
+  url: https://www.supermicro.com/en/products/system/gpu/4u/sys-421ge-tnhr2-lcc
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: psu80-5k2
+  kind: other
+  title: 80 PLUS verification report PWS-5K26G-2R (test date 2024-02-28)
+  url: https://www.supermicro.com/products/powersupply/80PLUS/80PLUS_PWS-5K26G-2R1.pdf
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: rated output 5,250 W, input 200-240 V, input current 16-14.4 A x2
+- key: smc-bmc-pw
+  kind: other
+  title: Supermicro BMC Unique Password Security Feature
+  url: https://www.supermicro.com/en/support/BMC_Unique_Password
+  version: null
+  date: 2019-11
+  accessed: '2026-12-06'
+  public: true
+  note: Unique pre-programmed password for BMC user admin on all new products from Nov 2019; label location detailed in a
+    separate BMC Unique Password Guide (not retrieved)
+- key: smc-security
+  kind: other
+  title: Supermicro Security Center (BMC feature matrix)
+  url: https://www.supermicro.com/en/support/security_center
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: BMC Unique Password marked supported on X14, H14, X13, H13, R13, X12, H12 families
+- key: smc-redfish
+  kind: other
+  title: Supermicro Redfish Reference Guide (HTML)
+  url: https://www.supermicro.com/manuals/other/redfish-ref-guide-html
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: mnl-2673
+  kind: user_guide
+  title: Supermicro SYS-421GE-TNHR2-LCC User's Manual MNL-2673
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2673.pdf
+  version: Revision 1.0b
+  accessed: '2026-12-07'
+  public: true
+  local: vendor-docs/supermicro/MNL-2673.pdf
+manual_ports:
+  v:
+  - group: LAN/IPMI
+    count: 1
+    speed: null
+    connector: RJ45
+    nic: null
+    location: rear I/O panel
+    page: 14
+  - group: GPU-linked PCIe
+    count: 10
+    speed: null
+    connector: null
+    nic: not stated; 8 LP + 2 FHHL PCIe 5.0 x16 slots from PLX switch linked to GPUs (+2 optional FHHL)
+    location: rear
+    page: 13
+  conf: published
+  src:
+  - mnl-2673
+  note: network and expansion ports as listed in the manual (page per entry)
+gpus_manual:
+  v:
+    model: NVIDIA HGX H100 8-GPU
+    count: 8
+    also_pages:
+    - 16
+  conf: published
+  src:
+  - mnl-2673
+  note: p.9
+manual_notes:
+  src:
+  - mnl-2673
+  notes:
+  - No 10GbE LAN ports listed; only one LAN/IPMI RJ45 port.
+  - PSU AC input table (2880/3000 W) does not match 5250 W rating; manual gives no explanation (likely per C20 inlet, two
+    inlets per PSU).
+  - Width typo in spec table (7.2 in vs 17.2 in on p9); mm figures agree.
+  - Motherboard takes 12 V and 54 V DC via midplane (EJSW_P54V) (p50).

@@ -1,0 +1,2425 @@
+{
+ "id": "dell-poweredge-xe9780",
+ "title": "PowerEdge XE9780",
+ "vendor": "Dell",
+ "category": "it.gpu_server",
+ "ru": 10,
+ "lod": 300,
+ "lod_note": "Front and rear scaled from Dell's orthographic product renders (dell.com gallery images 3 and 4, B300 configuration, bezel fitted). Scale = full chassis width 482.3 mm (published; the 10U chassis is full 19 in wide, no separate ears), checked against published height 439.5 mm (+0.3 mm) and PCIe slot pitch 20.3-20.5 mm (standard 20.32). Every port, PSU, fan, bay, button and LED positioned at tol 2-3 mm, except the E3.S bays (behind the bezel, tol 5) and the rail handles (tol 5). The Installation and Service Manual figures (front/rear view, LCP/RCP) were not readable (403 to automated fetch), so callout names come from the render labels and the ISM table of contents.",
+ "tolerance_mm": 5.0,
+ "tolerance_min_mm": 3.0,
+ "method": [
+  "scaled-figure"
+ ],
+ "estimated": null,
+ "sources": [
+  {
+   "key": "dell-xe9780-gallery",
+   "kind": "product_render",
+   "title": "Dell PowerEdge XE9780 product gallery renders (3 = front elevation, 4 = rear elevation), dell.com shop page",
+   "url": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-enterprise-products/enterprise-systems/poweredge/xe9780/mg/server-dell-xe9780-c-gallery-3.psd",
+   "accessed": "2026-12-07"
+  },
+  {
+   "key": "dell-xe9780-ism",
+   "kind": "user_guide",
+   "title": "Dell PowerEdge XE9780 Installation and Service Manual (front view of the system, LCP, RCP, rear view)",
+   "url": "https://www.dell.com/support/manuals/en-au/poweredge-xe9780/xe9780_ism_pub/front-view-of-the-system",
+   "accessed": "2026-12-07",
+   "note": "table of contents and callout summary read; figure images (dl.dell.com/content/guides/public/Html/xe9780_ism_pub/images/GUID-ECA1739A-...) return 403 to automated fetch"
+  },
+  {
+   "key": "dell-xe9780-shop",
+   "title": "PowerEdge XE9780 | Dell USA (Tech Specs)",
+   "url": "https://www.dell.com/en-us/shop/ipovw/poweredge-xe9780",
+   "accessed": "2026-12-06",
+   "kind": "product_page"
+  },
+  {
+   "key": "dell-docs-blocked",
+   "title": "Dell spec sheet PDFs, Technical Guides and Installation and Service Manuals (delltechnologies.com/asset, dell.com/support/manuals)",
+   "url": "https://www.dell.com/support/home/en-us?app=manuals",
+   "accessed": "2026-12-06",
+   "kind": "other"
+  }
+ ],
+ "spec": "catalogue/models3d/specs/dell-poweredge-xe9780.yaml",
+ "model_file": "catalogue/models/dell/poweredge-xe9780.yaml",
+ "aliases": [],
+ "flange_setback_mm": null,
+ "mount": "rack",
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "bbox_mm": {
+  "W": 482.3,
+  "D": 1023.0,
+  "H": 439.5,
+  "box": [
+   0,
+   0,
+   0,
+   482.3,
+   1023.0,
+   439.5
+  ]
+ },
+ "generated": "2026-12-07",
+ "notes": "The renders put the 8 OSFP (CX8), the OCP 3.0 NIC, the PCIe slots and both iDRAC ports on the FRONT (cold aisle); the equipment YAML's faces.rear.inventory (OSFP, PCIe, OCP at rear) was inferred from the spec list and is contradicted by these figures. Rear = 15 GPU fans + 12 PSUs only.",
+ "warnings": [],
+ "files": {
+  "glb": "model.glb",
+  "step": "model.step",
+  "front_png": "front.png",
+  "rear_png": "rear.png",
+  "3d_front_png": "3d-front.png",
+  "3d_front_io_png": "3d-front-io.png",
+  "3d_rear_png": "3d-rear.png"
+ },
+ "nodes": {
+  "chassis": {
+   "kind": "chassis",
+   "bbox_mm": [
+    0,
+    0,
+    0,
+    482.3,
+    1023.0,
+    439.5
+   ]
+  },
+  "zone:rear:z-vent": {
+   "face": "rear",
+   "kind": "zone",
+   "label": "HPM exhaust grille",
+   "zone": true,
+   "bbox_mm": [
+    91.3,
+    1023.0,
+    88.0,
+    391.3,
+    1023.2,
+    158.0
+   ]
+  },
+  "zone:rear:z-psu": {
+   "face": "rear",
+   "kind": "psu_zone",
+   "label": "PSU bank (12 x 3200 W)",
+   "zone": true,
+   "bbox_mm": [
+    35.3,
+    1023.0,
+    1.0,
+    447.3,
+    1023.2,
+    163.0
+   ]
+  },
+  "zone:rear:z-fans": {
+   "face": "rear",
+   "kind": "fan_zone",
+   "label": "GPU fan wall (fans 6-20, hot swap)",
+   "zone": true,
+   "bbox_mm": [
+    35.3,
+    1023.0,
+    176.3,
+    447.3,
+    1023.2,
+    438.3
+   ]
+  },
+  "zone:front:z-pcie": {
+   "face": "front",
+   "kind": "zone",
+   "label": "PCIe slot tray (slots 2-13)",
+   "zone": true,
+   "bbox_mm": [
+    25.2,
+    -0.2,
+    5.0,
+    457.1,
+    0.0,
+    135.0
+   ]
+  },
+  "zone:front:z-bezel": {
+   "face": "front",
+   "kind": "drive_zone",
+   "label": "Front bezel over 16 x E3.S bays and BOSS-N1",
+   "zone": true,
+   "bbox_mm": [
+    22.2,
+    -0.2,
+    131.0,
+    460.1,
+    0.0,
+    223.0
+   ]
+  },
+  "zone:front:z-hpm": {
+   "face": "front",
+   "kind": "io_zone",
+   "label": "HPM I/O row (OCP 3.0, iDRAC)",
+   "zone": true,
+   "bbox_mm": [
+    25.2,
+    -0.2,
+    237.0,
+    457.1,
+    0.0,
+    261.0
+   ]
+  },
+  "zone:front:z-osfp": {
+   "face": "front",
+   "kind": "io_zone",
+   "label": "GPU tray OSFP row (CX8 800G)",
+   "zone": true,
+   "bbox_mm": [
+    25.2,
+    -0.2,
+    263.0,
+    457.1,
+    0.0,
+    303.0
+   ]
+  },
+  "zone:front:z-gpu": {
+   "face": "front",
+   "kind": "zone",
+   "label": "GPU tray air intake (HGX B300)",
+   "zone": true,
+   "bbox_mm": [
+    25.2,
+    -0.2,
+    305.5,
+    457.1,
+    0.0,
+    439.5
+   ]
+  },
+  "feat:front:ocp1": {
+   "face": "front",
+   "feature": "front.ocp1",
+   "kind": "ocp_slot",
+   "label": "OCP 3.0 NIC slot (4-port card shown)",
+   "x_mm": 120.0,
+   "y_mm": 248.9,
+   "w_mm": 80.0,
+   "h_mm": 19.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    80.8,
+    1.0,
+    240.2,
+    159.2,
+    2.0,
+    257.6
+   ]
+  },
+  "feat:front:idrac1": {
+   "face": "front",
+   "feature": "front.idrac1",
+   "kind": "port",
+   "label": "iDRAC 1 (1GbE RJ45)",
+   "port": "bmc",
+   "connector": "rj45",
+   "x_mm": 344.5,
+   "y_mm": 248.3,
+   "w_mm": 18.0,
+   "h_mm": 13.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    336.3,
+    11.0,
+    242.4,
+    352.7,
+    12.0,
+    254.2
+   ]
+  },
+  "feat:front:idrac2": {
+   "face": "front",
+   "feature": "front.idrac2",
+   "kind": "port",
+   "label": "iDRAC 2 (1GbE RJ45)",
+   "port": "bmc1",
+   "connector": "rj45",
+   "x_mm": 380.5,
+   "y_mm": 248.3,
+   "w_mm": 18.0,
+   "h_mm": 13.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    372.3,
+    11.0,
+    242.4,
+    388.7,
+    12.0,
+    254.2
+   ]
+  },
+  "feat:front:boss": {
+   "face": "front",
+   "feature": "front.boss",
+   "kind": "module_bay",
+   "label": "BOSS-N1 (2x M.2 NVMe, RAID1), front-accessible",
+   "x_mm": 240.5,
+   "y_mm": 200.1,
+   "w_mm": 76.0,
+   "h_mm": 16.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    202.5,
+    -0.8,
+    192.1,
+    278.5,
+    0.0,
+    208.1
+   ]
+  },
+  "feat:front:lcp-usb": {
+   "face": "front",
+   "feature": "front.lcp-usb",
+   "kind": "usb",
+   "label": "LCP USB 2.0 Type-A",
+   "connector": "usb-a",
+   "x_mm": 19.4,
+   "y_mm": 212.5,
+   "w_mm": 6.3,
+   "h_mm": 13.3,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    17.0,
+    9.0,
+    206.7,
+    21.8,
+    10.0,
+    218.3
+   ]
+  },
+  "feat:front:lcp-mdp": {
+   "face": "front",
+   "feature": "front.lcp-mdp",
+   "kind": "video",
+   "label": "LCP Mini-DisplayPort",
+   "connector": "mini-dp",
+   "x_mm": 19.4,
+   "y_mm": 197.3,
+   "w_mm": 6.0,
+   "h_mm": 8.7,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    17.2,
+    7.0,
+    193.8,
+    21.6,
+    8.0,
+    200.9
+   ]
+  },
+  "feat:front:rcp-pwr": {
+   "face": "front",
+   "feature": "front.rcp-pwr",
+   "kind": "button",
+   "label": "Power button (RCP)",
+   "x_mm": 464.1,
+   "y_mm": 219.2,
+   "w_mm": 10.0,
+   "h_mm": 11.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    459.1,
+    -2.0,
+    213.4,
+    469.1,
+    0.0,
+    224.9
+   ]
+  },
+  "feat:front:rcp-usbc": {
+   "face": "front",
+   "feature": "front.rcp-usbc",
+   "kind": "usb",
+   "label": "iDRAC Direct USB-C (RCP)",
+   "connector": "usb-c",
+   "x_mm": 464.1,
+   "y_mm": 205.0,
+   "w_mm": 4.0,
+   "h_mm": 9.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    462.9,
+    9.0,
+    201.3,
+    465.3,
+    10.0,
+    208.7
+   ]
+  },
+  "feat:front:rcp-idrac-led": {
+   "face": "front",
+   "feature": "front.rcp-idrac-led",
+   "kind": "led",
+   "label": "iDRAC Direct LED",
+   "x_mm": 463.8,
+   "y_mm": 197.7,
+   "w_mm": 1.5,
+   "h_mm": 1.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    463.1,
+    -1.0,
+    196.9,
+    464.6,
+    0.0,
+    198.4
+   ]
+  },
+  "feat:front:rcp-id": {
+   "face": "front",
+   "feature": "front.rcp-id",
+   "kind": "button",
+   "label": "System ID button (RCP)",
+   "x_mm": 463.9,
+   "y_mm": 192.3,
+   "w_mm": 6.0,
+   "h_mm": 5.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    460.9,
+    -2.0,
+    189.6,
+    466.9,
+    0.0,
+    195.1
+   ]
+  },
+  "feat:front:health-bar": {
+   "face": "front",
+   "feature": "front.health-bar",
+   "kind": "led",
+   "label": "System health / ID light bar",
+   "x_mm": 458.0,
+   "y_mm": 204.2,
+   "w_mm": 2.0,
+   "h_mm": 41.7,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    457.0,
+    -1.0,
+    183.3,
+    459.0,
+    0.0,
+    225.0
+   ]
+  },
+  "feat:front:handle-tl": {
+   "face": "front",
+   "feature": "front.handle-tl",
+   "kind": "handle",
+   "label": "Chassis handle (left, upper)",
+   "x_mm": 9.4,
+   "y_mm": 354.5,
+   "w_mm": 10.0,
+   "h_mm": 95.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    4.4,
+    -3.0,
+    307.0,
+    14.4,
+    0.0,
+    402.0
+   ]
+  },
+  "feat:front:handle-bl": {
+   "face": "front",
+   "feature": "front.handle-bl",
+   "kind": "handle",
+   "label": "Chassis handle (left, lower)",
+   "x_mm": 9.4,
+   "y_mm": 85.0,
+   "w_mm": 10.0,
+   "h_mm": 95.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    4.4,
+    -3.0,
+    37.5,
+    14.4,
+    0.0,
+    132.5
+   ]
+  },
+  "feat:front:handle-tr": {
+   "face": "front",
+   "feature": "front.handle-tr",
+   "kind": "handle",
+   "label": "Chassis handle (right, upper)",
+   "x_mm": 472.9,
+   "y_mm": 354.5,
+   "w_mm": 10.0,
+   "h_mm": 95.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    467.9,
+    -3.0,
+    307.0,
+    477.9,
+    0.0,
+    402.0
+   ]
+  },
+  "feat:front:handle-br": {
+   "face": "front",
+   "feature": "front.handle-br",
+   "kind": "handle",
+   "label": "Chassis handle (right, lower)",
+   "x_mm": 472.9,
+   "y_mm": 85.0,
+   "w_mm": 10.0,
+   "h_mm": 95.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    467.9,
+    -3.0,
+    37.5,
+    477.9,
+    0.0,
+    132.5
+   ]
+  },
+  "feat:front:s3-rj45": {
+   "face": "front",
+   "feature": "front.s3-rj45",
+   "kind": "port",
+   "label": "Slot 3 NIC/DPU OOB RJ45",
+   "connector": "rj45",
+   "x_mm": 63.75,
+   "y_mm": 112.0,
+   "w_mm": 13.5,
+   "h_mm": 17.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    57.8,
+    11.0,
+    104.0,
+    69.7,
+    12.0,
+    120.0
+   ]
+  },
+  "feat:front:s3-p1": {
+   "face": "front",
+   "feature": "front.s3-p1",
+   "kind": "port",
+   "label": "Slot 3 NIC/DPU port 1 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 61.25,
+   "y_mm": 75.75,
+   "w_mm": 10.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    57.0,
+    11.0,
+    66.5,
+    65.5,
+    12.0,
+    85.0
+   ]
+  },
+  "feat:front:s3-p2": {
+   "face": "front",
+   "feature": "front.s3-p2",
+   "kind": "port",
+   "label": "Slot 3 NIC/DPU port 2 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 61.25,
+   "y_mm": 53.25,
+   "w_mm": 10.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    57.0,
+    11.0,
+    44.0,
+    65.5,
+    12.0,
+    62.5
+   ]
+  },
+  "feat:front:s6-rj45": {
+   "face": "front",
+   "feature": "front.s6-rj45",
+   "kind": "port",
+   "label": "Slot 6 NIC/DPU OOB RJ45",
+   "connector": "rj45",
+   "x_mm": 215.5,
+   "y_mm": 112.0,
+   "w_mm": 13.5,
+   "h_mm": 17.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    209.6,
+    11.0,
+    104.0,
+    221.4,
+    12.0,
+    120.0
+   ]
+  },
+  "feat:front:s6-p1": {
+   "face": "front",
+   "feature": "front.s6-p1",
+   "kind": "port",
+   "label": "Slot 6 NIC/DPU port 1 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 212.5,
+   "y_mm": 75.75,
+   "w_mm": 10.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    208.3,
+    11.0,
+    66.5,
+    216.7,
+    12.0,
+    85.0
+   ]
+  },
+  "feat:front:s6-p2": {
+   "face": "front",
+   "feature": "front.s6-p2",
+   "kind": "port",
+   "label": "Slot 6 NIC/DPU port 2 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 212.5,
+   "y_mm": 53.25,
+   "w_mm": 10.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    208.3,
+    11.0,
+    44.0,
+    216.7,
+    12.0,
+    62.5
+   ]
+  },
+  "feat:front:s9-rj45": {
+   "face": "front",
+   "feature": "front.s9-rj45",
+   "kind": "port",
+   "label": "Slot 9 NIC/DPU OOB RJ45",
+   "connector": "rj45",
+   "x_mm": 274.75,
+   "y_mm": 112.0,
+   "w_mm": 13.5,
+   "h_mm": 17.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    268.8,
+    11.0,
+    104.0,
+    280.7,
+    12.0,
+    120.0
+   ]
+  },
+  "feat:front:s9-p1": {
+   "face": "front",
+   "feature": "front.s9-p1",
+   "kind": "port",
+   "label": "Slot 9 NIC/DPU port 1 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 273.5,
+   "y_mm": 75.75,
+   "w_mm": 10.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    269.3,
+    11.0,
+    66.5,
+    277.7,
+    12.0,
+    85.0
+   ]
+  },
+  "feat:front:s9-p2": {
+   "face": "front",
+   "feature": "front.s9-p2",
+   "kind": "port",
+   "label": "Slot 9 NIC/DPU port 2 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 273.5,
+   "y_mm": 53.25,
+   "w_mm": 10.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    269.3,
+    11.0,
+    44.0,
+    277.7,
+    12.0,
+    62.5
+   ]
+  },
+  "feat:front:s12-rj45": {
+   "face": "front",
+   "feature": "front.s12-rj45",
+   "kind": "port",
+   "label": "Slot 12 NIC/DPU OOB RJ45",
+   "connector": "rj45",
+   "x_mm": 423.5,
+   "y_mm": 112.0,
+   "w_mm": 13.5,
+   "h_mm": 17.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    417.6,
+    11.0,
+    104.0,
+    429.4,
+    12.0,
+    120.0
+   ]
+  },
+  "feat:front:s12-p1": {
+   "face": "front",
+   "feature": "front.s12-p1",
+   "kind": "port",
+   "label": "Slot 12 NIC/DPU port 1 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 422.25,
+   "y_mm": 75.75,
+   "w_mm": 10.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    418.1,
+    11.0,
+    66.5,
+    426.4,
+    12.0,
+    85.0
+   ]
+  },
+  "feat:front:s12-p2": {
+   "face": "front",
+   "feature": "front.s12-p2",
+   "kind": "port",
+   "label": "Slot 12 NIC/DPU port 2 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 422.25,
+   "y_mm": 53.25,
+   "w_mm": 10.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    418.1,
+    11.0,
+    44.0,
+    426.4,
+    12.0,
+    62.5
+   ]
+  },
+  "feat:front:osfp1": {
+   "face": "front",
+   "feature": "front.osfp1",
+   "kind": "port",
+   "label": "OSFP 1 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 64.0,
+   "y_mm": 276.1,
+   "w_mm": 24.5,
+   "h_mm": 10.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    52.5,
+    11.0,
+    271.5,
+    75.5,
+    12.0,
+    280.7
+   ]
+  },
+  "feat:front:osfp2": {
+   "face": "front",
+   "feature": "front.osfp2",
+   "kind": "port",
+   "label": "OSFP 2 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 105.0,
+   "y_mm": 276.1,
+   "w_mm": 24.5,
+   "h_mm": 10.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    93.5,
+    11.0,
+    271.5,
+    116.5,
+    12.0,
+    280.7
+   ]
+  },
+  "feat:front:osfp3": {
+   "face": "front",
+   "feature": "front.osfp3",
+   "kind": "port",
+   "label": "OSFP 3 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 146.0,
+   "y_mm": 276.1,
+   "w_mm": 24.5,
+   "h_mm": 10.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    134.6,
+    11.0,
+    271.5,
+    157.4,
+    12.0,
+    280.7
+   ]
+  },
+  "feat:front:osfp4": {
+   "face": "front",
+   "feature": "front.osfp4",
+   "kind": "port",
+   "label": "OSFP 4 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 187.0,
+   "y_mm": 276.1,
+   "w_mm": 24.5,
+   "h_mm": 10.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    175.6,
+    11.0,
+    271.5,
+    198.4,
+    12.0,
+    280.7
+   ]
+  },
+  "feat:front:osfp5": {
+   "face": "front",
+   "feature": "front.osfp5",
+   "kind": "port",
+   "label": "OSFP 5 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 295.0,
+   "y_mm": 276.1,
+   "w_mm": 24.5,
+   "h_mm": 10.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    283.6,
+    11.0,
+    271.5,
+    306.4,
+    12.0,
+    280.7
+   ]
+  },
+  "feat:front:osfp6": {
+   "face": "front",
+   "feature": "front.osfp6",
+   "kind": "port",
+   "label": "OSFP 6 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 336.0,
+   "y_mm": 276.1,
+   "w_mm": 24.5,
+   "h_mm": 10.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    324.6,
+    11.0,
+    271.5,
+    347.4,
+    12.0,
+    280.7
+   ]
+  },
+  "feat:front:osfp7": {
+   "face": "front",
+   "feature": "front.osfp7",
+   "kind": "port",
+   "label": "OSFP 7 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 377.0,
+   "y_mm": 276.1,
+   "w_mm": 24.5,
+   "h_mm": 10.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    365.6,
+    11.0,
+    271.5,
+    388.4,
+    12.0,
+    280.7
+   ]
+  },
+  "feat:front:osfp8": {
+   "face": "front",
+   "feature": "front.osfp8",
+   "kind": "port",
+   "label": "OSFP 8 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 418.0,
+   "y_mm": 276.1,
+   "w_mm": 24.5,
+   "h_mm": 10.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    406.6,
+    11.0,
+    271.5,
+    429.4,
+    12.0,
+    280.7
+   ]
+  },
+  "feat:front:ocp-p1": {
+   "face": "front",
+   "feature": "front.ocp-p1",
+   "kind": "port",
+   "label": "OCP NIC port 1",
+   "connector": "rj45",
+   "x_mm": 102.5,
+   "y_mm": 249.0,
+   "w_mm": 13.0,
+   "h_mm": 10.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    96.8,
+    11.0,
+    244.8,
+    108.2,
+    12.0,
+    253.2
+   ]
+  },
+  "feat:front:ocp-p2": {
+   "face": "front",
+   "feature": "front.ocp-p2",
+   "kind": "port",
+   "label": "OCP NIC port 2",
+   "connector": "rj45",
+   "x_mm": 116.67,
+   "y_mm": 249.0,
+   "w_mm": 13.0,
+   "h_mm": 10.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    111.0,
+    11.0,
+    244.8,
+    122.4,
+    12.0,
+    253.2
+   ]
+  },
+  "feat:front:ocp-p3": {
+   "face": "front",
+   "feature": "front.ocp-p3",
+   "kind": "port",
+   "label": "OCP NIC port 3",
+   "connector": "rj45",
+   "x_mm": 130.84,
+   "y_mm": 249.0,
+   "w_mm": 13.0,
+   "h_mm": 10.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    125.1,
+    11.0,
+    244.8,
+    136.5,
+    12.0,
+    253.2
+   ]
+  },
+  "feat:front:ocp-p4": {
+   "face": "front",
+   "feature": "front.ocp-p4",
+   "kind": "port",
+   "label": "OCP NIC port 4",
+   "connector": "rj45",
+   "x_mm": 145.01,
+   "y_mm": 249.0,
+   "w_mm": 13.0,
+   "h_mm": 10.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    139.3,
+    11.0,
+    244.8,
+    150.7,
+    12.0,
+    253.2
+   ]
+  },
+  "feat:front:e3s0": {
+   "face": "front",
+   "feature": "front.e3s0",
+   "kind": "drive_bay",
+   "label": "E3.S bay 0",
+   "connector": "e3s",
+   "x_mm": 77.5,
+   "y_mm": 178.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    39.9,
+    -0.5,
+    174.2,
+    115.1,
+    4.0,
+    182.3
+   ]
+  },
+  "feat:front:e3s1": {
+   "face": "front",
+   "feature": "front.e3s1",
+   "kind": "drive_bay",
+   "label": "E3.S bay 1",
+   "connector": "e3s",
+   "x_mm": 77.5,
+   "y_mm": 168.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    39.9,
+    -0.5,
+    164.2,
+    115.1,
+    4.0,
+    172.3
+   ]
+  },
+  "feat:front:e3s2": {
+   "face": "front",
+   "feature": "front.e3s2",
+   "kind": "drive_bay",
+   "label": "E3.S bay 2",
+   "connector": "e3s",
+   "x_mm": 77.5,
+   "y_mm": 158.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    39.9,
+    -0.5,
+    154.2,
+    115.1,
+    4.0,
+    162.3
+   ]
+  },
+  "feat:front:e3s3": {
+   "face": "front",
+   "feature": "front.e3s3",
+   "kind": "drive_bay",
+   "label": "E3.S bay 3",
+   "connector": "e3s",
+   "x_mm": 77.5,
+   "y_mm": 148.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    39.9,
+    -0.5,
+    144.2,
+    115.1,
+    4.0,
+    152.3
+   ]
+  },
+  "feat:front:e3s4": {
+   "face": "front",
+   "feature": "front.e3s4",
+   "kind": "drive_bay",
+   "label": "E3.S bay 4",
+   "connector": "e3s",
+   "x_mm": 159.5,
+   "y_mm": 178.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    121.9,
+    -0.5,
+    174.2,
+    197.1,
+    4.0,
+    182.3
+   ]
+  },
+  "feat:front:e3s5": {
+   "face": "front",
+   "feature": "front.e3s5",
+   "kind": "drive_bay",
+   "label": "E3.S bay 5",
+   "connector": "e3s",
+   "x_mm": 159.5,
+   "y_mm": 168.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    121.9,
+    -0.5,
+    164.2,
+    197.1,
+    4.0,
+    172.3
+   ]
+  },
+  "feat:front:e3s6": {
+   "face": "front",
+   "feature": "front.e3s6",
+   "kind": "drive_bay",
+   "label": "E3.S bay 6",
+   "connector": "e3s",
+   "x_mm": 159.5,
+   "y_mm": 158.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    121.9,
+    -0.5,
+    154.2,
+    197.1,
+    4.0,
+    162.3
+   ]
+  },
+  "feat:front:e3s7": {
+   "face": "front",
+   "feature": "front.e3s7",
+   "kind": "drive_bay",
+   "label": "E3.S bay 7",
+   "connector": "e3s",
+   "x_mm": 159.5,
+   "y_mm": 148.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    121.9,
+    -0.5,
+    144.2,
+    197.1,
+    4.0,
+    152.3
+   ]
+  },
+  "feat:front:e3s8": {
+   "face": "front",
+   "feature": "front.e3s8",
+   "kind": "drive_bay",
+   "label": "E3.S bay 8",
+   "connector": "e3s",
+   "x_mm": 322.8,
+   "y_mm": 178.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    285.2,
+    -0.5,
+    174.2,
+    360.4,
+    4.0,
+    182.3
+   ]
+  },
+  "feat:front:e3s9": {
+   "face": "front",
+   "feature": "front.e3s9",
+   "kind": "drive_bay",
+   "label": "E3.S bay 9",
+   "connector": "e3s",
+   "x_mm": 322.8,
+   "y_mm": 168.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    285.2,
+    -0.5,
+    164.2,
+    360.4,
+    4.0,
+    172.3
+   ]
+  },
+  "feat:front:e3s10": {
+   "face": "front",
+   "feature": "front.e3s10",
+   "kind": "drive_bay",
+   "label": "E3.S bay 10",
+   "connector": "e3s",
+   "x_mm": 322.8,
+   "y_mm": 158.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    285.2,
+    -0.5,
+    154.2,
+    360.4,
+    4.0,
+    162.3
+   ]
+  },
+  "feat:front:e3s11": {
+   "face": "front",
+   "feature": "front.e3s11",
+   "kind": "drive_bay",
+   "label": "E3.S bay 11",
+   "connector": "e3s",
+   "x_mm": 322.8,
+   "y_mm": 148.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    285.2,
+    -0.5,
+    144.2,
+    360.4,
+    4.0,
+    152.3
+   ]
+  },
+  "feat:front:e3s12": {
+   "face": "front",
+   "feature": "front.e3s12",
+   "kind": "drive_bay",
+   "label": "E3.S bay 12",
+   "connector": "e3s",
+   "x_mm": 404.8,
+   "y_mm": 178.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    367.2,
+    -0.5,
+    174.2,
+    442.4,
+    4.0,
+    182.3
+   ]
+  },
+  "feat:front:e3s13": {
+   "face": "front",
+   "feature": "front.e3s13",
+   "kind": "drive_bay",
+   "label": "E3.S bay 13",
+   "connector": "e3s",
+   "x_mm": 404.8,
+   "y_mm": 168.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    367.2,
+    -0.5,
+    164.2,
+    442.4,
+    4.0,
+    172.3
+   ]
+  },
+  "feat:front:e3s14": {
+   "face": "front",
+   "feature": "front.e3s14",
+   "kind": "drive_bay",
+   "label": "E3.S bay 14",
+   "connector": "e3s",
+   "x_mm": 404.8,
+   "y_mm": 158.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    367.2,
+    -0.5,
+    154.2,
+    442.4,
+    4.0,
+    162.3
+   ]
+  },
+  "feat:front:e3s15": {
+   "face": "front",
+   "feature": "front.e3s15",
+   "kind": "drive_bay",
+   "label": "E3.S bay 15",
+   "connector": "e3s",
+   "x_mm": 404.8,
+   "y_mm": 148.25,
+   "w_mm": 76.0,
+   "h_mm": 9.0,
+   "tol_mm": 5,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    367.2,
+    -0.5,
+    144.2,
+    442.4,
+    4.0,
+    152.3
+   ]
+  },
+  "feat:front:slot2": {
+   "face": "front",
+   "feature": "front.slot2",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 2 (Gen5 x16 FHHL)",
+   "x_mm": 42.5,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    34.3,
+    1.0,
+    28.8,
+    50.7,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot3": {
+   "face": "front",
+   "feature": "front.slot3",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 3 (Gen5 x16 FHHL)",
+   "x_mm": 62.9,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    54.7,
+    1.0,
+    28.8,
+    71.1,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot4": {
+   "face": "front",
+   "feature": "front.slot4",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 4 (Gen5 x16 FHHL)",
+   "x_mm": 83.3,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    75.1,
+    1.0,
+    28.8,
+    91.5,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot5": {
+   "face": "front",
+   "feature": "front.slot5",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 5 (Gen5 x16 FHHL)",
+   "x_mm": 193.0,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    184.8,
+    1.0,
+    28.8,
+    201.2,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot6": {
+   "face": "front",
+   "feature": "front.slot6",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 6 (Gen5 x16 FHHL)",
+   "x_mm": 213.35,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    205.2,
+    1.0,
+    28.8,
+    221.5,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot7": {
+   "face": "front",
+   "feature": "front.slot7",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 7 (Gen5 x16 FHHL)",
+   "x_mm": 233.7,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    225.5,
+    1.0,
+    28.8,
+    241.9,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot8": {
+   "face": "front",
+   "feature": "front.slot8",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 8 (Gen5 x16 FHHL)",
+   "x_mm": 254.05,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    245.9,
+    1.0,
+    28.8,
+    262.2,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot9": {
+   "face": "front",
+   "feature": "front.slot9",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 9 (Gen5 x16 FHHL)",
+   "x_mm": 274.4,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    266.2,
+    1.0,
+    28.8,
+    282.6,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot10": {
+   "face": "front",
+   "feature": "front.slot10",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 10 (Gen5 x16 FHHL)",
+   "x_mm": 294.75,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    286.6,
+    1.0,
+    28.8,
+    302.9,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot11": {
+   "face": "front",
+   "feature": "front.slot11",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 11 (Gen5 x16 FHHL)",
+   "x_mm": 402.5,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    394.3,
+    1.0,
+    28.8,
+    410.7,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot12": {
+   "face": "front",
+   "feature": "front.slot12",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 12 (Gen5 x16 FHHL)",
+   "x_mm": 422.75,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    414.6,
+    1.0,
+    28.8,
+    430.9,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:front:slot13": {
+   "face": "front",
+   "feature": "front.slot13",
+   "kind": "pcie_slot",
+   "label": "PCIe slot 13 (Gen5 x16 FHHL)",
+   "x_mm": 443.0,
+   "y_mm": 78.0,
+   "w_mm": 18.0,
+   "h_mm": 100.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    434.8,
+    1.0,
+    28.8,
+    451.2,
+    2.0,
+    127.2
+   ]
+  },
+  "feat:rear:psu1": {
+   "face": "rear",
+   "feature": "rear.psu1",
+   "kind": "psu",
+   "label": "PSU 1 (3200 W)",
+   "x_mm": 52.0,
+   "y_mm": 124.0,
+   "w_mm": 41.0,
+   "h_mm": 74.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    409.8,
+    1023.0,
+    87.0,
+    450.8,
+    1023.8,
+    161.0
+   ]
+  },
+  "feat:rear:psu11": {
+   "face": "rear",
+   "feature": "rear.psu11",
+   "kind": "psu",
+   "label": "PSU 11 (3200 W)",
+   "x_mm": 430.0,
+   "y_mm": 124.0,
+   "w_mm": 41.0,
+   "h_mm": 74.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    31.8,
+    1023.0,
+    87.0,
+    72.8,
+    1023.8,
+    161.0
+   ]
+  },
+  "feat:rear:psu1-in": {
+   "face": "rear",
+   "feature": "rear.psu1-in",
+   "kind": "power_inlet",
+   "label": "PSU 1 AC inlet",
+   "x_mm": 52.0,
+   "y_mm": 142.0,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    419.1,
+    1009.0,
+    132.8,
+    441.5,
+    1010.0,
+    151.2
+   ]
+  },
+  "feat:rear:psu11-in": {
+   "face": "rear",
+   "feature": "rear.psu11-in",
+   "kind": "power_inlet",
+   "label": "PSU 11 AC inlet",
+   "x_mm": 430.0,
+   "y_mm": 142.0,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    41.1,
+    1009.0,
+    132.8,
+    63.5,
+    1010.0,
+    151.2
+   ]
+  },
+  "feat:rear:psu12": {
+   "face": "rear",
+   "feature": "rear.psu12",
+   "kind": "psu",
+   "label": "PSU 12 (3200 W)",
+   "x_mm": 430.0,
+   "y_mm": 43.5,
+   "w_mm": 40.0,
+   "h_mm": 77.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    32.3,
+    1023.0,
+    5.0,
+    72.3,
+    1023.8,
+    82.0
+   ]
+  },
+  "feat:rear:psu12-in": {
+   "face": "rear",
+   "feature": "rear.psu12-in",
+   "kind": "power_inlet",
+   "label": "PSU 12 AC inlet",
+   "x_mm": 430.0,
+   "y_mm": 61.5,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    41.1,
+    1009.0,
+    52.3,
+    63.5,
+    1010.0,
+    70.7
+   ]
+  },
+  "feat:rear:sysid-r": {
+   "face": "rear",
+   "feature": "rear.sysid-r",
+   "kind": "button",
+   "label": "System ID button (rear)",
+   "x_mm": 92.5,
+   "y_mm": 94.5,
+   "w_mm": 6.0,
+   "h_mm": 6.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    386.8,
+    1023.0,
+    91.5,
+    392.8,
+    1025.0,
+    97.5
+   ]
+  },
+  "feat:rear:fan6": {
+   "face": "rear",
+   "feature": "rear.fan6",
+   "kind": "fan",
+   "label": "GPU fan 6",
+   "x_mm": 76.0,
+   "y_mm": 393.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    367.1,
+    1017.0,
+    353.1,
+    445.5,
+    1020.0,
+    433.4
+   ]
+  },
+  "feat:rear:fan7": {
+   "face": "rear",
+   "feature": "rear.fan7",
+   "kind": "fan",
+   "label": "GPU fan 7",
+   "x_mm": 158.5,
+   "y_mm": 393.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    284.6,
+    1017.0,
+    353.1,
+    363.0,
+    1020.0,
+    433.4
+   ]
+  },
+  "feat:rear:fan8": {
+   "face": "rear",
+   "feature": "rear.fan8",
+   "kind": "fan",
+   "label": "GPU fan 8",
+   "x_mm": 241.0,
+   "y_mm": 393.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    202.1,
+    1017.0,
+    353.1,
+    280.5,
+    1020.0,
+    433.4
+   ]
+  },
+  "feat:rear:fan9": {
+   "face": "rear",
+   "feature": "rear.fan9",
+   "kind": "fan",
+   "label": "GPU fan 9",
+   "x_mm": 323.5,
+   "y_mm": 393.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    119.6,
+    1017.0,
+    353.1,
+    198.0,
+    1020.0,
+    433.4
+   ]
+  },
+  "feat:rear:fan10": {
+   "face": "rear",
+   "feature": "rear.fan10",
+   "kind": "fan",
+   "label": "GPU fan 10",
+   "x_mm": 406.0,
+   "y_mm": 393.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    37.1,
+    1017.0,
+    353.1,
+    115.5,
+    1020.0,
+    433.4
+   ]
+  },
+  "feat:rear:fan11": {
+   "face": "rear",
+   "feature": "rear.fan11",
+   "kind": "fan",
+   "label": "GPU fan 11",
+   "x_mm": 76.0,
+   "y_mm": 307.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    367.1,
+    1017.0,
+    267.1,
+    445.5,
+    1020.0,
+    347.4
+   ]
+  },
+  "feat:rear:fan12": {
+   "face": "rear",
+   "feature": "rear.fan12",
+   "kind": "fan",
+   "label": "GPU fan 12",
+   "x_mm": 158.5,
+   "y_mm": 307.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    284.6,
+    1017.0,
+    267.1,
+    363.0,
+    1020.0,
+    347.4
+   ]
+  },
+  "feat:rear:fan13": {
+   "face": "rear",
+   "feature": "rear.fan13",
+   "kind": "fan",
+   "label": "GPU fan 13",
+   "x_mm": 241.0,
+   "y_mm": 307.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    202.1,
+    1017.0,
+    267.1,
+    280.5,
+    1020.0,
+    347.4
+   ]
+  },
+  "feat:rear:fan14": {
+   "face": "rear",
+   "feature": "rear.fan14",
+   "kind": "fan",
+   "label": "GPU fan 14",
+   "x_mm": 323.5,
+   "y_mm": 307.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    119.6,
+    1017.0,
+    267.1,
+    198.0,
+    1020.0,
+    347.4
+   ]
+  },
+  "feat:rear:fan15": {
+   "face": "rear",
+   "feature": "rear.fan15",
+   "kind": "fan",
+   "label": "GPU fan 15",
+   "x_mm": 406.0,
+   "y_mm": 307.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    37.1,
+    1017.0,
+    267.1,
+    115.5,
+    1020.0,
+    347.4
+   ]
+  },
+  "feat:rear:fan16": {
+   "face": "rear",
+   "feature": "rear.fan16",
+   "kind": "fan",
+   "label": "GPU fan 16",
+   "x_mm": 76.0,
+   "y_mm": 221.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    367.1,
+    1017.0,
+    181.1,
+    445.5,
+    1020.0,
+    261.4
+   ]
+  },
+  "feat:rear:fan17": {
+   "face": "rear",
+   "feature": "rear.fan17",
+   "kind": "fan",
+   "label": "GPU fan 17",
+   "x_mm": 158.5,
+   "y_mm": 221.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    284.6,
+    1017.0,
+    181.1,
+    363.0,
+    1020.0,
+    261.4
+   ]
+  },
+  "feat:rear:fan18": {
+   "face": "rear",
+   "feature": "rear.fan18",
+   "kind": "fan",
+   "label": "GPU fan 18",
+   "x_mm": 241.0,
+   "y_mm": 221.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    202.1,
+    1017.0,
+    181.1,
+    280.5,
+    1020.0,
+    261.4
+   ]
+  },
+  "feat:rear:fan19": {
+   "face": "rear",
+   "feature": "rear.fan19",
+   "kind": "fan",
+   "label": "GPU fan 19",
+   "x_mm": 323.5,
+   "y_mm": 221.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    119.6,
+    1017.0,
+    181.1,
+    198.0,
+    1020.0,
+    261.4
+   ]
+  },
+  "feat:rear:fan20": {
+   "face": "rear",
+   "feature": "rear.fan20",
+   "kind": "fan",
+   "label": "GPU fan 20",
+   "x_mm": 406.0,
+   "y_mm": 221.25,
+   "w_mm": 80.0,
+   "h_mm": 82.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    37.1,
+    1017.0,
+    181.1,
+    115.5,
+    1020.0,
+    261.4
+   ]
+  },
+  "feat:rear:psu2": {
+   "face": "rear",
+   "feature": "rear.psu2",
+   "kind": "psu",
+   "label": "PSU 2 (3200 W)",
+   "x_mm": 52.5,
+   "y_mm": 43.5,
+   "w_mm": 40.0,
+   "h_mm": 77.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    409.8,
+    1023.0,
+    5.0,
+    449.8,
+    1023.8,
+    82.0
+   ]
+  },
+  "feat:rear:psu3": {
+   "face": "rear",
+   "feature": "rear.psu3",
+   "kind": "psu",
+   "label": "PSU 3 (3200 W)",
+   "x_mm": 94.5,
+   "y_mm": 43.5,
+   "w_mm": 40.0,
+   "h_mm": 77.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    367.8,
+    1023.0,
+    5.0,
+    407.8,
+    1023.8,
+    82.0
+   ]
+  },
+  "feat:rear:psu4": {
+   "face": "rear",
+   "feature": "rear.psu4",
+   "kind": "psu",
+   "label": "PSU 4 (3200 W)",
+   "x_mm": 136.5,
+   "y_mm": 43.5,
+   "w_mm": 40.0,
+   "h_mm": 77.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    325.8,
+    1023.0,
+    5.0,
+    365.8,
+    1023.8,
+    82.0
+   ]
+  },
+  "feat:rear:psu5": {
+   "face": "rear",
+   "feature": "rear.psu5",
+   "kind": "psu",
+   "label": "PSU 5 (3200 W)",
+   "x_mm": 178.5,
+   "y_mm": 43.5,
+   "w_mm": 40.0,
+   "h_mm": 77.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    283.8,
+    1023.0,
+    5.0,
+    323.8,
+    1023.8,
+    82.0
+   ]
+  },
+  "feat:rear:psu6": {
+   "face": "rear",
+   "feature": "rear.psu6",
+   "kind": "psu",
+   "label": "PSU 6 (3200 W)",
+   "x_mm": 220.5,
+   "y_mm": 43.5,
+   "w_mm": 40.0,
+   "h_mm": 77.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    241.8,
+    1023.0,
+    5.0,
+    281.8,
+    1023.8,
+    82.0
+   ]
+  },
+  "feat:rear:psu7": {
+   "face": "rear",
+   "feature": "rear.psu7",
+   "kind": "psu",
+   "label": "PSU 7 (3200 W)",
+   "x_mm": 262.5,
+   "y_mm": 43.5,
+   "w_mm": 40.0,
+   "h_mm": 77.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    199.8,
+    1023.0,
+    5.0,
+    239.8,
+    1023.8,
+    82.0
+   ]
+  },
+  "feat:rear:psu8": {
+   "face": "rear",
+   "feature": "rear.psu8",
+   "kind": "psu",
+   "label": "PSU 8 (3200 W)",
+   "x_mm": 304.5,
+   "y_mm": 43.5,
+   "w_mm": 40.0,
+   "h_mm": 77.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    157.8,
+    1023.0,
+    5.0,
+    197.8,
+    1023.8,
+    82.0
+   ]
+  },
+  "feat:rear:psu9": {
+   "face": "rear",
+   "feature": "rear.psu9",
+   "kind": "psu",
+   "label": "PSU 9 (3200 W)",
+   "x_mm": 346.5,
+   "y_mm": 43.5,
+   "w_mm": 40.0,
+   "h_mm": 77.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    115.8,
+    1023.0,
+    5.0,
+    155.8,
+    1023.8,
+    82.0
+   ]
+  },
+  "feat:rear:psu10": {
+   "face": "rear",
+   "feature": "rear.psu10",
+   "kind": "psu",
+   "label": "PSU 10 (3200 W)",
+   "x_mm": 388.5,
+   "y_mm": 43.5,
+   "w_mm": 40.0,
+   "h_mm": 77.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    73.8,
+    1023.0,
+    5.0,
+    113.8,
+    1023.8,
+    82.0
+   ]
+  },
+  "feat:rear:psu2-in": {
+   "face": "rear",
+   "feature": "rear.psu2-in",
+   "kind": "power_inlet",
+   "label": "PSU 2 AC inlet",
+   "x_mm": 52.5,
+   "y_mm": 61.5,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    418.6,
+    1009.0,
+    52.3,
+    441.0,
+    1010.0,
+    70.7
+   ]
+  },
+  "feat:rear:psu3-in": {
+   "face": "rear",
+   "feature": "rear.psu3-in",
+   "kind": "power_inlet",
+   "label": "PSU 3 AC inlet",
+   "x_mm": 94.5,
+   "y_mm": 61.5,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    376.6,
+    1009.0,
+    52.3,
+    399.0,
+    1010.0,
+    70.7
+   ]
+  },
+  "feat:rear:psu4-in": {
+   "face": "rear",
+   "feature": "rear.psu4-in",
+   "kind": "power_inlet",
+   "label": "PSU 4 AC inlet",
+   "x_mm": 136.5,
+   "y_mm": 61.5,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    334.6,
+    1009.0,
+    52.3,
+    357.0,
+    1010.0,
+    70.7
+   ]
+  },
+  "feat:rear:psu5-in": {
+   "face": "rear",
+   "feature": "rear.psu5-in",
+   "kind": "power_inlet",
+   "label": "PSU 5 AC inlet",
+   "x_mm": 178.5,
+   "y_mm": 61.5,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    292.6,
+    1009.0,
+    52.3,
+    315.0,
+    1010.0,
+    70.7
+   ]
+  },
+  "feat:rear:psu6-in": {
+   "face": "rear",
+   "feature": "rear.psu6-in",
+   "kind": "power_inlet",
+   "label": "PSU 6 AC inlet",
+   "x_mm": 220.5,
+   "y_mm": 61.5,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    250.6,
+    1009.0,
+    52.3,
+    273.0,
+    1010.0,
+    70.7
+   ]
+  },
+  "feat:rear:psu7-in": {
+   "face": "rear",
+   "feature": "rear.psu7-in",
+   "kind": "power_inlet",
+   "label": "PSU 7 AC inlet",
+   "x_mm": 262.5,
+   "y_mm": 61.5,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    208.6,
+    1009.0,
+    52.3,
+    231.0,
+    1010.0,
+    70.7
+   ]
+  },
+  "feat:rear:psu8-in": {
+   "face": "rear",
+   "feature": "rear.psu8-in",
+   "kind": "power_inlet",
+   "label": "PSU 8 AC inlet",
+   "x_mm": 304.5,
+   "y_mm": 61.5,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    166.6,
+    1009.0,
+    52.3,
+    189.0,
+    1010.0,
+    70.7
+   ]
+  },
+  "feat:rear:psu9-in": {
+   "face": "rear",
+   "feature": "rear.psu9-in",
+   "kind": "power_inlet",
+   "label": "PSU 9 AC inlet",
+   "x_mm": 346.5,
+   "y_mm": 61.5,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    124.6,
+    1009.0,
+    52.3,
+    147.0,
+    1010.0,
+    70.7
+   ]
+  },
+  "feat:rear:psu10-in": {
+   "face": "rear",
+   "feature": "rear.psu10-in",
+   "kind": "power_inlet",
+   "label": "PSU 10 AC inlet",
+   "x_mm": 388.5,
+   "y_mm": 61.5,
+   "w_mm": 24.0,
+   "h_mm": 20.0,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    82.6,
+    1009.0,
+    52.3,
+    105.0,
+    1010.0,
+    70.7
+   ]
+  }
+ },
+ "triangles": 4200,
+ "feature_count": 107,
+ "faces": {
+  "front": {
+   "method": "scaled-figure",
+   "tol_mm": 3,
+   "figure": {
+    "src": "dell-xe9780-gallery",
+    "ref": "gallery image 3, front elevation (B300, bezel fitted)",
+    "url": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-enterprise-products/enterprise-systems/poweredge/xe9780/mg/server-dell-xe9780-c-gallery-3.psd?fmt=jpg&wid=2400",
+    "orthographic": true,
+    "labelled": true,
+    "px_per_mm": 4.709,
+    "scale_ref": "chassis width 2271 px = 482.3 mm (published), image 2400 px wide",
+    "check": "chassis height 2071 px = 439.8 mm (published 439.5, +0.3 mm); PCIe slot pitch 20.3-20.5 mm (20.32 standard); OSFP 1-8 centred on the chassis centreline (241.1 vs 241.15 mm)"
+   },
+   "features": 67,
+   "zones": 5
+  },
+  "rear": {
+   "method": "scaled-figure",
+   "tol_mm": 3,
+   "figure": {
+    "src": "dell-xe9780-gallery",
+    "ref": "gallery image 4, rear elevation",
+    "url": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-enterprise-products/enterprise-systems/poweredge/xe9780/mg/server-dell-xe9780-c-gallery-4.psd?fmt=jpg&wid=2400",
+    "orthographic": true,
+    "labelled": true,
+    "px_per_mm": 4.707,
+    "scale_ref": "chassis width 2270 px = 482.3 mm (published)",
+    "check": "chassis height 2070 px = 439.8 mm (published 439.5, +0.3 mm); fan pitch 82.5 mm uniform; PSU pitch 41.8 mm uniform"
+   },
+   "features": 40,
+   "zones": 3
+  }
+ }
+}

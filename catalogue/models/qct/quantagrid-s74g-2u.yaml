@@ -1,0 +1,332 @@
+schema: sd-dc/equipment@0.2
+id: qct-quantagrid-s74g-2u
+category: it.gpu_server
+vendor: QCT (Quanta Cloud Technology)
+model: QuantaGrid S74G-2U
+family: QuantaGrid
+part_numbers: []
+aliases: []
+platform: mgx-other
+cooling_variant: air
+form: 2U MGX chassis
+status: shipping
+announced: null
+description: 2U air-cooled NVIDIA MGX server with one GH200 Grace Hopper Superchip (72-core Grace + H100 96 GB HBM3, up to 480 GB LPDDR5X, 1000
+  W), 3 FHFL DW Gen5 slots, 4 E1.S, 1+1 2000 W PSUs. Used as login/admin node in QCT AI POD.
+lod: 0
+public: true
+confidence: not_published
+ru: 2
+mount: rack
+envelope_mm:
+  w: 438
+  d: 900
+  h: 87.5
+depth_mm: 900
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - pp
+power:
+  nameplate_kw:
+    v: 2.0
+    conf: derived
+    src:
+    - pp
+    note: 'derived: 1 active x 2000 W (1+1) = 2.0 kW; PSU capacity, not a measured max'
+  typical_kw: null
+  basis: QCT publishes no system max power; PSU-derived upper bound (active PSUs x rating)
+  psu:
+    count: 2
+    rating_w: 2000
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: GH200 (H100 96 GB HBM3)
+  count: 1
+  hbm_gb: 96
+  tdp_w: 1000
+  note: 1000 W = superchip max TDP
+ports:
+- group: north-south
+  count: null
+  speed_gbps: null
+  connector: null
+  nic: PCIe NICs per CCL (3 FHFL DW slots)
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - pp
+  conf: published
+  body:
+    w_mm: 438
+    d_mm: 900
+    h_mm: 87.5
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: null
+      part_number: null
+      type: null
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - pp
+electrical:
+  src:
+  - pp
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  psu:
+    count: 2
+    rating_w: 2000
+    efficiency: 80 PLUS Titanium
+    redundancy: 1+1
+    hot_swap: true
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - pp
+      note: inlet type not stated on product page
+    input_v:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    per_psu_draw_w:
+      at_max:
+        v: null
+        conf: not_published
+        src:
+        - pp
+        note: no system max power published
+thermal:
+  src:
+  - pp
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated; standard front-intake GPU server layout
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  inlet_c:
+    min: 5
+    max: 35
+  humidity: 20-85 % RH operating; 10-95 % RH non-operating
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: 5-35 C operating range stated; no class named
+  acoustics: null
+  fans:
+    count: 5
+    redundancy: N+1
+    hot_swap: null
+    location: null
+    note: 5x 6056 dual-rotor fans
+compute:
+  cpu:
+    model: NVIDIA Grace (GH200), 72 Arm Neoverse V2 cores
+    count: 1
+    tdp_w: 1000
+  memory:
+    dimm_slots: 0
+    max_gb: 480
+    type: LPDDR5X embedded
+  gpu_interconnect:
+    kind: NVLink-C2C
+    bandwidth_gbps: 900
+  storage:
+    os: 2x M.2 22110/2280
+    bays:
+    - form: E1.S
+      count: 4
+      face: front
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHFL DW
+    count: 3
+management:
+  src:
+  - pp
+  conf: published
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    redfish:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  buttons: []
+  leds: []
+faces:
+  front:
+    src:
+    - pp
+    inventory:
+    - kind: button
+      label: Power/ID/Reset buttons
+      count: 3
+    - kind: led
+      label: Power/ID/Status LEDs
+      count: 3
+    - kind: usb
+      label: USB 3.0
+      count: 2
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: drive_bay
+      label: E1.S NVMe
+      count: 4
+    figure:
+      src: dlc
+      ref: user manual front panel figure (not retrieved)
+      url: null
+      orthographic: null
+      labelled: null
+  rear:
+    src:
+    - pp
+    inventory:
+    - kind: usb
+      label: USB 3.0
+      count: 1
+    - kind: video
+      label: Mini DisplayPort
+      count: 1
+    - kind: led
+      label: ID LED
+      count: 1
+    - kind: button
+      label: PWR button/PWR LED
+      count: 1
+    - kind: serial
+      label: COM port (micro USB type-B)
+      count: 1
+    - kind: port
+      label: RJ45 mgmt port
+      count: 1
+    figure:
+      src: dlc
+      ref: user manual rear panel figure (not retrieved)
+      url: null
+      orthographic: null
+      labelled: null
+interfaces: []
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: https://www.qct.io/Download/index
+    access: none
+    note: qct.io product pages and Download Center checked 2026-12-06; no CAD/STEP, drawing or BIM category exists
+  bim: []
+  viewer: []
+  drawings:
+  - title: Front/rear panel figures
+    src: dlc
+    ref: user manual (registration-gated, not retrieved)
+    orthographic: null
+    labelled: null
+  photos:
+  - face: iso
+    url: null
+    orthographic: false
+    note: product-page gallery images only (front iso / rear iso renders)
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  warranty:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: see qct.io Service-Warranty page; per-contract
+  support: null
+compliance:
+  certifications:
+  - Arm SystemReady
+  nvidia_certified: null
+sources:
+- key: pp
+  kind: product_page
+  title: QuantaGrid S74G-2U product page
+  url: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-S74G-2U
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: CCL dated 2025/12/22; 'Content to be Updated' notice
+- key: dlc
+  kind: other
+  title: QCT Download Center (datasheets, user manuals, FRU lists; registration form, 24 h link)
+  url: https://www.qct.io/Download/index
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: No CAD, drawings or BIM categories offered; datasheet and user manual not retrieved (registration-gated)
+- key: aipod
+  kind: other
+  title: QCT AI POD solution page
+  url: https://go.qct.io/qct-ai-pod/
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true

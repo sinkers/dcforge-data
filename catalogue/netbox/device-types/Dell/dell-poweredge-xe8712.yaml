@@ -1,0 +1,17 @@
+---
+manufacturer: Dell
+model: PowerEdge XE8712
+slug: dell-poweredge-xe8712
+u_height: 1
+is_full_depth: true
+airflow: front-to-rear
+weight: 33.07
+weight_unit: kg
+comments: '1OU direct-liquid-cooled sled with 2 NVIDIA Grace CPUs and 4 Blackwell
+  GPUs (GB200 NVL4; page text says ''Blackwell Ultra'' but 192 GB HBM3e/GPU), 54 V
+  busbar power from the IR7000 PS33 power shelf. 4x CX7 or 2x CX8 OSFP, BlueField-3
+  SuperNIC.
+
+
+  Sources: https://www.dell.com/en-us/shop/ipovw/poweredge-xe8712, https://www.dell.com/support/home/en-us?app=manuals,
+  https://content.hmxmedia.com/poweredge-xe8712-AR/gltf/poweredge-xe8712-AR.glb'

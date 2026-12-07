@@ -1,0 +1,686 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-nvl72-rack-manifold
+category: cooling.manifold.rack
+vendor: NVIDIA
+model: NVL72 / MGX rack blind-mate liquid cooling manifold
+family: MGX
+part_numbers: []
+aliases: ["GB200 rack manifold", "blind-mate rack manifold"]
+platform: gb200-nvl72
+platforms_also: [gb300-nvl72]
+cooling_variant: dlc
+form: "rear vertical supply/return manifolds with bottom hoses, part of the MGX rack"
+status: shipping
+description: >-
+  Rear vertical liquid-cooling manifolds of the DGX GB rack: trays connect blind-mate; liquid cooling hoses
+  leave at the bottom of the rack (user guide rear exploded view shows two manifolds and three hose ends).
+  NVIDIA publishes no flow, pressure, temperature, coolant or connector specification in the public DGX docs.
+lod: 0
+public: true
+confidence: not_published
+ru: 0
+mount: 0U-rear-vertical
+envelope_mm: {w: null, d: null, h: null}
+depth_mm: {v: null, conf: not_published, src: [gb-ug]}
+weight_kg: {v: null, conf: not_published, src: [gb-ug, ocp-mgx], note: "no manifold weight or hold-up volume published by NVIDIA, OCP MGX 1.2, Lenovo, ASUS or HPE (checked 2026-12-07); coolant per rack estimated in nvidia-dgx-gb300-nvl72 (~40 l)"}
+thermal:
+  src: [gb-ug]
+  conf: not_published
+  cooling_method: dlc
+  liquid:
+    coolant: {v: null, conf: not_published, src: [gb-ug, gb200-ra]}
+    flow_lpm: {nominal: {v: null, conf: not_published, src: [gb-ug]}}
+    supply_c: {max: {v: null, conf: not_published, src: [gb-ug]}}
+    pressure_drop_kpa: {v: null, conf: not_published, src: [gb-ug]}
+    connectors: [{id: tray-side, type: "blind-mate (type not published)", location: "per tray, rear"}, {id: facility-side, type: {v: null, conf: not_published, src: [gb-ug]}, location: "rack bottom rear, hoses"}]
+geometry:
+  drawings: [{title: "Rear exploded view: liquid cooling manifolds and hoses", src: gb-ug, ref: "Fig. 3", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-rack-rear.png", orthographic: false, labelled: true}, {title: "Blind Mate Rack Manifolds", src: hc2025, ref: "slide 'Liquid Cooling and NVLINK Spine'", url: "https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf", orthographic: null, labelled: true}]
+sources:
+  - {key: ocp-mgx, kind: spec_sheet_pdf, title: "OCP MGX Accelerated Computing Rack and Trays Specification 1.0 (p.40) and 1.2.0 (p.37, 6.3)", url: "https://www.opencompute.org/wp-content/uploads/2026/10/MGX-Accelerated-Computing-Rack-and-Trays-Specification-1.2.0-Final.pdf", version: "1.2.0", date: 2026-10-06, accessed: 2026-12-07, public: true, note: "1.0: https://www.opencompute.org/documents/mgx-accelerated-computing-rack-and-trays-specification-101024-pdf (2024-08-29)"}
+  - {key: gb-ug, kind: user_guide, title: "NVIDIA DGX GB Rack Scale Systems User Guide, ch.1 Hardware", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf", date: 2026-09-17, accessed: 2026-12-06, public: true}
+  - {key: gb200-ra, kind: ra_doc, title: "NVIDIA DGX SuperPOD RA featuring DGX GB200", url: "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/_downloads/238ab33ee345a7241fc2f15eedc2ff6c/RA11338001-DSPGB200-ReferenceArch.pdf", date: 2025-09-03, accessed: 2026-12-06, public: true}
+  - {key: hc2025, kind: other, title: "Hot Chips 2025 tutorial 'Case Study: NVIDIA GB200/300'", url: "https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf", date: 2025-08-24, accessed: 2026-12-06, public: true}
+faces:
+  front:
+    method: estimate
+    tol_mm: 15
+    src_3d: catalogue/models3d/specs/nvidia-nvl72-rack-manifold.yaml
+    zones:
+    - id: z-pipe
+      kind: zone
+      label: Manifold pipe (rear-door side)
+      x_mm: 25
+      y_mm: 1066.8
+      w_mm: 50
+      h_mm: 2133.6
+    features: []
+  rear:
+    method: estimate
+    tol_mm: 10
+    src_3d: catalogue/models3d/specs/nvidia-nvl72-rack-manifold.yaml
+    zones: []
+    features:
+    - id: qd-u1
+      kind: liquid_connector
+      label: Tray QD position U1
+      x_mm: 25.0
+      y_mm: 27.5
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u2
+      kind: liquid_connector
+      label: Tray QD position U2
+      x_mm: 25.0
+      y_mm: 71.95
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u3
+      kind: liquid_connector
+      label: Tray QD position U3
+      x_mm: 25.0
+      y_mm: 116.4
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u4
+      kind: liquid_connector
+      label: Tray QD position U4
+      x_mm: 25.0
+      y_mm: 160.85
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u5
+      kind: liquid_connector
+      label: Tray QD position U5
+      x_mm: 25.0
+      y_mm: 205.3
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u6
+      kind: liquid_connector
+      label: Tray QD position U6
+      x_mm: 25.0
+      y_mm: 249.75
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u7
+      kind: liquid_connector
+      label: Tray QD position U7
+      x_mm: 25.0
+      y_mm: 294.2
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u8
+      kind: liquid_connector
+      label: Tray QD position U8
+      x_mm: 25.0
+      y_mm: 338.65
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u9
+      kind: liquid_connector
+      label: Tray QD position U9
+      x_mm: 25.0
+      y_mm: 383.1
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u10
+      kind: liquid_connector
+      label: Tray QD position U10
+      x_mm: 25.0
+      y_mm: 427.55
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u11
+      kind: liquid_connector
+      label: Tray QD position U11
+      x_mm: 25.0
+      y_mm: 472.0
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u12
+      kind: liquid_connector
+      label: Tray QD position U12
+      x_mm: 25.0
+      y_mm: 516.45
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u13
+      kind: liquid_connector
+      label: Tray QD position U13
+      x_mm: 25.0
+      y_mm: 560.9
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u14
+      kind: liquid_connector
+      label: Tray QD position U14
+      x_mm: 25.0
+      y_mm: 605.35
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u15
+      kind: liquid_connector
+      label: Tray QD position U15
+      x_mm: 25.0
+      y_mm: 649.8
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u16
+      kind: liquid_connector
+      label: Tray QD position U16
+      x_mm: 25.0
+      y_mm: 694.25
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u17
+      kind: liquid_connector
+      label: Tray QD position U17
+      x_mm: 25.0
+      y_mm: 738.7
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u18
+      kind: liquid_connector
+      label: Tray QD position U18
+      x_mm: 25.0
+      y_mm: 783.15
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u19
+      kind: liquid_connector
+      label: Tray QD position U19
+      x_mm: 25.0
+      y_mm: 827.6
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u20
+      kind: liquid_connector
+      label: Tray QD position U20
+      x_mm: 25.0
+      y_mm: 872.05
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u21
+      kind: liquid_connector
+      label: Tray QD position U21
+      x_mm: 25.0
+      y_mm: 916.5
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u22
+      kind: liquid_connector
+      label: Tray QD position U22
+      x_mm: 25.0
+      y_mm: 960.95
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u23
+      kind: liquid_connector
+      label: Tray QD position U23
+      x_mm: 25.0
+      y_mm: 1005.4
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u24
+      kind: liquid_connector
+      label: Tray QD position U24
+      x_mm: 25.0
+      y_mm: 1049.85
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u25
+      kind: liquid_connector
+      label: Tray QD position U25
+      x_mm: 25.0
+      y_mm: 1094.3
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u26
+      kind: liquid_connector
+      label: Tray QD position U26
+      x_mm: 25.0
+      y_mm: 1138.75
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u27
+      kind: liquid_connector
+      label: Tray QD position U27
+      x_mm: 25.0
+      y_mm: 1183.2
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u28
+      kind: liquid_connector
+      label: Tray QD position U28
+      x_mm: 25.0
+      y_mm: 1227.65
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u29
+      kind: liquid_connector
+      label: Tray QD position U29
+      x_mm: 25.0
+      y_mm: 1272.1
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u30
+      kind: liquid_connector
+      label: Tray QD position U30
+      x_mm: 25.0
+      y_mm: 1316.55
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u31
+      kind: liquid_connector
+      label: Tray QD position U31
+      x_mm: 25.0
+      y_mm: 1361.0
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u32
+      kind: liquid_connector
+      label: Tray QD position U32
+      x_mm: 25.0
+      y_mm: 1405.45
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u33
+      kind: liquid_connector
+      label: Tray QD position U33
+      x_mm: 25.0
+      y_mm: 1449.9
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u34
+      kind: liquid_connector
+      label: Tray QD position U34
+      x_mm: 25.0
+      y_mm: 1494.35
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u35
+      kind: liquid_connector
+      label: Tray QD position U35
+      x_mm: 25.0
+      y_mm: 1538.8
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u36
+      kind: liquid_connector
+      label: Tray QD position U36
+      x_mm: 25.0
+      y_mm: 1583.25
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u37
+      kind: liquid_connector
+      label: Tray QD position U37
+      x_mm: 25.0
+      y_mm: 1627.7
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u38
+      kind: liquid_connector
+      label: Tray QD position U38
+      x_mm: 25.0
+      y_mm: 1672.15
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u39
+      kind: liquid_connector
+      label: Tray QD position U39
+      x_mm: 25.0
+      y_mm: 1716.6
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u40
+      kind: liquid_connector
+      label: Tray QD position U40
+      x_mm: 25.0
+      y_mm: 1761.05
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u41
+      kind: liquid_connector
+      label: Tray QD position U41
+      x_mm: 25.0
+      y_mm: 1805.5
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u42
+      kind: liquid_connector
+      label: Tray QD position U42
+      x_mm: 25.0
+      y_mm: 1849.95
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u43
+      kind: liquid_connector
+      label: Tray QD position U43
+      x_mm: 25.0
+      y_mm: 1894.4
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u44
+      kind: liquid_connector
+      label: Tray QD position U44
+      x_mm: 25.0
+      y_mm: 1938.85
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u45
+      kind: liquid_connector
+      label: Tray QD position U45
+      x_mm: 25.0
+      y_mm: 1983.3
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u46
+      kind: liquid_connector
+      label: Tray QD position U46
+      x_mm: 25.0
+      y_mm: 2027.75
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u47
+      kind: liquid_connector
+      label: Tray QD position U47
+      x_mm: 25.0
+      y_mm: 2072.2
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions
+    - id: qd-u48
+      kind: liquid_connector
+      label: Tray QD position U48
+      x_mm: 25.0
+      y_mm: 2116.65
+      w_mm: 21.0
+      h_mm: 21.0
+      shape: round
+      z_mm: 15
+      connector: uqd04
+      tol_mm: 10
+      conf: estimate
+      note: height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions

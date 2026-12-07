@@ -1,0 +1,1276 @@
+{
+ "id": "supermicro-ars-121gl-nb3-lc",
+ "title": "Supermicro ARS-121GL-NB3-LC (1U GB300 NVL72 compute tray)",
+ "vendor": "Supermicro",
+ "category": "it.gpu_server",
+ "ru": 1,
+ "lod": 200,
+ "lod_note": "Rear (QDs, busbar clip, 8 NVLink connectors) measured from Supermicro's sibling NVL72 tray ARS-121GL-NBO-LCC rear photo (QRG-2846): same MGX blind-mate interface, agrees with the NVIDIA reference tray to 1-3 mm, tol 4. Front laid out from the sibling's front photo (conf estimate, tol 10): Supermicro publishes no figure, manual or dimensions for the NB3-LC itself, and the sibling (MNL-2846) is a GB200 tray with ConnectX-7 OSFP cards, so its front is not confirmed for the GB300/CX-8 tray: LOD 200.",
+ "tolerance_mm": 10.0,
+ "tolerance_min_mm": 4.0,
+ "method": [
+  "rectified-photo",
+  "scaled-figure"
+ ],
+ "estimated": true,
+ "sources": [
+  {
+   "key": "mnl-2846",
+   "kind": "user_guide",
+   "title": "ARS-121GL-NBO-LCC User's Manual (MNL-2846), Revision 1.0: sibling GB200 NVL72 compute tray",
+   "url": "https://www.supermicro.com/manuals/superserver/1U/MNL-2846.pdf",
+   "rev": "1.0",
+   "accessed": "2026-12-07",
+   "note": "Figure 1-1 System: Front View p. 9 and Figure 1-7 System: Rear View p. 13 (the same photographs as QRG-2846); Appendix B form factor. Basis for this spec. Not used: MNL-2508 (indexed under ARS-121GL-NBO-LCC but shows a 1U 2.5-inch-bay Grace server) and MNL-2880 (ARS-121GL-NB2B-LCC, standalone GB200 NVL4 1U)"
+  },
+  {
+   "key": "qrg-2846",
+   "kind": "user_guide",
+   "title": "SuperServer ARS-121GL-NBO-LCC Quick Reference Guide (MNL-2846-QRG-100), sibling NVL72 tray",
+   "url": "https://www.supermicro.com/QuickRefs/superserver/1U/QRG-2846.pdf",
+   "date": "2026",
+   "accessed": "2026-12-07"
+  },
+  {
+   "key": "mgx-ref",
+   "kind": "other",
+   "title": "Reference GB300 tray dimensions and rear layout via specs/nvidia-gb300-compute-tray.yaml (Lenovo LP2357)",
+   "url": "https://lenovopress.lenovo.com/lp2357.pdf",
+   "accessed": "2026-12-07"
+  },
+  {
+   "key": "sc-gb300",
+   "title": "Supermicro NVIDIA GB300 NVL72 datasheet",
+   "url": "https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB300_NVL72.pdf",
+   "date": "2025-09-12",
+   "accessed": "2026-12-06",
+   "kind": "datasheet"
+  },
+  {
+   "key": "pp",
+   "title": "Supermicro SRS-GB300-NVL72 product page",
+   "url": "https://www.supermicro.com/en/products/system/gpu/48u/srs-gb300-nvl72",
+   "accessed": "2026-12-06",
+   "kind": "product_page"
+  }
+ ],
+ "spec": "catalogue/models3d/specs/supermicro-ars-121gl-nb3-lc.yaml",
+ "model_file": "catalogue/models/supermicro/ars-121gl-nb3-lc.yaml",
+ "aliases": [],
+ "flange_setback_mm": null,
+ "mount": "rack",
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "bbox_mm": {
+  "W": 438.4,
+  "D": 766.0,
+  "H": 43.6,
+  "box": [
+   0,
+   0,
+   0,
+   438.4,
+   766.0,
+   43.6
+  ]
+ },
+ "generated": "2026-12-07",
+ "notes": null,
+ "warnings": [],
+ "files": {
+  "glb": "model.glb",
+  "step": "model.step",
+  "front_png": "front.png",
+  "rear_png": "rear.png",
+  "3d_front_png": "3d-front.png",
+  "3d_front_io_png": "3d-front-io.png",
+  "3d_rear_png": "3d-rear.png",
+  "3d_rear_io_png": "3d-rear-io.png"
+ },
+ "nodes": {
+  "chassis": {
+   "kind": "chassis",
+   "bbox_mm": [
+    0,
+    0,
+    0,
+    438.4,
+    766.0,
+    43.6
+   ]
+  },
+  "zone:rear:z-nvlink": {
+   "face": "rear",
+   "kind": "io_zone",
+   "label": "NVLink spine connectors (4x2)",
+   "zone": true,
+   "bbox_mm": [
+    41.9,
+    766.0,
+    4.5,
+    401.9,
+    766.2,
+    39.5
+   ]
+  },
+  "zone:front:z-right": {
+   "face": "front",
+   "kind": "io_zone",
+   "label": "Right: BlueField-3 (top) + OSFP card (bottom)",
+   "zone": true,
+   "bbox_mm": [
+    297.8,
+    -0.2,
+    0.0,
+    436.0,
+    0.0,
+    43.6
+   ]
+  },
+  "zone:front:z-fio": {
+   "face": "front",
+   "kind": "io_zone",
+   "label": "Front I/O panel",
+   "zone": true,
+   "bbox_mm": [
+    264.9,
+    -0.2,
+    0.0,
+    302.4,
+    0.0,
+    43.6
+   ]
+  },
+  "zone:front:z-drives": {
+   "face": "front",
+   "kind": "drive_zone",
+   "label": "8x E1.S",
+   "zone": true,
+   "bbox_mm": [
+    136.4,
+    -0.2,
+    0.0,
+    267.8,
+    0.0,
+    43.6
+   ]
+  },
+  "zone:front:z-left": {
+   "face": "front",
+   "kind": "io_zone",
+   "label": "Left: BlueField-3 (top) + OSFP card (bottom)",
+   "zone": true,
+   "bbox_mm": [
+    0.0,
+    -0.2,
+    0.0,
+    133.6,
+    0.0,
+    43.6
+   ]
+  },
+  "feat:front:osfp1": {
+   "face": "front",
+   "feature": "front.osfp1",
+   "kind": "port",
+   "label": "OSFP 1 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 27.7,
+   "y_mm": 10.4,
+   "w_mm": 23.4,
+   "h_mm": 12.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    16.8,
+    11.0,
+    5.2,
+    38.6,
+    12.0,
+    15.7
+   ]
+  },
+  "feat:front:osfp2": {
+   "face": "front",
+   "feature": "front.osfp2",
+   "kind": "port",
+   "label": "OSFP 2 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 73.8,
+   "y_mm": 10.4,
+   "w_mm": 23.4,
+   "h_mm": 12.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    62.9,
+    11.0,
+    5.2,
+    84.7,
+    12.0,
+    15.7
+   ]
+  },
+  "feat:front:osfp3": {
+   "face": "front",
+   "feature": "front.osfp3",
+   "kind": "port",
+   "label": "OSFP 3 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 332.4,
+   "y_mm": 10.4,
+   "w_mm": 23.4,
+   "h_mm": 12.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    321.5,
+    11.0,
+    5.2,
+    343.3,
+    12.0,
+    15.7
+   ]
+  },
+  "feat:front:osfp4": {
+   "face": "front",
+   "feature": "front.osfp4",
+   "kind": "port",
+   "label": "OSFP 4 (ConnectX-8 800G)",
+   "connector": "osfp",
+   "x_mm": 378.6,
+   "y_mm": 10.4,
+   "w_mm": 23.4,
+   "h_mm": 12.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    367.7,
+    11.0,
+    5.2,
+    389.5,
+    12.0,
+    15.7
+   ]
+  },
+  "feat:front:bf3-1-p1": {
+   "face": "front",
+   "feature": "front.bf3-1-p1",
+   "kind": "port",
+   "label": "BlueField-3 DPU 1 port 1 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 70.8,
+   "y_mm": 33.4,
+   "w_mm": 20.4,
+   "h_mm": 11.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    61.4,
+    11.0,
+    28.6,
+    80.2,
+    12.0,
+    38.1
+   ]
+  },
+  "feat:front:bf3-1-p2": {
+   "face": "front",
+   "feature": "front.bf3-1-p2",
+   "kind": "port",
+   "label": "BlueField-3 DPU 1 port 2 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 92.6,
+   "y_mm": 33.4,
+   "w_mm": 20.4,
+   "h_mm": 11.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    83.2,
+    11.0,
+    28.6,
+    102.0,
+    12.0,
+    38.1
+   ]
+  },
+  "feat:front:bf3-1-oob": {
+   "face": "front",
+   "feature": "front.bf3-1-oob",
+   "kind": "port",
+   "label": "BlueField-3 DPU 1 OOB 1GbE RJ45",
+   "connector": "rj45",
+   "x_mm": 34.0,
+   "y_mm": 33.4,
+   "w_mm": 17.3,
+   "h_mm": 11.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    26.1,
+    11.0,
+    28.6,
+    41.9,
+    12.0,
+    38.1
+   ]
+  },
+  "feat:front:bf3-2-p1": {
+   "face": "front",
+   "feature": "front.bf3-2-p1",
+   "kind": "port",
+   "label": "BlueField-3 DPU 2 port 1 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 375.1,
+   "y_mm": 33.9,
+   "w_mm": 20.4,
+   "h_mm": 11.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    365.7,
+    11.0,
+    29.1,
+    384.5,
+    12.0,
+    38.6
+   ]
+  },
+  "feat:front:bf3-2-p2": {
+   "face": "front",
+   "feature": "front.bf3-2-p2",
+   "kind": "port",
+   "label": "BlueField-3 DPU 2 port 2 (QSFP112)",
+   "connector": "qsfp112",
+   "x_mm": 397.1,
+   "y_mm": 33.9,
+   "w_mm": 20.4,
+   "h_mm": 11.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    387.7,
+    11.0,
+    29.1,
+    406.5,
+    12.0,
+    38.6
+   ]
+  },
+  "feat:front:bf3-2-oob": {
+   "face": "front",
+   "feature": "front.bf3-2-oob",
+   "kind": "port",
+   "label": "BlueField-3 DPU 2 OOB 1GbE RJ45",
+   "connector": "rj45",
+   "x_mm": 338.3,
+   "y_mm": 33.4,
+   "w_mm": 17.3,
+   "h_mm": 11.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    330.4,
+    11.0,
+    28.6,
+    346.2,
+    12.0,
+    38.1
+   ]
+  },
+  "feat:front:lan": {
+   "face": "front",
+   "feature": "front.lan",
+   "kind": "port",
+   "label": "LAN port (RJ45, on the left OSFP card bracket)",
+   "connector": "rj45",
+   "x_mm": 110.9,
+   "y_mm": 10.4,
+   "w_mm": 16.6,
+   "h_mm": 12.1,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    103.4,
+    11.0,
+    5.2,
+    118.4,
+    12.0,
+    15.7
+   ]
+  },
+  "feat:front:bay0": {
+   "face": "front",
+   "feature": "front.bay0",
+   "kind": "drive_bay",
+   "label": "E1.S NVMe bay 0",
+   "x_mm": 145.4,
+   "y_mm": 21.8,
+   "w_mm": 15.0,
+   "h_mm": 41.2,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    138.3,
+    -0.5,
+    1.6,
+    152.5,
+    4.0,
+    42.0
+   ]
+  },
+  "feat:front:bay1": {
+   "face": "front",
+   "feature": "front.bay1",
+   "kind": "drive_bay",
+   "label": "E1.S NVMe bay 1",
+   "x_mm": 161.6,
+   "y_mm": 21.8,
+   "w_mm": 15.0,
+   "h_mm": 41.2,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    154.5,
+    -0.5,
+    1.6,
+    168.7,
+    4.0,
+    42.0
+   ]
+  },
+  "feat:front:bay2": {
+   "face": "front",
+   "feature": "front.bay2",
+   "kind": "drive_bay",
+   "label": "E1.S NVMe bay 2",
+   "x_mm": 178.2,
+   "y_mm": 21.8,
+   "w_mm": 15.0,
+   "h_mm": 41.2,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    171.1,
+    -0.5,
+    1.6,
+    185.3,
+    4.0,
+    42.0
+   ]
+  },
+  "feat:front:bay3": {
+   "face": "front",
+   "feature": "front.bay3",
+   "kind": "drive_bay",
+   "label": "E1.S NVMe bay 3",
+   "x_mm": 194.5,
+   "y_mm": 21.8,
+   "w_mm": 15.0,
+   "h_mm": 41.2,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    187.4,
+    -0.5,
+    1.6,
+    201.6,
+    4.0,
+    42.0
+   ]
+  },
+  "feat:front:bay4": {
+   "face": "front",
+   "feature": "front.bay4",
+   "kind": "drive_bay",
+   "label": "E1.S NVMe bay 4",
+   "x_mm": 210.5,
+   "y_mm": 21.8,
+   "w_mm": 15.0,
+   "h_mm": 41.2,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    203.4,
+    -0.5,
+    1.6,
+    217.6,
+    4.0,
+    42.0
+   ]
+  },
+  "feat:front:bay5": {
+   "face": "front",
+   "feature": "front.bay5",
+   "kind": "drive_bay",
+   "label": "E1.S NVMe bay 5",
+   "x_mm": 226.7,
+   "y_mm": 21.8,
+   "w_mm": 15.0,
+   "h_mm": 41.2,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    219.6,
+    -0.5,
+    1.6,
+    233.8,
+    4.0,
+    42.0
+   ]
+  },
+  "feat:front:bay6": {
+   "face": "front",
+   "feature": "front.bay6",
+   "kind": "drive_bay",
+   "label": "E1.S NVMe bay 6",
+   "x_mm": 243.0,
+   "y_mm": 21.8,
+   "w_mm": 15.0,
+   "h_mm": 41.2,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    235.9,
+    -0.5,
+    1.6,
+    250.1,
+    4.0,
+    42.0
+   ]
+  },
+  "feat:front:bay7": {
+   "face": "front",
+   "feature": "front.bay7",
+   "kind": "drive_bay",
+   "label": "E1.S NVMe bay 7",
+   "x_mm": 258.9,
+   "y_mm": 21.8,
+   "w_mm": 15.0,
+   "h_mm": 41.2,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    251.8,
+    -0.5,
+    1.6,
+    266.0,
+    4.0,
+    42.0
+   ]
+  },
+  "feat:front:pwr": {
+   "face": "front",
+   "feature": "front.pwr",
+   "kind": "button",
+   "label": "Power button",
+   "x_mm": 272.4,
+   "y_mm": 38.3,
+   "w_mm": 5.0,
+   "h_mm": 5.0,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    269.9,
+    -2.0,
+    35.8,
+    274.9,
+    0.0,
+    40.8
+   ]
+  },
+  "feat:front:uid": {
+   "face": "front",
+   "feature": "front.uid",
+   "kind": "button",
+   "label": "UID button / LED",
+   "x_mm": 282.7,
+   "y_mm": 38.3,
+   "w_mm": 5.0,
+   "h_mm": 5.0,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    280.2,
+    -2.0,
+    35.8,
+    285.2,
+    0.0,
+    40.8
+   ]
+  },
+  "feat:front:reset": {
+   "face": "front",
+   "feature": "front.reset",
+   "kind": "button",
+   "label": "Reset button",
+   "x_mm": 292.8,
+   "y_mm": 38.3,
+   "w_mm": 5.0,
+   "h_mm": 5.0,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    290.3,
+    -2.0,
+    35.8,
+    295.3,
+    0.0,
+    40.8
+   ]
+  },
+  "feat:front:led-bmc1": {
+   "face": "front",
+   "feature": "front.led-bmc1",
+   "kind": "led",
+   "label": "BMC LED",
+   "x_mm": 271.2,
+   "y_mm": 26.9,
+   "w_mm": 2.5,
+   "h_mm": 2.0,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    269.9,
+    -1.0,
+    25.9,
+    272.4,
+    0.0,
+    27.9
+   ]
+  },
+  "feat:front:led-bmc2": {
+   "face": "front",
+   "feature": "front.led-bmc2",
+   "kind": "led",
+   "label": "BMC LED",
+   "x_mm": 283.4,
+   "y_mm": 26.9,
+   "w_mm": 2.5,
+   "h_mm": 2.0,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    282.1,
+    -1.0,
+    25.9,
+    284.6,
+    0.0,
+    27.9
+   ]
+  },
+  "feat:front:bmc": {
+   "face": "front",
+   "feature": "front.bmc",
+   "kind": "port",
+   "label": "BMC 1GbE RJ45",
+   "connector": "rj45",
+   "x_mm": 276.2,
+   "y_mm": 20.8,
+   "w_mm": 12.7,
+   "h_mm": 10.2,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    270.6,
+    11.0,
+    16.5,
+    281.8,
+    12.0,
+    25.1
+   ]
+  },
+  "feat:front:usb": {
+   "face": "front",
+   "feature": "front.usb",
+   "kind": "usb",
+   "label": "USB 3.0 Type-A",
+   "x_mm": 276.2,
+   "y_mm": 10.7,
+   "w_mm": 12.7,
+   "h_mm": 4.8,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    270.6,
+    9.0,
+    9.1,
+    281.8,
+    10.0,
+    12.3
+   ]
+  },
+  "feat:front:micro-usb": {
+   "face": "front",
+   "feature": "front.micro-usb",
+   "kind": "usb",
+   "label": "Micro-USB (console)",
+   "x_mm": 291.9,
+   "y_mm": 26.9,
+   "w_mm": 8.0,
+   "h_mm": 3.5,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    288.7,
+    9.0,
+    25.9,
+    295.1,
+    10.0,
+    27.8
+   ]
+  },
+  "feat:front:led-nvl": {
+   "face": "front",
+   "feature": "front.led-nvl",
+   "kind": "led",
+   "label": "NVLink LED",
+   "x_mm": 294.5,
+   "y_mm": 21.8,
+   "w_mm": 2.5,
+   "h_mm": 2.5,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    293.3,
+    -1.0,
+    20.6,
+    295.7,
+    0.0,
+    23.1
+   ]
+  },
+  "feat:front:led-fault": {
+   "face": "front",
+   "feature": "front.led-fault",
+   "kind": "led",
+   "label": "System fault LED",
+   "x_mm": 294.5,
+   "y_mm": 17.2,
+   "w_mm": 2.5,
+   "h_mm": 2.5,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    293.3,
+    -1.0,
+    15.9,
+    295.7,
+    0.0,
+    18.4
+   ]
+  },
+  "feat:front:minidp": {
+   "face": "front",
+   "feature": "front.minidp",
+   "kind": "video",
+   "label": "Mini DisplayPort",
+   "x_mm": 292.3,
+   "y_mm": 9.7,
+   "w_mm": 7.0,
+   "h_mm": 5.3,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "conf": "estimate",
+   "bbox_mm": [
+    289.6,
+    7.0,
+    7.8,
+    295.0,
+    8.0,
+    11.5
+   ]
+  },
+  "feat:front:ear-left": {
+   "face": "front",
+   "feature": "front.ear-left",
+   "kind": "ear",
+   "label": "Rack ear (left)",
+   "x_mm": -11.05,
+   "y_mm": 21.8,
+   "w_mm": 22.1,
+   "h_mm": 43.6,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -22.1,
+    -2.0,
+    0.0,
+    0.0,
+    0.0,
+    43.6
+   ]
+  },
+  "feat:front:ear-right": {
+   "face": "front",
+   "feature": "front.ear-right",
+   "kind": "ear",
+   "label": "Rack ear (right)",
+   "x_mm": 449.45,
+   "y_mm": 21.8,
+   "w_mm": 22.1,
+   "h_mm": 43.6,
+   "tol_mm": 10,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    438.4,
+    -2.0,
+    0.0,
+    460.5,
+    0.0,
+    43.6
+   ]
+  },
+  "feat:rear:lq-return": {
+   "face": "rear",
+   "feature": "rear.lq-return",
+   "kind": "liquid_connector",
+   "label": "Liquid QD out (return, red ring)",
+   "x_mm": 17.7,
+   "y_mm": 24.9,
+   "w_mm": 20.0,
+   "h_mm": 20.0,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    410.7,
+    766.0,
+    14.9,
+    430.7,
+    799.0,
+    34.9
+   ]
+  },
+  "feat:rear:lq-supply": {
+   "face": "rear",
+   "feature": "rear.lq-supply",
+   "kind": "liquid_connector",
+   "label": "Liquid QD in (supply, blue ring)",
+   "x_mm": 419.8,
+   "y_mm": 24.4,
+   "w_mm": 20.0,
+   "h_mm": 20.0,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    8.6,
+    766.0,
+    14.4,
+    28.6,
+    799.0,
+    34.4
+   ]
+  },
+  "feat:rear:busbar-clip": {
+   "face": "rear",
+   "feature": "rear.busbar-clip",
+   "kind": "other",
+   "label": "Bus bar clip (50 V DC)",
+   "x_mm": 216.9,
+   "y_mm": 20.1,
+   "w_mm": 24.1,
+   "h_mm": 35.5,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    209.4,
+    766.0,
+    2.4,
+    233.5,
+    766.5,
+    37.9
+   ]
+  },
+  "feat:rear:nvlink1": {
+   "face": "rear",
+   "feature": "rear.nvlink1",
+   "kind": "port",
+   "label": "NVLink cartridge connector 1",
+   "x_mm": 57.1,
+   "y_mm": 13.7,
+   "w_mm": 30.6,
+   "h_mm": 13.7,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    366.8,
+    754.0,
+    7.6,
+    395.8,
+    755.0,
+    19.8
+   ]
+  },
+  "feat:rear:nvlink1-guide": {
+   "face": "rear",
+   "feature": "rear.nvlink1-guide",
+   "kind": "latch",
+   "label": "NVLink connector 1 guide/latch block",
+   "x_mm": 53.2,
+   "y_mm": 29.5,
+   "w_mm": 11.9,
+   "h_mm": 14.4,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    379.2,
+    766.0,
+    22.3,
+    391.1,
+    766.5,
+    36.7
+   ]
+  },
+  "feat:rear:nvlink2": {
+   "face": "rear",
+   "feature": "rear.nvlink2",
+   "kind": "port",
+   "label": "NVLink cartridge connector 2",
+   "x_mm": 89.5,
+   "y_mm": 13.7,
+   "w_mm": 30.6,
+   "h_mm": 13.7,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    334.4,
+    754.0,
+    7.6,
+    363.4,
+    755.0,
+    19.8
+   ]
+  },
+  "feat:rear:nvlink2-guide": {
+   "face": "rear",
+   "feature": "rear.nvlink2-guide",
+   "kind": "latch",
+   "label": "NVLink connector 2 guide/latch block",
+   "x_mm": 91.5,
+   "y_mm": 29.5,
+   "w_mm": 11.9,
+   "h_mm": 14.4,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    340.9,
+    766.0,
+    22.3,
+    352.8,
+    766.5,
+    36.7
+   ]
+  },
+  "feat:rear:nvlink3": {
+   "face": "rear",
+   "feature": "rear.nvlink3",
+   "kind": "port",
+   "label": "NVLink cartridge connector 3",
+   "x_mm": 131.8,
+   "y_mm": 13.7,
+   "w_mm": 30.6,
+   "h_mm": 13.7,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    292.1,
+    754.0,
+    7.6,
+    321.1,
+    755.0,
+    19.8
+   ]
+  },
+  "feat:rear:nvlink3-guide": {
+   "face": "rear",
+   "feature": "rear.nvlink3-guide",
+   "kind": "latch",
+   "label": "NVLink connector 3 guide/latch block",
+   "x_mm": 128.0,
+   "y_mm": 29.5,
+   "w_mm": 11.9,
+   "h_mm": 14.4,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    304.4,
+    766.0,
+    22.3,
+    316.3,
+    766.5,
+    36.7
+   ]
+  },
+  "feat:rear:nvlink4": {
+   "face": "rear",
+   "feature": "rear.nvlink4",
+   "kind": "port",
+   "label": "NVLink cartridge connector 4",
+   "x_mm": 164.3,
+   "y_mm": 13.7,
+   "w_mm": 30.6,
+   "h_mm": 13.7,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    259.6,
+    754.0,
+    7.6,
+    288.6,
+    755.0,
+    19.8
+   ]
+  },
+  "feat:rear:nvlink4-guide": {
+   "face": "rear",
+   "feature": "rear.nvlink4-guide",
+   "kind": "latch",
+   "label": "NVLink connector 4 guide/latch block",
+   "x_mm": 166.2,
+   "y_mm": 29.5,
+   "w_mm": 11.9,
+   "h_mm": 14.4,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    266.2,
+    766.0,
+    22.3,
+    278.1,
+    766.5,
+    36.7
+   ]
+  },
+  "feat:rear:nvlink5": {
+   "face": "rear",
+   "feature": "rear.nvlink5",
+   "kind": "port",
+   "label": "NVLink cartridge connector 5",
+   "x_mm": 273.0,
+   "y_mm": 13.7,
+   "w_mm": 30.6,
+   "h_mm": 13.7,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    150.9,
+    754.0,
+    7.6,
+    179.9,
+    755.0,
+    19.8
+   ]
+  },
+  "feat:rear:nvlink5-guide": {
+   "face": "rear",
+   "feature": "rear.nvlink5-guide",
+   "kind": "latch",
+   "label": "NVLink connector 5 guide/latch block",
+   "x_mm": 269.2,
+   "y_mm": 29.5,
+   "w_mm": 11.9,
+   "h_mm": 14.4,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    163.2,
+    766.0,
+    22.3,
+    175.1,
+    766.5,
+    36.7
+   ]
+  },
+  "feat:rear:nvlink6": {
+   "face": "rear",
+   "feature": "rear.nvlink6",
+   "kind": "port",
+   "label": "NVLink cartridge connector 6",
+   "x_mm": 305.5,
+   "y_mm": 13.7,
+   "w_mm": 30.6,
+   "h_mm": 13.7,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    118.4,
+    754.0,
+    7.6,
+    147.4,
+    755.0,
+    19.8
+   ]
+  },
+  "feat:rear:nvlink6-guide": {
+   "face": "rear",
+   "feature": "rear.nvlink6-guide",
+   "kind": "latch",
+   "label": "NVLink connector 6 guide/latch block",
+   "x_mm": 307.4,
+   "y_mm": 29.5,
+   "w_mm": 11.9,
+   "h_mm": 14.4,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    125.1,
+    766.0,
+    22.3,
+    136.9,
+    766.5,
+    36.7
+   ]
+  },
+  "feat:rear:nvlink7": {
+   "face": "rear",
+   "feature": "rear.nvlink7",
+   "kind": "port",
+   "label": "NVLink cartridge connector 7",
+   "x_mm": 348.1,
+   "y_mm": 13.7,
+   "w_mm": 30.6,
+   "h_mm": 13.7,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    75.8,
+    754.0,
+    7.6,
+    104.8,
+    755.0,
+    19.8
+   ]
+  },
+  "feat:rear:nvlink7-guide": {
+   "face": "rear",
+   "feature": "rear.nvlink7-guide",
+   "kind": "latch",
+   "label": "NVLink connector 7 guide/latch block",
+   "x_mm": 344.3,
+   "y_mm": 29.5,
+   "w_mm": 11.9,
+   "h_mm": 14.4,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    88.1,
+    766.0,
+    22.3,
+    100.0,
+    766.5,
+    36.7
+   ]
+  },
+  "feat:rear:nvlink8": {
+   "face": "rear",
+   "feature": "rear.nvlink8",
+   "kind": "port",
+   "label": "NVLink cartridge connector 8",
+   "x_mm": 380.6,
+   "y_mm": 13.7,
+   "w_mm": 30.6,
+   "h_mm": 13.7,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    43.3,
+    754.0,
+    7.6,
+    72.3,
+    755.0,
+    19.8
+   ]
+  },
+  "feat:rear:nvlink8-guide": {
+   "face": "rear",
+   "feature": "rear.nvlink8-guide",
+   "kind": "latch",
+   "label": "NVLink connector 8 guide/latch block",
+   "x_mm": 382.5,
+   "y_mm": 29.5,
+   "w_mm": 11.9,
+   "h_mm": 14.4,
+   "tol_mm": 4,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    49.9,
+    766.0,
+    22.3,
+    61.8,
+    766.5,
+    36.7
+   ]
+  }
+ },
+ "triangles": 4884,
+ "feature_count": 51,
+ "faces": {
+  "front": {
+   "method": "rectified-photo",
+   "tol_mm": 10,
+   "figure": {
+    "src": "qrg-2846",
+    "ref": "MNL-2846 rev 1.0 Figure 1-1 System: Front View p. 9 (sibling ARS-121GL-NBO-LCC; = QRG-2846 photo, 1943 x 326 px)",
+    "url": "https://www.supermicro.com/QuickRefs/superserver/1U/QRG-2846.pdf",
+    "orthographic": false,
+    "labelled": true,
+    "px_per_mm": {
+     "x": 4.266,
+     "y": 4.128
+    },
+    "scale_ref": "body 1870 x 180 px = 438 x 43.6 mm",
+    "check": "OSFP cage 23.4 mm wide (OSFP ~23); sx/sy differ 3 % (camera above)"
+   },
+   "features": 32,
+   "zones": 4
+  },
+  "rear": {
+   "method": "scaled-figure",
+   "tol_mm": 4,
+   "figure": {
+    "src": "qrg-2846",
+    "ref": "MNL-2846 rev 1.0 Figure 1-7 System: Rear View p. 13 (sibling ARS-121GL-NBO-LCC; = QRG-2846 photo, 1950 x 335 px)",
+    "url": "https://www.supermicro.com/QuickRefs/superserver/1U/QRG-2846.pdf",
+    "orthographic": true,
+    "labelled": true,
+    "px_per_mm": {
+     "x": 4.188,
+     "y": 4.174
+    },
+    "scale_ref": "body 1836 px = 438 mm; 182 px = 43.6 mm",
+    "check": "sx/sy differ 0.4 %; QD centres 17.7 / 419.6 mm vs reference tray 16.9 / 420.2; busbar 216.7 vs 217.7 mm"
+   },
+   "features": 19,
+   "zones": 1
+  }
+ }
+}

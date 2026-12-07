@@ -1,0 +1,15 @@
+---
+manufacturer: Inventec
+model: P9000G7 (AC)
+slug: inventec-p9000g7-ac
+u_height: 10
+is_full_depth: true
+airflow: front-to-rear
+comments: '10U air-cooled NVIDIA HGX B300 8-GPU server with dual Intel Xeon 6 (6700E,
+  or 6700P/6500P), ConnectX-8 SuperNICs integrated on the GPU board (8x 800G OSFP
+  E-W), Inventec retimer board, up to 8 (+4 optional) U.2 NVMe, decoupled 54 V (6x
+  3300 W ATS, 5+1) and 12 V (2x 2000 W, 1+1) power, 15x 8086 GPU fans + 5x 8056 CPU
+  fans, AST2600 BMC.
+
+
+  Sources: https://ebg.inventec.com/en/product/Server/10U/P9000G7(AC), https://ebg.inventec.com/en/tool-download/product_files/file/207'

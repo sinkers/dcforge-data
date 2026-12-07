@@ -1,0 +1,1984 @@
+{
+ "id": "supermicro-as-5126gs-tnrt",
+ "title": "Supermicro AS-5126GS-TNRT (5U air, 10 PCIe GPU, AMD)",
+ "vendor": "Supermicro",
+ "category": "it.gpu_server",
+ "ru": 5,
+ "lod": 300,
+ "lod_note": "Front scaled from the Fig 1-1 photo (MNL-2767 p15; camera slightly above, rectified per axis), control panel from Fig 1-4 (p19), rear from the straight-on Fig 1-5 photo (p21) with the page's PSU1-6 callouts. Every fan, bay, slot, PSU, inlet, port, LED and button positioned at tol 3-5 mm. Modelled as the TNRT SKU (NVMe 0-3, SATA 20-21, other bays blank; slots 1-4, 6, 8-12). Assumed: fan-module numbering.",
+ "tolerance_mm": 5.0,
+ "tolerance_min_mm": 3.0,
+ "method": [
+  "rectified-photo",
+  "scaled-figure"
+ ],
+ "estimated": null,
+ "sources": [
+  {
+   "key": "mnl-2767",
+   "kind": "user_guide",
+   "title": "Supermicro AS-5126GS-TNRT / AS-5126GS-TNRT2 User's Manual MNL-2767 rev 1.0c",
+   "url": "https://www.supermicro.com/manuals/superserver/5U/MNL-2767.pdf",
+   "accessed": "2026-12-07",
+   "rev": "1.0c",
+   "note": "local copy /srv/data/workspace/sd-dc/vendor-docs/supermicro/MNL-2767.pdf (index.json); figures read from the embedded images, not stored"
+  },
+  {
+   "key": "ds",
+   "title": "AS-5126GS-TNRT datasheet (generated PDF)",
+   "url": "https://www.supermicro.com/en/products/system/datasheet/as-5126gs-tnrt",
+   "date": "2026-12-02",
+   "accessed": "2026-12-06",
+   "kind": "datasheet"
+  },
+  {
+   "key": "pp",
+   "title": "Supermicro AS-5126GS-TNRT product page",
+   "url": "https://www.supermicro.com/en/products/system/gpu/5u/as-5126gs-tnrt",
+   "accessed": "2026-12-06",
+   "kind": "product_page"
+  },
+  {
+   "key": "srs-rtxpro",
+   "title": "Supermicro SRS-48UAC-RTXPRO SuperCluster page",
+   "url": "https://www.supermicro.com/en/products/supercluster/srs-48uac-rtxpro",
+   "accessed": "2026-12-06",
+   "kind": "product_page"
+  },
+  {
+   "key": "rtx-ds",
+   "title": "Supermicro Enterprise Solutions featuring NVIDIA RTX PRO Blackwell Server Edition GPUs",
+   "url": "https://www.supermicro.com/datasheet/datasheet_Supermicro_RTX_PRO_BSE.pdf",
+   "date": "2026-03-14",
+   "accessed": "2026-12-06",
+   "kind": "datasheet"
+  },
+  {
+   "key": "smc-bmc-pw",
+   "title": "Supermicro BMC Unique Password Security Feature",
+   "url": "https://www.supermicro.com/en/support/BMC_Unique_Password",
+   "date": "2019-11",
+   "accessed": "2026-12-06",
+   "kind": "other"
+  },
+  {
+   "key": "smc-security",
+   "title": "Supermicro Security Center (BMC feature matrix)",
+   "url": "https://www.supermicro.com/en/support/security_center",
+   "accessed": "2026-12-06",
+   "kind": "other"
+  },
+  {
+   "key": "smc-redfish",
+   "title": "Supermicro Redfish Reference Guide (HTML)",
+   "url": "https://www.supermicro.com/manuals/other/redfish-ref-guide-html",
+   "accessed": "2026-12-06",
+   "kind": "other"
+  }
+ ],
+ "spec": "catalogue/models3d/specs/supermicro-as-5126gs-tnrt.yaml",
+ "model_file": "catalogue/models/supermicro/as-5126gs-tnrt.yaml",
+ "aliases": [
+  "AS -5126GS-TNRT"
+ ],
+ "flange_setback_mm": null,
+ "mount": "rack",
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "bbox_mm": {
+  "W": 438.0,
+  "D": 786.1,
+  "H": 222.5,
+  "box": [
+   0,
+   0,
+   0,
+   438.0,
+   786.1,
+   222.5
+  ]
+ },
+ "generated": "2026-12-07",
+ "notes": null,
+ "warnings": [],
+ "files": {
+  "glb": "model.glb",
+  "step": "model.step",
+  "front_png": "front.png",
+  "rear_png": "rear.png",
+  "3d_front_png": "3d-front.png",
+  "3d_front_io_png": "3d-front-io.png",
+  "3d_rear_png": "3d-rear.png",
+  "3d_rear_io_png": "3d-rear-io.png"
+ },
+ "nodes": {
+  "chassis": {
+   "kind": "chassis",
+   "bbox_mm": [
+    0,
+    0,
+    0,
+    438.0,
+    786.1,
+    222.5
+   ]
+  },
+  "zone:rear:z-psu-r": {
+   "face": "rear",
+   "kind": "psu_zone",
+   "label": "PSU2, PSU5, PSU1",
+   "zone": true,
+   "bbox_mm": [
+    0.6,
+    786.1,
+    3.2,
+    153.8,
+    786.3,
+    87.3
+   ]
+  },
+  "zone:rear:z-io": {
+   "face": "rear",
+   "kind": "io_zone",
+   "label": "LAN, USB, BMC, COM, VGA, AIOM",
+   "zone": true,
+   "bbox_mm": [
+    154.9,
+    786.1,
+    3.2,
+    283.3,
+    786.3,
+    47.4
+   ]
+  },
+  "zone:rear:z-psu-l": {
+   "face": "rear",
+   "kind": "psu_zone",
+   "label": "PSU6, PSU4, PSU3",
+   "zone": true,
+   "bbox_mm": [
+    285.5,
+    786.1,
+    3.2,
+    436.5,
+    786.3,
+    87.3
+   ]
+  },
+  "zone:rear:z-pcie": {
+   "face": "rear",
+   "kind": "io_zone",
+   "label": "PCIe slots (FHFL, double-width GPUs)",
+   "zone": true,
+   "bbox_mm": [
+    1.7,
+    786.1,
+    89.4,
+    436.5,
+    786.3,
+    206.9
+   ]
+  },
+  "zone:front:z-drives": {
+   "face": "front",
+   "kind": "drive_zone",
+   "label": "24 bay positions (TNRT: 0-3 NVMe, 20-21 SATA)",
+   "zone": true,
+   "bbox_mm": [
+    10.5,
+    -0.2,
+    2.6,
+    427.5,
+    0.0,
+    84.7
+   ]
+  },
+  "zone:front:z-fans": {
+   "face": "front",
+   "kind": "fan_zone",
+   "label": "Front fan modules 1-5",
+   "zone": true,
+   "bbox_mm": [
+    1.6,
+    -0.2,
+    142.4,
+    437.4,
+    0.0,
+    222.6
+   ]
+  },
+  "feat:front:fan1": {
+   "face": "front",
+   "feature": "front.fan1",
+   "kind": "fan",
+   "label": "Heavy-duty fan module 1",
+   "x_mm": 44.8,
+   "y_mm": 182.7,
+   "w_mm": 85.2,
+   "h_mm": 78.4,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    3.0,
+    3.0,
+    144.3,
+    86.6,
+    6.0,
+    221.1
+   ]
+  },
+  "feat:front:fan2": {
+   "face": "front",
+   "feature": "front.fan2",
+   "kind": "fan",
+   "label": "Heavy-duty fan module 2",
+   "x_mm": 131.4,
+   "y_mm": 182.7,
+   "w_mm": 86.2,
+   "h_mm": 78.4,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    89.1,
+    3.0,
+    144.3,
+    173.7,
+    6.0,
+    221.1
+   ]
+  },
+  "feat:front:fan3": {
+   "face": "front",
+   "feature": "front.fan3",
+   "kind": "fan",
+   "label": "Heavy-duty fan module 3",
+   "x_mm": 218.8,
+   "y_mm": 182.7,
+   "w_mm": 86.2,
+   "h_mm": 78.4,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    176.5,
+    3.0,
+    144.3,
+    261.1,
+    6.0,
+    221.1
+   ]
+  },
+  "feat:front:fan4": {
+   "face": "front",
+   "feature": "front.fan4",
+   "kind": "fan",
+   "label": "Heavy-duty fan module 4",
+   "x_mm": 306.2,
+   "y_mm": 182.7,
+   "w_mm": 86.2,
+   "h_mm": 78.4,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    263.9,
+    3.0,
+    144.3,
+    348.5,
+    6.0,
+    221.1
+   ]
+  },
+  "feat:front:fan5": {
+   "face": "front",
+   "feature": "front.fan5",
+   "kind": "fan",
+   "label": "Heavy-duty fan module 5",
+   "x_mm": 392.8,
+   "y_mm": 182.7,
+   "w_mm": 87.2,
+   "h_mm": 78.4,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    350.0,
+    3.0,
+    144.3,
+    435.6,
+    6.0,
+    221.1
+   ]
+  },
+  "feat:front:vent-mid": {
+   "face": "front",
+   "feature": "front.vent-mid",
+   "kind": "vent",
+   "label": "Vented panel (GPU air intake)",
+   "x_mm": 219.0,
+   "y_mm": 114.8,
+   "w_mm": 432.8,
+   "h_mm": 52.4,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    3.4,
+    2.0,
+    89.4,
+    434.6,
+    3.0,
+    140.2
+   ]
+  },
+  "feat:front:bay0": {
+   "face": "front",
+   "feature": "front.bay0",
+   "kind": "drive_bay",
+   "label": "2.5in NVMe hot-swap bay 0",
+   "x_mm": 19.0,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    12.1,
+    -0.5,
+    4.0,
+    25.9,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay1": {
+   "face": "front",
+   "feature": "front.bay1",
+   "kind": "drive_bay",
+   "label": "2.5in NVMe hot-swap bay 1",
+   "x_mm": 36.4,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    29.4,
+    -0.5,
+    4.0,
+    43.3,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay2": {
+   "face": "front",
+   "feature": "front.bay2",
+   "kind": "drive_bay",
+   "label": "2.5in NVMe hot-swap bay 2",
+   "x_mm": 53.8,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    46.8,
+    -0.5,
+    4.0,
+    60.8,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay3": {
+   "face": "front",
+   "feature": "front.bay3",
+   "kind": "drive_bay",
+   "label": "2.5in NVMe hot-swap bay 3",
+   "x_mm": 71.1,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    64.1,
+    -0.5,
+    4.0,
+    78.0,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay4": {
+   "face": "front",
+   "feature": "front.bay4",
+   "kind": "drive_bay",
+   "label": "2.5in bay 4 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 88.5,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    81.5,
+    -0.5,
+    4.0,
+    95.5,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay5": {
+   "face": "front",
+   "feature": "front.bay5",
+   "kind": "drive_bay",
+   "label": "2.5in bay 5 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 105.9,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    99.0,
+    -0.5,
+    4.0,
+    112.9,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay6": {
+   "face": "front",
+   "feature": "front.bay6",
+   "kind": "drive_bay",
+   "label": "2.5in bay 6 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 123.3,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    116.3,
+    -0.5,
+    4.0,
+    130.2,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay7": {
+   "face": "front",
+   "feature": "front.bay7",
+   "kind": "drive_bay",
+   "label": "2.5in bay 7 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 140.6,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    133.7,
+    -0.5,
+    4.0,
+    147.5,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay8": {
+   "face": "front",
+   "feature": "front.bay8",
+   "kind": "drive_bay",
+   "label": "2.5in bay 8 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 158.0,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    151.1,
+    -0.5,
+    4.0,
+    164.9,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay9": {
+   "face": "front",
+   "feature": "front.bay9",
+   "kind": "drive_bay",
+   "label": "2.5in bay 9 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 175.4,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    168.5,
+    -0.5,
+    4.0,
+    182.3,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay10": {
+   "face": "front",
+   "feature": "front.bay10",
+   "kind": "drive_bay",
+   "label": "2.5in bay 10 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 192.8,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    185.9,
+    -0.5,
+    4.0,
+    199.8,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay11": {
+   "face": "front",
+   "feature": "front.bay11",
+   "kind": "drive_bay",
+   "label": "2.5in bay 11 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 210.1,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    203.2,
+    -0.5,
+    4.0,
+    217.0,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay12": {
+   "face": "front",
+   "feature": "front.bay12",
+   "kind": "drive_bay",
+   "label": "2.5in bay 12 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 227.5,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    220.6,
+    -0.5,
+    4.0,
+    234.4,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay13": {
+   "face": "front",
+   "feature": "front.bay13",
+   "kind": "drive_bay",
+   "label": "2.5in bay 13 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 244.9,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    238.0,
+    -0.5,
+    4.0,
+    251.8,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay14": {
+   "face": "front",
+   "feature": "front.bay14",
+   "kind": "drive_bay",
+   "label": "2.5in bay 14 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 262.2,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    255.2,
+    -0.5,
+    4.0,
+    269.1,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay15": {
+   "face": "front",
+   "feature": "front.bay15",
+   "kind": "drive_bay",
+   "label": "2.5in bay 15 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 279.6,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    272.7,
+    -0.5,
+    4.0,
+    286.6,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay16": {
+   "face": "front",
+   "feature": "front.bay16",
+   "kind": "drive_bay",
+   "label": "2.5in bay 16 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 297.0,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    290.1,
+    -0.5,
+    4.0,
+    303.9,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay17": {
+   "face": "front",
+   "feature": "front.bay17",
+   "kind": "drive_bay",
+   "label": "2.5in bay 17 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 314.4,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    307.4,
+    -0.5,
+    4.0,
+    321.3,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay18": {
+   "face": "front",
+   "feature": "front.bay18",
+   "kind": "drive_bay",
+   "label": "2.5in bay 18 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 331.7,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    324.8,
+    -0.5,
+    4.0,
+    338.6,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay19": {
+   "face": "front",
+   "feature": "front.bay19",
+   "kind": "drive_bay",
+   "label": "2.5in bay 19 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 349.1,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    342.2,
+    -0.5,
+    4.0,
+    356.1,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay20": {
+   "face": "front",
+   "feature": "front.bay20",
+   "kind": "drive_bay",
+   "label": "2.5in SATA hot-swap bay 20",
+   "x_mm": 366.5,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    359.6,
+    -0.5,
+    4.0,
+    373.4,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay21": {
+   "face": "front",
+   "feature": "front.bay21",
+   "kind": "drive_bay",
+   "label": "2.5in SATA hot-swap bay 21",
+   "x_mm": 383.9,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    376.9,
+    -0.5,
+    4.0,
+    390.8,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay22": {
+   "face": "front",
+   "feature": "front.bay22",
+   "kind": "drive_bay",
+   "label": "2.5in bay 22 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 401.2,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    394.2,
+    -0.5,
+    4.0,
+    408.1,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:bay23": {
+   "face": "front",
+   "feature": "front.bay23",
+   "kind": "drive_bay",
+   "label": "2.5in bay 23 (blank tray on TNRT; 8-15 NVMe on TNRT2)",
+   "x_mm": 418.6,
+   "y_mm": 43.7,
+   "w_mm": 14.7,
+   "h_mm": 80.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    411.7,
+    -0.5,
+    4.0,
+    425.6,
+    4.0,
+    83.5
+   ]
+  },
+  "feat:front:service-tag": {
+   "face": "front",
+   "feature": "front.service-tag",
+   "kind": "label",
+   "label": "Pull-out service/asset tag (BMC password)",
+   "x_mm": 6.0,
+   "y_mm": 36.1,
+   "w_mm": 5.0,
+   "h_mm": 47.5,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    3.5,
+    -0.3,
+    12.4,
+    8.5,
+    0.0,
+    59.9
+   ]
+  },
+  "feat:front:cp": {
+   "face": "front",
+   "feature": "front.cp",
+   "kind": "other",
+   "label": "Control panel (left ear)",
+   "x_mm": -12.0,
+   "y_mm": 27.6,
+   "w_mm": 15.3,
+   "h_mm": 54.3,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -19.6,
+    -0.5,
+    0.5,
+    -4.3,
+    0.0,
+    54.8
+   ]
+  },
+  "feat:front:pwr": {
+   "face": "front",
+   "feature": "front.pwr",
+   "kind": "button",
+   "label": "Power button",
+   "x_mm": -13.9,
+   "y_mm": 49.5,
+   "w_mm": 5.2,
+   "h_mm": 5.4,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -16.5,
+    -2.0,
+    46.9,
+    -11.3,
+    0.0,
+    52.1
+   ]
+  },
+  "feat:front:reset": {
+   "face": "front",
+   "feature": "front.reset",
+   "kind": "button",
+   "label": "Reset / UID button",
+   "x_mm": -13.9,
+   "y_mm": 42.7,
+   "w_mm": 2.4,
+   "h_mm": 2.5,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -15.1,
+    -2.0,
+    41.5,
+    -12.7,
+    0.0,
+    43.9
+   ]
+  },
+  "feat:front:led-pwr": {
+   "face": "front",
+   "feature": "front.led-pwr",
+   "kind": "led",
+   "label": "Power LED",
+   "x_mm": -9.1,
+   "y_mm": 33.4,
+   "w_mm": 3.6,
+   "h_mm": 1.2,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -10.9,
+    -1.0,
+    32.8,
+    -7.3,
+    0.0,
+    34.0
+   ]
+  },
+  "feat:front:led-hdd": {
+   "face": "front",
+   "feature": "front.led-hdd",
+   "kind": "led",
+   "label": "Drive activity LED",
+   "x_mm": -9.1,
+   "y_mm": 27.5,
+   "w_mm": 3.6,
+   "h_mm": 1.2,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -10.9,
+    -1.0,
+    26.9,
+    -7.3,
+    0.0,
+    28.1
+   ]
+  },
+  "feat:front:led-nic1": {
+   "face": "front",
+   "feature": "front.led-nic1",
+   "kind": "led",
+   "label": "NIC (LAN1) LED",
+   "x_mm": -9.1,
+   "y_mm": 21.5,
+   "w_mm": 3.6,
+   "h_mm": 1.2,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -10.9,
+    -1.0,
+    20.9,
+    -7.3,
+    0.0,
+    22.1
+   ]
+  },
+  "feat:front:led-nic2": {
+   "face": "front",
+   "feature": "front.led-nic2",
+   "kind": "led",
+   "label": "NIC (LAN2) LED",
+   "x_mm": -9.1,
+   "y_mm": 15.6,
+   "w_mm": 3.6,
+   "h_mm": 1.2,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -10.9,
+    -1.0,
+    15.0,
+    -7.3,
+    0.0,
+    16.2
+   ]
+  },
+  "feat:front:led-info": {
+   "face": "front",
+   "feature": "front.led-info",
+   "kind": "led",
+   "label": "Information LED",
+   "x_mm": -9.1,
+   "y_mm": 9.7,
+   "w_mm": 3.6,
+   "h_mm": 1.2,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -10.9,
+    -1.0,
+    9.1,
+    -7.3,
+    0.0,
+    10.3
+   ]
+  },
+  "feat:front:led-pwrfail": {
+   "face": "front",
+   "feature": "front.led-pwrfail",
+   "kind": "led",
+   "label": "Power fail LED",
+   "x_mm": -9.1,
+   "y_mm": 3.7,
+   "w_mm": 3.6,
+   "h_mm": 1.2,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -10.9,
+    -1.0,
+    3.1,
+    -7.3,
+    0.0,
+    4.3
+   ]
+  },
+  "feat:front:handle-l": {
+   "face": "front",
+   "feature": "front.handle-l",
+   "kind": "handle",
+   "label": "Hand grip (left)",
+   "x_mm": -11.1,
+   "y_mm": 176.5,
+   "w_mm": 19.4,
+   "h_mm": 92.9,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -20.8,
+    -30.0,
+    130.1,
+    -1.4,
+    0.0,
+    222.9
+   ]
+  },
+  "feat:front:handle-r": {
+   "face": "front",
+   "feature": "front.handle-r",
+   "kind": "handle",
+   "label": "Hand grip (right)",
+   "x_mm": 449.8,
+   "y_mm": 176.5,
+   "w_mm": 20.8,
+   "h_mm": 92.9,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    439.4,
+    -30.0,
+    130.1,
+    460.2,
+    0.0,
+    222.9
+   ]
+  },
+  "feat:front:ear-left": {
+   "face": "front",
+   "feature": "front.ear-left",
+   "kind": "ear",
+   "label": "Rack ear (left)",
+   "x_mm": -11.15,
+   "y_mm": 111.25,
+   "w_mm": 22.3,
+   "h_mm": 222.5,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    -22.3,
+    -3.0,
+    0.0,
+    0.0,
+    0.0,
+    222.5
+   ]
+  },
+  "feat:front:ear-right": {
+   "face": "front",
+   "feature": "front.ear-right",
+   "kind": "ear",
+   "label": "Rack ear (right)",
+   "x_mm": 449.15,
+   "y_mm": 111.25,
+   "w_mm": 22.3,
+   "h_mm": 222.5,
+   "tol_mm": 5,
+   "method": "rectified-photo",
+   "bbox_mm": [
+    438.0,
+    -3.0,
+    0.0,
+    460.3,
+    0.0,
+    222.5
+   ]
+  },
+  "feat:rear:pcie12": {
+   "face": "rear",
+   "feature": "rear.pcie12",
+   "kind": "pcie_slot",
+   "label": "Slot 12: PCIe 5.0 x16 FHFL",
+   "x_mm": 57.6,
+   "y_mm": 151.5,
+   "w_mm": 19.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    371.2,
+    784.1,
+    97.8,
+    389.5,
+    785.1,
+    205.2
+   ]
+  },
+  "feat:rear:pcie11": {
+   "face": "rear",
+   "feature": "rear.pcie11",
+   "kind": "pcie_slot",
+   "label": "Slot 11: PCIe 5.0 x16 FHFL",
+   "x_mm": 96.9,
+   "y_mm": 151.5,
+   "w_mm": 19.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    332.0,
+    784.1,
+    97.8,
+    350.2,
+    785.1,
+    205.2
+   ]
+  },
+  "feat:rear:pcie10": {
+   "face": "rear",
+   "feature": "rear.pcie10",
+   "kind": "pcie_slot",
+   "label": "Slot 10: PCIe 5.0 x16 FHFL",
+   "x_mm": 138.1,
+   "y_mm": 151.5,
+   "w_mm": 19.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    290.8,
+    784.1,
+    97.8,
+    309.0,
+    785.1,
+    205.2
+   ]
+  },
+  "feat:rear:pcie9": {
+   "face": "rear",
+   "feature": "rear.pcie9",
+   "kind": "pcie_slot",
+   "label": "Slot 9: PCIe 5.0 x16 FHFL",
+   "x_mm": 178.4,
+   "y_mm": 151.5,
+   "w_mm": 19.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    250.5,
+    784.1,
+    97.8,
+    268.8,
+    785.1,
+    205.2
+   ]
+  },
+  "feat:rear:pcie8": {
+   "face": "rear",
+   "feature": "rear.pcie8",
+   "kind": "pcie_slot",
+   "label": "Slot 8: PCIe 5.0 x16 FHFL (lanes depend on NVMe config)",
+   "x_mm": 198.9,
+   "y_mm": 151.5,
+   "w_mm": 19.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    230.0,
+    784.1,
+    97.8,
+    248.2,
+    785.1,
+    205.2
+   ]
+  },
+  "feat:rear:pcie6": {
+   "face": "rear",
+   "feature": "rear.pcie6",
+   "kind": "pcie_slot",
+   "label": "Slot 6: PCIe 5.0 x16 FHFL",
+   "x_mm": 239.3,
+   "y_mm": 151.5,
+   "w_mm": 19.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    189.6,
+    784.1,
+    97.8,
+    207.8,
+    785.1,
+    205.2
+   ]
+  },
+  "feat:rear:pcie4": {
+   "face": "rear",
+   "feature": "rear.pcie4",
+   "kind": "pcie_slot",
+   "label": "Slot 4: PCIe 5.0 x16 FHFL",
+   "x_mm": 299.7,
+   "y_mm": 151.5,
+   "w_mm": 19.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    129.2,
+    784.1,
+    97.8,
+    147.4,
+    785.1,
+    205.2
+   ]
+  },
+  "feat:rear:pcie3": {
+   "face": "rear",
+   "feature": "rear.pcie3",
+   "kind": "pcie_slot",
+   "label": "Slot 3: PCIe 5.0 x16 FHFL",
+   "x_mm": 341.8,
+   "y_mm": 151.5,
+   "w_mm": 19.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    87.1,
+    784.1,
+    97.8,
+    105.3,
+    785.1,
+    205.2
+   ]
+  },
+  "feat:rear:pcie2": {
+   "face": "rear",
+   "feature": "rear.pcie2",
+   "kind": "pcie_slot",
+   "label": "Slot 2: PCIe 5.0 x16 FHFL",
+   "x_mm": 383.0,
+   "y_mm": 151.5,
+   "w_mm": 19.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    45.9,
+    784.1,
+    97.8,
+    64.1,
+    785.1,
+    205.2
+   ]
+  },
+  "feat:rear:pcie1": {
+   "face": "rear",
+   "feature": "rear.pcie1",
+   "kind": "pcie_slot",
+   "label": "Slot 1: PCIe 5.0 x16 FHFL",
+   "x_mm": 423.3,
+   "y_mm": 151.5,
+   "w_mm": 19.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    5.6,
+    784.1,
+    97.8,
+    23.8,
+    785.1,
+    205.2
+   ]
+  },
+  "feat:rear:slot-blank1": {
+   "face": "rear",
+   "feature": "rear.slot-blank1",
+   "kind": "other",
+   "label": "Slot cover (unused on TNRT)",
+   "x_mm": 17.7,
+   "y_mm": 151.5,
+   "w_mm": 12.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    413.9,
+    786.1,
+    97.0,
+    426.8,
+    786.6,
+    205.9
+   ]
+  },
+  "feat:rear:slot-blank2": {
+   "face": "rear",
+   "feature": "rear.slot-blank2",
+   "kind": "other",
+   "label": "Slot cover (unused on TNRT)",
+   "x_mm": 220.0,
+   "y_mm": 151.5,
+   "w_mm": 14.0,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    211.0,
+    786.1,
+    97.0,
+    225.0,
+    786.6,
+    205.9
+   ]
+  },
+  "feat:rear:slot-blank3": {
+   "face": "rear",
+   "feature": "rear.slot-blank3",
+   "kind": "other",
+   "label": "Slot cover (unused on TNRT)",
+   "x_mm": 261.5,
+   "y_mm": 151.5,
+   "w_mm": 12.9,
+   "h_mm": 108.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    170.1,
+    786.1,
+    97.0,
+    182.9,
+    786.6,
+    205.9
+   ]
+  },
+  "feat:rear:psu1": {
+   "face": "rear",
+   "feature": "rear.psu1",
+   "kind": "psu",
+   "label": "PSU1: 2700 W Titanium",
+   "x_mm": 398.1,
+   "y_mm": 25.9,
+   "w_mm": 73.4,
+   "h_mm": 41.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    3.2,
+    786.1,
+    5.0,
+    76.6,
+    786.9,
+    46.8
+   ]
+  },
+  "feat:rear:psu1-inlet": {
+   "face": "rear",
+   "feature": "rear.psu1-inlet",
+   "kind": "power_inlet",
+   "label": "PSU1 AC inlet",
+   "port": "PSU1",
+   "x_mm": 416.2,
+   "y_mm": 25.2,
+   "w_mm": 25.9,
+   "h_mm": 34.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    9.7,
+    772.1,
+    8.8,
+    33.9,
+    773.1,
+    41.6
+   ]
+  },
+  "feat:rear:psu1-handle": {
+   "face": "rear",
+   "feature": "rear.psu1-handle",
+   "kind": "handle",
+   "label": "PSU1 release handle",
+   "x_mm": 434.0,
+   "y_mm": 12.9,
+   "w_mm": 7.1,
+   "h_mm": 18.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    0.4,
+    786.1,
+    3.7,
+    7.6,
+    811.1,
+    22.1
+   ]
+  },
+  "feat:rear:psu2": {
+   "face": "rear",
+   "feature": "rear.psu2",
+   "kind": "psu",
+   "label": "PSU2: 2700 W Titanium",
+   "x_mm": 322.7,
+   "y_mm": 25.9,
+   "w_mm": 74.9,
+   "h_mm": 41.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    77.9,
+    786.1,
+    5.0,
+    152.8,
+    786.9,
+    46.8
+   ]
+  },
+  "feat:rear:psu2-inlet": {
+   "face": "rear",
+   "feature": "rear.psu2-inlet",
+   "kind": "power_inlet",
+   "label": "PSU2 AC inlet",
+   "port": "PSU2",
+   "x_mm": 339.2,
+   "y_mm": 25.2,
+   "w_mm": 24.6,
+   "h_mm": 34.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    87.3,
+    772.1,
+    8.8,
+    110.3,
+    773.1,
+    41.6
+   ]
+  },
+  "feat:rear:psu2-handle": {
+   "face": "rear",
+   "feature": "rear.psu2-handle",
+   "kind": "handle",
+   "label": "PSU2 release handle",
+   "x_mm": 355.8,
+   "y_mm": 12.9,
+   "w_mm": 8.6,
+   "h_mm": 18.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    77.9,
+    786.1,
+    3.7,
+    86.5,
+    811.1,
+    22.1
+   ]
+  },
+  "feat:rear:psu3": {
+   "face": "rear",
+   "feature": "rear.psu3",
+   "kind": "psu",
+   "label": "PSU3: 2700 W Titanium",
+   "x_mm": 114.0,
+   "y_mm": 25.9,
+   "w_mm": 74.9,
+   "h_mm": 41.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    286.6,
+    786.1,
+    5.0,
+    361.4,
+    786.9,
+    46.8
+   ]
+  },
+  "feat:rear:psu3-inlet": {
+   "face": "rear",
+   "feature": "rear.psu3-inlet",
+   "kind": "power_inlet",
+   "label": "PSU3 AC inlet",
+   "port": "PSU3",
+   "x_mm": 134.2,
+   "y_mm": 25.2,
+   "w_mm": 25.9,
+   "h_mm": 34.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    291.7,
+    772.1,
+    8.8,
+    315.9,
+    773.1,
+    41.6
+   ]
+  },
+  "feat:rear:psu3-handle": {
+   "face": "rear",
+   "feature": "rear.psu3-handle",
+   "kind": "handle",
+   "label": "PSU3 release handle",
+   "x_mm": 149.3,
+   "y_mm": 12.9,
+   "w_mm": 7.3,
+   "h_mm": 18.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    285.1,
+    786.1,
+    3.7,
+    292.3,
+    811.1,
+    22.1
+   ]
+  },
+  "feat:rear:psu4": {
+   "face": "rear",
+   "feature": "rear.psu4",
+   "kind": "psu",
+   "label": "PSU4: 2700 W Titanium",
+   "x_mm": 38.6,
+   "y_mm": 25.9,
+   "w_mm": 73.4,
+   "h_mm": 41.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    362.7,
+    786.1,
+    5.0,
+    436.1,
+    786.9,
+    46.8
+   ]
+  },
+  "feat:rear:psu4-inlet": {
+   "face": "rear",
+   "feature": "rear.psu4-inlet",
+   "kind": "power_inlet",
+   "label": "PSU4 AC inlet",
+   "port": "PSU4",
+   "x_mm": 54.4,
+   "y_mm": 25.2,
+   "w_mm": 27.2,
+   "h_mm": 34.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    370.8,
+    772.1,
+    8.8,
+    396.4,
+    773.1,
+    41.6
+   ]
+  },
+  "feat:rear:psu4-handle": {
+   "face": "rear",
+   "feature": "rear.psu4-handle",
+   "kind": "handle",
+   "label": "PSU4 release handle",
+   "x_mm": 71.6,
+   "y_mm": 12.9,
+   "w_mm": 7.3,
+   "h_mm": 18.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    362.8,
+    786.1,
+    3.7,
+    370.0,
+    811.1,
+    22.1
+   ]
+  },
+  "feat:rear:psu5": {
+   "face": "rear",
+   "feature": "rear.psu5",
+   "kind": "psu",
+   "label": "PSU5: 2700 W Titanium",
+   "x_mm": 398.1,
+   "y_mm": 67.5,
+   "w_mm": 73.4,
+   "h_mm": 38.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    3.2,
+    786.1,
+    48.1,
+    76.6,
+    786.9,
+    86.9
+   ]
+  },
+  "feat:rear:psu5-inlet": {
+   "face": "rear",
+   "feature": "rear.psu5-inlet",
+   "kind": "power_inlet",
+   "label": "PSU5 AC inlet",
+   "port": "PSU5",
+   "x_mm": 416.2,
+   "y_mm": 69.0,
+   "w_mm": 25.9,
+   "h_mm": 33.2,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    9.7,
+    772.1,
+    53.2,
+    33.9,
+    773.1,
+    84.8
+   ]
+  },
+  "feat:rear:psu5-handle": {
+   "face": "rear",
+   "feature": "rear.psu5-handle",
+   "kind": "handle",
+   "label": "PSU5 release handle",
+   "x_mm": 434.0,
+   "y_mm": 56.1,
+   "w_mm": 7.1,
+   "h_mm": 18.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    0.4,
+    786.1,
+    46.9,
+    7.6,
+    811.1,
+    65.3
+   ]
+  },
+  "feat:rear:psu6": {
+   "face": "rear",
+   "feature": "rear.psu6",
+   "kind": "psu",
+   "label": "PSU6: 2700 W Titanium",
+   "x_mm": 38.6,
+   "y_mm": 67.5,
+   "w_mm": 73.4,
+   "h_mm": 38.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    362.7,
+    786.1,
+    48.1,
+    436.1,
+    786.9,
+    86.9
+   ]
+  },
+  "feat:rear:psu6-inlet": {
+   "face": "rear",
+   "feature": "rear.psu6-inlet",
+   "kind": "power_inlet",
+   "label": "PSU6 AC inlet",
+   "port": "PSU6",
+   "x_mm": 54.4,
+   "y_mm": 69.0,
+   "w_mm": 27.2,
+   "h_mm": 33.2,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    370.8,
+    772.1,
+    53.2,
+    396.4,
+    773.1,
+    84.8
+   ]
+  },
+  "feat:rear:psu6-handle": {
+   "face": "rear",
+   "feature": "rear.psu6-handle",
+   "kind": "handle",
+   "label": "PSU6 release handle",
+   "x_mm": 71.6,
+   "y_mm": 56.1,
+   "w_mm": 7.3,
+   "h_mm": 18.5,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    362.8,
+    786.1,
+    46.9,
+    370.0,
+    811.1,
+    65.3
+   ]
+  },
+  "feat:rear:psu-blank-l": {
+   "face": "rear",
+   "feature": "rear.psu-blank-l",
+   "kind": "other",
+   "label": "Vented PSU-bay blank (above PSU3)",
+   "x_mm": 114.0,
+   "y_mm": 67.5,
+   "w_mm": 74.9,
+   "h_mm": 38.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    286.6,
+    786.1,
+    48.1,
+    361.4,
+    786.6,
+    86.9
+   ]
+  },
+  "feat:rear:psu-blank-r": {
+   "face": "rear",
+   "feature": "rear.psu-blank-r",
+   "kind": "other",
+   "label": "Vented PSU-bay blank (above PSU2)",
+   "x_mm": 322.7,
+   "y_mm": 67.5,
+   "w_mm": 74.9,
+   "h_mm": 38.8,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    77.9,
+    786.1,
+    48.1,
+    152.8,
+    786.6,
+    86.9
+   ]
+  },
+  "feat:rear:vent-io": {
+   "face": "rear",
+   "feature": "rear.vent-io",
+   "kind": "vent",
+   "label": "Vented I/O-tray cover",
+   "x_mm": 218.9,
+   "y_mm": 68.5,
+   "w_mm": 126.2,
+   "h_mm": 37.7,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    156.8,
+    783.1,
+    50.5,
+    281.4,
+    784.1,
+    86.5
+   ]
+  },
+  "feat:rear:lan1": {
+   "face": "rear",
+   "feature": "rear.lan1",
+   "kind": "port",
+   "label": "LAN1 RJ45",
+   "port": "eth0",
+   "connector": "rj45",
+   "x_mm": 169.5,
+   "y_mm": 38.8,
+   "w_mm": 10.1,
+   "h_mm": 12.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    264.2,
+    774.1,
+    33.1,
+    272.8,
+    775.1,
+    44.4
+   ]
+  },
+  "feat:rear:lan2": {
+   "face": "rear",
+   "feature": "rear.lan2",
+   "kind": "port",
+   "label": "LAN2 RJ45",
+   "port": "eth1",
+   "connector": "rj45",
+   "x_mm": 184.6,
+   "y_mm": 38.8,
+   "w_mm": 11.4,
+   "h_mm": 12.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    248.5,
+    774.1,
+    33.1,
+    258.3,
+    775.1,
+    44.4
+   ]
+  },
+  "feat:rear:usb1": {
+   "face": "rear",
+   "feature": "rear.usb1",
+   "kind": "usb",
+   "label": "USB 3.0 Type-A (left)",
+   "x_mm": 168.4,
+   "y_mm": 18.6,
+   "w_mm": 6.3,
+   "h_mm": 15.7,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    267.2,
+    776.1,
+    11.6,
+    272.0,
+    777.1,
+    25.7
+   ]
+  },
+  "feat:rear:usb2": {
+   "face": "rear",
+   "feature": "rear.usb2",
+   "kind": "usb",
+   "label": "USB 3.0 Type-A (right)",
+   "x_mm": 176.9,
+   "y_mm": 18.6,
+   "w_mm": 6.5,
+   "h_mm": 15.7,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    258.7,
+    776.1,
+    11.6,
+    263.6,
+    777.1,
+    25.7
+   ]
+  },
+  "feat:rear:bmc": {
+   "face": "rear",
+   "feature": "rear.bmc",
+   "kind": "port",
+   "label": "Dedicated BMC LAN (IPMI) RJ45",
+   "port": "bmc",
+   "connector": "rj45",
+   "x_mm": 187.8,
+   "y_mm": 19.4,
+   "w_mm": 10.6,
+   "h_mm": 11.6,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    245.7,
+    774.1,
+    14.4,
+    254.7,
+    775.1,
+    24.4
+   ]
+  },
+  "feat:rear:com": {
+   "face": "rear",
+   "feature": "rear.com",
+   "kind": "serial",
+   "label": "COM port (DB9)",
+   "x_mm": 214.0,
+   "y_mm": 34.5,
+   "w_mm": 16.0,
+   "h_mm": 9.9,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    216.8,
+    778.1,
+    30.4,
+    231.2,
+    779.1,
+    38.6
+   ]
+  },
+  "feat:rear:vga": {
+   "face": "rear",
+   "feature": "rear.vga",
+   "kind": "video",
+   "label": "VGA port",
+   "x_mm": 256.5,
+   "y_mm": 35.1,
+   "w_mm": 17.3,
+   "h_mm": 8.6,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    173.6,
+    778.1,
+    31.6,
+    189.4,
+    779.1,
+    38.6
+   ]
+  },
+  "feat:rear:aiom": {
+   "face": "rear",
+   "feature": "rear.aiom",
+   "kind": "ocp_slot",
+   "label": "AIOM (OCP 3.0) bay (slot 14 on TNRT2; NIC fitted in Fig 1-5)",
+   "x_mm": 234.5,
+   "y_mm": 15.1,
+   "w_mm": 75.5,
+   "h_mm": 17.2,
+   "tol_mm": 3,
+   "method": "scaled-figure",
+   "bbox_mm": [
+    166.6,
+    784.1,
+    7.3,
+    240.4,
+    785.1,
+    22.9
+   ]
+  }
+ },
+ "triangles": 5876,
+ "feature_count": 86,
+ "faces": {
+  "front": {
+   "method": "rectified-photo",
+   "tol_mm": 5,
+   "figure": {
+    "src": "mnl-2767",
+    "ref": "MNL-2767 rev 1.0c p15 Figure 1-1 AS-5126GS-TNRT Front View (photo 2500 x 1879 px); p19 Figure 1-4 Control Panel",
+    "url": "https://www.supermicro.com/manuals/superserver/5U/MNL-2767.pdf",
+    "orthographic": false,
+    "labelled": true,
+    "px_per_mm": {
+     "x": 5.048,
+     "y": 4.845
+    },
+    "scale_ref": "body between ears 147..2358 px = 438 mm; height 402..1480 px = 222.5 mm",
+    "check": "x 5.05 vs y 4.84 px/mm (4 %, camera above, rectified per axis); drive pitch 17.4 mm; fan module 86 mm"
+   },
+   "features": 44,
+   "zones": 2
+  },
+  "rear": {
+   "method": "scaled-figure",
+   "tol_mm": 3,
+   "figure": {
+    "src": "mnl-2767",
+    "ref": "MNL-2767 rev 1.0c p21 Figure 1-5 AS-5126GS-TNRT Rear View (photo 2500 x 1333 px)",
+    "url": "https://www.supermicro.com/manuals/superserver/5U/MNL-2767.pdf",
+    "orthographic": true,
+    "labelled": true,
+    "px_per_mm": {
+     "x": 4.635,
+     "y": 4.638
+    },
+    "scale_ref": "rear body 238..2268 px = 438 mm",
+    "check": "height 18..1050 px = 222.7 mm vs 222.5 (+0.1 %); double-width slot pitch 41.0 mm (40.6); RJ45 10.8 mm wide"
+   },
+   "features": 42,
+   "zones": 4
+  }
+ }
+}

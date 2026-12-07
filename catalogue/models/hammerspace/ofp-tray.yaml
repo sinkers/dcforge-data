@@ -1,0 +1,113 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: hammerspace-ofp-tray
+category: it.storage.node
+vendor: Hammerspace
+model: Open Flash Platform (OFP) tray
+family: OFP
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 1U tray, 1-5 DPU storage sleds x 8 SSD
+status: announced
+announced: 2026-11
+description: 'Hammerspace OFP: 1U tray of up to 5 DPU sleds (64-core Arm each), 8 NVMe per sled, 40x 245.76 TB = 9.83 PB raw; 2 x 400GbE per sled.
+  Ships H1 2027. Throughput figures conflict between reports (400/390 GB/s vs 250/350). Max 1,800 W.'
+lod: 0
+public: true
+confidence: estimate
+ru: 1
+mount: rack
+envelope_mm:
+  w: 447
+  d: 1066
+  h: 43
+depth_mm: 1066
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - sr-hs-ofp
+power:
+  nameplate_kw:
+    v: 1.8
+    conf: estimate
+    src:
+    - sr-hs-ofp
+    note: max, third-party report
+  typical_kw: null
+  basis: reported max
+  psu:
+    count: 2
+    rating_w: 2160
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 9830
+    conf: estimate
+    src:
+    - sr-hs-ofp
+    note: 40x 245.76 TB
+  usable_tb:
+    v: 4900
+    conf: estimate
+    src:
+    - sr-hs-ofp
+    note: 2-way mirror policy
+performance:
+  read_gbs:
+    v: 400
+    conf: estimate
+    src:
+    - sr-hs-ofp
+    note: no mirror; Blocks & Files reports 250 (conflict)
+  write_gbs:
+    v: 390
+    conf: estimate
+    src:
+    - sr-hs-ofp
+    note: no mirror; 195 2-way, 130 3-way; B&F 350
+  nvidia_cert:
+    v: not listed
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 10
+  speed_gbps: 400
+  connector: QSFP-DD
+  fabric_role: storage
+  note: 2 per sled
+sources:
+- key: sr-hs-ofp
+  kind: press
+  title: 'StorageReview: Hammerspace OFP'
+  url: https://www.storagereview.com/news/hammerspace-data-system-open-flash-platform-ofp-dpu-flash-xsight-e1
+  date: '2026-11-18'
+  accessed: '2026-12-07'
+  public: true
+- key: bf-hs-ofp
+  kind: press
+  title: 'Blocks & Files: Hammerspace OFP'
+  url: https://www.blocksandfiles.com/flash/2026/11/17/hammerspaces-high-performance-storage-box-and-complete-storage-sw/hw-system/5310479
+  date: '2026-11-17'
+  accessed: '2026-12-07'
+  public: true
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

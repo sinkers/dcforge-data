@@ -1,0 +1,15 @@
+---
+manufacturer: Inventec
+model: P9000AG7 (AC)
+slug: inventec-p9000ag7-ac
+u_height: 10
+is_full_depth: true
+airflow: front-to-rear
+comments: '10U air-cooled NVIDIA HGX B200 8-GPU server with dual AMD EPYC 9005 (up
+  to 400 W), Inventec PCIe switchboard with 8x low-profile PCIe Gen5 x16 slots (for
+  E-W NICs) and 8x U.2 NVMe behind the switch (+4 from CPU, 2x M.2), decoupled 54
+  V (6x 3300 W ATS, 4+2) and 12 V (2x 2400 W, 1+1) power, 15x 8086 + 5x 8056 fans,
+  AST2600 BMC. Sister model P9000IG6 (AC) uses 4th/5th Gen Xeon (not modelled).
+
+
+  Sources: https://ebg.inventec.com/en/product/Server/10U/P9000AG7%20(AC), https://ebg.inventec.com/en/tool-download/product_files/file/201'

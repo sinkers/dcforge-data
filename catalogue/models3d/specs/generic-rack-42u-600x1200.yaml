@@ -1,0 +1,15 @@
+id: generic-rack-42u-600x1200
+title: "Generic 42U rack cabinet, 600 W x 1200 D x 2000 H mm"
+category: it.rack
+vendor: generic
+ru: 0
+lod: 200
+lod_note: "Generic EIA-310 19in cabinet frame for assembling racks: corner posts, top/base frames, front and rear mounting rails (450 mm opening), side panels (translucent), U marks every 5 U. No doors. Dimensions are typical catalogue values (e.g. APC NetShelter SX AR3300-series 42U: 2000 mm high), not one vendor's drawing."
+estimated: true
+chassis: rack
+chassis_params: {u: 42, u1_z_mm: 90, rail_front_y_mm: 120, rail_rear_y_mm: 900, post_mm: 45}
+body: {w_mm: 600, d_mm: 1200, h_mm: 2000, note: "typical 42U 600x1200 cabinet; edit per project rack"}
+aliases: [rack-42u-600x1200]
+sources:
+- {key: eia-310, kind: other, title: "EIA/ECA-310-E cabinet, rack, panel standard: 19 in (482.6 mm) panel, 450 mm opening, 465.1 mm hole pitch, 1U = 44.45 mm", accessed: "2026-12-07"}
+faces: {}

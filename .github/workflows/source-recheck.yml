@@ -1,0 +1,62 @@
+name: source-recheck
+# Weekly dry run (UPDATING.md section 1): re-fetch cited public sources politely (robots.txt, per-host delay, a cap per
+# run, honest User-Agent, no bot evasion), then open or update one issue with what is dead, changed, redirected or
+# blocked. Changes no data. Only the built-in GITHUB_TOKEN is used (to write the issue).
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "max URLs this run"
+        default: "400"
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: source-recheck
+  cancel-in-progress: false
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      - name: restore last fingerprints
+        uses: actions/cache/restore@v4
+        with:
+          path: fingerprints.json
+          key: source-fingerprints-${{ github.run_id }}
+          restore-keys: source-fingerprints-
+      - name: re-check (dry run)
+        run: |
+          python3 scripts/recheck_sources.py --limit "${{ github.event.inputs.limit || '400' }}" --per-host-delay 5 \
+            --fingerprints fingerprints.json --write-fingerprints fingerprints.json --out recheck-report.md
+      - name: save fingerprints
+        uses: actions/cache/save@v4
+        with:
+          path: fingerprints.json
+          key: source-fingerprints-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recheck-report
+          path: |
+            recheck-report.md
+            fingerprints.json
+      - name: open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Source re-check findings"
+          n=$(gh issue list --state open --label source-recheck --json number --jq '.[0].number' || true)
+          gh label create source-recheck --color C5DEF5 --description "scheduled source re-check" 2>/dev/null || true
+          if grep -qE '^## (dead|changed|redirected|blocked|error)' recheck-report.md; then
+            if [ -n "$n" ]; then gh issue comment "$n" --body-file recheck-report.md
+            else gh issue create --title "$title" --label source-recheck --body-file recheck-report.md; fi
+          else
+            echo "no findings"
+          fi

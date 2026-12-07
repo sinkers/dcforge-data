@@ -1,0 +1,11 @@
+# Build outputs (CI attaches catalogue.json and the SQLite DB to releases)
+dist/
+recheck-report.md
+fingerprints.json
+# Generated 3D outputs (rebuild with sd-dc dcforge/models3d/build.py --data .)
+catalogue/models3d/**/*.glb
+catalogue/models3d/**/*.step
+catalogue/models3d/**/*.png
+__pycache__/
+*.pyc
+.venv/

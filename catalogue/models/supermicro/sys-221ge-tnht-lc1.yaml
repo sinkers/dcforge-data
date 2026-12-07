@@ -1,0 +1,179 @@
+schema: sd-dc/equipment@0.2
+id: supermicro-sys-221ge-tnht-lc1
+category: it.gpu_server
+vendor: Supermicro
+model: SYS-221GE-TNHT-LC1
+part_numbers:
+- SYS-221GE-TNHT-LC1
+aliases: []
+platform: hgx-h100
+cooling_variant: dlc
+form: 2U chassis (HGX H100 4-GPU)
+status: shipping
+description: 'SYS-221GE-TNHT-LC1: facts from the Supermicro user manual only (LOD 100).'
+lod: 100
+public: true
+confidence: published
+ru: 2
+mount: rack
+power:
+  nameplate_kw: null
+  basis: PSU-derived in the generator (usable PSU capacity at redundancy)
+  psu:
+    count: 2
+    rating_w: 5250
+    redundancy: 1+1
+cooling:
+  method: dlc
+  liquid_fraction: null
+ports: []
+sources:
+- key: mnl-2824
+  kind: user_guide
+  title: Supermicro SYS-221GE-TNHT-LC1 User's Manual MNL-2824
+  url: https://www.supermicro.com/manuals/superserver/2U/MNL-2824.pdf
+  version: Revision 1.0
+  accessed: '2026-12-07'
+  public: true
+  local: vendor-docs/supermicro/MNL-2824.pdf
+gpus:
+  model: NVIDIA HGX H100 4-GPU SXM5 (up to 700 W)
+  count: 4
+electrical:
+  psu:
+    count:
+      v: 2
+      conf: published
+      src:
+      - mnl-2824
+      note: p.107
+    rating_w:
+      v: 5250
+      conf: published
+      src:
+      - mnl-2824
+      note: p.107
+    redundancy:
+      v: 1+1
+      conf: published
+      src:
+      - mnl-2824
+      note: p.107
+    rating_by_input:
+      v:
+      - text: 200-207 Vac
+      - text: 207.1-240 Vac
+      - text: 240 Vdc
+      conf: published
+      src:
+      - mnl-2824
+      note: p.107
+    model:
+      v: PWS-5K25G-2R
+      conf: published
+      src:
+      - mnl-2824
+      note: p.107
+    efficiency:
+      v: Titanium
+      conf: published
+      src:
+      - mnl-2824
+      note: p.107
+    inlet_manual:
+      v: null
+      conf: not_published
+      src:
+      - mnl-2824
+      note: p.107; inlet connector type not stated in the manual
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - mnl-2824
+    note: no maximum system power in the user manual
+physical:
+  manual_dimensions:
+    v:
+      w_mm: 437
+      h_mm: 89
+      d_mm: 830.3
+    conf: published
+    src:
+    - mnl-2824
+    note: p.107; CSE-228G2TS-R5K25P
+  body:
+    w_mm: 437
+    h_mm: 89
+    d_mm: 830.3
+envelope_mm:
+  w: 437
+  d: 830.3
+  h: 89
+depth_mm: 830.3
+thermal:
+  fans_manual:
+    v:
+      count: 4
+      text: Four hot-swap 80-mm counter-rotating PWM fans
+    conf: published
+    src:
+    - mnl-2824
+    note: p.107
+  liquid:
+    manual_connections:
+      v:
+        connectors:
+          type: null
+          size: null
+          location: rear
+          quote: Liquid-cooling ports
+          page: 12
+        leak_detection: four Leakage Sensor Board connectors LCSEN1-4, monitored by BMC (p60)
+      conf: published
+      src:
+      - mnl-2824
+      note: p.32
+management:
+  bmc_port_manual:
+    v:
+      count: 1
+      speed: null
+      connector: null
+      location: rear
+    conf: published
+    src:
+    - mnl-2824
+    note: p.107; One dedicated BMC LAN port
+manual_ports:
+  v:
+  - group: LAN 1, LAN 2 via I/O board AOM-PTG-I2T
+    count: 2
+    speed: 10G
+    connector: null
+    nic_model: AOM-PTG-I2T
+    location: rear
+    page: 12
+  - group: PCIe 5.0 x16 slots
+    count: 4
+    note: no NICs specified
+    location: rear
+    page: 12
+  conf: published
+  src:
+  - mnl-2824
+  note: network and expansion ports as listed in the manual (page per entry)
+gpus_manual:
+  v:
+    model: NVIDIA HGX H100 4-GPU SXM5 (up to 700 W)
+    count: 4
+  conf: published
+  src:
+  - mnl-2824
+  note: p.107
+manual_notes:
+  src:
+  - mnl-2824
+  notes:
+  - Text is effectively identical to MNL-2695 (SYS-221GE-TNHT-LCC) except product name and chassis part number.
+  - Same 5250 W label vs 3000 W max AC input, and 350 W vs 385 W CPU TDP inconsistencies as MNL-2695.

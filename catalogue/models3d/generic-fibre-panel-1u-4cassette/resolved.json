@@ -1,0 +1,125 @@
+{
+ "id": "generic-fibre-panel-1u-4cassette",
+ "spec": "catalogue/models3d/specs/generic-fibre-panel-1u-4cassette.yaml",
+ "model_file": "catalogue/equipment/generic-fibre-panel-1u-4cassette.yaml",
+ "vendor": "generic",
+ "model": "Fibre panel, 1U, 4 cassettes (generic)",
+ "category": "it.passive.patch_panel",
+ "ru": 1,
+ "W": 438.0,
+ "D": 300.0,
+ "H": 43.7,
+ "faces": {
+  "front": {
+   "method": "estimate",
+   "tol_mm": 10,
+   "figure": null,
+   "src": null,
+   "conf": null,
+   "note": null,
+   "features": [
+    {
+     "kind": "module_bay",
+     "w_mm": 104.0,
+     "h_mm": 38.0,
+     "conf": "estimate",
+     "id": "cassette1",
+     "label": "Cassette slot 1",
+     "x_mm": 56.0,
+     "y_mm": 22.0,
+     "tol_mm": 10,
+     "method": "estimate"
+    },
+    {
+     "kind": "module_bay",
+     "w_mm": 104.0,
+     "h_mm": 38.0,
+     "conf": "estimate",
+     "id": "cassette2",
+     "label": "Cassette slot 2",
+     "x_mm": 164.0,
+     "y_mm": 22.0,
+     "tol_mm": 10,
+     "method": "estimate"
+    },
+    {
+     "kind": "module_bay",
+     "w_mm": 104.0,
+     "h_mm": 38.0,
+     "conf": "estimate",
+     "id": "cassette3",
+     "label": "Cassette slot 3",
+     "x_mm": 272.0,
+     "y_mm": 22.0,
+     "tol_mm": 10,
+     "method": "estimate"
+    },
+    {
+     "kind": "module_bay",
+     "w_mm": 104.0,
+     "h_mm": 38.0,
+     "conf": "estimate",
+     "id": "cassette4",
+     "label": "Cassette slot 4",
+     "x_mm": 380.0,
+     "y_mm": 22.0,
+     "tol_mm": 10,
+     "method": "estimate"
+    },
+    {
+     "id": "ear-left",
+     "kind": "ear",
+     "label": "Rack ear (left)",
+     "x_mm": -11.15,
+     "y_mm": 21.85,
+     "w_mm": 22.3,
+     "h_mm": 43.7,
+     "z_mm": 2.0,
+     "tol_mm": 10,
+     "method": "estimate"
+    },
+    {
+     "id": "ear-right",
+     "kind": "ear",
+     "label": "Rack ear (right)",
+     "x_mm": 449.15,
+     "y_mm": 21.85,
+     "w_mm": 22.3,
+     "h_mm": 43.7,
+     "z_mm": 2.0,
+     "tol_mm": 10,
+     "method": "estimate"
+    }
+   ],
+   "zones": []
+  }
+ },
+ "lod": 200,
+ "lod_note": "Generic 1U enclosure with 4 MPO/LC cassette slots across the front; cassette faces as zones, adapters not modelled.",
+ "tolerance_mm": 10.0,
+ "tolerance_min_mm": 10.0,
+ "method": [
+  "estimate"
+ ],
+ "sources": [
+  {
+   "key": "generic",
+   "kind": "other",
+   "title": "Generic allowance (catalogue/equipment/generic-fibre-panel-1u-4cassette.yaml)",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "spec_sources": [
+  "generic"
+ ],
+ "aliases": [],
+ "chassis": "box",
+ "chassis_params": {},
+ "assembly": null,
+ "colour": null,
+ "notes": null,
+ "estimated": true,
+ "warnings": [],
+ "flange_setback_mm": null,
+ "mount": null
+}

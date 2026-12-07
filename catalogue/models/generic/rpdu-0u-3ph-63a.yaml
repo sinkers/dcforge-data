@@ -1,0 +1,21 @@
+schema: sd-dc/equipment@0.2
+id: generic-rpdu-0u-3ph-63a
+category: power.rack_pdu
+vendor: generic
+model: Vertical rack PDU, 0U, 3-phase 230/400 V 63 A
+platform: none
+cooling_variant: passive
+form: 0U vertical PDU
+description: Placeholder rack PDU the generator adds (A and B sides) to racks whose architecture or template names none.
+  Capacity is arithmetic on the rating, not a product figure; no product is chosen.
+lod: 100
+public: true
+confidence: allowance
+ru: 0
+mount: 0U-rear-vertical
+weight_kg: {v: null, conf: not_published, note: no product chosen}
+power: {nameplate_kw: 0, basis: "passive distribution; losses not modelled"}
+capacity:
+  power_kw: {v: 43.47, conf: derived, note: "3 x 230 V x 63 A = 43.47 kW, unity power factor, no continuous-load derating"}
+electrical: {input_v: {min: 380, max: 415, kind: ac}, phase: 3ph, current_a: 63}
+sources: []

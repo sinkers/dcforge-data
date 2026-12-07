@@ -1,0 +1,214 @@
+schema: sd-dc/equipment@0.2
+id: lenovo-thinksystem-sr650a-v4
+category: it.gpu_server
+vendor: Lenovo
+model: ThinkSystem SR650a V4 / SR650i V4
+family: ThinkSystem V4
+part_numbers:
+- 7DGCCTO1WW
+aliases:
+- SR650i V4 Inference Model (2x RTX PRO 6000 BSE)
+- 7DGC
+platform: rtx-pro-6000-bse
+cooling_variant: air
+form: 2U chassis
+status: shipping
+description: 2U Intel Xeon 6 server with up to 4 double-wide or 8 single-wide PCIe GPUs in front slots (e.g. NVIDIA RTX PRO 6000 Blackwell Server
+  Edition 96 GB 600 W, H200 NVL; SR650i V4 inference model ships 2x RTX PRO 6000), up to 6 rear slots + 2x OCP 3.0, 2 hot-swap PSUs up to 3200
+  W (C20). Optional open-loop water cooling for processors.
+lod: 100
+public: true
+confidence: derived
+ru: 2
+mount: rack
+envelope_mm:
+  w: 445
+  d: 924
+  h: 87
+depth_mm: 924
+weight_kg: 38.8
+power:
+  nameplate_kw:
+    v: 3.2
+    conf: derived
+    src:
+    - lp2128
+    note: 2x 3200 W 1+1 -> 3.2 kW bound; vendor max not published
+  basis: derived PSU-capacity bound
+  psu:
+    count: 2
+    rating_w: 3200
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition 96GB
+  count: 4
+  hbm_gb: 96
+  tdp_w: 600
+  note: max 4 DW; SR650i V4 preset has 2
+ports:
+- group: ocp
+  count: 2
+  speed_gbps: 400
+  connector: 2x OCP 3.0 SFF (up to 400GbE adapters)
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - lp2128
+  conf: published
+  body:
+    w_mm: 445
+    d_mm: 924
+    h_mm: 87
+  overall:
+    w_mm: 482
+    d_mm:
+      v: 940
+      conf: derived
+      note: Ze 51 + Zc 889
+    h_mm: 87
+  depth_breakdown:
+    behind_flange_mm: 889
+    front_of_flange_mm: 35
+  depth_note: Xa 482, Xb 435, Ya 87, Za 851, Zb 889, Zc 889, Zd 35, Ze 51
+  weight:
+    net_kg: 38.8
+  rack:
+    standard: EIA-310 19in
+    flange_setback_mm:
+      v: 35
+      conf: derived
+      note: Zd
+electrical:
+  src:
+  - lp2128
+  conf: published
+  psu:
+    count: 2
+    rating_w: 3200
+    part_numbers:
+    - 4P57A88623 3200W 230V Titanium CRPS Premium (C0UD)
+    efficiency: 80 PLUS Titanium
+    redundancy: 1+1
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    inlet: iec-60320-c20
+    cord_connector: C19
+thermal:
+  src:
+  - lp2128
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  fans:
+    count: 6
+    hot_swap: true
+    location: internal
+  note: optional open-loop processor water cooling available
+management:
+  src:
+  - lp2128
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: XClarity Controller 3
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    default_credentials:
+      v: fixed-default
+      conf: published
+      src:
+      - xcc-login
+      note: USERID / PASSW0RD
+faces:
+  front:
+    src:
+    - lp2128
+    inventory:
+    - kind: pcie_slot
+      label: front GPU slots (4 DW / 8 SW)
+      count: 8
+    - kind: port
+      label: external diagnostics port
+      count: 1
+    figure:
+      src: lp2128
+      ref: Components and connectors figures
+      url: https://lenovopress.lenovo.com/lp2128.pdf
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - lp2128
+    inventory:
+    - kind: pcie_slot
+      label: rear slots
+      count: 6
+    - kind: ocp_slot
+      label: OCP 3.0
+      count: 2
+    - kind: usb
+      label: USB 3
+      count: 2
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: port
+      label: XCC RJ45
+      count: 1
+    - kind: psu
+      label: PSU
+      count: 2
+    figure:
+      src: lp2128
+      ref: Rear view figure
+      url: https://lenovopress.lenovo.com/lp2128.pdf
+      orthographic: true
+      labelled: true
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  viewer:
+  - kind: 3D viewer
+    url: https://lenovopress.lenovo.com/lp2139-3d-tour-thinksystem-sr650a-v4
+  - kind: video walkthrough
+    url: https://lenovopress.lenovo.com/lp2158-thinksystem-sr650a-v4-video-walkthrough
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: 1-year (7DGC) base
+sources:
+- key: lp2128
+  kind: product_guide
+  title: Lenovo ThinkSystem SR650a V4 and SR650i V4 Servers Product Guide (LP2128)
+  url: https://lenovopress.lenovo.com/lp2128-thinksystem-sr650a-v4-server
+  version: LP2128
+  accessed: 2026-12-07
+  public: true
+- key: xcc-login
+  kind: user_guide
+  title: 'Lenovo XClarity Controller user guide: Logging in'
+  url: https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm
+  accessed: 2026-12-06
+  public: true

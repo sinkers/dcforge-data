@@ -1,0 +1,361 @@
+schema: sd-dc/equipment@0.2
+id: qct-quantagrid-d75h-10u
+category: it.gpu_server
+vendor: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75H-10U
+family: QuantaGrid
+part_numbers: []
+aliases: []
+platform: hgx-b300
+cooling_variant: air
+form: 10U chassis
+status: shipping
+announced: '2025-05-19'
+description: 10U air-cooled HGX B300 8-GPU server, dual Intel Xeon 6 (350 W), 32 DDR5-6400 DIMMs, 8x ConnectX-8 OSFP 800G on board, 12x 3200 W
+  PSUs N+N, 20x 8080 fans, front-accessible PSUs and E1.S SSDs, tool-less CPU and GPU sleds.
+lod: 0
+public: true
+confidence: not_published
+ru: 10
+mount: rack
+envelope_mm:
+  w: 447
+  d: 800
+  h: 441.75
+depth_mm: 800
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - pp
+power:
+  nameplate_kw:
+    v: 19.2
+    conf: derived
+    src:
+    - pp
+    note: 'derived: 6 active x 3200 W (12 PSUs N+N) = 19.2 kW; PSU capacity, not a measured max'
+  typical_kw: null
+  basis: QCT publishes no system max power; PSU-derived upper bound (active PSUs x rating)
+  psu:
+    count: 12
+    rating_w: 3200
+    redundancy: N+N (6+6)
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B300 SXM (HGX B300 8-GPU)
+  count: 8
+  hbm_gb: null
+  tdp_w: null
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8
+  fabric_role: compute
+- group: frontend
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: converged
+  note: front 1GbE LAN
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+  note: front I/O
+physical:
+  src:
+  - pp
+  conf: published
+  body:
+    w_mm: 447
+    d_mm: 800
+    h_mm: 441.75
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: null
+      part_number: null
+      type: null
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - pp
+electrical:
+  src:
+  - pp
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  psu:
+    count: 12
+    rating_w: 3200
+    efficiency: 80 PLUS Titanium
+    redundancy: N+N (6+6)
+    hot_swap: true
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - pp
+      note: inlet type not stated on product page
+    input_v:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    per_psu_draw_w:
+      at_max:
+        v: null
+        conf: not_published
+        src:
+        - pp
+        note: no system max power published
+thermal:
+  src:
+  - pp
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated; standard front-intake GPU server layout
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  inlet_c:
+    min: 5
+    max: 35
+  humidity: 20-85 % RH operating; 10-95 % RH non-operating
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: 5-35 C operating range stated; no class named
+  acoustics: null
+  fans:
+    count: 20
+    redundancy: null
+    hot_swap: null
+    location: front
+    note: 20x 8080 fans
+compute:
+  cpu:
+    model: Intel Xeon 6 (P-core)
+    count: 2
+    tdp_w: 350
+  memory:
+    dimm_slots: 32
+    max_gb: 8192
+    type: DDR5-6400 RDIMM
+  gpu_interconnect:
+    kind: NVLink 5
+    bandwidth_gbps: 1800
+  storage:
+    os: 2x M.2 2280 PCIe
+    bays:
+    - form: E1.S
+      count: 8
+      face: front
+  nics:
+  - model: ConnectX-8 SuperNIC (onboard)
+    count: 8
+    ports_each: 1
+    speed_gbps: 800
+    connector: OSFP
+    form: integrated
+  dpus:
+  - model: BlueField-3
+    count: null
+    note: supported; count not stated
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHFL SW
+    count: 4
+    note: or 2x FHFL DW
+  - gen: 5
+    lanes: 8
+    form: OCP 3.0 SFF
+    count: 1
+management:
+  src:
+  - pp
+  conf: published
+  bmc:
+    type:
+      v: AST2600
+      conf: estimate
+      note: page names AST2600 as integrated video controller; BMC chip not named explicitly
+    firmware:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    redfish:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    ipmi: null
+    port:
+      interface: bmc
+      face: front
+      speed: 1000base-t
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    credential_label: null
+  buttons: []
+  leds: []
+faces:
+  front:
+    src:
+    - pp
+    inventory:
+    - kind: button
+      label: Power button with LED
+      count: 1
+    - kind: button
+      label: ID button with LED
+      count: 1
+    - kind: button
+      label: BMC reset button
+      count: 1
+    - kind: serial
+      label: Micro USB (USB UART)
+      count: 1
+    - kind: port
+      label: RJ45 dedicated BMC management LAN
+      count: 1
+    - kind: usb
+      label: USB 3.0
+      count: 1
+    - kind: video
+      label: Mini DisplayPort
+      count: 1
+    - kind: port
+      label: 1GbE LAN RJ45
+      count: 1
+    - kind: psu
+      label: PSU (front-accessible)
+      count: 12
+    - kind: drive_bay
+      label: E1.S Gen5 NVMe hot-swap
+      count: 8
+    figure:
+      src: dlc
+      ref: user manual front panel figure (not retrieved)
+      url: null
+      orthographic: null
+      labelled: null
+  rear:
+    src:
+    - pp
+    inventory: []
+    figure:
+      src: dlc
+      ref: user manual rear panel figure (not retrieved)
+      url: null
+      orthographic: null
+      labelled: null
+    note: rear I/O not listed on product page
+interfaces: []
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: https://www.qct.io/Download/index
+    access: none
+    note: qct.io product pages and Download Center checked 2026-12-06; no CAD/STEP, drawing or BIM category exists
+  bim: []
+  viewer: []
+  drawings:
+  - title: Front/rear panel figures
+    src: dlc
+    ref: user manual (registration-gated, not retrieved)
+    orthographic: null
+    labelled: null
+  photos:
+  - face: iso
+    url: null
+    orthographic: false
+    note: product-page gallery images only (front iso / rear iso renders)
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  warranty:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: see qct.io Service-Warranty page; per-contract
+  support: null
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  nvidia_certified: null
+sources:
+- key: pp
+  kind: product_page
+  title: QuantaGrid D75H-10U product page
+  url: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-D75H-10U
+  version: null
+  date: '2025-10-23'
+  accessed: '2026-12-06'
+  public: true
+  note: datasheet D75H-10U dated 2025/10/23 listed (link gated)
+- key: dlc
+  kind: other
+  title: QCT Download Center (datasheets, user manuals, FRU lists; registration form, 24 h link)
+  url: https://www.qct.io/Download/index
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: No CAD, drawings or BIM categories offered; datasheet and user manual not retrieved (registration-gated)
+- key: pr-cx25
+  kind: press
+  title: QCT Brings Extensive Line-up of NVIDIA-Accelerated Infrastructure to COMPUTEX 2025
+  url: https://www.qct.io/Press-Releases/index/PR/Server/QCT-Brings-Extensive-Line-up-of-NVIDIA-Accelerated-Infrastructure-to-COMPUTEX-2025/3/0
+  version: null
+  date: '2025-05-19'
+  accessed: '2026-12-06'
+  public: true

@@ -1,0 +1,212 @@
+schema: sd-dc/equipment@0.2
+id: inventec-p9000ag7-ac
+category: it.gpu_server
+vendor: Inventec
+model: P9000AG7 (AC)
+family: P9000
+part_numbers: []
+aliases:
+- Inventec HGX B200 AMD 10U
+platform: hgx-b200
+cooling_variant: air
+form: 10U chassis
+status: shipping
+announced: null
+description: 10U air-cooled NVIDIA HGX B200 8-GPU server with dual AMD EPYC 9005 (up to 400 W), Inventec PCIe switchboard with 8x low-profile
+  PCIe Gen5 x16 slots (for E-W NICs) and 8x U.2 NVMe behind the switch (+4 from CPU, 2x M.2), decoupled 54 V (6x 3300 W ATS, 4+2) and 12 V (2x
+  2400 W, 1+1) power, 15x 8086 + 5x 8056 fans, AST2600 BMC. Sister model P9000IG6 (AC) uses 4th/5th Gen Xeon (not modelled).
+lod: 0
+public: true
+confidence: not_published
+ru: 10
+mount: rack
+envelope_mm:
+  w: 448
+  d: 850
+  h: 441
+depth_mm: 850
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - inv-p9ag7-pb
+  - inv-p9ag7-page
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - inv-p9ag7-pb
+    note: system power not published; installed-N PSU capacity 4x3300 W (54 V) + 1x2400 W (12 V) = 15.6 kW, not a draw figure
+  typical_kw: null
+  basis: not published
+  psu:
+    count: 8
+    rating_w: null
+    redundancy: 54 V 4+2 (3300 W) + 12 V 1+1 (2400 W)
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B200 SXM
+  count: 8
+  hbm_gb: 180
+  tdp_w: null
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: null
+  connector: null
+  nic: customer NIC in 8x LP PCIe Gen5 x16 (switchboard)
+  fabric_role: compute
+  note: slots, not fixed ports
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - inv-p9ag7-pb
+  conf: published
+  body:
+    w_mm: 448
+    d_mm: 850
+    h_mm: 441
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src:
+      - inv-p9ag7-pb
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name:
+        v: null
+        conf: not_published
+        src:
+        - inv-p9ag7-pb
+electrical:
+  src:
+  - inv-p9ag7-pb
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - inv-p9ag7-pb
+    - inv-p9ag7-page
+  psu:
+    count: 8
+    rating_w: 3300
+    rating_by_input:
+    - input: 54 V rail PSU (ATS)
+      w: 3300
+    - input: 12 V rail PSU
+      w: 2400
+    redundancy: '54 V: 4+2; 12 V: 1+1'
+    redundancy_note: counts derived from redundancy schemes (6x 3300 W + 2x 2400 W); S5 power and thermal for DPU supported
+    input_v:
+      v: null
+      conf: not_published
+      src:
+      - inv-p9ag7-pb
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - inv-p9ag7-pb
+thermal:
+  src:
+  - inv-p9ag7-pb
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated
+  inlet_c:
+    v: null
+    conf: not_published
+    src:
+    - inv-p9ag7-pb
+  fans:
+    count: 20
+    note: 15x 8086 GPU + 5x 8056 CPU; tool-less fan access
+compute:
+  cpu:
+    model: AMD EPYC 9005
+    count: 2
+    tdp_w: 400
+  memory:
+    dimm_slots:
+      v: null
+      conf: not_published
+      src:
+      - inv-p9ag7-pb
+    type: DDR5, 6400 MT/s 1DPC
+  gpu_interconnect:
+    kind: NVLink 5
+    bandwidth_gbps: 1800
+  storage:
+    os: 2x M.2 NVMe
+    data: 8x U.2 NVMe (switch) + 4x U.2 (CPU, option)
+    bays:
+    - form: U.2
+      count: 12
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: low-profile
+    count: 8
+    note: from PCIe switchboard
+  - note: 'from MLB one of: 1x FHHL DW; 2x FHHL SW; 1x OCP 3.0 SFF + 1x FHHL SW'
+management:
+  src:
+  - inv-p9ag7-pb
+  conf: published
+  bmc:
+    type: AST2600
+    port:
+      speed: 1000base-t
+    default_credentials: not_published
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: none on ebg.inventec.com 2026-12-06
+  bim: []
+  viewer: []
+  drawings: []
+  photos:
+  - face: iso
+    url: https://ebg.inventec.com/en/product/Server/10U/P9000AG7%20(AC)
+    orthographic: false
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - inv-p9ag7-page
+compliance:
+  certifications: []
+sources:
+- key: inv-p9ag7-page
+  kind: product_page
+  title: Inventec P9000AG7 (AC) product page
+  url: https://ebg.inventec.com/en/product/Server/10U/P9000AG7%20(AC)
+  accessed: 2026-12-06
+  public: true
+- key: inv-p9ag7-pb
+  kind: spec_sheet_pdf
+  title: Inventec_P9000AG7 (AC)_EN_PB_v2_20251023 (product brief)
+  url: https://ebg.inventec.com/en/tool-download/product_files/file/201
+  version: v2
+  date: 2025-10-23
+  accessed: 2026-12-06
+  public: true

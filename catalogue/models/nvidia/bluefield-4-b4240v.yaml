@@ -1,0 +1,68 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: nvidia-bluefield-4-b4240v
+category: it.network.dpu
+vendor: NVIDIA
+model: BlueField-4 B4240V DPU
+family: BlueField-4
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: dlc
+form: liquid-cooled DPU, dual-port QSFP112
+status: shipping
+announced: null
+description: 'BlueField-4 DPU variant for the Vera Rubin compute tray: liquid-cooled, dual-port QSFP112 2x 400G, 800 Gb/s aggregate, PCIe Gen6 to host.
+  Default mode ECPF/DPU (embedded Arm CPU subsystem owns the NIC). Onboard BMC with external root of trust and 1GbE OOB port. Used for scale-in (N/S) networking,
+  VXLAN termination for bare-metal-as-a-service, and RDMA access to CMX context memory.'
+lod: 0
+public: true
+confidence: published
+ru: 0
+mount: card
+power:
+  nameplate_kw: null
+  basis: card power not published
+cooling:
+  method: dlc
+ports:
+- group: north-south
+  count: 2
+  speed_gbps: 400
+  connector: QSFP112
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+compute:
+  src:
+  - nv-vr-ra-sys
+  - nv-bf-page
+  conf: published
+  cpu:
+    model: embedded Arm subsystem (RA text names 'NVIDIA Grace CPU subsystem'); core count not published
+    count: 1
+  pcie: Gen6 to host
+  note: 'NVIDIA BlueField page: 800 Gb/s, ''six times the compute of its predecessor'''
+workload_roles: []
+sources:
+- key: nv-vr-ra-net
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Networking Hardware'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/networking-hardware
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-sys
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: System Hardware'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware
+  accessed: '2026-12-07'
+  public: true
+- key: nv-bf-page
+  kind: product_page
+  title: NVIDIA BlueField platform page (BlueField-4, BlueField-4 STX)
+  url: https://www.nvidia.com/en-us/networking/products/data-processing-unit/
+  accessed: '2026-12-07'
+  public: true

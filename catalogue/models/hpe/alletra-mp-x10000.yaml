@@ -1,0 +1,115 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: hpe-alletra-mp-x10000
+category: it.storage.node
+vendor: HPE
+model: Alletra Storage MP X10000 (X10250 controller node + JBOF)
+family: Alletra Storage MP
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: '2U chassis: 2 controller nodes or 24-SSD JBOF'
+status: shipping
+announced: null
+description: 'HPE Alletra Storage MP X10000: disaggregated; 2U holds 2 controller nodes (1x 64-core CPU, 512 GB each) or a 24x NVMe JBOF (up to
+  1,474.56 TB raw). Triple-parity 20+3+1; up to 16 nodes and 23.6 PB raw per system (release 4). ''Up to 20 GB/s per node'' large RDMA reads (Signal65,
+  HPE-sponsored). QuickSpecs not reachable (timeouts).'
+lod: 0
+public: true
+confidence: estimate
+ru: 2
+mount: rack
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - hpe-x10000-qs
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - hpe-x10000-qs
+  typical_kw: null
+  basis: not reached
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 1474.56
+    conf: estimate
+    src:
+    - hpe-x10000-qs
+    note: per JBOF max, search extract
+  efficiency:
+    v: 20+3+1 triple parity
+    conf: estimate
+    src:
+    - hpe-x10000-qs
+  effective_note: HPE effective figures assume 2:1 data compaction (labelled assumption)
+performance:
+  read_gbs:
+    v: 20
+    conf: estimate
+    src:
+    - s65-x10000
+    note: per controller node, HPE-sponsored test
+  write_gbs:
+    v: null
+    conf: not_published
+    src:
+    - s65-x10000
+  min_nodes:
+    v: 3
+    conf: estimate
+    src:
+    - hpe-x10000-qs
+  nvidia_cert:
+    v: Foundation (file and object)
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 4
+  speed_gbps: 100
+  connector: QSFP28
+  fabric_role: storage
+  note: front-end 100GbE RDMA per node (count per node not confirmed)
+- group: backend
+  count: 4
+  speed_gbps: 100
+  connector: QSFP28
+  fabric_role: storage-backend
+  note: 2x 2-port OCP per controller node
+sources:
+- key: hpe-x10000-qs
+  kind: quickspecs
+  title: HPE Alletra Storage MP X10000 QuickSpecs a50009215enw
+  url: https://www.hpe.com/us/en/collaterals/collateral.a50009215enw.html
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  note: fetch timed out; search-engine extracts only
+- key: s65-x10000
+  kind: benchmark
+  title: 'Signal65: Maximizing GPU utilisation with HPE Alletra Storage MP X10000'
+  url: https://signal65.com/wp-content/uploads/2026/03/Signal65-Insights_Maximizing-GPU-Utilization-with-HPE-Alletra-Storage-MP-X10000.pdf
+  date: 2026-03
+  accessed: '2026-12-07'
+  public: true
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

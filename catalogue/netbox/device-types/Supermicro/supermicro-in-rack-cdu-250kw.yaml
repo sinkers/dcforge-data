@@ -1,0 +1,15 @@
+---
+manufacturer: Supermicro
+model: In-Rack CDU 250 kW (4U)
+slug: supermicro-in-rack-cdu-250kw
+u_height: 4
+is_full_depth: false
+comments: '4U liquid-to-liquid coolant distribution unit mounted in the rack, up to
+  250 kW, two hot-swap redundant pump modules (N+1) and redundant PSUs, touchscreen,
+  web UI, SuperCloud Composer integration; handles facility warm water up to 45 C.
+  Used in Supermicro GB200/GB300 NVL72 and 4U HGX liquid racks.
+
+
+  Sources: https://www.supermicro.com/en/solutions/liquid-cooling, https://www.supermicro.com/datasheet/datasheet_In_Rack_CDU.pdf,
+  https://www.supermicro.com/datasheet/datasheet_Supermicro_Coolant.pdf, https://www.supermicro.com/solutions/Solution-Brief_Supermicro_Liquid_Cooling_Solution_Guide.pdf,
+  https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB300_NVL72.pdf, https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf'

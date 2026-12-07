@@ -1,0 +1,15 @@
+---
+manufacturer: CommScope
+model: Propel sliding fibre panel, 1U
+slug: commscope-propel-panel-1u
+u_height: 1
+is_full_depth: false
+comments: 'CommScope Propel high-density sliding panel (base product PROPEL-PANELS):
+  any-size Propel module, adapter pack or splice cassette, front or rear installable;
+  8/12/16/24-fibre Ultra Low Loss MPO; up to 144 LC-connected fibres per RU; for 100G-800G.
+  Family-level file: CommScope publishes the PROPEL-PANELS base product spec, orderable
+  SKUs (1U/2U/4U) not resolved.
+
+
+  Sources: https://productresources.commscope.com/admin/ImageServer.php?ID=23c6b4112e42a93e82b42dc350529d26bc28a08b73037cb9c0ba6cfc430caf63:207750@pjk349&class=Mamfile&rand=05ed62cd503458b37405c83f0bf59f38&omitPreview=true&downloadname=CS_PROPEL-PANELS_external.pdf,
+  https://www.commscope.com/network-type/data-centers/fiber-panels-and-modules/propel/'

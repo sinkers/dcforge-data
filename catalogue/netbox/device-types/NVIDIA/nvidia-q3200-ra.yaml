@@ -1,0 +1,271 @@
+---
+manufacturer: NVIDIA
+model: Quantum-X800 Q3200-RA
+slug: nvidia-q3200-ra
+part_number: 920-9B34F-00RX-FS0
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+weight: 49.0
+weight_unit: kg
+comments: '2U air-cooled chassis holding two independent Quantum-3 XDR switches (A
+  and B), each 36x 800 Gb/s ports on 18 OSFP cages (28.8 Tb/s each), 4 hot-swap AC
+  PSUs, 5 fans, C2P airflow, NVOS. For smaller fabrics and bridging to Quantum/Quantum-2
+  storage fabrics.
+
+
+  Sources: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/, https://dam-cdn.nvd.orangelogic.com/AssetLink/35m40gksfm2l23257j071cjd655b37w0.pdf'
+interfaces:
+- name: swA1p1
+  label: Switch A cage 1 port 1
+  type: 800gbase-x-osfp
+- name: swA1p2
+  label: Switch A cage 1 port 2
+  type: 800gbase-x-osfp
+- name: swA2p1
+  label: Switch A cage 2 port 1
+  type: 800gbase-x-osfp
+- name: swA2p2
+  label: Switch A cage 2 port 2
+  type: 800gbase-x-osfp
+- name: swA3p1
+  label: Switch A cage 3 port 1
+  type: 800gbase-x-osfp
+- name: swA3p2
+  label: Switch A cage 3 port 2
+  type: 800gbase-x-osfp
+- name: swA4p1
+  label: Switch A cage 4 port 1
+  type: 800gbase-x-osfp
+- name: swA4p2
+  label: Switch A cage 4 port 2
+  type: 800gbase-x-osfp
+- name: swA5p1
+  label: Switch A cage 5 port 1
+  type: 800gbase-x-osfp
+- name: swA5p2
+  label: Switch A cage 5 port 2
+  type: 800gbase-x-osfp
+- name: swA6p1
+  label: Switch A cage 6 port 1
+  type: 800gbase-x-osfp
+- name: swA6p2
+  label: Switch A cage 6 port 2
+  type: 800gbase-x-osfp
+- name: swA7p1
+  label: Switch A cage 7 port 1
+  type: 800gbase-x-osfp
+- name: swA7p2
+  label: Switch A cage 7 port 2
+  type: 800gbase-x-osfp
+- name: swA8p1
+  label: Switch A cage 8 port 1
+  type: 800gbase-x-osfp
+- name: swA8p2
+  label: Switch A cage 8 port 2
+  type: 800gbase-x-osfp
+- name: swA9p1
+  label: Switch A cage 9 port 1
+  type: 800gbase-x-osfp
+- name: swA9p2
+  label: Switch A cage 9 port 2
+  type: 800gbase-x-osfp
+- name: swA10p1
+  label: Switch A cage 10 port 1
+  type: 800gbase-x-osfp
+- name: swA10p2
+  label: Switch A cage 10 port 2
+  type: 800gbase-x-osfp
+- name: swA11p1
+  label: Switch A cage 11 port 1
+  type: 800gbase-x-osfp
+- name: swA11p2
+  label: Switch A cage 11 port 2
+  type: 800gbase-x-osfp
+- name: swA12p1
+  label: Switch A cage 12 port 1
+  type: 800gbase-x-osfp
+- name: swA12p2
+  label: Switch A cage 12 port 2
+  type: 800gbase-x-osfp
+- name: swA13p1
+  label: Switch A cage 13 port 1
+  type: 800gbase-x-osfp
+- name: swA13p2
+  label: Switch A cage 13 port 2
+  type: 800gbase-x-osfp
+- name: swA14p1
+  label: Switch A cage 14 port 1
+  type: 800gbase-x-osfp
+- name: swA14p2
+  label: Switch A cage 14 port 2
+  type: 800gbase-x-osfp
+- name: swA15p1
+  label: Switch A cage 15 port 1
+  type: 800gbase-x-osfp
+- name: swA15p2
+  label: Switch A cage 15 port 2
+  type: 800gbase-x-osfp
+- name: swA16p1
+  label: Switch A cage 16 port 1
+  type: 800gbase-x-osfp
+- name: swA16p2
+  label: Switch A cage 16 port 2
+  type: 800gbase-x-osfp
+- name: swA17p1
+  label: Switch A cage 17 port 1
+  type: 800gbase-x-osfp
+- name: swA17p2
+  label: Switch A cage 17 port 2
+  type: 800gbase-x-osfp
+- name: swA18p1
+  label: Switch A cage 18 port 1
+  type: 800gbase-x-osfp
+- name: swA18p2
+  label: Switch A cage 18 port 2
+  type: 800gbase-x-osfp
+- name: swB1p1
+  label: Switch B cage 1 port 1
+  type: 800gbase-x-osfp
+- name: swB1p2
+  label: Switch B cage 1 port 2
+  type: 800gbase-x-osfp
+- name: swB2p1
+  label: Switch B cage 2 port 1
+  type: 800gbase-x-osfp
+- name: swB2p2
+  label: Switch B cage 2 port 2
+  type: 800gbase-x-osfp
+- name: swB3p1
+  label: Switch B cage 3 port 1
+  type: 800gbase-x-osfp
+- name: swB3p2
+  label: Switch B cage 3 port 2
+  type: 800gbase-x-osfp
+- name: swB4p1
+  label: Switch B cage 4 port 1
+  type: 800gbase-x-osfp
+- name: swB4p2
+  label: Switch B cage 4 port 2
+  type: 800gbase-x-osfp
+- name: swB5p1
+  label: Switch B cage 5 port 1
+  type: 800gbase-x-osfp
+- name: swB5p2
+  label: Switch B cage 5 port 2
+  type: 800gbase-x-osfp
+- name: swB6p1
+  label: Switch B cage 6 port 1
+  type: 800gbase-x-osfp
+- name: swB6p2
+  label: Switch B cage 6 port 2
+  type: 800gbase-x-osfp
+- name: swB7p1
+  label: Switch B cage 7 port 1
+  type: 800gbase-x-osfp
+- name: swB7p2
+  label: Switch B cage 7 port 2
+  type: 800gbase-x-osfp
+- name: swB8p1
+  label: Switch B cage 8 port 1
+  type: 800gbase-x-osfp
+- name: swB8p2
+  label: Switch B cage 8 port 2
+  type: 800gbase-x-osfp
+- name: swB9p1
+  label: Switch B cage 9 port 1
+  type: 800gbase-x-osfp
+- name: swB9p2
+  label: Switch B cage 9 port 2
+  type: 800gbase-x-osfp
+- name: swB10p1
+  label: Switch B cage 10 port 1
+  type: 800gbase-x-osfp
+- name: swB10p2
+  label: Switch B cage 10 port 2
+  type: 800gbase-x-osfp
+- name: swB11p1
+  label: Switch B cage 11 port 1
+  type: 800gbase-x-osfp
+- name: swB11p2
+  label: Switch B cage 11 port 2
+  type: 800gbase-x-osfp
+- name: swB12p1
+  label: Switch B cage 12 port 1
+  type: 800gbase-x-osfp
+- name: swB12p2
+  label: Switch B cage 12 port 2
+  type: 800gbase-x-osfp
+- name: swB13p1
+  label: Switch B cage 13 port 1
+  type: 800gbase-x-osfp
+- name: swB13p2
+  label: Switch B cage 13 port 2
+  type: 800gbase-x-osfp
+- name: swB14p1
+  label: Switch B cage 14 port 1
+  type: 800gbase-x-osfp
+- name: swB14p2
+  label: Switch B cage 14 port 2
+  type: 800gbase-x-osfp
+- name: swB15p1
+  label: Switch B cage 15 port 1
+  type: 800gbase-x-osfp
+- name: swB15p2
+  label: Switch B cage 15 port 2
+  type: 800gbase-x-osfp
+- name: swB16p1
+  label: Switch B cage 16 port 1
+  type: 800gbase-x-osfp
+- name: swB16p2
+  label: Switch B cage 16 port 2
+  type: 800gbase-x-osfp
+- name: swB17p1
+  label: Switch B cage 17 port 1
+  type: 800gbase-x-osfp
+- name: swB17p2
+  label: Switch B cage 17 port 2
+  type: 800gbase-x-osfp
+- name: swB18p1
+  label: Switch B cage 18 port 1
+  type: 800gbase-x-osfp
+- name: swB18p2
+  label: Switch B cage 18 port 2
+  type: 800gbase-x-osfp
+- name: fnm1
+  label: FNM
+  type: 400gbase-x-osfp
+  mgmt_only: true
+- name: eth0
+  label: MGT (upper RJ45)
+  type: 1000base-t
+  mgmt_only: true
+- name: eth1
+  label: MGT (lower RJ45)
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1
+  label: PSU 1
+  type: iec-60320-c16
+  maximum_draw: 2000
+  allocated_draw: 872
+- name: PSU2
+  label: PSU 2
+  type: iec-60320-c16
+  maximum_draw: 2000
+  allocated_draw: 872
+- name: PSU3
+  label: PSU 3
+  type: iec-60320-c16
+  maximum_draw: 2000
+  allocated_draw: 872
+- name: PSU4
+  label: PSU 4
+  type: iec-60320-c16
+  maximum_draw: 2000
+  allocated_draw: 872
+console-ports:
+- name: con0
+  label: Console (RS-232)
+  type: rj-45

@@ -1,0 +1,118 @@
+id: nvidia-enterprise-ra-gb300-nvl72
+title: NVIDIA Enterprise RA, NVL72 AI Factory, GB300 NVL72 2-4-5-800, Spectrum-X dual plane
+publisher: NVIDIA
+doc: Enterprise Reference Architecture
+version: "© 2025-2026"
+date: '2026-11-17 (HTML dateModified)'
+status: published
+url: https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/
+scale: {su_min: 1, max_racks: 8, max_gpus: 576}
+su: {nodes: 1, gpus: 72, note: "SU = 1 NVL72 rack; node here = one rack"}
+node:
+  default_equipment: nvidia-gb300-nvl72-rack
+  pattern: "tray 2-4-5-800"
+  bf3_mode_default: dpu
+  rack_system:          # how the rack-scale node is drawn and wired inside its rack (stream A, 2026-12-07)
+    source: "U positions as published for the ASUS XA GB721-E2 (MGX 48U NVL72 rack; equipment/models/asus/xa-gb721-e2.yaml);
+      order (shelves top and bottom, 10 compute trays, 9 NVLink switch trays, 8 compute trays) as in the NVIDIA DGX GB user
+      guide Fig. 1. The tray items are the NVIDIA reference trays; OEM trays differ in detail."
+    tray_role: compute-tray
+    nvlink_switch_role: nvlink-switch-tray
+    nvlink_links_per_pair: 8     # 4 GPUs x 2 NVSwitch chips per switch tray (one NVLink5 link per GPU per chip)
+    port_map: {compute: 4, converged: 2}   # system port k -> compute tray ceil(k / n)
+    items:
+    - {role: oob-leaf, equipment: nvidia-sn2201, u: [46, 45]}
+    - {role: power-shelf, equipment: nvidia-nvl72-power-shelf-33kw, u: [42, 41, 40, 39, 9, 8, 7, 6]}
+    - {role: compute-tray, equipment: nvidia-gb300-compute-tray, u: [37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 18, 17, 16, 15, 14, 13, 12, 11]}
+    - {role: nvlink-switch-tray, equipment: nvidia-nvlink-switch-tray, u: [27, 26, 25, 24, 23, 22, 21, 20, 19]}
+    zero_u:
+    - {role: busbar, equipment: nvidia-nvl72-busbar, qty: 1}
+    - {role: dlc-manifold, equipment: nvidia-nvl72-rack-manifold, qty: 2}
+fabrics:
+- id: ew
+  role: compute
+  tech: Spectrum-X SN5600, dual plane, one leaf per GPU position per plane; each leaf serves 2 racks (can serve 3)
+  topology: rail-optimised
+  planes: 2
+  roles: {leaf: ew-leaf, spine: ew-spine}
+  node_ports: 72
+  node_port_speed_gbps: 800
+  plane_link_speed_gbps: 400
+  leaf_downlinks: 36
+  leaf_uplinks: 36
+  scaling: [{su: 2, leaf: 8, spine: 4}, {su: 4, leaf: 16, spine: 8}, {su: 8, leaf: 32, spine: 12}]
+- id: conv
+  role: converged
+  tech: SN5600 converged north-south
+  roles: {leaf: conv-leaf, spine: conv-spine}
+  topology: leaf-pair
+  node_ports: 36              # per NVL72 rack: 18 trays x 1 dual-port BlueField-3 B3240 (ERA: "36 DPU fibres" per rack)
+  node_port_speed_gbps: 400
+  scaling: [{su: 2, leaf: 2, spine: 0}, {su: 4, leaf: 4, spine: 2}, {su: 8, leaf: 7, spine: 4}]
+oob: {equipment: nvidia-sn2201, note: "2 SN2201 in each NVL72 rack; per rack 144 SuperNIC fibres, 36 DPU fibres, 71 Cat6"}
+fixed:
+- {role: mgmt-node, qty: 12, note: "12 management nodes assumed; 2x 32-core, 512 GB, 4x CX-7 200G"}
+role_equipment: {ew-leaf: nvidia-sn5600, ew-spine: nvidia-sn5600, conv-leaf: nvidia-sn5600, conv-spine: nvidia-sn5600, mgmt-node: generic-mgmt-server-1u}
+facility:
+  rack_u: 48
+  nodes_per_rack: 1
+  compute_rack_kw: 160
+  rack_kw_stated: "up to 142 kW per rack; 8x 33 kW power shelves; liquid-cooled MGX"
+  cooling: DLC hybrid
+  liquid_fraction: 0.85
+software: [Mission Control (highly recommended), NVIDIA AI Enterprise, Dynamo, Run:ai, NetQ]
+known_errors: ["HBM given as 1,152 and 720 GB", "2-rack design called 'collapsed' and 'dedicated'", "BOM appendix switch counts differ from tables (SN5600 compute 12/12/24/24/32/32/44/44 for 1-8 SU)"]
+sources:
+- {key: nv-era-nvl72, url: "https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/", date: '2026-11-17'}
+control_plane:
+  stack:
+    fabric-eth: netq_nvue
+    ai-platform: nvaie
+  source: nv-era-nvl72
+  note: 'What the RA publishes for its control plane (TOOLKIT.md section 9). tools[].quote = the RA''s wording as recorded
+    in this file''s software:/fixed: entries; layers are derived in the core from catalogue/software.'
+  tools:
+  - tool: mission_control
+    quote: Mission Control (highly recommended)
+  - tool: nvaie
+    quote: NVIDIA AI Enterprise
+  - tool: dynamo
+    quote: Dynamo
+  - tool: runai
+    quote: Run:ai
+  - tool: netq_nvue
+    quote: NetQ
+  hosts:
+  - host_role: control-plane
+    qty: 12
+    device_role: mgmt-node
+    services:
+    - mission_control
+    - runai
+    - netq_nvue
+    spec: 12 management nodes assumed; per-role split not published
+    cpu_cores: 64
+    ram_gb: 512
+    spec_published: 'Table 2 (x86): 2x 32c, 512 GB DDR5, 2x 960 GB SSD RAID1 + 2x 7.68 TB NVMe, 4x CX-7 200G; Table 3 (Arm):
+      2x Grace 72c, 480 GB LPDDR5X; x86/Arm split of the 12 not published'
+    networks:
+    - storage/in-band (4x ConnectX-7 200G)
+    - inband-mgmt (2x 1 Gb)
+    - oob (BMC, Redfish 1.4+)
+  hosts_basis: https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/components
+workload:
+  classes:
+  - training
+  - inference
+  basis: stated (RA wording)
+  ra_terms:
+  - training
+  - inference
+  quotes:
+  - The NVIDIA Enterprise Reference Architecture (Enterprise RA) with NVIDIA GB300 NVL72 and NVIDIA Spectrum-X Networking
+    powers enterprise data centers for AI training and inference at massive scale, enabling real-time applications and trillion-parameter
+    models.
+  src:
+    url: https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/
+    section: Abstract
+    accessed: '2026-12-07'

@@ -1,0 +1,102 @@
+# sd-dc/equipment@0.2 model file. QCT figures from qct.io product pages/press (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: qct-gb300-nvl72
+category: it.rack.nvl
+vendor: QCT (Quanta Cloud Technology)
+model: NVIDIA GB300 NVL72 built by QCT (QuantaGrid D75U-1U)
+family: QCT POD / NVL72
+part_numbers: []
+aliases: []
+platform: gb300-nvl72
+cooling_variant: dlc
+form: NVIDIA NVL72 rack
+status: shipping
+description: 'QCT-integrated GB300 NVL72 rack: 18x QuantaGrid D75U-1U compute trays (72 Blackwell Ultra GPUs, 36 Grace), fully liquid cooled,
+  QoolRack Sidecar compatible. Listed in QCT AI POD.'
+lod: 0
+public: true
+confidence: estimate
+ru:
+  v: 48
+  conf: estimate
+  note: QCT publishes no rack height; NVIDIA MGX NVL72 reference rack is 48U
+mount: floor
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - pr-cx25
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - pr-cx25
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - pr-cx25
+    note: not published
+  basis: not published by QCT
+cooling:
+  method: dlc
+  airflow: front-to-rear
+  liquid_fraction: null
+gpus:
+  model: GB300
+  count: 72
+contains:
+- item: qct-quantagrid-d75u-1u
+  qty: 18
+  u: null
+  note: 1U compute trays; U positions not published by QCT
+- item: nvidia-nvlink-switch-tray
+  qty: 9
+  u: null
+  note: NVL72 reference; QCT does not name the switch tray
+thermal:
+  src:
+  - pr-cx25
+  conf: published
+  cooling_method: dlc
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src:
+      - pr-cx25
+    note: 'QCT QoolRack Sidecar (liquid-to-air) or Stand-alone, or third-party L2L CDU; GB200 white paper: QoolRack up to 120 kW cooling capacity'
+geometry:
+  cad:
+  - format: STEP
+    url: https://www.qct.io/Download/index
+    access: none
+    note: none found 2026-12-06
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pr-cx25
+sources:
+- key: pr-cx25
+  kind: press
+  title: QCT Brings Extensive Line-up of NVIDIA-Accelerated Infrastructure to COMPUTEX 2025
+  url: https://www.qct.io/Press-Releases/index/PR/Server/QCT-Brings-Extensive-Line-up-of-NVIDIA-Accelerated-Infrastructure-to-COMPUTEX-2025/3/0
+  version: null
+  date: '2025-05-19'
+  accessed: '2026-12-06'
+  public: true
+- key: aipod
+  kind: other
+  title: QCT AI POD solution page
+  url: https://go.qct.io/qct-ai-pod/
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true

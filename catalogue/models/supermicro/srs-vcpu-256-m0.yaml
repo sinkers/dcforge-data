@@ -1,0 +1,110 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: supermicro-srs-vcpu-256-m0
+category: it.rack.cpu
+vendor: Supermicro
+model: SRS-VCPU-256-M0 (NVIDIA Vera CPU Rack)
+family: SuperCluster
+part_numbers: []
+aliases: []
+platform: vera-cpu
+cooling_variant: dlc
+form: 48U MGX v1.2 busbar rack, 32 x 1U compute trays
+status: announced
+announced: '2026-10-22'
+description: 'Supermicro build of the NVIDIA Vera CPU rack: 32 x 1U trays, each four dual-Vera nodes (8 CPUs) and four BlueField-4 DPUs; 256 CPUs, 22,528
+  cores, up to 400 TB SOCAMM2 LPDDR5X; three 3U 110 kW AC power shelves (2+1) or three 90 kW DC-DC shelves from an 800 VDC sidecar; DLC-2, 100% liquid;
+  208 kW operating power; ''up to 22,500 concurrent agent sandboxes''. Available to quote, no ship date.'
+lod: 0
+public: true
+confidence: published
+ru: 48
+mount: floor
+envelope_mm:
+  w: 600
+  d: 1200
+  h: 2296
+depth_mm: 1200
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - sr-smc-vcpu
+  - smc-vcpu-pr
+power:
+  nameplate_kw:
+    v: 208
+    conf: published
+    src:
+    - sr-smc-vcpu
+    note: '''208kW operating power'''
+  typical_kw: null
+  basis: StorageReview from Supermicro briefing; shelves 3 x 110 kW AC (2+1) = 220 kW N capacity (derived)
+  psu:
+    count: 3
+    rating_w: 110000
+    redundancy: 2+1
+    note: 3U AC power shelves 415-480 VAC; alt. 3 x 90 kW DC-DC shelves fed from 800 VDC sidecar
+cooling:
+  method: dlc
+  liquid_fraction:
+    v: 1.0
+    conf: published
+    src:
+    - smc-vcpu-pr
+    note: '''100% liquid-cooled'' DLC-2'
+  note: in-row CDU up to 5 MW; optional 200 or 500 kW liquid-to-air sidecar CDU; optional rear-door HX
+ports:
+- group: north-south
+  count: 128
+  speed_gbps: 400
+  connector: null
+  nic: BlueField-4 (4 per tray)
+  fabric_role: converged
+  note: count derived 32 trays x 4 DPU; '200Gb/s per CPU; up to 400Gb/s north-south'; port count per DPU not published
+contains:
+- item: 1U Vera compute tray (4 nodes x 2 Vera, 4 BlueField-4, up to 32 TB E1.S)
+  qty: 32
+  u: null
+- item: 1U top-of-rack switch (Spectrum-X)
+  qty: 2
+  u: null
+- item: 1G/10G management switch
+  qty: null
+  u: null
+- item: 3U 110 kW power shelf
+  qty: 3
+  u: null
+compute:
+  src:
+  - sr-smc-vcpu
+  conf: published
+  cpu:
+    model: NVIDIA Vera 88-core
+    count: 256
+  memory:
+    max_gb: 400000
+    type: SOCAMM2 LPDDR5X
+    note: 300 TB/s aggregate; 1.2 TB/s per CPU
+  storage:
+    data: up to 32 TB E1.S NVMe per tray
+workload_roles:
+- agent-sandbox
+- tool-execution
+- rl-environments
+- data-processing
+sources:
+- key: sr-smc-vcpu
+  kind: press
+  title: 'StorageReview: Supermicro NVIDIA Vera CPU rack, 256 CPUs, 400 TB, 22,500 agent sandboxes, 208 kW'
+  date: '2026-10-22'
+  url: https://www.storagereview.com/news/supermicro-nvidia-vera-cpu-rack-256-cpus-400tb-22500-agent-sandboxes-208kw
+  accessed: '2026-12-07'
+  public: true
+- key: smc-vcpu-pr
+  kind: press
+  title: Supermicro Introduces the NVIDIA Vera CPU Rack, a 256 CPU, 100% Liquid-Cooled Rack-Scale Solution
+  date: '2026-10-22'
+  url: https://www.supermicro.com/en/pressreleases/supermicro-introduces-nvidia-vera-cpu-rack-256-cpu-100-liquid-cooled-rack-scale
+  accessed: '2026-12-07'
+  public: true

@@ -1,0 +1,952 @@
+# sd-dc/equipment@0.2 - Dell PowerEdge XE9780L. Generated from cited vendor pages 2026-12-06; edit freely.
+schema: sd-dc/equipment@0.2
+id: dell-poweredge-xe9780l
+category: it.gpu_server
+vendor: Dell
+model: PowerEdge XE9780L
+family: PowerEdge XE
+part_numbers: []
+aliases: []
+platform: hgx-b300
+cooling_variant: dlc
+form: 3OU ORv3 sled in Dell IR7000 rack
+status: shipping
+announced: null
+description: '3OU ORv3 direct-liquid-cooled 8-GPU sled for the Dell IR7000 rack: 2x Intel Xeon 6 (up to 72c), NVIDIA HGX B300 (or B200); CPUs,
+  GPUs and NVLink switches liquid cooled; powered from the rack 33 kW power shelf via busbar.'
+lod: 0
+public: true
+confidence: published
+ru:
+  v: 3
+  conf: derived
+  src: [dell-xe9780l-shop]
+  note: 3 OU (Open Rack units, 48 mm each = 144 mm pitch); not EIA U. Generator should treat as ORv3 rack item
+mount: rack
+envelope_mm: {w: 537.0, d: 974.15, h: 140.5}
+depth_mm: 974.15
+weight_kg: 92.6
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src: [dell-xe9780l-shop]
+    note: sled draws 48-54 V DC from the rack busbar; sled power not published
+  basis: 'IR7000 rack power shelf: 33 kW (6 x 5500 W AC PSUs)'
+  psu: {count: 0, rating_w: null, redundancy: null}
+cooling: {method: dlc, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: B300 SXM6 (B200 180GB option), count: 8, hbm_gb: null, tdp_w: 1100}
+ports:
+- {group: east-west, count: null, connector: 'per GPU NIC (CX8 on HGX B300, connector not on page)', fabric_role: compute}
+- {group: north-south, count: null, connector: up to 4 x16 Gen5 FHHL, fabric_role: converged}
+- {group: bmc, count: null, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+physical:
+  src: [dell-xe9780l-shop]
+  conf: published
+  body: {w_mm: 537.0, d_mm: 974.15, h_mm: 140.5, note: 'depth: top (UBB) 974.15 mm, bottom (HPM) 834.18 mm'}
+  overall: {d_mm: null}
+  weight:
+    net_kg: 92.6
+    shipping_kg:
+      v: null
+      conf: not_published
+      src: [dell-xe9780l-shop]
+  rack:
+    standard: ORv3 21in
+    rail_kit: {name: Static rail for ORv3 rack, type: fixed}
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src: [dell-xe9780l-shop]
+electrical:
+  src: [dell-xe9780l-shop]
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src: [dell-xe9780l-shop, dell-docs-blocked]
+  busbar:
+    voltage_v:
+      v: 54
+      conf: estimate
+      src: [dell-xe9780l-shop]
+      note: ORv3 48-54 V busbar; Dell states 'up to 54 VDC' on XE8712/XE9712 pages of the same IR7000 rack
+    kind: ORv3
+  power_shelf:
+    item: Dell PS33 33 kW power shelf (6 x 5500 W AC PSUs)
+    count:
+      v: null
+      conf: not_published
+      src: [dell-xe9780l-shop]
+    redundancy:
+      v: null
+      conf: not_published
+      src: [dell-xe9780l-shop]
+thermal:
+  src: [dell-xe9780l-shop]
+  conf: published
+  cooling_method: dlc
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    src: [dell-xe9780l-shop]
+  fans: {count: 12, note: 4 HP gold fans for UBB + 8 for HPM}
+  inlet_c:
+    v: null
+    conf: not_published
+    src: [dell-xe9780l-shop, dell-docs-blocked]
+  ashrae_class:
+    v: null
+    conf: not_published
+    src: [dell-xe9780l-shop, dell-docs-blocked]
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src: [dell-xe9780l-shop, dell-docs-blocked]
+    flow_lpm:
+      v: null
+      conf: not_published
+      src: [dell-xe9780l-shop, dell-docs-blocked]
+    supply_c:
+      v: null
+      conf: not_published
+      src: [dell-xe9780l-shop, dell-docs-blocked]
+    pressure_drop_kpa:
+      v: null
+      conf: not_published
+      src: [dell-xe9780l-shop, dell-docs-blocked]
+    heat_to_liquid_pct:
+      v: null
+      conf: not_published
+      src: [dell-xe9780l-shop, dell-docs-blocked]
+    connectors:
+      v: null
+      conf: not_published
+      src: [dell-xe9780l-shop, dell-docs-blocked]
+    cooled_components: [CPU, GPU, NVSwitch]
+compute:
+  cpu: {model: Intel Xeon 6 up to 72c, count: 2, cooling: liquid}
+  memory: {dimm_slots: 32, max_gb: 4096, type: DDR5 RDIMM 6400 MT/s}
+  pcie_slots:
+  - {gen: 5, lanes: 16, form: FHHL, note: up to 4 x16 Gen5 FHHL}
+  nics:
+  - {model: OCP NIC 3.0, count: 1, form: OCP3}
+management:
+  src: [dell-xe9780l-shop]
+  conf: published
+  bmc:
+    type: iDRAC10 (Dell iDRAC)
+    firmware: iDRAC10
+    redfish: {supported: true}
+    ipmi: true
+    port: {interface: bmc, face: front, speed: 1000base-t, count: null}
+    default_credentials:
+      v: unique-per-unit
+      conf: estimate
+      src: [dell-xe9780l-shop]
+      note: 'Dell default since 14G: unique random iDRAC password printed on the system information tag (pull-out luggage tag); legacy root/calvin
+        only if ordered. Not stated on the product page; confirm in the Installation and Service Manual.'
+    credential_label: information tag (pull-out luggage tag) - per Dell convention, not verified for this model
+  buttons: []
+  leds: []
+faces:
+  front:
+    src:
+    - dell-xe9780l-shop
+    inventory:
+    - kind: usb
+      label: USB 2.0 Type-A
+      count: 1
+    - kind: usb
+      label: USB 2.0 Type-C
+      count: 1
+    - kind: video
+      label: Mini-DisplayPort
+      count: 1
+    - kind: port
+      label: iDRAC RJ45
+      count: 1
+    - kind: drive_bay
+      label: E1.S (16) or U.2 (8+2)
+      count: 16
+    method: scaled-figure
+    tol_mm: 3
+    figure:
+      ref: orthographic render of the AR glTF from +Z (front), 4.0 px/mm, handles shown open
+      url: https://content.hmxmedia.com/poweredge-xe9780l-AR/gltf/poweredge-xe9780l-AR.glb
+      orthographic: true
+      labelled: true
+      px_per_mm: 4.0
+      scale_ref: body width 2148 px = 537.0 mm (published 537)
+      check: body height 560 px = 140.0 mm (published 140.5, -0.5 mm); PCIe slot pitch 20.3 mm (20.32 standard); OSFP opening 12.5 x 23.7 mm (module
+        13.0 x 22.6)
+      source:
+        key: dell-ar-xe9780l
+        title: Dell shop AR/3D model (HMX media glTF, Draco-compressed) for PowerEdge XE9780L, rendered orthographically front/rear/top at 4 px/mm
+        url: https://content.hmxmedia.com/poweredge-xe9780l-AR/gltf/poweredge-xe9780l-AR.glb
+        accessed: '2026-12-07'
+        kind: 3d_viewer
+    src_3d: catalogue/models3d/specs/dell-poweredge-xe9780l.yaml
+    zones:
+    - id: z-pcie-l
+      kind: zone
+      label: PCIe slots 1-6 (FHHL, vertical)
+      x_mm: 80.5
+      y_mm: 61.25
+      w_mm: 122
+      h_mm: 113
+    - id: z-drives
+      kind: drive_zone
+      label: E1.S bays 0-15
+      x_mm: 266.5
+      y_mm: 77
+      w_mm: 210
+      h_mm: 80
+    - id: z-io
+      kind: io_zone
+      label: OCP 3.0 (slot 13) and front I/O panel
+      x_mm: 287
+      y_mm: 18
+      w_mm: 200
+      h_mm: 24
+    - id: z-pcie-r
+      kind: zone
+      label: PCIe slots 7-12 (FHHL, vertical)
+      x_mm: 456.75
+      y_mm: 61.25
+      w_mm: 122
+      h_mm: 113
+    features:
+    - id: ocp13
+      kind: ocp_slot
+      label: 'Slot 13: OCP NIC 3.0 (4-port card shown)'
+      x_mm: 206.25
+      y_mm: 17.5
+      w_mm: 81.0
+      h_mm: 20.0
+      tol_mm: 3
+    - id: pwr
+      kind: button
+      label: Power button
+      x_mm: 287.0
+      y_mm: 19.5
+      w_mm: 10.0
+      h_mm: 10.0
+      colour: green
+      tol_mm: 3
+    - id: sysid
+      kind: button
+      label: System ID button
+      x_mm: 299.4
+      y_mm: 19.4
+      w_mm: 8.7
+      h_mm: 8.7
+      shape: round
+      colour: blue
+      tol_mm: 3
+    - id: mdp
+      kind: video
+      label: Mini-DisplayPort
+      x_mm: 315.0
+      y_mm: 18.1
+      w_mm: 10.0
+      h_mm: 7.5
+      connector: mini-dp
+      tol_mm: 3
+    - id: idrac-led
+      kind: led
+      label: iDRAC Direct LED
+      x_mm: 322.5
+      y_mm: 15.6
+      w_mm: 1.5
+      h_mm: 1.5
+      colour: green
+      tol_mm: 3
+    - id: usb-a
+      kind: usb
+      label: USB Type-A
+      x_mm: 329.4
+      y_mm: 22.9
+      w_mm: 13.75
+      h_mm: 6.9
+      connector: usb-a
+      tol_mm: 3
+    - id: usb-c
+      kind: usb
+      label: USB Type-C (iDRAC Direct)
+      x_mm: 331.9
+      y_mm: 14.75
+      w_mm: 10.0
+      h_mm: 4.4
+      connector: usb-c
+      tol_mm: 3
+    - id: idrac1
+      kind: port
+      label: iDRAC 1 (1GbE RJ45)
+      x_mm: 351.5
+      y_mm: 18.5
+      w_mm: 17.0
+      h_mm: 15.6
+      connector: rj45
+      tol_mm: 3
+    - id: idrac2
+      kind: port
+      label: iDRAC 2 (1GbE RJ45)
+      x_mm: 370.25
+      y_mm: 18.5
+      w_mm: 17.0
+      h_mm: 15.6
+      connector: rj45
+      tol_mm: 3
+    - id: s3-osfp1
+      kind: port
+      label: Slot 3 OSFP 1
+      x_mm: 70.5
+      y_mm: 92.0
+      w_mm: 13.0
+      h_mm: 24.0
+      orient: vertical
+      connector: osfp
+      tol_mm: 3
+    - id: s3-osfp2
+      kind: port
+      label: Slot 3 OSFP 2
+      x_mm: 70.5
+      y_mm: 50.75
+      w_mm: 13.0
+      h_mm: 24.0
+      orient: vertical
+      connector: osfp
+      tol_mm: 3
+    - id: s4-osfp1
+      kind: port
+      label: Slot 4 OSFP 1
+      x_mm: 90.75
+      y_mm: 92.0
+      w_mm: 13.0
+      h_mm: 24.0
+      orient: vertical
+      connector: osfp
+      tol_mm: 3
+    - id: s4-osfp2
+      kind: port
+      label: Slot 4 OSFP 2
+      x_mm: 90.75
+      y_mm: 50.75
+      w_mm: 13.0
+      h_mm: 24.0
+      orient: vertical
+      connector: osfp
+      tol_mm: 3
+    - id: s9-osfp1
+      kind: port
+      label: Slot 9 OSFP 1
+      x_mm: 446.5
+      y_mm: 92.0
+      w_mm: 13.0
+      h_mm: 24.0
+      orient: vertical
+      connector: osfp
+      tol_mm: 3
+    - id: s9-osfp2
+      kind: port
+      label: Slot 9 OSFP 2
+      x_mm: 446.5
+      y_mm: 50.75
+      w_mm: 13.0
+      h_mm: 24.0
+      orient: vertical
+      connector: osfp
+      tol_mm: 3
+    - id: s10-osfp1
+      kind: port
+      label: Slot 10 OSFP 1
+      x_mm: 467.0
+      y_mm: 92.0
+      w_mm: 13.0
+      h_mm: 24.0
+      orient: vertical
+      connector: osfp
+      tol_mm: 3
+    - id: s10-osfp2
+      kind: port
+      label: Slot 10 OSFP 2
+      x_mm: 467.0
+      y_mm: 50.75
+      w_mm: 13.0
+      h_mm: 24.0
+      orient: vertical
+      connector: osfp
+      tol_mm: 3
+    - id: s5-rj45
+      kind: port
+      label: Slot 5 DPU OOB RJ45
+      x_mm: 111.0
+      y_mm: 100.5
+      w_mm: 12.5
+      h_mm: 17.5
+      orient: vertical
+      connector: rj45
+      tol_mm: 3
+    - id: s5-p1
+      kind: port
+      label: Slot 5 DPU port 1 (QSFP112)
+      x_mm: 111.0
+      y_mm: 66.75
+      w_mm: 12.0
+      h_mm: 14.0
+      orient: vertical
+      connector: qsfp112
+      tol_mm: 3
+    - id: s5-p2
+      kind: port
+      label: Slot 5 DPU port 2 (QSFP112)
+      x_mm: 111.0
+      y_mm: 42.0
+      w_mm: 12.0
+      h_mm: 14.0
+      orient: vertical
+      connector: qsfp112
+      tol_mm: 3
+    - id: s6-rj45
+      kind: port
+      label: Slot 6 DPU OOB RJ45
+      x_mm: 131.25
+      y_mm: 100.5
+      w_mm: 12.5
+      h_mm: 17.5
+      orient: vertical
+      connector: rj45
+      tol_mm: 3
+    - id: s6-p1
+      kind: port
+      label: Slot 6 DPU port 1 (QSFP112)
+      x_mm: 131.25
+      y_mm: 66.75
+      w_mm: 12.0
+      h_mm: 14.0
+      orient: vertical
+      connector: qsfp112
+      tol_mm: 3
+    - id: s6-p2
+      kind: port
+      label: Slot 6 DPU port 2 (QSFP112)
+      x_mm: 131.25
+      y_mm: 42.0
+      w_mm: 12.0
+      h_mm: 14.0
+      orient: vertical
+      connector: qsfp112
+      tol_mm: 3
+    - id: s7-rj45
+      kind: port
+      label: Slot 7 DPU OOB RJ45
+      x_mm: 404.5
+      y_mm: 100.5
+      w_mm: 12.5
+      h_mm: 17.5
+      orient: vertical
+      connector: rj45
+      tol_mm: 3
+    - id: s7-p1
+      kind: port
+      label: Slot 7 DPU port 1 (QSFP112)
+      x_mm: 405.0
+      y_mm: 66.75
+      w_mm: 12.0
+      h_mm: 14.0
+      orient: vertical
+      connector: qsfp112
+      tol_mm: 3
+    - id: s7-p2
+      kind: port
+      label: Slot 7 DPU port 2 (QSFP112)
+      x_mm: 405.0
+      y_mm: 42.0
+      w_mm: 12.0
+      h_mm: 14.0
+      orient: vertical
+      connector: qsfp112
+      tol_mm: 3
+    - id: s8-rj45
+      kind: port
+      label: Slot 8 DPU OOB RJ45
+      x_mm: 426.0
+      y_mm: 100.5
+      w_mm: 12.5
+      h_mm: 17.5
+      orient: vertical
+      connector: rj45
+      tol_mm: 3
+    - id: s8-p1
+      kind: port
+      label: Slot 8 DPU port 1 (QSFP112)
+      x_mm: 426.0
+      y_mm: 66.75
+      w_mm: 12.0
+      h_mm: 14.0
+      orient: vertical
+      connector: qsfp112
+      tol_mm: 3
+    - id: s8-p2
+      kind: port
+      label: Slot 8 DPU port 2 (QSFP112)
+      x_mm: 426.0
+      y_mm: 42.0
+      w_mm: 12.0
+      h_mm: 14.0
+      orient: vertical
+      connector: qsfp112
+      tol_mm: 3
+    - id: slot1
+      kind: pcie_slot
+      label: PCIe slot 1 (Gen5 x16 FHHL)
+      x_mm: 29.75
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot2
+      kind: pcie_slot
+      label: PCIe slot 2 (Gen5 x16 FHHL)
+      x_mm: 50.05
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot3
+      kind: pcie_slot
+      label: PCIe slot 3 (Gen5 x16 FHHL)
+      x_mm: 70.35
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot4
+      kind: pcie_slot
+      label: PCIe slot 4 (Gen5 x16 FHHL)
+      x_mm: 90.65
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot5
+      kind: pcie_slot
+      label: PCIe slot 5 (Gen5 x16 FHHL)
+      x_mm: 110.95
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot6
+      kind: pcie_slot
+      label: PCIe slot 6 (Gen5 x16 FHHL)
+      x_mm: 131.25
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot7
+      kind: pcie_slot
+      label: PCIe slot 7 (Gen5 x16 FHHL)
+      x_mm: 406.0
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot8
+      kind: pcie_slot
+      label: PCIe slot 8 (Gen5 x16 FHHL)
+      x_mm: 426.3
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot9
+      kind: pcie_slot
+      label: PCIe slot 9 (Gen5 x16 FHHL)
+      x_mm: 446.6
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot10
+      kind: pcie_slot
+      label: PCIe slot 10 (Gen5 x16 FHHL)
+      x_mm: 466.9
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot11
+      kind: pcie_slot
+      label: PCIe slot 11 (Gen5 x16 FHHL)
+      x_mm: 487.2
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: slot12
+      kind: pcie_slot
+      label: PCIe slot 12 (Gen5 x16 FHHL)
+      x_mm: 507.5
+      y_mm: 61.25
+      w_mm: 18.0
+      h_mm: 112.0
+      tol_mm: 3
+    - id: ocp-p1
+      kind: port
+      label: OCP NIC port 1
+      x_mm: 184.4
+      y_mm: 18.1
+      w_mm: 13.5
+      h_mm: 12.0
+      connector: rj45
+      tol_mm: 3
+      note: card as fitted in the AR model; the OCP NIC varies by order
+    - id: ocp-p2
+      kind: port
+      label: OCP NIC port 2
+      x_mm: 198.85
+      y_mm: 18.1
+      w_mm: 13.5
+      h_mm: 12.0
+      connector: rj45
+      tol_mm: 3
+      note: card as fitted in the AR model; the OCP NIC varies by order
+    - id: ocp-p3
+      kind: port
+      label: OCP NIC port 3
+      x_mm: 213.3
+      y_mm: 18.1
+      w_mm: 13.5
+      h_mm: 12.0
+      connector: rj45
+      tol_mm: 3
+      note: card as fitted in the AR model; the OCP NIC varies by order
+    - id: ocp-p4
+      kind: port
+      label: OCP NIC port 4
+      x_mm: 227.75
+      y_mm: 18.1
+      w_mm: 13.5
+      h_mm: 12.0
+      connector: rj45
+      tol_mm: 3
+      note: card as fitted in the AR model; the OCP NIC varies by order
+    - id: e1s0
+      kind: drive_bay
+      label: E1.S bay 0
+      x_mm: 173.0
+      y_mm: 97.25
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: 'bay numbers from the mesh legend: top row 0-3, bottom row 4-7'
+    - id: e1s1
+      kind: drive_bay
+      label: E1.S bay 1
+      x_mm: 193.8
+      y_mm: 97.25
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: 'bay numbers from the mesh legend: top row 0-3, bottom row 4-7'
+    - id: e1s2
+      kind: drive_bay
+      label: E1.S bay 2
+      x_mm: 214.6
+      y_mm: 97.25
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: 'bay numbers from the mesh legend: top row 0-3, bottom row 4-7'
+    - id: e1s3
+      kind: drive_bay
+      label: E1.S bay 3
+      x_mm: 235.4
+      y_mm: 97.25
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: 'bay numbers from the mesh legend: top row 0-3, bottom row 4-7'
+    - id: e1s4
+      kind: drive_bay
+      label: E1.S bay 4
+      x_mm: 173.0
+      y_mm: 57.0
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: 'bay numbers from the mesh legend: top row 0-3, bottom row 4-7'
+    - id: e1s5
+      kind: drive_bay
+      label: E1.S bay 5
+      x_mm: 193.8
+      y_mm: 57.0
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: 'bay numbers from the mesh legend: top row 0-3, bottom row 4-7'
+    - id: e1s6
+      kind: drive_bay
+      label: E1.S bay 6
+      x_mm: 214.6
+      y_mm: 57.0
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: 'bay numbers from the mesh legend: top row 0-3, bottom row 4-7'
+    - id: e1s7
+      kind: drive_bay
+      label: E1.S bay 7
+      x_mm: 235.4
+      y_mm: 57.0
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: 'bay numbers from the mesh legend: top row 0-3, bottom row 4-7'
+    - id: e1s8
+      kind: drive_bay
+      label: E1.S bay 8
+      x_mm: 298.25
+      y_mm: 97.25
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: top row 8-11, bottom row 12-15
+    - id: e1s9
+      kind: drive_bay
+      label: E1.S bay 9
+      x_mm: 318.85
+      y_mm: 97.25
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: top row 8-11, bottom row 12-15
+    - id: e1s10
+      kind: drive_bay
+      label: E1.S bay 10
+      x_mm: 339.45
+      y_mm: 97.25
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: top row 8-11, bottom row 12-15
+    - id: e1s11
+      kind: drive_bay
+      label: E1.S bay 11
+      x_mm: 360.05
+      y_mm: 97.25
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: top row 8-11, bottom row 12-15
+    - id: e1s12
+      kind: drive_bay
+      label: E1.S bay 12
+      x_mm: 298.25
+      y_mm: 57.0
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: top row 8-11, bottom row 12-15
+    - id: e1s13
+      kind: drive_bay
+      label: E1.S bay 13
+      x_mm: 318.85
+      y_mm: 57.0
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: top row 8-11, bottom row 12-15
+    - id: e1s14
+      kind: drive_bay
+      label: E1.S bay 14
+      x_mm: 339.45
+      y_mm: 57.0
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: top row 8-11, bottom row 12-15
+    - id: e1s15
+      kind: drive_bay
+      label: E1.S bay 15
+      x_mm: 360.05
+      y_mm: 57.0
+      w_mm: 16.0
+      h_mm: 35.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: top row 8-11, bottom row 12-15
+  rear:
+    src:
+    - dell-xe9780l-shop
+    inventory:
+    - kind: other
+      label: 'Rear ports: N/A (per page); busbar clip and liquid quick-disconnects expected at rear'
+      count: null
+    method: scaled-figure
+    tol_mm: 3
+    figure:
+      ref: orthographic render of the AR glTF from -Z (rear), 4.0 px/mm, plus top view for the step
+      url: https://content.hmxmedia.com/poweredge-xe9780l-AR/gltf/poweredge-xe9780l-AR.glb
+      orthographic: true
+      labelled: false
+      px_per_mm: 4.0
+      scale_ref: body width 2146 px = 536.5 mm (published 537)
+      check: body height 560 px = 140.0 mm (published 140.5); arm-to-HPM step in top view 143 mm (published depths 974.15 - 834.18 = 140.0 mm)
+      source:
+        key: dell-ar-xe9780l
+        title: Dell shop AR/3D model (HMX media glTF, Draco-compressed) for PowerEdge XE9780L, rendered orthographically front/rear/top at 4 px/mm
+        url: https://content.hmxmedia.com/poweredge-xe9780l-AR/gltf/poweredge-xe9780l-AR.glb
+        accessed: '2026-12-07'
+        kind: 3d_viewer
+    src_3d: catalogue/models3d/specs/dell-poweredge-xe9780l.yaml
+    zones:
+    - id: z-arm-l
+      kind: zone
+      label: Left UBB arm rear (vent)
+      x_mm: 147.5
+      y_mm: 70
+      w_mm: 170
+      h_mm: 136
+    - id: z-arm-r
+      kind: zone
+      label: Right UBB arm rear (vent)
+      x_mm: 389
+      y_mm: 70
+      w_mm: 170
+      h_mm: 136
+    features:
+    - id: qd-l1
+      kind: liquid_connector
+      label: Liquid QD left 1 (upper)
+      x_mm: 28.25
+      y_mm: 120.0
+      w_mm: 32.0
+      h_mm: 32.0
+      z_mm: 40
+      tol_mm: 3
+    - id: qd-l2
+      kind: liquid_connector
+      label: Liquid QD left 2 (middle)
+      x_mm: 28.25
+      y_mm: 71.75
+      w_mm: 32.0
+      h_mm: 32.0
+      z_mm: 40
+      tol_mm: 3
+    - id: qd-l3
+      kind: liquid_connector
+      label: Liquid QD left 3 (lower)
+      x_mm: 28.25
+      y_mm: 23.75
+      w_mm: 32.0
+      h_mm: 32.0
+      z_mm: 40
+      tol_mm: 3
+    - id: qd-r1
+      kind: liquid_connector
+      label: Liquid QD right 1 (upper)
+      x_mm: 507.0
+      y_mm: 120.0
+      w_mm: 32.0
+      h_mm: 32.0
+      z_mm: 40
+      tol_mm: 3
+    - id: qd-r2
+      kind: liquid_connector
+      label: Liquid QD right 2 (middle)
+      x_mm: 507.0
+      y_mm: 71.75
+      w_mm: 32.0
+      h_mm: 32.0
+      z_mm: 40
+      tol_mm: 3
+    - id: qd-r3
+      kind: liquid_connector
+      label: Liquid QD right 3 (lower)
+      x_mm: 507.0
+      y_mm: 23.75
+      w_mm: 32.0
+      h_mm: 32.0
+      z_mm: 40
+      tol_mm: 3
+    - id: busbar-upper
+      kind: power_inlet
+      label: Busbar connector, upper (48-54 V ORv3)
+      x_mm: 269.0
+      y_mm: 110.75
+      w_mm: 25.0
+      h_mm: 41.0
+      tol_mm: 3
+    - id: busbar-lower
+      kind: power_inlet
+      label: Busbar connector, lower (48-54 V ORv3)
+      x_mm: 269.0
+      y_mm: 26.25
+      w_mm: 45.0
+      h_mm: 32.0
+      tol_mm: 3
+geometry:
+  cad:
+  - {format: STEP, url: null, access: none, note: none found}
+  bim: []
+  viewer:
+  - {kind: AR, url: 'https://content.hmxmedia.com/poweredge-xe9780l-AR/gltf/poweredge-xe9780l-AR.glb', note: 'public glTF (dell.com AR button),
+      last-modified 2025-11-28'}
+  drawings:
+  - {title: ISM front/rear views, src: dell-docs-blocked, ref: not read, orthographic: true, labelled: true}
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: [dell-xe9780l-shop]
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src: [dell-xe9780l-shop]
+sources:
+- {key: dell-xe9780l-shop, kind: product_page, title: PowerEdge XE9780L | Dell USA (Tech Specs), url: 'https://www.dell.com/en-us/shop/ipovw/poweredge-xe9780l',
+  version: Tech Specs tab, date: null, accessed: '2026-12-06', public: true}
+- {key: dell-docs-blocked, kind: other, title: 'Dell spec sheet PDFs, Technical Guides and Installation and Service Manuals (delltechnologies.com/asset,
+    dell.com/support/manuals)', url: 'https://www.dell.com/support/home/en-us?app=manuals', version: null, date: null, accessed: '2026-12-06',
+  public: true, note: 'spec-sheet and technical-guide PDFs returned HTTP 403 to automated fetch; support manual pages are JS/sign-in gated. Not
+    read; fields only in those documents are recorded not_published here, re-check by hand.'}
+- {key: dell-ar, kind: 3d_viewer, title: Dell shop AR/3D model (HMX media) for PowerEdge XE9780L, url: 'https://content.hmxmedia.com/poweredge-xe9780l-AR/gltf/poweredge-xe9780l-AR.glb',
+  version: null, date: null, accessed: '2026-12-06', public: true, note: 'public glTF binary used by the dell.com ''View in AR/3D'' button; marketing
+    mesh, not dimensioned CAD; not copied'}

@@ -1,0 +1,30 @@
+id: supermicro-as-1116cs-tn-vast-ebox
+category: it.storage.node
+vendor: Supermicro
+model: AS-1116CS-TN (VAST Gen2 EBox)
+description: 'VAST EBox (CNode + DBox in one server): EPYC 9555P 64C, 384 GB DDR5-6400, 12 bays (3x 1.6 TB SCM + 9x 30.72
+  TB QLC), 2x ConnectX-7 dual-port 400GbE, 2x 1200 W Titanium 1+1.'
+ru: 1
+depth_mm: 747
+weight_kg: 15.4
+power:
+  nameplate_kw: 0.9
+  typical_kw: 0.7
+  basis: 'VAST KB: active 700 W, max 900 W'
+cooling:
+  method: air
+capacity:
+  raw_tb: 276.48
+ports:
+- group: data
+  count: 4
+  speed_gbps: 400
+  connector: QSFP112
+  fabric_role: converged
+confidence: published
+public: true
+sources:
+- key: vast-kb-smc-gen2-ebox
+  title: VAST KB 'SMC GEN2 EBOX - 1U12Drive'
+  url: https://kb.vastdata.com
+  public: true

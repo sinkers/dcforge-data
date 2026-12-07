@@ -1,0 +1,28 @@
+id: lenovo-gb300-nvl72-rack-frame
+title: Lenovo GB300 NVL72 rack frame, 600 W x 1068 D x 2294 H mm
+category: it.rack
+vendor: Lenovo
+ru: 0
+lod: 200
+lod_note: Envelope 600 x 1068 x 2294 mm published (Lenovo LP2357); posts, rails and U1 height estimated as for the NVIDIA MGX rack frame.
+estimated: true
+chassis: rack
+chassis_params:
+  u: 48
+  u1_z_mm: 80
+  rail_front_y_mm: 90
+  rail_rear_y_mm: 880
+  post_mm: 40
+  side_panels: true
+body:
+  w_mm: 600
+  d_mm: 1068
+  h_mm: 2294
+  note: published rack envelope (catalogue/models/lenovo/gb300-nvl72-rack.yaml)
+sources:
+- key: lp2357
+  kind: product_guide
+  title: Lenovo Press LP2357 ThinkSystem GB300 NVL72
+  url: https://lenovopress.lenovo.com/lp2357.pdf
+  accessed: '2026-12-07'
+faces: {}

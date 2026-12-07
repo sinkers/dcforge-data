@@ -1,0 +1,361 @@
+schema: sd-dc/equipment@0.2
+id: qct-quantagrid-d75e-4u
+category: it.gpu_server
+vendor: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75E-4U
+family: QuantaGrid
+part_numbers: []
+aliases: []
+platform: rtx-pro-6000-bse
+cooling_variant: air
+form: 4U MGX chassis
+status: shipping
+announced: null
+description: 4U air-cooled NVIDIA MGX PCIe GPU server, dual Intel Xeon 6 (350 W). SKU#2 (PCIe switch) takes 8 double-width 600 W GPUs (RTX PRO
+  6000 Blackwell Server Edition, H200 NVL, L40S; or Intel Gaudi 3), SKU#1 takes 4. 3+1 2700/3200 W Titanium PSUs, 10 dual-rotor fans, 12 or 24
+  E1.S bays. QCT's named RTX PRO server.
+lod: 0
+public: true
+confidence: not_published
+ru: 4
+mount: rack
+envelope_mm:
+  w: 438
+  d: 800
+  h: 176
+depth_mm: 800
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - pp
+power:
+  nameplate_kw:
+    v: 9.6
+    conf: derived
+    src:
+    - pp
+    note: 'derived: 3 active x 3200 W (3+1) = 9.6 kW (8.1 kW with 2700 W PSUs); PSU capacity, not a measured max'
+  typical_kw: null
+  basis: QCT publishes no system max power; PSU-derived upper bound (active PSUs x rating)
+  psu:
+    count: 4
+    rating_w: 3200
+    redundancy: 3+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition
+  count: 8
+  hbm_gb: 96
+  tdp_w: 600
+  note: 8 on SKU#2 (4 on SKU#1); 96 GB GDDR7 each; 600 W = slot GPU support limit
+ports:
+- group: north-south
+  count: 5
+  speed_gbps: null
+  connector: null
+  nic: PCIe NICs (4 FHFL + 1 FHHL network slots, SKU#2)
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - pp
+  conf: published
+  body:
+    w_mm: 438
+    d_mm: 800
+    h_mm: 176
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: null
+      part_number: null
+      type: null
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - pp
+electrical:
+  src:
+  - pp
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  psu:
+    count: 4
+    rating_w: 3200
+    efficiency: 80 PLUS Titanium
+    redundancy: 3+1
+    hot_swap: true
+    redundancy_note: 2700 W PSU option also listed
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - pp
+      note: inlet type not stated on product page
+    input_v:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    per_psu_draw_w:
+      at_max:
+        v: null
+        conf: not_published
+        src:
+        - pp
+        note: no system max power published
+thermal:
+  src:
+  - pp
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated; standard front-intake GPU server layout
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  inlet_c:
+    min: 5
+    max: 35
+  humidity: 50-85 % RH operating (as published); 10-95 % RH non-operating
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: 5-35 C operating range stated; no class named
+  acoustics: null
+  fans:
+    count: 10
+    redundancy: N+1 rotor
+    hot_swap: null
+    location: null
+    note: 10 dual-rotor fans (9 fans + 1 rotor)
+compute:
+  cpu:
+    model: Intel Xeon 6
+    count: 2
+    tdp_w: 350
+  memory:
+    dimm_slots: 32
+    max_gb: null
+    type: DDR5-6400 RDIMM (or 16x MRDIMM-8000)
+  storage:
+    bays:
+    - form: E1.S
+      count: 24
+      face: front
+      note: SKU#2; SKU#1 = 12
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHFL DW (GPU)
+    count: 8
+  - gen: 5
+    lanes: 16
+    form: FHFL SW (network)
+    count: 4
+  - gen: 5
+    lanes: 16
+    form: FHHL SW (network)
+    count: 1
+  - gen: 5
+    lanes: 16
+    form: HHHL SW (reserved)
+    count: 1
+management:
+  src:
+  - pp
+  conf: published
+  bmc:
+    type:
+      v: AST2600
+      conf: estimate
+      note: page names AST2600 as integrated video controller; BMC chip not named explicitly
+    firmware:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    redfish:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    ipmi: null
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    credential_label: null
+  buttons: []
+  leds: []
+faces:
+  front:
+    src:
+    - pp
+    inventory:
+    - kind: button
+      label: Power button
+      count: 1
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: button
+      label: ID button/LED
+      count: 1
+    - kind: usb
+      label: USB 2.0
+      count: 2
+    - kind: drive_bay
+      label: E1.S hot-swap (SKU#2; 12 on SKU#1)
+      count: 24
+    figure:
+      src: dlc
+      ref: user manual front panel figure (not retrieved)
+      url: null
+      orthographic: null
+      labelled: null
+  rear:
+    src:
+    - pp
+    inventory:
+    - kind: button
+      label: Power button
+      count: 1
+    - kind: button
+      label: ID button/LED
+      count: 1
+    - kind: video
+      label: Mini DisplayPort
+      count: 1
+    - kind: serial
+      label: COM port (micro USB type-B)
+      count: 1
+    - kind: usb
+      label: USB 3.0
+      count: 1
+    - kind: port
+      label: RJ45 dedicated BMC LAN
+      count: 1
+    figure:
+      src: dlc
+      ref: user manual rear panel figure (not retrieved)
+      url: null
+      orthographic: null
+      labelled: null
+interfaces: []
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: https://www.qct.io/Download/index
+    access: none
+    note: qct.io product pages and Download Center checked 2026-12-06; no CAD/STEP, drawing or BIM category exists
+  bim: []
+  viewer: []
+  drawings:
+  - title: Front/rear panel figures
+    src: dlc
+    ref: user manual (registration-gated, not retrieved)
+    orthographic: null
+    labelled: null
+  photos:
+  - face: iso
+    url: null
+    orthographic: false
+    note: product-page gallery images only (front iso / rear iso renders)
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  warranty:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: see qct.io Service-Warranty page; per-contract
+  support: null
+compliance:
+  certifications:
+  - 80 PLUS Titanium/Platinum
+  - BSMI
+  - CB
+  - CCC
+  - CE
+  nvidia_certified: null
+sources:
+- key: pp
+  kind: product_page
+  title: QuantaGrid D75E-4U product page
+  url: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-D75E-4U
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: CCL dated 2026/11/17
+- key: dlc
+  kind: other
+  title: QCT Download Center (datasheets, user manuals, FRU lists; registration form, 24 h link)
+  url: https://www.qct.io/Download/index
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: No CAD, drawings or BIM categories offered; datasheet and user manual not retrieved (registration-gated)
+- key: pr-rtx
+  kind: press
+  title: QCT RTX PRO Server Powers Enterprise AI Factory Transformation
+  url: https://www.qct.io/Press-Releases/index/PR/Server/QCT-RTX-PRO-Server-Powers-Enterprise-AI-Factory-Transformation/3/0
+  date: '2025-08-27'
+  version: null
+  accessed: '2026-12-06'
+  public: true
+- key: pr-cx25
+  kind: press
+  title: QCT Brings Extensive Line-up of NVIDIA-Accelerated Infrastructure to COMPUTEX 2025
+  url: https://www.qct.io/Press-Releases/index/PR/Server/QCT-Brings-Extensive-Line-up-of-NVIDIA-Accelerated-Infrastructure-to-COMPUTEX-2025/3/0
+  version: null
+  date: '2025-05-19'
+  accessed: '2026-12-06'
+  public: true

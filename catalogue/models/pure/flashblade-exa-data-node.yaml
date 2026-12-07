@@ -1,0 +1,108 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: pure-flashblade-exa-data-node
+category: it.storage.node
+vendor: Pure Storage (Everpure)
+model: FlashBlade//EXA data node (Supermicro ASG-1115S-NE316R as tested)
+family: FlashBlade//EXA
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 1U customer-supplied server running Purity//DN; metadata core is a FlashBlade//S500
+status: shipping
+announced: null
+description: 'FlashBlade//EXA data node: commodity 1U server (tested on Supermicro ASG-1115S-NE316R, 16x 3.84 TB NVMe, 2x 400GbE). ''Each data
+  node can deliver upwards of 85GB/s of read throughput'' (Pure tech brief). SPECstorage config 61.45 TB raw / 28.88 TB usable (striped mirrors).'
+lod: 0
+public: true
+confidence: estimate
+ru: 1
+mount: rack
+envelope_mm:
+  w: 447
+  d: 773
+  h: 43
+depth_mm: 773
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - pure-exa-tb
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - pure-exa-tb
+  typical_kw: null
+  basis: not published (server-dependent)
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 61.45
+    conf: published
+    src:
+    - spec-exa
+    note: 16x 3.84 TB as tested
+  usable_tb:
+    v: 28.88
+    conf: published
+    src:
+    - spec-exa
+    note: mdadm RAID0 over RAID1 + XFS (~50 %)
+performance:
+  read_gbs:
+    v: 85
+    conf: published
+    src:
+    - pure-exa-tb
+    note: '''upwards of 85GB/s'' per data node; 60 nodes >5 TB/s (Pure internal)'
+  write_gbs:
+    v: null
+    conf: not_published
+    src:
+    - pure-exa-tb
+  nvidia_cert:
+    v: Foundation
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 2
+  speed_gbps: 400
+  connector: QSFP112
+  fabric_role: storage
+  note: RoCE Ethernet
+sources:
+- key: pure-exa-tb
+  kind: technical_brief
+  title: FlashBlade//EXA technical brief
+  url: https://www.everpuredata.com/content/dam/pdf/en/technical-briefs/tb-flashblade-exa.pdf
+  date: 2026-01
+  accessed: '2026-12-07'
+  public: true
+  section: p8-9
+- key: spec-exa
+  kind: benchmark
+  title: SPECstorage 2020 result storage2020-20260130-00145
+  url: https://ftp.spec.org/storage2020/results/res2026q1/storage2020-20260130-00145.html
+  date: '2026-02-18'
+  accessed: '2026-12-07'
+  public: true
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

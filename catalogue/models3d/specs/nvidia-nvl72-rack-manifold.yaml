@@ -1,0 +1,29 @@
+id: nvidia-nvl72-rack-manifold
+title: "NVL72 rack blind-mate liquid manifold (one vertical pipe; rack has supply + return)"
+lod: 200
+lod_note: >-
+  One vertical manifold pipe; the NVL72 rack has two (supply and return) at the two rear corners of the tray
+  opening, so place this item twice. Cross-section, length and QD population are estimates: NVIDIA publishes no
+  manifold drawing or dimensions. QD heights are tied to the measured tray QD height (27.5 mm above the tray bottom).
+estimated: true
+mount: 0U-rear-vertical
+body: {w_mm: 50, d_mm: 50, h_mm: 2133.6, note: "estimate (tol 15 mm on w/d): square pipe ~50 mm judged from the DGX GB user guide rear exploded view (Fig. 3, perspective) and HotChips 2025 Norton 'Blind Mate Rack Manifolds' render, where the pipe is about 2-2.5x the tray QD diameter (~21 mm, LP2357 Fig. 4); length = 48 U x 44.45 mm (U1 bottom to U48 top); bottom hose header below U1 not modelled"}
+sources:
+- {key: nv-gb-ug-rear, kind: user_guide, title: "NVIDIA DGX GB user guide Fig. 3 rack rear exploded view (liquid cooling manifolds and hoses)", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-rack-rear.png", accessed: "2026-12-07"}
+- {key: hc25-norton, kind: other, title: "HotChips 2025 tutorial, Case Study: NVIDIA GB200/300 (Norton), slides 'GB200/300 Rack Overview' and 'Liquid Cooling and NVLINK Spine'", url: "https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf", accessed: "2026-12-07"}
+- {key: lp2357, kind: product_guide, title: "Lenovo LP2357 Fig. 4 (tray rear QD positions) and Fig. 6 (switch tray water inlet/outlet)", url: "https://lenovopress.lenovo.com/lp2357.pdf", accessed: "2026-12-07"}
+faces:
+  front:
+    method: estimate
+    tol_mm: 15
+    note: "front = face toward the rack rear door (item is placed rotated 180 deg so its rear faces the trays)"
+    zones:
+    - {id: z-pipe, kind: zone, label: "Manifold pipe (rear-door side)", x_mm: 25, y_mm: 1066.8, w_mm: 50, h_mm: 2133.6}
+  rear:
+    method: estimate
+    tol_mm: 10
+    note: "rear = face toward the trays. One tray-side blind-mate QD per U assumed (U1-U48); NVIDIA does not say which U positions are populated - power-shelf and ToR positions are probably blank. QD n centre y = (n-1) x 44.45 + 27.5 mm, which meets a 1U tray installed in U n when this item is placed at u: 1."
+    arrays:
+    - {id: "qd-u{n}", label: "Tray QD position U{n}", kind: liquid_connector, connector: uqd04, n: 48, start: 1, x0: 25, y0: 27.5, dx: 0, dy: 44.45,
+       w_mm: 21, h_mm: 21, z_mm: 15, shape: round, conf: estimate, tol_mm: 10,
+       note: "height from the tray QD (LP2357 Fig. 4, 27.1-27.8 mm above the tray bottom); presence at every U and the 15 mm stub length are assumptions"}

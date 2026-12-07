@@ -1,0 +1,49 @@
+id: nvidia-dgx-b200
+category: it.gpu_server
+vendor: NVIDIA
+model: DGX B200
+description: 8x B200 (1,440 GB HBM), 2x Xeon 8570, 2 TB RAM, 8x ConnectX-7 400G via 4 OSFP, 2x BlueField-3 dual-port 400G.
+  6x 3.3 kW PSU 5+1.
+ru: 10
+weight_kg: 142.4
+power:
+  nameplate_kw: 14.3
+  basis: 'DGX B200 user guide: 14.3 kW max'
+cooling:
+  method: air
+  airflow: front-to-rear
+  cfm: 1550
+gpus:
+  model: B200 SXM
+  count: 8
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 400
+  connector: OSFP (twin-port
+  4 cages): null
+  nic: ConnectX-7
+  fabric_role: compute
+- group: storage-inband
+  count: 4
+  speed_gbps: 400
+  connector: QSFP112
+  nic: BlueField-3 x2
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+confidence: published
+public: true
+sources:
+- key: nv-ug-b200
+  title: DGX B200 User Guide
+  url: https://docs.nvidia.com/dgx/dgxb200-user-guide/
+  public: true
+- key: nv-sp-b200
+  title: DGX SuperPOD B200 RA RA-11334-001 V08
+  url: https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/index.html
+  date: '2025-04-24'
+  public: true

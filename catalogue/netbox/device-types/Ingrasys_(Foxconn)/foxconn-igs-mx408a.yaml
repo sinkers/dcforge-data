@@ -1,0 +1,15 @@
+---
+manufacturer: Ingrasys (Foxconn)
+model: IGS-MX408A (GSV4220)
+slug: foxconn-igs-mx408a
+part_number: IGS-MX408A
+u_height: 4
+is_full_depth: false
+airflow: front-to-rear
+comments: 'Ingrasys 4U NVIDIA MGX server with 8x RTX PRO 6000 Blackwell Server Edition,
+  dual Intel Xeon 6, 32 DDR5 RDIMM slots, 16x E1.S + 2x M.2 NVMe, 1x PCIe 5.0 x16
+  FHFL slot for BlueField-3, (3+1) x 3200 W CRPS, air cooled. Ingrasys publishes no
+  dimensions, weight, power or I/O for it.
+
+
+  Sources: https://www.ingrasys.com/solutions/NVIDIA/nvidia_mgx_systems/'

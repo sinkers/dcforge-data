@@ -1,0 +1,119 @@
+# sd-dc/equipment@0.2 - NVIDIA ConnectX-8 SuperNIC C8240. Written by research agent nvidia-net 2026-12-06. See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: nvidia-connectx8-c8240
+category: it.network.nic
+vendor: NVIDIA
+model: ConnectX-8 SuperNIC C8240
+family: ConnectX-8 SuperNIC
+part_numbers: [900-9X81Q-00CN-ST0]
+aliases: []
+platform: none
+cooling_variant: air
+form: HHHL PCIe card
+status: shipping
+announced: null
+description: 'ConnectX-8 SuperNIC C8240: HHHL PCIe card, dual-port QSFP112, 400GbE (default) or NDR IB per port, PCIe Gen6 x16 with Socket Direct
+  extension option, PTP/SyncE/PPS.'
+lod: 0
+public: true
+confidence: published
+ru: 0
+mount: card
+envelope_mm: {w: 66.4, d: 168.4, h: null}
+depth_mm: 168.4
+weight_kg: null
+power: {nameplate_kw: 0.075, typical_kw: null, basis: 'cx8-um troubleshooting: ''typically requiring 75 W from the PCIe slot''; full electrical
+    spec only in NVOnline', psu: null}
+cooling: {method: air, airflow: passive, liquid_fraction: null}
+ports:
+- {group: north-south, count: 2, speed_gbps: 400, connector: QSFP112, fabric_role: converged}
+physical:
+  src: [cx8-um]
+  conf: published
+  card: {height_mm: 66.4, length_mm: 168.4, form_factor: HHHL PCIe card, slot_width: single-slot}
+  bracket: tall bracket shipped
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src: [cx8-um]
+electrical:
+  src: [cx8-um]
+  conf: published
+  max_system_w: {v: 75, note: '''typically requiring 75 W from the PCIe slot'' (troubleshooting section); exact max in NVOnline'}
+  typical_system_w:
+    v: null
+    conf: not_published
+    src: [cx8-um]
+  voltage: 12 V, 3.3 V, 3.3 V aux
+thermal:
+  src: [cx8-um]
+  conf: published
+  cooling_method: air
+  airflow: passive
+  airflow_note: passive heatsink, relies on server airflow; required LFM is in the NVOnline product specifications (not public)
+  inlet_c: {min: 0, max: 55}
+  humidity: 10-85 % RH operating
+  altitude_m_max: 3050
+compute:
+  host_interface: PCIe Gen6 x16 (64 GT/s), Gen5 compatible; optional extra x16 Gen5 via aux card + MCIO harness
+  nics:
+  - {model: ConnectX-8 C8240, count: 1, ports_each: 2, speed_gbps: 400, connector: QSFP112, form: HHHL}
+  protocols: InfiniBand XDR/NDR/HDR/HDR100/EDR/SDR (IBTA 1.7); Ethernet 400/200/100G
+  timing: IEEE 1588 PTP, PTM, TCXO, PPS in/out, SyncE
+management:
+  src: [cx8-um]
+  conf: published
+  bmc: {type: none (host BMC via NC-SI / PLDM), port: null}
+  secure_boot: true
+  crypto: true
+faces:
+  rear:
+    src: [cx8-um]
+    inventory:
+    - {kind: port, label: QSFP112, count: 2}
+    figure: {src: cx8-um, ref: Supported Interfaces, url: 'https://networking-docs.nvidia.com/connectx8hw/supported-interfaces', orthographic: true,
+      labelled: true}
+interfaces:
+- name: eth0
+  label: QSFP112 port 1
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 4
+  face: rear
+  nic: {model: ConnectX-8 C8240}
+  os_names: {ubuntu-doca: mlx5_0}
+- name: eth1
+  label: QSFP112 port 2
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 4
+  face: rear
+  nic: {model: ConnectX-8 C8240}
+  os_names: {ubuntu-doca: mlx5_1}
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - {format: STEP, url: null, access: on-request, note: no public 3D model for NVIDIA adapter cards found on networking-docs.nvidia.com (2026-12-06);
+      mechanical drawings via NVOnline/partner channel}
+  bim: []
+  viewer: []
+  photos: []
+  drawings:
+  - {title: Card layout with interface callouts, src: cx8-um, ref: Supported Interfaces, orthographic: true, labelled: true}
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: [cx8-um]
+compliance:
+  certifications: [CB, cTUVus, CE, FCC, VCCI, ICES, RCM, KC, RoHS]
+sources:
+- {key: cx8-um, kind: user_guide, title: NVIDIA ConnectX-8 SuperNIC User Manual, url: 'https://networking-docs.nvidia.com/connectx8hw/', version: null,
+  date: '2026-11-18', accessed: '2026-12-06', public: true, note: electrical/thermal detail only in NVOnline 'ConnectX-8 SuperNIC Product Specifications'}

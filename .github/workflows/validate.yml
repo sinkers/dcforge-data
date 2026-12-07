@@ -1,0 +1,50 @@
+name: validate
+# Every push and PR: privacy scan, schema checks, equipment@0.2 validator, catalogue build, a layout per architecture
+# checked against the ontology. Uses the public sd-dc code at the ref in .github/sd-dc-ref. No secrets.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sd-dc ref
+        id: ref
+        run: echo "ref=$(cat .github/sd-dc-ref)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: sinkers/sd-dc
+          ref: ${{ steps.ref.outputs.ref }}
+          path: .code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2 jsonschema==4.23.0
+      - name: privacy scan
+        run: python3 scripts/privacy_scan.py catalogue sources reports schema README.md CONTRIBUTING.md UPDATING.md
+      - name: schema checks
+        run: python3 scripts/check_schema.py
+      - name: equipment validator (equipment@0.2)
+        run: python3 .code/dcforge/equipment/tools/validate.py catalogue/models
+      - name: build catalogue.json and SQLite
+        run: python3 .code/dcforge/tools/build_db.py --data . --json dist/catalogue.json --db dist/dcforge.sqlite
+      - name: generate examples and check them against the ontology
+        env:
+          DCFORGE_DATA: ${{ github.workspace }}
+          DCFORGE_OUT: ${{ github.workspace }}/dist/out
+        run: |
+          python3 .code/dcforge/tools/make_examples.py
+          fail=0
+          for l in dist/out/*/layout.json; do
+            python3 .code/dcforge/tools/check_ontology.py "$l" > /dev/null || { echo "ontology problems: $l"; fail=1; }
+          done
+          echo "ontology check exit $fail (reported, not yet gating)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogue
+          path: dist/catalogue.json

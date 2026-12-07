@@ -1,0 +1,46 @@
+---
+manufacturer: NVIDIA
+model: DGX H200
+slug: nvidia-dgx-h200
+u_height: 8
+is_full_depth: true
+airflow: front-to-rear
+weight: 130.45
+weight_unit: kg
+comments: 'NVIDIA 8U air-cooled 8-GPU Hopper system sharing the DGX H100 chassis:
+  8x H200 SXM (1,128 GB HBM3e total), 4x NVSwitch (NVLink 4), 2x Xeon Platinum 8480C,
+  2 TB DDR5, 8x ConnectX-7 400G single-port cards behind 4 twin-port OSFP cages, 2x
+  ConnectX-7 dual-port Ethernet cards (storage/in-band), 6x 3.3 kW PSUs (4+2), 10.2
+  kW max.
+
+
+  Sources: https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html'
+interfaces:
+- name: ib0
+  label: OSFP1P1
+  type: 400gbase-x-osfp
+- name: ib1
+  label: OSFP1P2
+  type: 400gbase-x-osfp
+- name: ib2
+  label: OSFP2P1
+  type: 400gbase-x-osfp
+- name: ib3
+  label: OSFP2P2
+  type: 400gbase-x-osfp
+- name: ib4
+  label: OSFP3P1
+  type: 400gbase-x-osfp
+- name: ib5
+  label: OSFP3P2
+  type: 400gbase-x-osfp
+- name: ib6
+  label: OSFP4P1
+  type: 400gbase-x-osfp
+- name: ib7
+  label: OSFP4P2
+  type: 400gbase-x-osfp
+- name: bmc
+  label: BMC
+  type: 1000base-t
+  mgmt_only: true

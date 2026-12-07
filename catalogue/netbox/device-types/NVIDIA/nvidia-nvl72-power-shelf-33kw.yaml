@@ -1,0 +1,22 @@
+---
+manufacturer: NVIDIA
+model: DGX power shelf 33 kW (6x 5.5 kW PSU)
+slug: nvidia-nvl72-power-shelf-33kw
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+comments: 'NVIDIA DGX power shelf used in DGX GB200/GB300 NVL72 racks (8 per rack)
+  and DGX B300 busbar MGX racks (4 per rack): six air-cooled 5.5 kW PSUs, 33 kW per
+  shelf, converting AC from power whips (remote power panel) to nominal 50-51 V DC
+  on the rack bus bar. Power-management board with BMC RJ45 at the front; RJ45 ports
+  at the rear daisy-chain shelves for power brake and current sharing.
+
+
+  Sources: https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf,
+  https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/_downloads/238ab33ee345a7241fc2f15eedc2ff6c/RA11338001-DSPGB200-ReferenceArch.pdf,
+  https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/_downloads/5fe4960ce43a21f33d6a5919d57bd583/RA11337001-DSPB300-ReferenceArch.pdf'
+interfaces:
+- name: bmc
+  label: BMC
+  type: 1000base-t
+  mgmt_only: true

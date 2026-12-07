@@ -1,0 +1,25 @@
+id: generic-rpdu-2u
+title: "Horizontal rack PDU, 2U (generic, e.g. Raritan PX3-5091R class)"
+lod: 200
+lod_note: "Generic horizontal 2U PDU: outlet count/layout is an estimate (12x C19 + 12x C13 assumed) for drawing; replace with the project's PDU part."
+estimated: true
+body: {w_mm: 440, d_mm: 200, h_mm: 88, note: "typical 2U horizontal PDU body, estimate"}
+ears: {w_mm: 21.3, t_mm: 3}
+sources:
+- {key: generic, kind: other, title: "Generic allowance (catalogue/equipment/generic-rpdu-2u.yaml)", accessed: "2026-12-07"}
+faces:
+  rear:
+    method: estimate
+    tol_mm: 20
+    zones:
+    - {id: z-outlets, kind: io_zone, label: "Outlet field", x_mm: 220, y_mm: 44, w_mm: 420, h_mm: 80}
+    arrays:
+    - {id: "c19-{n}", label: "Outlet {n} (C19)", kind: port, connector: c19, n: 12, start: 1, x0: 40, y0: 64, dx: 30, conf: estimate}
+    - {id: "c13-{n}", label: "Outlet {n} (C13)", kind: port, connector: c13, n: 12, start: 13, x0: 40, y0: 26, dx: 30, conf: estimate}
+    features:
+    - {id: display, kind: display, label: "Controller display", x_mm: 405, y_mm: 44, w_mm: 40, h_mm: 30, conf: estimate}
+  front:
+    method: estimate
+    tol_mm: 20
+    features:
+    - {id: inlet, kind: cable_exit, label: "Input cord exit", x_mm: 40, y_mm: 44, w_mm: 30, h_mm: 30, conf: estimate}

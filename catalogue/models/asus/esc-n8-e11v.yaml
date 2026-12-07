@@ -1,0 +1,396 @@
+schema: sd-dc/equipment@0.2
+id: asus-esc-n8-e11v
+category: it.gpu_server
+vendor: ASUS
+model: ESC N8-E11V
+family: ASUS ESC GPU server
+part_numbers: []
+aliases: []
+platform: hgx-h200
+cooling_variant: air
+form: 7U chassis
+status: shipping
+announced: null
+description: 7U air-cooled NVIDIA HGX H200 8-GPU server (the H200 SKU of the ESC N8-E11 family) with dual 4th/5th Gen Intel Xeon Scalable (350
+  W), 32 DDR5-4400 DIMMs, 8 LP Gen5 x16 NIC slots behind PCIe switches, 2 FHHL Gen5 x16 (DPU) + 1 Gen4 x8 RAID slot, 8 front + 2 rear 2.5in bays,
+  2x dual-port 10GbE, ASMB11-iKVM. 6x 3000 W PSUs 4+2. The shared manual also shows a liquid-cooled SKU with D2C liquid-cooling module slots at
+  the rear that need a liquid-to-air CDU; not modelled separately (no distinct SKU name found). Product page URL returned 404 on 2026-12-06, status
+  taken from support listing.
+lod: 100
+public: true
+confidence: derived
+ru: 7
+mount: rack
+envelope_mm:
+  w: 447
+  d: 885
+  h: 306.65
+depth_mm: 885
+weight_kg: 99
+power:
+  nameplate_kw: 12.0
+  typical_kw: null
+  basis: 'derived: 4 active x 3000 W PSUs (4+2); ASUS publishes no max system power'
+  psu:
+    count: 6
+    rating_w: 3000
+    redundancy: 4+2
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: H200 SXM 141GB (HGX H200)
+  count: 8
+  hbm_gb: null
+  tdp_w: null
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: null
+  connector: null
+  nic: 'customer PCIe NICs in 8x Gen5 x16 LP slots behind PCIe switches (1 GPU : 1 NIC)'
+  fabric_role: compute
+- group: north-south
+  count: null
+  speed_gbps: null
+  connector: null
+  nic: BlueField-3 DPU in FHHL Gen5 x16 slot (optional)
+  fabric_role: converged
+- group: frontend-lan
+  count: 2
+  speed_gbps: 10
+  connector: RJ45
+  nic: Intel X710-AT2
+  fabric_role: frontend
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - um
+  conf: published
+  body:
+    w_mm: 447
+    d_mm: 885
+    h_mm: 306.65
+  weight:
+    net_kg:
+      v: 99
+      note: excluding CPU, DRAM and drives
+    shipping_kg:
+      v: 154
+      note: gross incl. packaging, excl. CPU, DRAM, drives
+    lift: server tray removal needs at least two people (UM 2.1)
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: 2U L-shelf rail kit
+      part_number: null
+      type: shelf
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - um
+electrical:
+  src:
+  - um
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - um
+  psu:
+    count: 6
+    rating_w: 3000
+    rating_by_input:
+    - input: 200-220 Vac
+      w: 3000
+    efficiency: 80 PLUS Titanium
+    redundancy: 4+2
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 220
+      kind: ac
+    phase: 1ph
+    inlet:
+      v: iec-60320-c20
+      conf: estimate
+      note: inlet type not named in UM/DS; 15.8 A per PSU implies C20
+    cord_connector:
+      v: C19
+      conf: estimate
+    inlets_per_psu: 1
+    max_input_a:
+      v: 15.8
+      note: Rating 200-220 Vac, 15.8A (x6), 50-60 Hz
+    per_psu_draw_w:
+      at_max:
+        v: 2000
+        conf: derived
+        note: 'upper bound: 4 x 3000 W / 6 load-sharing PSUs'
+thermal:
+  src:
+  - um
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_note: GPU fans on front face, system fans internal (UM 1.4, 1.6); direction inferred
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - um
+  inlet_c:
+    min: 10
+    max: 35
+    note: BF3 operating temperature 30 C when using transceiver (UM 1.3 footnote)
+  humidity: non-operating 20-90 % RH non-condensing
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - um
+  fans:
+    count: null
+    hot_swap: true
+    location: front
+    note: GPU fans at front; system fans internal
+compute:
+  cpu:
+    model: 4th/5th Gen Intel Xeon Scalable
+    count: 2
+    tdp_w: 350
+  memory:
+    dimm_slots: 32
+    max_gb: 4096
+    type: DDR5-4400 RDIMM / 3DS RDIMM
+    note: 'UM: Maximum up to 4 + 8TB (DDR5 + Crow Pass)'
+  gpu_interconnect:
+    kind: NVLink (NVSwitch)
+  storage:
+    data: 8x 2.5in NVMe front (PCIe switch) + 2x 2.5in NVMe/SATA rear
+    bays:
+    - form: 2.5in
+      count: 8
+      face: front
+    - form: 2.5in
+      count: 2
+      face: rear
+  nics:
+  - model: Intel X710-AT2
+    count: 2
+    ports_each: 2
+    speed_gbps: 10
+    connector: RJ45
+    form: integrated
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: LP
+    count: 8
+    note: PCIe switch, 1:1 GPU:NIC
+  - note: 2x FHHL Gen5 x16 (CPU1/2, DPU capable) + 1x FHHL Gen4 x8 RAID (10+1 slots)
+management:
+  src:
+  - um
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: ASMB11-iKVM (ASUS)
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: front
+      speed: 1000base-t
+    shared_nic: false
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - um
+      note: ASMB12 (newer) guide states fixed admin/admin + forced change; ASMB11 guide not read
+  buttons:
+  - Power switch/LED (front, rear)
+  - Location switch/LED (front, rear)
+  leds:
+  - Q-Code/Port 80 LED
+  - 2x LAN LED
+  - Message LED
+faces:
+  front:
+    src:
+    - um
+    inventory:
+    - kind: handle
+      label: Steel pull handle
+      count: 2
+    - kind: fan_zone
+      label: GPU fans
+      count: 1
+    - kind: port
+      label: LAN ports (10GbE RJ45)
+      count: 2
+    - kind: port
+      label: DM port (BMC RJ45)
+      count: 1
+    - kind: video
+      label: VGA port
+      count: 1
+    - kind: led
+      label: Q-Code LED
+      count: 1
+    - kind: button
+      label: Location switch/LED
+      count: 1
+    - kind: button
+      label: Power switch/LED
+      count: 1
+    - kind: usb
+      label: USB 3.2 Gen1 / 5Gbps ports
+      count: 4
+    - kind: drive_bay
+      label: 2.5in storage bays 1-8
+      count: 8
+    figure:
+      src: um
+      ref: section 1.4 Front panel features
+      url: https://dlcdnets.asus.com/pub/ASUS/server/ESCN8-E11/Manual/E26027_ESC_N8-E11_E11V_UM_V3_WEB.pdf
+      orthographic: true
+      labelled: true
+      note: text labels, no numbered callouts
+  rear:
+    src:
+    - um
+    inventory:
+    - kind: drive_bay
+      label: 2.5in storage bays 9-10
+      count: 2
+    - kind: pcie_slot
+      label: HH/HL (LP) PCIe x16 slots (NIC)
+      count: 8
+    - kind: pcie_slot
+      label: FH/HL PCIe expansion slots
+      count: null
+    - kind: psu
+      label: Redundant power supply units
+      count: 6
+      note: two groups, left and right
+    - kind: button
+      label: Location switch/LED
+      count: 1
+    - kind: button
+      label: Power switch/LED
+      count: 1
+    - kind: other
+      label: D2C liquid cooling module slots (liquid-cooled SKU only)
+      count: null
+    figure:
+      src: um
+      ref: section 1.5 Rear panel features
+      url: https://dlcdnets.asus.com/pub/ASUS/server/ESCN8-E11/Manual/E26027_ESC_N8-E11_E11V_UM_V3_WEB.pdf
+      orthographic: true
+      labelled: true
+interfaces:
+- name: lan1
+  label: LAN 1
+  type: 10gbase-t
+  group: frontend-lan
+  class: en-frontend
+  speed_gbps: 10
+  face: front
+- name: lan2
+  label: LAN 2
+  type: 10gbase-t
+  group: frontend-lan
+  class: en-frontend
+  speed_gbps: 10
+  face: front
+- name: bmc
+  label: DM port
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+power_ports:
+- name: PSU1
+  type: iec-60320-c20
+  maximum_draw_w: 3000
+  face: rear
+- name: PSU2
+  type: iec-60320-c20
+  maximum_draw_w: 3000
+  face: rear
+- name: PSU3
+  type: iec-60320-c20
+  maximum_draw_w: 3000
+  face: rear
+- name: PSU4
+  type: iec-60320-c20
+  maximum_draw_w: 3000
+  face: rear
+- name: PSU5
+  type: iec-60320-c20
+  maximum_draw_w: 3000
+  face: rear
+- name: PSU6
+  type: iec-60320-c20
+  maximum_draw_w: 3000
+  face: rear
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: no CAD on servers.asus.com or ASUS support download list 2026-12-06
+  bim: []
+  viewer: []
+  drawings:
+  - title: Front and rear panel features
+    src: um
+    ref: section 1.4, section 1.5
+    orthographic: true
+    labelled: true
+  - title: Internal features (upper/lower level)
+    src: um
+    ref: section 1.6
+    orthographic: false
+    labelled: true
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: null
+  support: null
+compliance:
+  certifications:
+  - BSMI
+  - CB
+  - CE
+  - FCC
+  - KCC Class A
+  nvidia_certified: null
+sources:
+- key: um
+  kind: user_guide
+  title: ESC N8-E11V User Manual (English)
+  url: https://dlcdnets.asus.com/pub/ASUS/server/ESCN8-E11/Manual/E26027_ESC_N8-E11_E11V_UM_V3_WEB.pdf
+  version: E26027 V3
+  date: 2025-03-05
+  accessed: 2026-12-06
+  public: true

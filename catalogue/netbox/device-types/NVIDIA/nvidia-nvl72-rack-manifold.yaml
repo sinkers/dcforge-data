@@ -1,0 +1,15 @@
+---
+manufacturer: NVIDIA
+model: NVL72 / MGX rack blind-mate liquid cooling manifold
+slug: nvidia-nvl72-rack-manifold
+u_height: 0
+is_full_depth: false
+comments: 'Rear vertical liquid-cooling manifolds of the DGX GB rack: trays connect
+  blind-mate; liquid cooling hoses leave at the bottom of the rack (user guide rear
+  exploded view shows two manifolds and three hose ends). NVIDIA publishes no flow,
+  pressure, temperature, coolant or connector specification in the public DGX docs.
+
+
+  Sources: https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf,
+  https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/_downloads/238ab33ee345a7241fc2f15eedc2ff6c/RA11338001-DSPGB200-ReferenceArch.pdf,
+  https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf'

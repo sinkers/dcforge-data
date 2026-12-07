@@ -1,0 +1,419 @@
+schema: sd-dc/equipment@0.2
+id: hpe-proliant-compute-dl380a-gen12
+category: it.gpu_server
+vendor: HPE
+model: ProLiant Compute DL380a Gen12
+family: ProLiant Compute DL
+part_numbers:
+- P76706-B21
+- P74461-B21
+aliases: []
+platform: rtx-pro-6000-bse
+cooling_variant: air
+form: 4U chassis
+status: shipping
+announced: null
+description: 4U air-cooled PCIe GPU server, 2x Intel Xeon 6, up to 10 double-wide GPUs (RTX PRO 6000 Blackwell Server Edition max 8, H200 NVL,
+  L40S...), up to 8 M-CRPS PSUs, iLO 7 (8DW/16SW CTO P76706-B21).
+lod: 0
+public: true
+confidence: published
+ru: 4
+mount: rack
+envelope_mm:
+  w: 447.8
+  d: 802.6
+  h: 174.7
+depth_mm: 802.6
+weight_kg: 62.5
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - hpe-dl380a-g12-qs
+  basis: no system max power; per-PSU BTU only
+  psu:
+    count: 8
+    rating_w: 3200
+    redundancy:
+      v: null
+      conf: not_published
+      src:
+      - hpe-dl380a-g12-qs
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0
+  heat_to_air_fraction: 1.0
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition 96GB (S6A73C)
+  count: 8
+  hbm_gb: 96
+  tdp_w: 600
+  note: RTX PRO 6000 limited to 8 (10 DW for other GPUs); requires front chassis fan module kit
+ports:
+- group: north-south
+  count:
+    v: 6
+    conf: published
+    src:
+    - hpe-dl380a-g12-qs
+    note: rear PCIe slots 1-6 (2 standard, 4 optional) + OCP A/B; availability depends on GPU config
+  connector: PCIe Gen5 x16 FHHL + 2x OCP 3.0
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - hpe-dl380a-g12-qs
+  conf: published
+  body:
+    w_mm: 447.8
+    d_mm: 802.6
+    h_mm: 174.7
+  weight:
+    net_kg: 62.5
+    min_kg: 37.5
+    note: max with 10DW front fan assembly
+    shipping_kg: 67.36
+  shipping:
+    w_mm: 625
+    d_mm: 1100
+    h_mm: 570
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: HPE ProLiant Compute DL380a Gen12 Ball Bearing Rail Kit
+      part_number: P69770-B21
+      type: sliding
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - hpe-dl380a-g12-qs
+    cable_mgmt_arm: CMA in package weight (QuickSpecs note 3)
+electrical:
+  src:
+  - hpe-dl380a-g12-qs
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - hpe-dl380a-g12-qs
+  psu:
+    count: 8
+    rating_w: 3200
+    rating_by_input:
+    - input: 200-240 Vac
+      w: 3200
+    - input: 200-240 Vac (2400 W option P67252-B21)
+      w: 2400
+    - input: 277 Vac (P78196-B21)
+      w: 2800
+    efficiency: 80 PLUS Titanium (M-CRPS)
+    redundancy:
+      v: null
+      conf: not_published
+      src:
+      - hpe-dl380a-g12-qs
+      note: 8 PSUs required for 8 or 10 DW GPU configs; 5 for 2/4 DW (2 system + 3 GPU)
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    inlet: iec-60320-c20
+    cord_connector: C19
+    part_number: P67248-B21 (3200 W)
+    per_psu_draw_w:
+      at_max:
+        v: 3428
+        conf: derived
+        src:
+        - hpe-dl380a-g12-qs
+        note: 3200 W PSU max 11699 BTU/hr at 240 VAC / 3.412 = 3428 W input; 11713 at 220 VAC = 3433 W
+thermal:
+  src:
+  - hpe-dl380a-g12-qs
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  inlet_c:
+    min: 10
+    max: 35
+  inlet_derating: 1.0 C per 305 m to 3050 m; extended 5-45 C for approved configs
+  humidity: 8-90 % RH, 28 C max wet bulb
+  ashrae_class: A3/A4 (approved configs)
+  heat_to_air_w:
+    v: null
+    conf: not_published
+    src:
+    - hpe-dl380a-g12-qs
+    note: all heat to air; system max power not published
+  fans:
+    count: 12
+    note: 4 hot-plug fan assemblies (4x 92 mm + 8 ...) per internal view; front fan module kit for 8x RTX PRO 6000 / 10DW
+    hot_swap: true
+compute:
+  cpu:
+    model: Intel Xeon 6
+    count: 2
+  memory:
+    dimm_slots: 32
+    type: DDR5 RDIMM
+  storage:
+    bays:
+    - form: SFF NVMe
+      count: 8
+      face: front
+    - form: E3.S (alternative)
+      count: 16
+      face: front
+    os: boot drive cage (front)
+  nics:
+  - model: OCP 3.0
+    count: 2
+    form: OCP3
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 6
+    note: rear
+management:
+  src:
+  - hpe-dl380a-g12-qs
+  conf: published
+  bmc:
+    type: HPE iLO 7 ASIC
+    firmware: iLO 7
+    redfish:
+      supported: true
+      note: iLO RESTful API, Redfish conformant
+    ipmi: true
+    port:
+      interface: bmc
+      speed: 1000base-t
+    default_credentials: unique-per-unit
+    credential_label: 'iLO default randomized password on the serial number label pull tab (QuickSpecs: option P08040-B21 ''iLO Common Password
+      FIO Setting'' replaces the randomized default)'
+    licence: iLO Advanced licence for full remote console/KVM
+  buttons: []
+  leds: []
+faces:
+  front:
+    src:
+    - hpe-dl380a-g12-qs
+    inventory:
+    - kind: other
+      label: Quick removal access panel
+      callout: '1'
+      count: 1
+    - kind: button
+      label: Power On/Standby button and system power LED
+      callout: '2'
+      count: 1
+    - kind: led
+      label: Health LED
+      callout: '3'
+      count: 1
+    - kind: usb
+      label: iLO front service port (Type-C)
+      callout: '4'
+      count: 1
+    - kind: usb
+      label: USB 3.2
+      callout: '5'
+      count: 1
+    - kind: led
+      label: NIC status LED
+      callout: '6'
+      count: 1
+    - kind: button
+      label: UID button/LED
+      callout: '7'
+      count: 1
+    - kind: drive_bay
+      label: Drive cage (8 SFF NVMe or 16 EDSFF)
+      callout: '8'
+      count: 8
+    - kind: drive_bay
+      label: Boot drive cage
+      callout: '9'
+      count: 1
+    - kind: module_bay
+      label: GPU cage (up to 10 DW)
+      callout: '10'
+      count: 1
+    - kind: label
+      label: Serial number label pull tab
+      callout: '11'
+      count: 1
+    figure:
+      src: hpe-dl380a-g12-qs
+      ref: Overview - Front View (8 SFF drives shown), page 2
+      url: https://www.hpe.com/psnow/doc/a00047453enw
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - hpe-dl380a-g12-qs
+    inventory:
+    - kind: psu
+      label: M-CRPS PSU 1-8
+      callout: '1'
+      count: 8
+    - kind: vent
+      label: Air ventilation wall
+      callout: '2'
+      count: 1
+    - kind: pcie_slot
+      label: Slot 4 PCIe5 x16
+      callout: '3'
+      count: 1
+    - kind: pcie_slot
+      label: Slot 5 PCIe5 x16 (optional captive riser)
+      callout: '4'
+      count: 1
+    - kind: pcie_slot
+      label: Slot 6 PCIe5 x16 (default 1U CEM riser)
+      callout: '5'
+      count: 1
+    - kind: ocp_slot
+      label: OCP Slot B
+      callout: '6'
+      count: 1
+    - kind: ocp_slot
+      label: OCP Slot A
+      callout: '7'
+      count: 1
+    - kind: port
+      label: Dedicated iLO network port
+      callout: '8'
+      count: 1
+    - kind: usb
+      label: USB 3.2 Gen 1
+      callout: '9'
+      count: 2
+    - kind: video
+      label: VGA
+      callout: '10'
+      count: 1
+    - kind: pcie_slot
+      label: Slot 3 PCIe5 x16 (default 1U CEM riser)
+      callout: '11'
+      count: 1
+    - kind: pcie_slot
+      label: Slot 2 PCIe5 x16 (optional captive riser)
+      callout: '12'
+      count: 1
+    - kind: pcie_slot
+      label: Slot 1 PCIe5 x16 (optional captive riser)
+      callout: '13'
+      count: 1
+    figure:
+      src: hpe-dl380a-g12-qs
+      ref: Overview - Rear View, page 3
+      url: https://www.hpe.com/psnow/doc/a00047453enw
+      orthographic: true
+      labelled: true
+interfaces:
+- name: bmc
+  label: iLO
+  type: 1000base-t
+  class: bmc
+  mgmt_only: true
+  face: rear
+power_ports:
+- name: PSU1
+  label: PS1
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU2
+  label: PS2
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU3
+  label: PS3
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU4
+  label: PS4
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU5
+  label: PS5
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU6
+  label: PS6
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU7
+  label: PS7
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU8
+  label: PS8
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: no public HPE CAD found
+  drawings:
+  - title: Front View / Internal View / Rear View (labelled callouts)
+    src: hpe-dl380a-g12-qs
+    ref: QuickSpecs pages 2-3
+    orthographic: true
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - hpe-buy-dl380a
+  warranty: 3/3/3 (ProLiant standard; see QuickSpecs)
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src:
+    - hpe-dl380a-g12-qs
+sources:
+- key: hpe-dl380a-g12-qs
+  kind: product_guide
+  title: HPE ProLiant Compute DL380a Gen12 QuickSpecs
+  url: https://www.hpe.com/psnow/doc/a00047453enw
+  version: Version 21
+  date: '2026-11-02'
+  accessed: '2026-12-06'
+  public: true
+  note: read via https://support.hpe.com/hpesc/public/api/document/a00047453enw (www.hpe.com not reachable from the research host)
+- key: hpe-buy-dl380a
+  kind: product_page
+  title: 'HPE Store: DL380a Gen12'
+  url: https://buy.hpe.com/us/en/compute/rack-servers/proliant-dl300-servers/hpe-proliant-compute-dl380a-gen12/p/1014846947
+  accessed: '2026-12-06'
+  public: true
+- key: hpe-buy-p69770
+  kind: product_page
+  title: HPE ProLiant Compute DL380a Gen12 Ball Bearing Rail Kit P69770-B21
+  url: https://buy.hpe.com/us/en/options/mounting-rack-rail-options/rail-kits/hpe-proliant-compute-dl380a-gen12-ball-bearing-rail-kit/p/p69770-b21
+  accessed: '2026-12-06'
+  public: true

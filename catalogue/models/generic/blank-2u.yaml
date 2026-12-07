@@ -1,0 +1,17 @@
+schema: sd-dc/equipment@0.2
+id: blank-2u
+category: it.passive.blank
+vendor: generic
+model: Blanking panel, 2U
+platform: none
+cooling_variant: passive
+form: 2U panel
+description: Filler for two free U. The generator uses it wherever two adjacent U are free, else blank-1u; no product is chosen.
+lod: 100
+public: true
+confidence: allowance
+ru: 2
+mount: rack
+weight_kg: {v: 2.0, conf: allowance, note: "planning allowance, 1 kg per U (2 x the blank-1u allowance); no product chosen"}
+power: {nameplate_kw: 0, basis: passive}
+sources: []

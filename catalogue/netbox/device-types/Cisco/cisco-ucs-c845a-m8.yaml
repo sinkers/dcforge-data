@@ -1,0 +1,19 @@
+---
+manufacturer: Cisco
+model: UCS C845A M8 Rack Server
+slug: cisco-ucs-c845a-m8
+u_height: 4
+is_full_depth: true
+airflow: front-to-rear
+weight: 55.0
+weight_unit: kg
+comments: '4U NVIDIA MGX-style PCIe GPU server: 2x AMD EPYC 9005 (up to 400 W), 32
+  DDR5-6400 RDIMMs, 2/4/6/8 PCIe GPUs (NVIDIA RTX PRO 6000 / 6000D, H200 NVL, L40S,
+  RTX PRO 4500; AMD MI210/MI350P), 4 E-W NIC slots + 1 N-S slot (ConnectX-7, BlueField-3
+  B3140H/B3220, AMD Pollara 400), OCP 3.0 X710 2x10GBase-T, up to 20 E1.S NVMe, M.2
+  boot RAID. Four 3200 W 12 V CRPS PSUs (N+1), about 12.5 kW max as published (figure
+  appears shared with C885A text). GPU configurations limited to 30 C inlet.
+
+
+  Sources: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c845am8/install/b-c845A-m8-hig/m-specifications.html,
+  https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c845am8/install/b-c845A-m8-hig/m-overview.html'

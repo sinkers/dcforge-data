@@ -1,0 +1,478 @@
+schema: sd-dc/mgmt-servers@0.1
+collected: '2026-12-07'
+note: 'Spec ceilings of 1U general-purpose servers that can host management software or a hypervisor cluster (TOOLKIT §11). Facts from vendor
+  datasheets; ram_gb_64gb_dimms = dimm_slots x 64 (derived), the practical planning ceiling. No source gives typical/max system power for these:
+  power_w null (PSU ratings only). Dell spec PDFs were bot-blocked (403): R670/R6725 from dell.com pages and a reseller copy (conf vendor). Listing
+  order is alphabetical, not a preference.'
+fit_rule: a server fits a host spec when cores_max_total >= cpu_cores and ram_gb_64gb_dimms >= ram_gb and drive bays can hold disk_gb; the generator
+  reports the model chosen by request.mgmt.server (catalogue id) or, if absent, the first listed model that fits, and states which
+servers:
+- id: dell-poweredge-r670
+  vendor: Dell
+  model: PowerEdge R670
+  ru: 1
+  sockets: 2
+  cpu_family: Intel Xeon 6 (P-core up to 86C e.g. 6787P; E-core up to 144C)
+  cores_max_total: 288
+  dimm_slots: 32
+  ram_gb_max: 8192
+  ram_gb_64gb_dimms: 2048
+  drive_bays:
+  - count: 20
+    form: E3.S Gen5 NVMe front (max 1228.8 TB)
+  - count: 2
+    form: E3.S Gen5 NVMe rear
+  - count: 10
+    form: 2.5in SATA (alt.)
+  - count: 8
+    form: 2.5in Universal/NVMe/SAS/SATA (alt.)
+  boot: BOSS-N1 DC-MHS, HW RAID1, 2x M.2 NVMe (480/960 GB)
+  nic_slots: up to 3x PCIe Gen5 x16 rear (+2 front) and 2x OCP 3.0 (front or rear)
+  lom: none listed; dedicated iDRAC Ethernet port
+  psu:
+  - w: 800
+    redundancy: 1+1 or 1+0, Platinum/Titanium
+  - w: 1100
+    redundancy: 1+1 or 1+0
+  - w: 1500
+    redundancy: 1+1, Titanium
+  - w: 1800
+    redundancy: 1+1, Titanium HLAC
+  - w: 1400
+    redundancy: 1+1, -48VDC
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 20.42
+  depth_mm: 816.92
+  conf: vendor
+  sources:
+  - url: https://www.dell.com/en-in/shop/ipovw/poweredge-r670
+    title: PowerEdge R670 tech specs (dell.com)
+    version: web page
+    date: retrieved 2026-12-07
+    page: Tech Specs
+  - url: https://www.dell.com/en-us/shop/ipovw/poweredge-r670
+    title: PowerEdge R670 (dell.com US config page; PSUs 800/1100/1400/1500W)
+    version: web page
+    date: retrieved 2026-12-07
+    page: null
+  - url: https://www.delltechnologies.com/asset/en-gb/products/servers/technical-support/poweredge-r670-spec-sheet.pdf
+    title: PowerEdge R670 spec sheet
+    version: not read - HTTP 403 bot block
+    date: null
+    page: null
+- id: dell-poweredge-r6725
+  vendor: Dell
+  model: PowerEdge R6725
+  ru: 1
+  sockets: 2
+  cpu_family: AMD EPYC 9005
+  cores_max_total: 384
+  dimm_slots: 24
+  ram_gb_max: 6144
+  ram_gb_64gb_dimms: 1536
+  drive_bays:
+  - count: 20
+    form: E3.S NVMe front
+  - count: 2
+    form: E3.S rear
+  - count: 10
+    form: 2.5in SAS/SATA (alt.)
+  - count: 4
+    form: 3.5in SAS/SATA (alt.)
+  boot: BOSS-N1 DC-MHS (x4 Gen3 slot)
+  nic_slots: up to 3x PCIe Gen5 x16 + 2x OCP 3.0 x16
+  lom: none; 1GbE dedicated BMC port
+  psu:
+  - w: 800
+    redundancy: 1+1, Platinum/Titanium
+  - w: 1100
+    redundancy: 1+1, Platinum/Titanium
+  - w: 1500
+    redundancy: 1+1, Titanium (also 277VAC/HVDC)
+  - w: 1800
+    redundancy: 1+1, Titanium
+  - w: 1400
+    redundancy: 1+1, -48VDC
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 21.2
+  depth_mm: 817.89
+  conf: vendor
+  sources:
+  - url: https://www.dell.com/en-in/shop/ipovw/poweredge-r6725
+    title: PowerEdge R6725 tech specs (dell.com)
+    version: web page
+    date: retrieved 2026-12-07
+    page: Tech Specs
+  - url: https://cdn.blueally.com/sanstorageworks/datasheets/poweredge/poweredge-r6725-spec-sheet.pdf
+    title: PowerEdge R6725 spec sheet (reseller-hosted copy)
+    version: November 2024
+    date: 2024-11
+    page: 1-2
+- id: hpe-proliant-dl325-gen12
+  vendor: HPE
+  model: ProLiant Compute DL325 Gen12
+  ru: 1
+  sockets: 1
+  cpu_family: AMD EPYC 9005 (SP5), to 500W
+  cores_max_total: 192
+  dimm_slots: 24
+  ram_gb_max: 6144
+  ram_gb_64gb_dimms: 1536
+  drive_bays:
+  - count: 20
+    form: E3.S 1T NVMe (SFF/EDSFF CTO)
+  - count: 10
+    form: 2.5in SFF (alt.)
+  - count: 4
+    form: 3.5in LFF (alt.)
+  boot: HPE NS204i-u v2, 2x M.2 NVMe HW RAID1
+  nic_slots: up to 3x PCIe 5.0 + OCP A (x16) + OCP B (x8/x16) rear; 2 front OCP options
+  lom: 'none (Network Ports: None. Choice of OCP or stand-up card)'
+  psu:
+  - w: 800
+    redundancy: 1+1 M-CRPS Platinum
+  - w: 1000
+    redundancy: 1+1 M-CRPS Titanium
+  - w: 1500
+    redundancy: 1+1 M-CRPS Titanium
+  - w: 2400
+    redundancy: 1+1 M-CRPS Titanium
+  - w: 1300
+    redundancy: 1+1 -48VDC
+  - w: 2200
+    redundancy: 1+1 -48VDC
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 19.91
+  depth_mm: 667
+  conf: published
+  sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/a50009232enw
+    title: HPE ProLiant Compute DL325 Gen12 QuickSpecs
+    version: Version 13
+    date: '2026-10-05'
+    page: p2, p7, p11 memory, p14 network/PSU, p30 CPUs, p55 dims/weight
+- id: hpe-proliant-dl360-gen12
+  vendor: HPE
+  model: ProLiant Compute DL360 Gen12
+  ru: 1
+  sockets: 2
+  cpu_family: Intel Xeon 6 (P-core to 86C e.g. 6787P/6788P; E-core to 144C e.g. 6780E)
+  cores_max_total: 288
+  dimm_slots: 32
+  ram_gb_max: 8192
+  ram_gb_64gb_dimms: 2048
+  drive_bays:
+  - count: 20
+    form: E3.S NVMe (10SFF/20EDSFF hybrid CTO)
+  - count: 10
+    form: 2.5in SFF U.3 TriMode (alt.)
+  - count: 4
+    form: 3.5in LFF (alt.)
+  boot: HPE NS204i-u v2 hot-plug boot device, 2x 480/960GB M.2 NVMe HW RAID1
+  nic_slots: up to 3x PCIe 5.0 + 2x rear OCP 3.0 x16 (slot B needs CPU2); front OCP kits
+  lom: 'none (QuickSpecs: embedded/onboard LOM is not available)'
+  psu:
+  - w: 800
+    redundancy: 1+1 Flex Slot Platinum
+  - w: 1000
+    redundancy: 1+1 Flex Slot Titanium
+  - w: 1600
+    redundancy: 1+1 Flex Slot Platinum or -48VDC
+  - w: 2200
+    redundancy: 1+1 Flex Slot Titanium (1800-2200W)
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 21.38
+  depth_mm: 773.1
+  conf: published
+  sources:
+  - url: https://support.hpe.com/hpesc/public/api/document/a50006984enw
+    title: HPE ProLiant Compute DL360 Gen12 QuickSpecs
+    version: Version 21
+    date: '2026-11-02'
+    page: p2 overview, p15 memory, p19-20 PSU/network, p43-44 CPUs, p101-102 dims/weight
+- id: lenovo-thinksystem-sr630-v4
+  vendor: Lenovo
+  model: ThinkSystem SR630 V4
+  ru: 1
+  sockets: 2
+  cpu_family: Intel Xeon 6700P/6500P (86C, 350W) or 6700E (144C, 330W)
+  cores_max_total: 288
+  dimm_slots: 32
+  ram_gb_max: 8192
+  ram_gb_64gb_dimms: 2048
+  drive_bays:
+  - count: 10
+    form: 2.5in front NVMe/AnyBay/SAS/SATA
+  - count: 2
+    form: 2.5in rear NVMe or SAS/SATA
+  - count: 16
+    form: E3.S 1T NVMe front (alt.)
+  boot: 2x hot-swap M.2 bays (front/rear) or internal M.2 module (2 drives), RAID optional
+  nic_slots: up to 3x PCIe 5.0 rear + 2x OCP 3.0 SFF (x8/x16)
+  lom: none; 1GbE XCC management port
+  psu:
+  - w: 800
+    redundancy: 1+1 Platinum/Titanium
+  - w: 1300
+    redundancy: 1+1
+  - w: 2000
+    redundancy: 1+1
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 19.6
+  depth_mm: 788
+  conf: published
+  sources:
+  - url: https://lenovopress.lenovo.com/lp1971.pdf
+    title: Lenovo ThinkSystem SR630 V4 Server Product Guide (LP1971)
+    version: LP1971
+    date: '2026-11-26'
+    page: 14-17
+- id: lenovo-thinksystem-sr635-v3
+  vendor: Lenovo
+  model: ThinkSystem SR635 V3
+  ru: 1
+  sockets: 1
+  cpu_family: AMD EPYC 9005 (to 160C, 400W) or 9004 (to 128C)
+  cores_max_total: 160
+  dimm_slots: 12
+  ram_gb_max: 3072
+  ram_gb_64gb_dimms: 768
+  drive_bays:
+  - count: 10
+    form: 2.5in front SAS/SATA/AnyBay/NVMe
+  - count: 2
+    form: 2.5in rear (or 2x 7mm)
+  - count: 16
+    form: E1.S NVMe front (alt.)
+  boot: internal M.2 module (2 drives, optional RAID1) or 2x rear 7mm hot-swap
+  nic_slots: up to 5x PCIe (3 rear, 2 front) + 1x OCP 3.0 x16 (front or rear)
+  lom: none; 1GbE XCC management port
+  psu:
+  - w: 750
+    redundancy: 1+1 Platinum/Titanium
+  - w: 1100
+    redundancy: 1+1 (also -48VDC)
+  - w: 1800
+    redundancy: 1+1
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 20.2
+  depth_mm: 773
+  conf: published
+  sources:
+  - url: https://lenovopress.lenovo.com/lp1609.pdf
+    title: Lenovo ThinkSystem SR635 V3 Server Product Guide (LP1609)
+    version: LP1609
+    date: '2026-11-17'
+    page: 12-14
+- id: supermicro-as-1115cs-tnr
+  vendor: Supermicro
+  model: AS-1115CS-TNR (CloudDC A+; also used as VAST CBox)
+  ru: 1
+  sockets: 1
+  cpu_family: AMD EPYC 9004/9005 (9005 needs board rev 2.x)
+  cores_max_total: 160
+  dimm_slots: 12
+  ram_gb_max: 3072
+  ram_gb_64gb_dimms: 768
+  drive_bays:
+  - count: 10
+    form: 2.5in hot-swap SATA default; NVMe Gen5 or SAS optional via extra parts
+  boot: 2x M.2 PCIe 3.0 x2 NVMe (2280/22110)
+  nic_slots: 2x PCIe 5.0 x16 FHHL + 2x PCIe 5.0 x16 AIOM (OCP 3.0)
+  lom: none (via AIOM); 1x 1GbE dedicated BMC
+  psu:
+  - w: 860
+    redundancy: 1+1 Platinum (full redundancy config-dependent)
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 11.3
+  depth_mm: 597
+  conf: published
+  sources:
+  - url: https://www.supermicro.com/en/products/system/datasheet/as-1115cs-tnr
+    title: CloudDC A+ Server AS-1115CS-TNR datasheet
+    version: web-generated PDF (no rev)
+    date: 2026-12-02 (PDF ModDate)
+    page: 1-2
+  equipment: vast-cbox-smc-gen6 (same chassis, VAST build)
+- id: supermicro-asg-1115s-ne316r
+  vendor: Supermicro
+  model: ASG-1115S-NE316R (Storage A+ Server)
+  ru: 1
+  sockets: 1
+  cpu_family: AMD EPYC 9004/9005 (SP5), up to 300W TDP
+  cores_max_total: 96
+  dimm_slots: 24
+  ram_gb_max: 9216
+  ram_gb_64gb_dimms: 1536
+  drive_bays:
+  - count: 16
+    form: E3.S 1T (7.5mm) PCIe 5.0 x4 NVMe, front hot-swap
+  boot: 2x M.2 NVMe (one PCIe 3.0 x2, one PCIe 3.0 x4), M-key 2280/22110
+  nic_slots: 2x PCIe 5.0 x16 FHHL + 2x PCIe 5.0 x16 AIOM (OCP 3.0)
+  lom: none (networking via AIOM); 1x 1GbE dedicated BMC
+  psu:
+  - w: 1600
+    redundancy: 1+1 Titanium
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 21.8
+  depth_mm: 773.25
+  conf: published
+  sources:
+  - url: https://www.supermicro.com/en/products/system/datasheet/asg-1115s-ne316r
+    title: Storage A+ Server ASG-1115S-NE316R datasheet
+    version: web-generated PDF (no rev)
+    date: 2026-12-03 (PDF ModDate)
+    page: 1-2
+  catalogue: supermicro-asg-1115s-ne316r
+- id: supermicro-sys-112c-tn
+  vendor: Supermicro
+  model: SYS-112C-TN (CloudDC, X14, DC-MHS)
+  ru: 1
+  sockets: 1
+  cpu_family: Intel Xeon 6700/6500 P-core or 6700 E-core (LGA-4710)
+  cores_max_total: 144
+  dimm_slots: 16
+  ram_gb_max: 4096
+  ram_gb_64gb_dimms: 1024
+  drive_bays:
+  - count: 8
+    form: 2.5in PCIe 5.0 NVMe/SAS/SATA front (default)
+  - count: 12
+    form: 2.5in front (options A/B)
+  boot: 2x M.2 PCIe 5.0 x2 NVMe (optional config)
+  nic_slots: 2x PCIe 5.0 x16 FHHL + 1x AIOM (OCP 3.0)
+  lom: none (via AIOM); 1x 1GbE BMC via DC-SCM
+  psu:
+  - w: 1000
+    redundancy: 1+1 Titanium
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 14.1
+  depth_mm: 747
+  conf: published
+  sources:
+  - url: https://www.supermicro.com/en/products/system/datasheet/sys-112c-tn
+    title: CloudDC SuperServer SYS-112C-TN datasheet
+    version: web-generated PDF
+    date: 2026-12 (retrieved 2026-12-07)
+    page: 1-2
+- id: supermicro-sys-121h-tnr
+  vendor: Supermicro
+  model: SYS-121H-TNR (Hyper, X13)
+  ru: 1
+  sockets: 2
+  cpu_family: Intel Xeon Scalable 4th/5th Gen (LGA-4677), incl. Xeon Max
+  cores_max_total: 128
+  dimm_slots: 32
+  ram_gb_max: 8192
+  ram_gb_64gb_dimms: 2048
+  drive_bays:
+  - count: 8
+    form: 2.5in NVMe/SAS/SATA front hot-swap (default)
+  - count: 12
+    form: 2.5in NVMe/SAS/SATA front hot-swap (option A)
+  boot: 2x M.2 NVMe/SATA (2280/22110)
+  nic_slots: 1x PCIe 5.0 x16 FHHL + 2x PCIe 5.0 x16 FH/10.5in + 1x AIOM (OCP 3.0)
+  lom: none (via AIOM); 1x 1GbE dedicated BMC
+  psu:
+  - w: 1200
+    redundancy: 1+1 Titanium
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 15.4
+  depth_mm: 747
+  conf: published
+  sources:
+  - url: https://www.supermicro.com/en/products/system/datasheet/sys-121h-tnr
+    title: Hyper SuperServer SYS-121H-TNR datasheet
+    version: web-generated PDF
+    date: 2026-12-04 (PDF ModDate)
+    page: 1-2
+- id: supermicro-sys-122h-tn
+  vendor: Supermicro
+  model: SYS-122H-TN (Hyper, X14; no "-TNR" SKU found)
+  ru: 1
+  sockets: 2
+  cpu_family: Intel Xeon 6700/6500 P-core or 6700 E-core (LGA-4710)
+  cores_max_total: 288
+  dimm_slots: 32
+  ram_gb_max: 8192
+  ram_gb_64gb_dimms: 2048
+  drive_bays:
+  - count: 8
+    form: 2.5in NVMe/SAS/SATA front hot-swap (default)
+  - count: 12
+    form: 2.5in NVMe/SAS/SATA front hot-swap (option A)
+  boot: 2x M.2 PCIe 5.0 x2 NVMe (2280/22110)
+  nic_slots: 1x PCIe 5.0 x16 FHHL + 2x PCIe 5.0 x16 FH/10.5in + 1x AIOM (OCP 3.0)
+  lom: none (via AIOM); 1x 1GbE dedicated BMC
+  psu:
+  - w: 1200
+    redundancy: 1+1 Titanium
+  power_w:
+    typical: null
+    max: null
+  weight_kg: 8.5
+  depth_mm: 743.38
+  conf: published
+  sources:
+  - url: https://supermicro.com/en/products/system/datasheet/sys-122h-tn
+    title: Hyper SuperServer SYS-122H-TN datasheet
+    version: web-generated PDF
+    date: 2026-12 (retrieved 2026-12-07)
+    page: 1-2
+ra_specs:
+- ra: 'NVIDIA DGX BasePOD: The Infrastructure Foundation for Enterprise AI Reference Architecture (DGX B200, H200, H100)'
+  role: 'Control plane server (minimum, per server); count not stated on this page (other BasePOD docs: 5 mgmt servers = 2 BCM head + 3 K8s control
+    plane)'
+  spec_text: 'The minimum requirements for each server in the control plane are: 2 × Intel x86 Xeon Gold or better; 512 GB memory; 1 × 6.4 TB
+    NVMe for storage; 2 × 480 GB M.2 RAID for OS; 4 × 200 Gbps network; 2 × 100 GbE network'
+  cpu: 2x Intel Xeon Gold or better
+  ram_gb: 512
+  storage: 1x 6.4 TB NVMe data + 2x 480 GB M.2 RAID (OS)
+  nics: 4x 200 Gb/s + 2x 100 GbE
+  url: https://docs.nvidia.com/dgx-basepod/reference-architecture-infrastructure-foundation-enterprise-ai/latest/core-components.html
+  version: latest (web), last updated 2026-04-14
+  page: Core Components > Control Plane
+- ra: NVIDIA SuperPOD DGX B300 Systems, Spectrum-4 Ethernet and DC Busbar Power Reference Architecture (RA-11337-001)
+  role: 'Management servers: BCM HA 2 nodes (inband+OOB); K8s management 3 nodes (inband+storage); SLURM login 2 nodes (inband+storage)'
+  spec_text: 'Base Command Manager in High Availability (HA): 2 Nodes, connects to Inband and OOB / K8s Management Server: 3 Nodes, connects to
+    Inband and storage / SLURM Login Nodes, 2 Nodes, connects to Inband and storage / All devices connect to OOB with 1GbE for IPMI/Redfish as
+    well. Table 6.1: Control Plane Node Form Factor Requirement: B300 PDU = AC, EIA; B300 Busbar = DC, MGX'
+  cpu: null
+  ram_gb: null
+  storage: null
+  nics: 1GbE OOB per node; BOM lists 400G transceivers 'for Control Plane Nodes'
+  url: https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/_downloads/5fe4960ce43a21f33d6a5919d57bd583/RA11337001-DSPB300-ReferenceArch.pdf
+  version: Release latest, Aug 01 2025 (HTML page last updated 2025-11-19)
+  page: 24 (Chapter 6, section 6.1, Table 6.1); BOM pp. 30-31
+- ra: NVIDIA Mission Control Software Administration Guide - Overview
+  role: 'Control-plane node counts per architecture (no hardware specs): BCM head x2; admin K8s x3 (B200 v2.2.0, B300 v2.1.0, GB300); Run:ai mgmt
+    x3 (B300 v2.1.0, B200 v2.0.0); Slurm/login x2; GB300/GB200 head+Slurm on Arm64'
+  spec_text: null
+  cpu: x86 (B-series); Arm64 head/Slurm on GB300
+  ram_gb: null
+  storage: null
+  nics: null
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/latest/overview.html
+  version: latest, last updated 2026-11-30
+  page: Overview
+  note: Hardware specs are deferred to the 'NVIDIA Mission Control Hardware Requirements Guide' on apps.nvidia.com (portal; not retrieved).

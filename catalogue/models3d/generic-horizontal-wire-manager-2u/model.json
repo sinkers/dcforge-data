@@ -1,0 +1,328 @@
+{
+ "id": "generic-horizontal-wire-manager-2u",
+ "title": "Horizontal cable manager, 2U (generic, finger duct)",
+ "vendor": "generic",
+ "category": "it.passive.cable_manager",
+ "ru": 2,
+ "lod": 200,
+ "lod_note": "Generic 2U finger-duct cable manager; dimensions typical, estimate.",
+ "tolerance_mm": 10.0,
+ "tolerance_min_mm": 10.0,
+ "method": [
+  "estimate"
+ ],
+ "estimated": true,
+ "sources": [
+  {
+   "key": "generic",
+   "kind": "other",
+   "title": "Generic allowance (catalogue/equipment/generic-horizontal-wire-manager-2u.yaml)",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "spec": "catalogue/models3d/specs/generic-horizontal-wire-manager-2u.yaml",
+ "model_file": "catalogue/equipment/generic-horizontal-wire-manager-2u.yaml",
+ "aliases": [],
+ "flange_setback_mm": null,
+ "mount": null,
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "bbox_mm": {
+  "W": 482.6,
+  "D": 100.0,
+  "H": 88.1,
+  "box": [
+   0,
+   0,
+   0,
+   482.6,
+   100.0,
+   88.1
+  ]
+ },
+ "generated": "2026-12-07",
+ "notes": null,
+ "warnings": [],
+ "files": {
+  "glb": "model.glb",
+  "step": "model.step",
+  "front_png": "front.png",
+  "3d_front_png": "3d-front.png",
+  "3d_rear_png": "3d-rear.png"
+ },
+ "nodes": {
+  "chassis": {
+   "kind": "chassis",
+   "bbox_mm": [
+    0,
+    0,
+    0,
+    482.6,
+    100.0,
+    88.1
+   ]
+  },
+  "feat:front:finger1": {
+   "face": "front",
+   "feature": "front.finger1",
+   "kind": "other",
+   "label": "Cable finger 1",
+   "x_mm": 40.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    37.0,
+    -60.0,
+    9.0,
+    43.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger2": {
+   "face": "front",
+   "feature": "front.finger2",
+   "kind": "other",
+   "label": "Cable finger 2",
+   "x_mm": 77.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    74.0,
+    -60.0,
+    9.0,
+    80.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger3": {
+   "face": "front",
+   "feature": "front.finger3",
+   "kind": "other",
+   "label": "Cable finger 3",
+   "x_mm": 114.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    111.0,
+    -60.0,
+    9.0,
+    117.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger4": {
+   "face": "front",
+   "feature": "front.finger4",
+   "kind": "other",
+   "label": "Cable finger 4",
+   "x_mm": 151.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    148.0,
+    -60.0,
+    9.0,
+    154.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger5": {
+   "face": "front",
+   "feature": "front.finger5",
+   "kind": "other",
+   "label": "Cable finger 5",
+   "x_mm": 188.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    185.0,
+    -60.0,
+    9.0,
+    191.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger6": {
+   "face": "front",
+   "feature": "front.finger6",
+   "kind": "other",
+   "label": "Cable finger 6",
+   "x_mm": 225.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    222.0,
+    -60.0,
+    9.0,
+    228.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger7": {
+   "face": "front",
+   "feature": "front.finger7",
+   "kind": "other",
+   "label": "Cable finger 7",
+   "x_mm": 262.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    259.0,
+    -60.0,
+    9.0,
+    265.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger8": {
+   "face": "front",
+   "feature": "front.finger8",
+   "kind": "other",
+   "label": "Cable finger 8",
+   "x_mm": 299.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    296.0,
+    -60.0,
+    9.0,
+    302.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger9": {
+   "face": "front",
+   "feature": "front.finger9",
+   "kind": "other",
+   "label": "Cable finger 9",
+   "x_mm": 336.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    333.0,
+    -60.0,
+    9.0,
+    339.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger10": {
+   "face": "front",
+   "feature": "front.finger10",
+   "kind": "other",
+   "label": "Cable finger 10",
+   "x_mm": 373.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    370.0,
+    -60.0,
+    9.0,
+    376.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger11": {
+   "face": "front",
+   "feature": "front.finger11",
+   "kind": "other",
+   "label": "Cable finger 11",
+   "x_mm": 410.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    407.0,
+    -60.0,
+    9.0,
+    413.0,
+    0.0,
+    79.0
+   ]
+  },
+  "feat:front:finger12": {
+   "face": "front",
+   "feature": "front.finger12",
+   "kind": "other",
+   "label": "Cable finger 12",
+   "x_mm": 447.0,
+   "y_mm": 44.0,
+   "w_mm": 6.0,
+   "h_mm": 70.0,
+   "tol_mm": 10,
+   "method": "estimate",
+   "conf": "estimate",
+   "bbox_mm": [
+    444.0,
+    -60.0,
+    9.0,
+    450.0,
+    0.0,
+    79.0
+   ]
+  }
+ },
+ "triangles": 24,
+ "feature_count": 12,
+ "faces": {
+  "front": {
+   "method": "estimate",
+   "tol_mm": 10,
+   "figure": null,
+   "features": 12,
+   "zones": 0
+  }
+ }
+}

@@ -1,0 +1,1315 @@
+schema: sd-dc/equipment@0.2
+id: supermicro-as-8125gs-tnhr
+category: it.gpu_server
+vendor: Supermicro
+model: AS-8125GS-TNHR
+family: A+ GPU Server
+part_numbers:
+- AS-8125GS-TNHR
+aliases:
+- AS -8125GS-TNHR
+platform: hgx-h200
+cooling_variant: air
+form: 8U chassis
+status: shipping
+announced: null
+description: Dual AMD EPYC 9004 8U air-cooled system with NVIDIA HGX H200 8-GPU, 8 NICs 1:1 for GPUDirect RDMA, 24 DIMMs, 8x LP + 2 (4) FHFL PCIe
+  5.0, 12+4 NVMe and 2 SATA front bays, 6x 3000 W (3+3).
+lod: 100
+public: true
+confidence: derived
+ru: 8
+mount: rack
+envelope_mm:
+  w: 437
+  d: 843.28
+  h: 355.6
+depth_mm: 843.28
+weight_kg: 75.3
+power:
+  nameplate_kw:
+    v: 9.0
+    conf: derived
+    src:
+    - ds
+    - pp
+    note: 3 active PSUs (3+3) x 3000 W top rating = 9000 W; Supermicro publishes no max system power; at lowest input range 3 x 2880 = 8640 W
+  basis: 'PSU-limited: non-redundant PSU capacity at top input range'
+  typical_kw: null
+  psu:
+    count: 6
+    rating_w: 3000
+    redundancy: 3+3
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: H200 SXM
+  count: 8
+  hbm_gb: 141
+  tdp_w: null
+ports:
+- group: east-west
+  count:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    note: compute NICs are add-in cards in 8x PCIe 5.0 x16 LP slots (1:1 GPU), not onboard
+  speed_gbps: null
+  connector: null
+  nic: add-in (AOC)
+  fabric_role: compute
+- group: north-south
+  count: 2
+  speed_gbps: 10
+  connector: RJ45
+  nic: Intel X710
+  fabric_role: frontend
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - ds
+  conf: published
+  body:
+    w_mm: 437
+    d_mm: 843.28
+    h_mm: 355.6
+  weight:
+    net_kg: 75.3
+    shipping_kg: 102.1
+  shipping:
+    w_mm: 698
+    d_mm: 1300
+    h_mm: 750
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: null
+      part_number:
+        v: null
+        conf: not_published
+        src: &id001
+        - pp
+        note: no MCP- rail kit part listed on product page or datasheet
+      type: sliding
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - ds
+electrical:
+  src:
+  - ds
+  - pp
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    - pp
+    note: Supermicro lists PSU ratings only
+  psu:
+    count: 6
+    rating_w: 3000
+    rating_by_input:
+    - input: 200-207 Vac
+      w: 2880
+    - input: 207-240 Vac
+      w: 3000
+    efficiency: 80 PLUS Titanium (96%)
+    redundancy: 3+3
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    redundancy_note: full redundancy depends on configuration and load
+    dimensions_mm:
+      w_mm: 106.5
+      h_mm: 82.1
+      l_mm: 245.5
+    per_psu_draw_w:
+      at_max:
+        v: null
+        conf: not_published
+        src:
+        - ds
+        note: no system max published; PSU-limited ceiling 3000 W per active PSU (3 active), 1500 W each if load shared over all 6
+thermal:
+  src:
+  - ds
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated; Supermicro GPU servers draw cold-aisle air at the front
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - ds
+      - pp
+  inlet_c:
+    min: 10
+    max: 35
+  humidity: 8-90 % RH non-condensing (operating)
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    note: 10-35 C operating range quoted, no ASHRAE class named
+  acoustics: null
+  fans:
+    count: 10
+    hot_swap: true
+    location: null
+    note: up to 10 heavy-duty fans
+compute:
+  cpu:
+    model: AMD EPYC 9004 (SP5), up to 128C
+    count: 2
+    cooling: air
+  memory:
+    dimm_slots: 24
+    max_gb: 6144
+    type: DDR5 RDIMM 4800
+  gpu_interconnect:
+    kind: NVLink 4 with NVSwitch
+  storage:
+    os: 1x M.2 NVMe
+    bays:
+    - form: 2.5in NVMe
+      count: 16
+      face: front
+    - form: 2.5in SATA
+      count: 2
+      face: front
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: LP
+    count: 8
+  - gen: 5
+    lanes: 16
+    form: FHFL
+    count: 2
+  motherboard: A+ H13DSG-O-CPU-D
+  chassis: CSE-GP801TS
+management:
+  src: *id001
+  conf: published
+  bmc:
+    type:
+      v: AST2600
+      conf: estimate
+      note: chip not named on this product's page; X13/X14/H13/H14 Supermicro boards use ASPEED AST2600
+    firmware: Supermicro BMC (IPMI 2.0, Redfish, web UI)
+    redfish:
+      supported: true
+      src:
+      - smc-redfish
+    ipmi: true
+    port:
+      interface: bmc
+      face: null
+      speed: 1000base-t
+      conf: estimate
+    shared_nic: null
+    default_credentials:
+      v: unique-per-unit
+      conf: published
+      src:
+      - smc-bmc-pw
+      - smc-security
+      note: user ADMIN/admin with factory-unique password since Nov 2019; reset-to-ADMIN script offered
+    credential_label:
+      v: null
+      conf: not_published
+      src:
+      - smc-bmc-pw
+      note: page says a notice is in the plastic wrap and the shipping label flags it; physical label location is in the BMC Unique Password Guide
+        (not retrieved)
+  buttons:
+  - Power on/off
+  - System reset
+  leds:
+  - HDD activity
+  - Network activity
+  - Power status
+  - System overheat & power fail
+  software: SuperCloud Composer (SCC), Supermicro Server Manager (SSM), Supermicro Update Manager (SUM), SuperDoctor 5, SDO
+faces:
+  front:
+    src:
+    - ds
+    - pp
+    conf: published
+    inventory:
+    - kind: drive_bay
+      label: 2.5in NVMe hot-swap
+      count: 16
+    - kind: drive_bay
+      label: 2.5in SATA hot-swap
+      count: 2
+    - kind: button
+      label: Power on/off
+      count: 1
+    - kind: button
+      label: System reset
+      count: 1
+    - kind: led
+      label: HDD activity, network activity, power status, overheat/power fail
+      count: 4
+    figure:
+      ref: 'SIBLING SYS-821GE-TNHR: MNL-2596 rev 1.1 p10 Figure 1-1 Front View (photo 699 x 504 px); p11 Fig 1-2; p12 Fig 1-3'
+      url: https://www.supermicro.com/manuals/superserver/8U/MNL-2596.pdf
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 1.428
+        y: 1.364
+      scale_ref: body between ears 36..660 px = 437 mm; 12..497 px = 355.6 mm
+      check: x 1.43 vs y 1.36 px/mm (4 %); drive pitch 17.4 mm (2.5in ~17); fan module 85 mm
+      source:
+        key: mnl-2596
+        title: Supermicro SYS-821GE-TNHR User's Manual MNL-2596 rev 1.1
+        url: https://www.supermicro.com/manuals/superserver/8U/MNL-2596.pdf
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: scaled-figure
+    tol_mm: 5
+    src_3d: catalogue/models3d/specs/supermicro-as-8125gs-tnhr.yaml
+    zones:
+    - id: z-gpu
+      kind: zone
+      label: 'GPU tray (HGX H100/H200, air): vented front'
+      x_mm: 218.5
+      y_mm: 271.3
+      w_mm: 437.0
+      h_mm: 165.7
+    - id: z-fans
+      kind: fan_zone
+      label: Front fans 1-5
+      x_mm: 219.2
+      y_mm: 138.2
+      w_mm: 432.8
+      h_mm: 93.1
+    - id: z-mb
+      kind: drive_zone
+      label: 'Motherboard tray (estimate from sibling): 18 drive bays + I/O panel'
+      x_mm: 219.2
+      y_mm: 45.8
+      w_mm: 432.8
+      h_mm: 88.7
+    features:
+    - id: fan1
+      kind: fan
+      label: Front fan module 1
+      x_mm: 48.7
+      y_mm: 137.8
+      w_mm: 84.7
+      h_mm: 86.5
+      tol_mm: 5
+    - id: fan2
+      kind: fan
+      label: Front fan module 2
+      x_mm: 134.8
+      y_mm: 137.8
+      w_mm: 84.7
+      h_mm: 86.5
+      tol_mm: 5
+    - id: fan3
+      kind: fan
+      label: Front fan module 3
+      x_mm: 221.7
+      y_mm: 137.8
+      w_mm: 84.7
+      h_mm: 86.5
+      tol_mm: 5
+    - id: fan4
+      kind: fan
+      label: Front fan module 4
+      x_mm: 307.4
+      y_mm: 137.8
+      w_mm: 82.6
+      h_mm: 86.5
+      tol_mm: 5
+    - id: fan5
+      kind: fan
+      label: Front fan module 5
+      x_mm: 392.2
+      y_mm: 137.8
+      w_mm: 82.6
+      h_mm: 86.5
+      tol_mm: 5
+    - id: bay0
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 0
+      x_mm: 20.1
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay1
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 1
+      x_mm: 37.4
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay2
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 2
+      x_mm: 54.0
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay3
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 3
+      x_mm: 71.4
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay4
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 4
+      x_mm: 87.9
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay5
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 5
+      x_mm: 104.9
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay6
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 6
+      x_mm: 122.2
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay7
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 7
+      x_mm: 139.5
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay8
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 8
+      x_mm: 158.3
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay9
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 9
+      x_mm: 175.7
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay10
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 10
+      x_mm: 193.0
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay11
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 11
+      x_mm: 210.7
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay12
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 12
+      x_mm: 227.3
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay13
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 13
+      x_mm: 245.0
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay14
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 14
+      x_mm: 261.6
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay15
+      kind: drive_bay
+      label: 2.5in NVMe hot-swap bay 15
+      x_mm: 278.9
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay16
+      kind: drive_bay
+      label: 2.5in SATA hot-swap bay 16
+      x_mm: 296.2
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bay17
+      kind: drive_bay
+      label: 2.5in SATA hot-swap bay 17
+      x_mm: 313.5
+      y_mm: 46.2
+      w_mm: 16.1
+      h_mm: 85.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: io
+      kind: other
+      label: Front I/O panel
+      x_mm: 385.5
+      y_mm: 44.0
+      w_mm: 84.7
+      h_mm: 80.7
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: bmc
+      kind: port
+      label: BMC LAN RJ45
+      x_mm: 364.1
+      y_mm: 16.4
+      w_mm: 17.4
+      h_mm: 12.6
+      connector: rj45
+      port: bmc
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: usb1
+      kind: usb
+      label: USB 3.0 Type-A (upper)
+      x_mm: 381.8
+      y_mm: 22.4
+      w_mm: 12.7
+      h_mm: 6.2
+      colour: blue
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: usb2
+      kind: usb
+      label: USB 3.0 Type-A (lower)
+      x_mm: 381.8
+      y_mm: 13.5
+      w_mm: 12.7
+      h_mm: 6.2
+      colour: blue
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: vga
+      kind: video
+      label: VGA
+      x_mm: 408.6
+      y_mm: 16.9
+      w_mm: 29.4
+      h_mm: 12.3
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: led-uid-io
+      kind: led
+      label: UID LED (I/O panel)
+      x_mm: 349.3
+      y_mm: 13.7
+      w_mm: 1.9
+      h_mm: 2.2
+      shape: round
+      colour: blue
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: uid-io
+      kind: button
+      label: UID button (I/O panel)
+      x_mm: 352.4
+      y_mm: 13.8
+      w_mm: 3.3
+      h_mm: 2.5
+      shape: obround
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: io-handle
+      kind: handle
+      label: I/O tray pull handle
+      x_mm: 385.7
+      y_mm: 41.5
+      w_mm: 56.5
+      h_mm: 8.2
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: service-tag
+      kind: label
+      label: Service/asset tag with BMC password
+      x_mm: 429.3
+      y_mm: 40.3
+      w_mm: 5.6
+      h_mm: 46.9
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: cp
+      kind: other
+      label: Control panel (left ear)
+      x_mm: -14.6
+      y_mm: 178.6
+      w_mm: 14.7
+      h_mm: 57.9
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+      on_ear: true
+    - id: pwr
+      kind: button
+      label: Power button
+      x_mm: -14.7
+      y_mm: 201.6
+      w_mm: 6.6
+      h_mm: 6.9
+      shape: round
+      colour: red
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+      on_ear: true
+    - id: uid
+      kind: button
+      label: UID / BMC reset button
+      x_mm: -14.7
+      y_mm: 194.5
+      w_mm: 2.4
+      h_mm: 2.5
+      shape: round
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+      on_ear: true
+    - id: led-pwr
+      kind: led
+      label: Power LED
+      x_mm: -10.2
+      y_mm: 185.4
+      w_mm: 2.4
+      h_mm: 1.5
+      colour: green
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+      on_ear: true
+    - id: led-hdd
+      kind: led
+      label: HDD LED
+      x_mm: -10.2
+      y_mm: 180.2
+      w_mm: 2.4
+      h_mm: 1.5
+      colour: green
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+      on_ear: true
+    - id: led-nic1
+      kind: led
+      label: NIC LED 1
+      x_mm: -10.2
+      y_mm: 175.1
+      w_mm: 2.4
+      h_mm: 1.5
+      colour: green
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+      on_ear: true
+    - id: led-nic2
+      kind: led
+      label: NIC LED 2
+      x_mm: -10.2
+      y_mm: 170.0
+      w_mm: 2.4
+      h_mm: 1.5
+      colour: green
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+      on_ear: true
+    - id: led-info
+      kind: led
+      label: Information LED
+      x_mm: -10.2
+      y_mm: 164.9
+      w_mm: 2.4
+      h_mm: 1.5
+      colour: red
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+      on_ear: true
+    - id: led-pwrfail
+      kind: led
+      label: Power fail LED
+      x_mm: -10.2
+      y_mm: 159.7
+      w_mm: 2.4
+      h_mm: 1.5
+      colour: red
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+      on_ear: true
+    - id: handle-gpu-l
+      kind: handle
+      label: GPU tray release handle (left)
+      x_mm: -2.8
+      y_mm: 321.1
+      w_mm: 12.6
+      h_mm: 49.9
+      z_mm: 20
+      tol_mm: 5
+      on_ear: true
+    - id: handle-mb-l
+      kind: handle
+      label: Motherboard tray release handle (left)
+      x_mm: -2.8
+      y_mm: 150.3
+      w_mm: 12.6
+      h_mm: 49.9
+      z_mm: 20
+      tol_mm: 5
+      on_ear: true
+    - id: handle-gpu-r
+      kind: handle
+      label: GPU tray release handle (right)
+      x_mm: 439.8
+      y_mm: 321.1
+      w_mm: 11.2
+      h_mm: 49.9
+      z_mm: 20
+      tol_mm: 5
+      on_ear: true
+    - id: handle-mb-r
+      kind: handle
+      label: Motherboard tray release handle (right)
+      x_mm: 439.8
+      y_mm: 150.3
+      w_mm: 11.2
+      h_mm: 49.9
+      z_mm: 20
+      tol_mm: 5
+      on_ear: true
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left, generic EIA-310 flange)
+      x_mm: -11.4
+      y_mm: 177.8
+      w_mm: 22.8
+      h_mm: 355.6
+      z_mm: 3.0
+      tol_mm: 5
+      conf: estimate
+      note: ears not in the measured figure; drawn as flanges to the 482.6 mm panel width
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right, generic EIA-310 flange)
+      x_mm: 448.4
+      y_mm: 177.8
+      w_mm: 22.8
+      h_mm: 355.6
+      z_mm: 3.0
+      tol_mm: 5
+      conf: estimate
+      note: ears not in the measured figure; drawn as flanges to the 482.6 mm panel width
+  rear:
+    src:
+    - ds
+    - pp
+    conf: published
+    inventory:
+    - kind: psu
+      label: PSU 3000 W
+      count: 6
+      conf: estimate
+    - kind: pcie_slot
+      label: PCIe 5.0 x16 LP (compute NICs)
+      count: 8
+      conf: estimate
+    - kind: video
+      label: VGA
+      count: 1
+      conf: estimate
+    figure:
+      ref: 'SIBLING SYS-821GE-TNHR: MNL-2596 rev 1.1 p14 Figure 1-4 Rear View (photo 650 x 502 px)'
+      url: https://www.supermicro.com/manuals/superserver/8U/MNL-2596.pdf
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 1.474
+        y: 1.406
+      scale_ref: rear body 3..647 px = 437 mm; 0..500 px = 355.6 mm
+      check: x 1.47 vs y 1.41 px/mm; LP slot pitch 19.9 mm (20.32)
+      source:
+        key: mnl-2596
+        title: Supermicro SYS-821GE-TNHR User's Manual MNL-2596 rev 1.1
+        url: https://www.supermicro.com/manuals/superserver/8U/MNL-2596.pdf
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: scaled-figure
+    tol_mm: 5
+    src_3d: catalogue/models3d/specs/supermicro-as-8125gs-tnhr.yaml
+    zones:
+    - id: z-fans
+      kind: fan_zone
+      label: Exhaust fans 6-10
+      x_mm: 220.2
+      y_mm: 310.4
+      w_mm: 422.8
+      h_mm: 86.1
+    - id: z-psu-top
+      kind: psu_zone
+      label: PSU 5, 2 fans, PSU 6
+      x_mm: 219.5
+      y_mm: 220.8
+      w_mm: 421.4
+      h_mm: 86.1
+    - id: z-exp
+      kind: io_zone
+      label: 'Expansion tray: 8x LP + 4x FHHL'
+      x_mm: 221.9
+      y_mm: 132.6
+      w_mm: 420.7
+      h_mm: 86.1
+    - id: z-psu
+      kind: psu_zone
+      label: PSU 1-4
+      x_mm: 219.5
+      y_mm: 44.1
+      w_mm: 421.4
+      h_mm: 83.9
+    features:
+    - id: fan6
+      kind: fan
+      label: Rear exhaust fan 6
+      x_mm: 51.6
+      y_mm: 310.4
+      w_mm: 85.5
+      h_mm: 86.1
+      tol_mm: 5
+    - id: fan7
+      kind: fan
+      label: Rear exhaust fan 7
+      x_mm: 137.4
+      y_mm: 310.4
+      w_mm: 82.1
+      h_mm: 86.1
+      tol_mm: 5
+    - id: fan8
+      kind: fan
+      label: Rear exhaust fan 8
+      x_mm: 220.9
+      y_mm: 310.4
+      w_mm: 82.1
+      h_mm: 86.1
+      tol_mm: 5
+    - id: fan9
+      kind: fan
+      label: Rear exhaust fan 9
+      x_mm: 305.0
+      y_mm: 310.4
+      w_mm: 82.1
+      h_mm: 86.1
+      tol_mm: 5
+    - id: fan10
+      kind: fan
+      label: Rear exhaust fan 10
+      x_mm: 389.8
+      y_mm: 310.4
+      w_mm: 83.5
+      h_mm: 86.1
+      tol_mm: 5
+    - id: fan-m1
+      kind: fan
+      label: Rear exhaust fan (PSU row, callout 6)
+      x_mm: 165.9
+      y_mm: 220.8
+      w_mm: 103.8
+      h_mm: 86.1
+      tol_mm: 5
+      note: Fig 1-4 reuses callouts 6/7 for these two fan modules
+    - id: fan-m1-handle
+      kind: handle
+      label: Fan module handle (red)
+      x_mm: 215.1
+      y_mm: 193.1
+      w_mm: 5.4
+      h_mm: 26.3
+      colour: red
+      tol_mm: 5
+    - id: fan-m2
+      kind: fan
+      label: Rear exhaust fan (PSU row, callout 7)
+      x_mm: 271.1
+      y_mm: 220.8
+      w_mm: 103.8
+      h_mm: 86.1
+      tol_mm: 5
+      note: Fig 1-4 reuses callouts 6/7 for these two fan modules
+    - id: fan-m2-handle
+      kind: handle
+      label: Fan module handle (red)
+      x_mm: 320.3
+      y_mm: 193.1
+      w_mm: 5.4
+      h_mm: 26.3
+      colour: red
+      tol_mm: 5
+    - id: psu1
+      kind: psu
+      label: 'PSU 1: combination PSU / fan (3000 W class)'
+      x_mm: 60.4
+      y_mm: 44.1
+      w_mm: 103.1
+      h_mm: 83.9
+      tol_mm: 5
+      psu_slot: 1
+    - id: psu1-inlet
+      kind: power_inlet
+      label: PSU 1 AC inlet
+      x_mm: 97.4
+      y_mm: 50.5
+      w_mm: 19.7
+      h_mm: 34.1
+      tol_mm: 5
+      note: inlet type not stated in MNL-2596; equipment YAML has no power_ports
+    - id: psu1-handle
+      kind: handle
+      label: PSU 1 release handle (red)
+      x_mm: 103.5
+      y_mm: 16.0
+      w_mm: 7.5
+      h_mm: 27.7
+      colour: red
+      tol_mm: 5
+    - id: psu2
+      kind: psu
+      label: 'PSU 2: combination PSU / fan (3000 W class)'
+      x_mm: 165.9
+      y_mm: 44.1
+      w_mm: 103.8
+      h_mm: 83.9
+      tol_mm: 5
+      psu_slot: 2
+    - id: psu2-inlet
+      kind: power_inlet
+      label: PSU 2 AC inlet
+      x_mm: 202.6
+      y_mm: 50.5
+      w_mm: 19.7
+      h_mm: 34.1
+      tol_mm: 5
+      note: inlet type not stated in MNL-2596; equipment YAML has no power_ports
+    - id: psu2-handle
+      kind: handle
+      label: PSU 2 release handle (red)
+      x_mm: 208.7
+      y_mm: 16.0
+      w_mm: 7.5
+      h_mm: 27.7
+      colour: red
+      tol_mm: 5
+    - id: psu3
+      kind: psu
+      label: 'PSU 3: combination PSU / fan (3000 W class)'
+      x_mm: 271.1
+      y_mm: 44.1
+      w_mm: 103.8
+      h_mm: 83.9
+      tol_mm: 5
+      psu_slot: 3
+    - id: psu3-inlet
+      kind: power_inlet
+      label: PSU 3 AC inlet
+      x_mm: 307.7
+      y_mm: 50.5
+      w_mm: 19.7
+      h_mm: 34.1
+      tol_mm: 5
+      note: inlet type not stated in MNL-2596; equipment YAML has no power_ports
+    - id: psu3-handle
+      kind: handle
+      label: PSU 3 release handle (red)
+      x_mm: 313.8
+      y_mm: 16.0
+      w_mm: 7.5
+      h_mm: 27.7
+      colour: red
+      tol_mm: 5
+    - id: psu4
+      kind: psu
+      label: 'PSU 4: combination PSU / fan (3000 W class)'
+      x_mm: 377.6
+      y_mm: 44.1
+      w_mm: 105.2
+      h_mm: 83.9
+      tol_mm: 5
+      psu_slot: 4
+    - id: psu4-inlet
+      kind: power_inlet
+      label: PSU 4 AC inlet
+      x_mm: 416.0
+      y_mm: 50.5
+      w_mm: 21.7
+      h_mm: 34.1
+      tol_mm: 5
+      note: inlet type not stated in MNL-2596; equipment YAML has no power_ports
+    - id: psu4-handle
+      kind: handle
+      label: PSU 4 release handle (red)
+      x_mm: 423.1
+      y_mm: 16.0
+      w_mm: 7.5
+      h_mm: 27.7
+      colour: red
+      tol_mm: 5
+    - id: psu5
+      kind: psu
+      label: 'PSU 5: combination PSU / fan (3000 W class)'
+      x_mm: 60.4
+      y_mm: 220.8
+      w_mm: 103.1
+      h_mm: 86.1
+      tol_mm: 5
+      psu_slot: 5
+    - id: psu5-inlet
+      kind: power_inlet
+      label: PSU 5 AC inlet
+      x_mm: 97.4
+      y_mm: 228.3
+      w_mm: 19.7
+      h_mm: 37.0
+      tol_mm: 5
+      note: inlet type not stated in MNL-2596; equipment YAML has no power_ports
+    - id: psu5-handle
+      kind: handle
+      label: PSU 5 release handle (red)
+      x_mm: 103.5
+      y_mm: 193.1
+      w_mm: 7.5
+      h_mm: 26.3
+      colour: red
+      tol_mm: 5
+    - id: psu6
+      kind: psu
+      label: 'PSU 6: combination PSU / fan (3000 W class) (callout 8)'
+      x_mm: 377.6
+      y_mm: 220.8
+      w_mm: 105.2
+      h_mm: 86.1
+      tol_mm: 5
+      note: Fig 1-4 numbers this upper-right module 8; taken as PSU 6 of six
+      psu_slot: 6
+    - id: psu6-inlet
+      kind: power_inlet
+      label: PSU 6 AC inlet
+      x_mm: 416.0
+      y_mm: 228.3
+      w_mm: 21.7
+      h_mm: 37.0
+      tol_mm: 5
+      note: inlet type not stated in MNL-2596; equipment YAML has no power_ports
+    - id: psu6-handle
+      kind: handle
+      label: PSU 6 release handle (red)
+      x_mm: 423.1
+      y_mm: 193.1
+      w_mm: 7.5
+      h_mm: 26.3
+      colour: red
+      tol_mm: 5
+    - id: pcie8
+      kind: pcie_slot
+      label: 'Slot 8: PCIe 5.0 x16 LP (PLX to GPUs)'
+      x_mm: 151.3
+      y_mm: 133.0
+      w_mm: 14.2
+      h_mm: 71.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie7
+      kind: pcie_slot
+      label: 'Slot 7: PCIe 5.0 x16 LP (PLX to GPUs)'
+      x_mm: 171.7
+      y_mm: 133.0
+      w_mm: 14.2
+      h_mm: 71.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie6
+      kind: pcie_slot
+      label: 'Slot 6: PCIe 5.0 x16 LP (PLX to GPUs)'
+      x_mm: 192.0
+      y_mm: 133.0
+      w_mm: 14.2
+      h_mm: 71.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie5
+      kind: pcie_slot
+      label: 'Slot 5: PCIe 5.0 x16 LP (PLX to GPUs)'
+      x_mm: 211.0
+      y_mm: 133.0
+      w_mm: 14.2
+      h_mm: 71.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie4
+      kind: pcie_slot
+      label: 'Slot 4: PCIe 5.0 x16 LP (PLX to GPUs)'
+      x_mm: 230.7
+      y_mm: 133.0
+      w_mm: 14.2
+      h_mm: 71.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie3
+      kind: pcie_slot
+      label: 'Slot 3: PCIe 5.0 x16 LP (PLX to GPUs)'
+      x_mm: 251.1
+      y_mm: 133.0
+      w_mm: 14.2
+      h_mm: 71.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie2
+      kind: pcie_slot
+      label: 'Slot 2: PCIe 5.0 x16 LP (PLX to GPUs)'
+      x_mm: 270.8
+      y_mm: 133.0
+      w_mm: 14.2
+      h_mm: 71.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie1
+      kind: pcie_slot
+      label: 'Slot 1: PCIe 5.0 x16 LP (PLX to GPUs)'
+      x_mm: 290.4
+      y_mm: 133.0
+      w_mm: 14.2
+      h_mm: 71.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie9
+      kind: pcie_slot
+      label: 'Slot 9: PCIe 5.0 x16 FHHL (optional NIC kit)'
+      x_mm: 75.0
+      y_mm: 154.7
+      w_mm: 110.6
+      h_mm: 39.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie10
+      kind: pcie_slot
+      label: 'Slot 10: PCIe 5.0 x16 FHHL (optional NIC kit)'
+      x_mm: 75.0
+      y_mm: 113.4
+      w_mm: 110.6
+      h_mm: 39.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie11
+      kind: pcie_slot
+      label: 'Slot 11: PCIe 5.0 x16 FHHL'
+      x_mm: 365.8
+      y_mm: 154.7
+      w_mm: 114.0
+      h_mm: 39.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+    - id: pcie12
+      kind: pcie_slot
+      label: 'Slot 12: PCIe 5.0 x16 FHHL'
+      x_mm: 365.8
+      y_mm: 113.4
+      w_mm: 114.0
+      h_mm: 39.1
+      tol_mm: 10
+      conf: estimate
+      note: position from the SYS-821GE-TNHR (same CSE-GP801TS chassis) motherboard tray; the AMD tray may differ
+interfaces: []
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: 'No STEP/IGES/Revit download found: product pages, Product Resources, Manuals and Quick-Reference index pages checked 2026-12-06; Supermicro
+      publishes none publicly. CAD may be available on request via sales/rack integration (not confirmed).'
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: no Revit family found on supermicro.com 2026-12-06
+  viewer: []
+  drawings:
+  - title: User manual front/rear figures
+    src: ds
+    ref: not located
+    note: 'User manual (MNL-xxxx) not located: product pages load Resources & Downloads by script and the manuals/quick-reference indexes render
+      no model list to a fetcher; web search budget for this session was exhausted. Supermicro GPU-system manuals normally carry labelled front/rear
+      isometric figures; locate via www.supermicro.com/support/manuals (SuperServer > GPU).'
+  photos:
+  - face: iso
+    url: https://www.supermicro.com/en/products/system/gpu/8u/as-8125gs-tnhr
+    orthographic: false
+    note: product-page image gallery (front, rear, angled views); not dimensioned
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: *id001
+  warranty: null
+  support: null
+compliance:
+  certifications: []
+  nvidia_certified: null
+notes: Datasheet dimensions and weight identical to SYS-821GE-TNHR (same CSE-GP801TS chassis).
+sources:
+- key: ds
+  kind: datasheet
+  title: AS-8125GS-TNHR datasheet (generated PDF)
+  url: https://www.supermicro.com/en/products/system/datasheet/as-8125gs-tnhr
+  version: null
+  date: '2026-12-02'
+  accessed: '2026-12-06'
+  public: true
+  note: PDF generated by supermicro.com from the live spec table on the date shown
+- key: pp
+  kind: product_page
+  title: Supermicro AS-8125GS-TNHR product page
+  url: https://www.supermicro.com/en/products/system/gpu/8u/as-8125gs-tnhr
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: smc-bmc-pw
+  kind: other
+  title: Supermicro BMC Unique Password Security Feature
+  url: https://www.supermicro.com/en/support/BMC_Unique_Password
+  version: null
+  date: 2019-11
+  accessed: '2026-12-06'
+  public: true
+  note: Unique pre-programmed password for BMC user admin on all new products from Nov 2019; label location detailed in a separate BMC Unique
+    Password Guide (not retrieved)
+- key: smc-security
+  kind: other
+  title: Supermicro Security Center (BMC feature matrix)
+  url: https://www.supermicro.com/en/support/security_center
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: BMC Unique Password marked supported on X14, H14, X13, H13, R13, X12, H12 families
+- key: smc-redfish
+  kind: other
+  title: Supermicro Redfish Reference Guide (HTML)
+  url: https://www.supermicro.com/manuals/other/redfish-ref-guide-html
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true

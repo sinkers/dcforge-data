@@ -1,0 +1,3222 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-sn5600
+category: it.network.switch.ethernet
+vendor: NVIDIA
+model: Spectrum-4 SN5600
+family: Spectrum-4 SN5000
+part_numbers:
+- 920-9N42F-00RI-7C0
+aliases: []
+platform: none
+cooling_variant: air
+form: 2U switch
+status: eol
+announced: null
+description: '2U Spectrum-4 Ethernet switch (51.2 Tb/s): 64x 800GbE OSFP (split 128x 400G / 256x 200G or 100G) + 1x SFP28 25GbE, 2 hot-swap 3
+  kW AC PSUs (1+1), 4 fans (N+1), Intel Xeon E-2276ME 6-core, C2P airflow only, Cumulus Linux / SONiC. NVIDIA lists this OPN as End of Life (sn5k-um
+  ordering, 2026-03-23)'
+lod: 100
+public: true
+confidence: published
+ru: 2
+mount: rack
+envelope_mm:
+  w: 438
+  d: 745
+  h: 88
+depth_mm: 745
+weight_kg: 23.5
+power:
+  nameplate_kw: 3.0
+  typical_kw: 0.94
+  basis: max not published; nameplate = derived single-PSU capacity (1+1, 3000 W). Published typical passive (ATIS) 940 W
+  psu:
+    count: 2
+    rating_w: 3000
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+ports:
+- group: north-south
+  count: 64
+  speed_gbps: 800
+  connector: OSFP
+  fabric_role: converged
+  note: Spectrum-X east-west or N-S; 2x400G per OSFP with twin-port optics
+- group: north-south
+  count: 1
+  speed_gbps: 25
+  connector: SFP28
+  fabric_role: uplink
+- group: mgmt
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: console
+  count: 1
+  speed_gbps: null
+  connector: RJ45 RS-232
+  fabric_role: console
+roles:
+- en-leaf
+- en-spine
+- spectrum-x
+physical:
+  src:
+  - sn5k-um
+  conf: published
+  body:
+    w_mm: 438
+    d_mm: 720
+    h_mm: 88
+  overall:
+    w_mm: 438
+    d_mm: 745
+    h_mm: 88
+    note: depth with fan levers
+  datasheet_dims:
+    v:
+      w_mm: 438
+      d_mm: 788
+      h_mm: 86.2
+    conf: published
+    src:
+    - sn5k-ds
+    note: SN5000 datasheet (Jul 2025) gives 86.2 x 438 x 788 mm for all SN5000 models; the user manual values are used above
+  weight:
+    net_kg: 23.5
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: NVIDIA tool-less rail kit for 64x400G and 64x800G switch
+      part_number: 930-9SKIT-00L0-00A
+      type: tool-less
+      adjust_mm:
+        min: 600
+        max: 800
+    rack_depth_min_mm: 600
+    post_spacing_mm:
+      min: 600
+      max: 800
+electrical:
+  src:
+  - sn5k-um
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - sn5k-um
+    note: only typical published
+  typical_system_w:
+    v: 940
+    note: typical passive (ATIS)
+  psu:
+    count: 2
+    rating_w: 3000
+    rating_by_input:
+    - input: 200-264 Vac (rated 220-240)
+      w: 3000
+    - input: 210-300 VDC (China model)
+      w: null
+    redundancy: 1+1
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 264
+      kind: ac
+    phase: 1ph
+    max_input_a: 16
+    inlet:
+      v: iec-60320-c20
+      conf: derived
+      src:
+      - sn5k-um
+      note: rail-kit package includes 4x 'Power cables - Type C20-C19' and ACC000734 C19-to-C20 16A cord; PSU end C19 -> C20 inlet
+    cord_connector: C19 (PSU end) / C20 (PDU end) as supplied
+    part_number: 930-9SPSU-00RA-00B (3 kW AC, C2P, cord included)
+    per_psu_draw_w:
+      at_typical:
+        v: 470
+        conf: derived
+        src:
+        - sn5k-um
+        note: 940 W / 2
+  optics_power:
+    v: 18
+    note: max high-power support per OSFP port 18 W (all 64 ports); 64 x 18 = 1,152 W optics budget (derived)
+thermal:
+  src:
+  - sn5k-um
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_note: SN56xx offered only with connector-side inlet to power-side outlet (C2P, red markers, OPN '-R'/'00RI'); front = port side. NetBox
+    community SN5600 type says rear-to-front (its front = PSU side?)
+  inlet_c:
+    min: 0
+    max:
+      v: 35
+      note: user manual 0-35 C
+  humidity: 10-85 % RH non-condensing
+  altitude_m_max: 3050
+  fans:
+    count: 4
+    redundancy: N+1
+    hot_swap: true
+    location: rear
+    part_number: 930-9SFAN-00RM-00A
+compute:
+  cpu:
+    model: Intel Xeon E-2276ME 6-core
+    count: 1
+  memory:
+    max_gb: 32
+    type: DDR4
+  storage:
+    os: 160 GB SSD (SATA)
+  switch_asic:
+    model: Spectrum-4
+    count: 1
+    buffer_mb:
+      v: 160
+      src:
+      - sn5k-ds
+      note: manual intro says 128 MB
+  throughput_tbps: 51.2
+management:
+  src:
+  - sn5k-um
+  conf: published
+  nos:
+  - Cumulus Linux
+  - SONiC
+  onie: true
+  secure_boot: true
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - sn5k-um
+      note: no BMC described
+    port:
+      interface: eth0
+      face: front
+      speed: 1000base-t
+    default_credentials: fixed-default (Cumulus 'cumulus' user, change on first login)
+  buttons:
+  - reset (tool)
+  - power button / lane-select (front)
+  leds:
+  - system status
+  - fan
+  - PSU
+  - UID
+  - port LEDs
+  - lane select LEDs
+  usb: USB 3.0 Type A front
+faces:
+  front:
+    src:
+    - sn5k-um
+    inventory:
+    - kind: port
+      label: OSFP 1-64 (two rows of 32)
+      count: 64
+    - kind: port
+      label: SFP28 65
+      count: 1
+    - kind: port
+      label: MGT RJ45
+      count: 1
+    - kind: serial
+      label: Console RS-232 RJ45
+      count: 1
+    - kind: usb
+      label: USB 3.0 A
+      count: 1
+    - kind: button
+      label: Reset
+      count: 1
+    - kind: led
+      label: status LEDs
+      count: 4
+    figure:
+      ref: SN5600 Front View
+      url: https://networking-docs.nvidia.com/sn5000hw/__attachments/a_b2751a288b23de064176c3663c77290bf9e6ec5bb8a10d269b3ce2328196d1f2/image-2025-2-9_11-37-20.png
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 4.7397
+        y: 4.8636
+      scale_ref: 'image = panel outline: 2076 px = 438 mm body width; 428 px = 88 mm body height'
+      check: OSFP cage opening 107 x 63.5 px = 22.6 x 13.1 mm (OSFP module 22.58 x 13.0); cage pitch 110.3 px = 23.3 mm; x/y scale differ 2.6
+        % (figure aspect), worst-case y error < 2.3 mm
+      source:
+        key: sn5k-um-intro
+        title: 'NVIDIA Spectrum-4 SN5000 2U Switch Systems Hardware User Manual: Introduction (front/rear views)'
+        url: https://networking-docs.nvidia.com/sn5000hw/introduction
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: scaled-figure
+    tol_mm: 3
+    src_3d: catalogue/models3d/specs/nvidia-sn5600.yaml
+    zones:
+    - id: z-osfp
+      kind: io_zone
+      label: OSFP 1-64 (4 rows x 16)
+      x_mm: 213.2
+      y_mm: 39.99
+      w_mm: 383.8
+      h_mm: 62.5
+    - id: z-mgmt
+      kind: io_zone
+      label: Status LEDs, USB, MGT, console
+      x_mm: 420.7
+      y_mm: 60.55
+      w_mm: 26.2
+      h_mm: 48.7
+    features:
+    - id: osfp1
+      kind: port
+      label: OSFP 1
+      x_mm: 32.91
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp1
+      tol_mm: 3
+    - id: osfp2
+      kind: port
+      label: OSFP 2
+      x_mm: 32.91
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp2
+      tol_mm: 3
+    - id: osfp3
+      kind: port
+      label: OSFP 3
+      x_mm: 32.91
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp3
+      tol_mm: 3
+    - id: osfp4
+      kind: port
+      label: OSFP 4
+      x_mm: 32.91
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp4
+      tol_mm: 3
+    - id: osfp5
+      kind: port
+      label: OSFP 5
+      x_mm: 56.17
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp5
+      tol_mm: 3
+    - id: osfp6
+      kind: port
+      label: OSFP 6
+      x_mm: 56.17
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp6
+      tol_mm: 3
+    - id: osfp7
+      kind: port
+      label: OSFP 7
+      x_mm: 56.17
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp7
+      tol_mm: 3
+    - id: osfp8
+      kind: port
+      label: OSFP 8
+      x_mm: 56.17
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp8
+      tol_mm: 3
+    - id: osfp9
+      kind: port
+      label: OSFP 9
+      x_mm: 79.49
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp9
+      tol_mm: 3
+    - id: osfp10
+      kind: port
+      label: OSFP 10
+      x_mm: 79.49
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp10
+      tol_mm: 3
+    - id: osfp11
+      kind: port
+      label: OSFP 11
+      x_mm: 79.49
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp11
+      tol_mm: 3
+    - id: osfp12
+      kind: port
+      label: OSFP 12
+      x_mm: 79.49
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp12
+      tol_mm: 3
+    - id: osfp13
+      kind: port
+      label: OSFP 13
+      x_mm: 102.8
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp13
+      tol_mm: 3
+    - id: osfp14
+      kind: port
+      label: OSFP 14
+      x_mm: 102.8
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp14
+      tol_mm: 3
+    - id: osfp15
+      kind: port
+      label: OSFP 15
+      x_mm: 102.8
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp15
+      tol_mm: 3
+    - id: osfp16
+      kind: port
+      label: OSFP 16
+      x_mm: 102.8
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp16
+      tol_mm: 3
+    - id: osfp17
+      kind: port
+      label: OSFP 17
+      x_mm: 129.7
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp17
+      tol_mm: 3
+    - id: osfp18
+      kind: port
+      label: OSFP 18
+      x_mm: 129.7
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp18
+      tol_mm: 3
+    - id: osfp19
+      kind: port
+      label: OSFP 19
+      x_mm: 129.7
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp19
+      tol_mm: 3
+    - id: osfp20
+      kind: port
+      label: OSFP 20
+      x_mm: 129.7
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp20
+      tol_mm: 3
+    - id: osfp21
+      kind: port
+      label: OSFP 21
+      x_mm: 153.02
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp21
+      tol_mm: 3
+    - id: osfp22
+      kind: port
+      label: OSFP 22
+      x_mm: 153.02
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp22
+      tol_mm: 3
+    - id: osfp23
+      kind: port
+      label: OSFP 23
+      x_mm: 153.02
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp23
+      tol_mm: 3
+    - id: osfp24
+      kind: port
+      label: OSFP 24
+      x_mm: 153.02
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp24
+      tol_mm: 3
+    - id: osfp25
+      kind: port
+      label: OSFP 25
+      x_mm: 176.33
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp25
+      tol_mm: 3
+    - id: osfp26
+      kind: port
+      label: OSFP 26
+      x_mm: 176.33
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp26
+      tol_mm: 3
+    - id: osfp27
+      kind: port
+      label: OSFP 27
+      x_mm: 176.33
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp27
+      tol_mm: 3
+    - id: osfp28
+      kind: port
+      label: OSFP 28
+      x_mm: 176.33
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp28
+      tol_mm: 3
+    - id: osfp29
+      kind: port
+      label: OSFP 29
+      x_mm: 199.59
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp29
+      tol_mm: 3
+    - id: osfp30
+      kind: port
+      label: OSFP 30
+      x_mm: 199.59
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp30
+      tol_mm: 3
+    - id: osfp31
+      kind: port
+      label: OSFP 31
+      x_mm: 199.59
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp31
+      tol_mm: 3
+    - id: osfp32
+      kind: port
+      label: OSFP 32
+      x_mm: 199.59
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp32
+      tol_mm: 3
+    - id: osfp33
+      kind: port
+      label: OSFP 33
+      x_mm: 226.6
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp33
+      tol_mm: 3
+    - id: osfp34
+      kind: port
+      label: OSFP 34
+      x_mm: 226.6
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp34
+      tol_mm: 3
+    - id: osfp35
+      kind: port
+      label: OSFP 35
+      x_mm: 226.6
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp35
+      tol_mm: 3
+    - id: osfp36
+      kind: port
+      label: OSFP 36
+      x_mm: 226.6
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp36
+      tol_mm: 3
+    - id: osfp37
+      kind: port
+      label: OSFP 37
+      x_mm: 250.01
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp37
+      tol_mm: 3
+    - id: osfp38
+      kind: port
+      label: OSFP 38
+      x_mm: 250.01
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp38
+      tol_mm: 3
+    - id: osfp39
+      kind: port
+      label: OSFP 39
+      x_mm: 250.01
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp39
+      tol_mm: 3
+    - id: osfp40
+      kind: port
+      label: OSFP 40
+      x_mm: 250.01
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp40
+      tol_mm: 3
+    - id: osfp41
+      kind: port
+      label: OSFP 41
+      x_mm: 273.28
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp41
+      tol_mm: 3
+    - id: osfp42
+      kind: port
+      label: OSFP 42
+      x_mm: 273.28
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp42
+      tol_mm: 3
+    - id: osfp43
+      kind: port
+      label: OSFP 43
+      x_mm: 273.28
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp43
+      tol_mm: 3
+    - id: osfp44
+      kind: port
+      label: OSFP 44
+      x_mm: 273.28
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp44
+      tol_mm: 3
+    - id: osfp45
+      kind: port
+      label: OSFP 45
+      x_mm: 296.59
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp45
+      tol_mm: 3
+    - id: osfp46
+      kind: port
+      label: OSFP 46
+      x_mm: 296.59
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp46
+      tol_mm: 3
+    - id: osfp47
+      kind: port
+      label: OSFP 47
+      x_mm: 296.59
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp47
+      tol_mm: 3
+    - id: osfp48
+      kind: port
+      label: OSFP 48
+      x_mm: 296.59
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp48
+      tol_mm: 3
+    - id: osfp49
+      kind: port
+      label: OSFP 49
+      x_mm: 323.54
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp49
+      tol_mm: 3
+    - id: osfp50
+      kind: port
+      label: OSFP 50
+      x_mm: 323.54
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp50
+      tol_mm: 3
+    - id: osfp51
+      kind: port
+      label: OSFP 51
+      x_mm: 323.54
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp51
+      tol_mm: 3
+    - id: osfp52
+      kind: port
+      label: OSFP 52
+      x_mm: 323.54
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp52
+      tol_mm: 3
+    - id: osfp53
+      kind: port
+      label: OSFP 53
+      x_mm: 346.86
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp53
+      tol_mm: 3
+    - id: osfp54
+      kind: port
+      label: OSFP 54
+      x_mm: 346.86
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp54
+      tol_mm: 3
+    - id: osfp55
+      kind: port
+      label: OSFP 55
+      x_mm: 346.86
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp55
+      tol_mm: 3
+    - id: osfp56
+      kind: port
+      label: OSFP 56
+      x_mm: 346.86
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp56
+      tol_mm: 3
+    - id: osfp57
+      kind: port
+      label: OSFP 57
+      x_mm: 370.12
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp57
+      tol_mm: 3
+    - id: osfp58
+      kind: port
+      label: OSFP 58
+      x_mm: 370.12
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp58
+      tol_mm: 3
+    - id: osfp59
+      kind: port
+      label: OSFP 59
+      x_mm: 370.12
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp59
+      tol_mm: 3
+    - id: osfp60
+      kind: port
+      label: OSFP 60
+      x_mm: 370.12
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp60
+      tol_mm: 3
+    - id: osfp61
+      kind: port
+      label: OSFP 61
+      x_mm: 393.43
+      y_mm: 64.71
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp61
+      tol_mm: 3
+    - id: osfp62
+      kind: port
+      label: OSFP 62
+      x_mm: 393.43
+      y_mm: 49.96
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp62
+      tol_mm: 3
+    - id: osfp63
+      kind: port
+      label: OSFP 63
+      x_mm: 393.43
+      y_mm: 29.92
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp63
+      tol_mm: 3
+    - id: osfp64
+      kind: port
+      label: OSFP 64
+      x_mm: 393.43
+      y_mm: 15.42
+      w_mm: 22.58
+      h_mm: 13.06
+      connector: osfp
+      port: swp64
+      tol_mm: 3
+    - id: led-osfp1-2
+      kind: led
+      label: Port LEDs OSFP 1/2 (light-pipe strip)
+      x_mm: 32.91
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp3-4
+      kind: led
+      label: Port LEDs OSFP 3/4 (light-pipe strip)
+      x_mm: 32.91
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp5-6
+      kind: led
+      label: Port LEDs OSFP 5/6 (light-pipe strip)
+      x_mm: 56.17
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp7-8
+      kind: led
+      label: Port LEDs OSFP 7/8 (light-pipe strip)
+      x_mm: 56.17
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp9-10
+      kind: led
+      label: Port LEDs OSFP 9/10 (light-pipe strip)
+      x_mm: 79.49
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp11-12
+      kind: led
+      label: Port LEDs OSFP 11/12 (light-pipe strip)
+      x_mm: 79.49
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp13-14
+      kind: led
+      label: Port LEDs OSFP 13/14 (light-pipe strip)
+      x_mm: 102.8
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp15-16
+      kind: led
+      label: Port LEDs OSFP 15/16 (light-pipe strip)
+      x_mm: 102.8
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp17-18
+      kind: led
+      label: Port LEDs OSFP 17/18 (light-pipe strip)
+      x_mm: 129.7
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp19-20
+      kind: led
+      label: Port LEDs OSFP 19/20 (light-pipe strip)
+      x_mm: 129.7
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp21-22
+      kind: led
+      label: Port LEDs OSFP 21/22 (light-pipe strip)
+      x_mm: 153.02
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp23-24
+      kind: led
+      label: Port LEDs OSFP 23/24 (light-pipe strip)
+      x_mm: 153.02
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp25-26
+      kind: led
+      label: Port LEDs OSFP 25/26 (light-pipe strip)
+      x_mm: 176.33
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp27-28
+      kind: led
+      label: Port LEDs OSFP 27/28 (light-pipe strip)
+      x_mm: 176.33
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp29-30
+      kind: led
+      label: Port LEDs OSFP 29/30 (light-pipe strip)
+      x_mm: 199.59
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp31-32
+      kind: led
+      label: Port LEDs OSFP 31/32 (light-pipe strip)
+      x_mm: 199.59
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp33-34
+      kind: led
+      label: Port LEDs OSFP 33/34 (light-pipe strip)
+      x_mm: 226.6
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp35-36
+      kind: led
+      label: Port LEDs OSFP 35/36 (light-pipe strip)
+      x_mm: 226.6
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp37-38
+      kind: led
+      label: Port LEDs OSFP 37/38 (light-pipe strip)
+      x_mm: 250.01
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp39-40
+      kind: led
+      label: Port LEDs OSFP 39/40 (light-pipe strip)
+      x_mm: 250.01
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp41-42
+      kind: led
+      label: Port LEDs OSFP 41/42 (light-pipe strip)
+      x_mm: 273.28
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp43-44
+      kind: led
+      label: Port LEDs OSFP 43/44 (light-pipe strip)
+      x_mm: 273.28
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp45-46
+      kind: led
+      label: Port LEDs OSFP 45/46 (light-pipe strip)
+      x_mm: 296.59
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp47-48
+      kind: led
+      label: Port LEDs OSFP 47/48 (light-pipe strip)
+      x_mm: 296.59
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp49-50
+      kind: led
+      label: Port LEDs OSFP 49/50 (light-pipe strip)
+      x_mm: 323.54
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp51-52
+      kind: led
+      label: Port LEDs OSFP 51/52 (light-pipe strip)
+      x_mm: 323.54
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp53-54
+      kind: led
+      label: Port LEDs OSFP 53/54 (light-pipe strip)
+      x_mm: 346.86
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp55-56
+      kind: led
+      label: Port LEDs OSFP 55/56 (light-pipe strip)
+      x_mm: 346.86
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp57-58
+      kind: led
+      label: Port LEDs OSFP 57/58 (light-pipe strip)
+      x_mm: 370.12
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp59-60
+      kind: led
+      label: Port LEDs OSFP 59/60 (light-pipe strip)
+      x_mm: 370.12
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp61-62
+      kind: led
+      label: Port LEDs OSFP 61/62 (light-pipe strip)
+      x_mm: 393.43
+      y_mm: 57.36
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: led-osfp63-64
+      kind: led
+      label: Port LEDs OSFP 63/64 (light-pipe strip)
+      x_mm: 393.43
+      y_mm: 22.72
+      w_mm: 22.58
+      h_mm: 1.64
+      shape: rect
+      colour: green
+      tol_mm: 3
+      note: one bi-colour LED per OSFP sits in this strip (sn5k-um LED notifications); the split between the two ports is not resolvable in the
+        figure
+    - id: sfp65
+      kind: port
+      label: SFP28 65
+      x_mm: 10.87
+      y_mm: 32.64
+      w_mm: 14.98
+      h_mm: 9.46
+      connector: sfp28
+      port: swp65
+      tol_mm: 3
+    - id: led-sfp65
+      kind: led
+      label: SFP28 65 port LED
+      x_mm: 10.76
+      y_mm: 25.8
+      w_mm: 1.9
+      h_mm: 1.85
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: reset
+      kind: button
+      label: Reset (R, recessed, tool)
+      x_mm: 411.42
+      y_mm: 78.75
+      w_mm: 2.11
+      h_mm: 2.06
+      shape: round
+      colour: black
+      tol_mm: 3
+    - id: led-status
+      kind: led
+      label: System status LED (warning-triangle icon)
+      x_mm: 417.32
+      y_mm: 82.28
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: led-psu
+      kind: led
+      label: PSU status LED (power icon)
+      x_mm: 421.04
+      y_mm: 82.3
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: led-fan
+      kind: led
+      label: Fan status LED (fan icon)
+      x_mm: 424.69
+      y_mm: 82.3
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: led-uid
+      kind: led
+      label: UID LED (T icon)
+      x_mm: 428.36
+      y_mm: 82.3
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: blue
+      tol_mm: 3
+      note: icon-to-function mapping from the sn5k-um LED symbol table (status, fan, PSU, UID); T icon taken as UID
+    - id: led-lane1
+      kind: led
+      label: Lane-select state LED 1
+      x_mm: 417.32
+      y_mm: 73.81
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: led-lane2
+      kind: led
+      label: Lane-select state LED 2
+      x_mm: 421.02
+      y_mm: 73.83
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: led-lane3
+      kind: led
+      label: Lane-select state LED 3
+      x_mm: 424.79
+      y_mm: 73.81
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: led-lane4
+      kind: led
+      label: Lane-select state LED 4
+      x_mm: 428.34
+      y_mm: 73.83
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: led-lane5
+      kind: led
+      label: Lane-select state LED 5
+      x_mm: 417.32
+      y_mm: 70.89
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: led-lane6
+      kind: led
+      label: Lane-select state LED 6
+      x_mm: 421.04
+      y_mm: 70.87
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: led-lane7
+      kind: led
+      label: Lane-select state LED 7
+      x_mm: 424.77
+      y_mm: 70.87
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: led-lane8
+      kind: led
+      label: Lane-select state LED 8
+      x_mm: 428.36
+      y_mm: 70.87
+      w_mm: 1.69
+      h_mm: 1.64
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: btn-lane
+      kind: button
+      label: Lane select (LED splitting control) button (Y icon)
+      x_mm: 422.6
+      y_mm: 65.79
+      w_mm: 4.22
+      h_mm: 4.11
+      shape: round
+      colour: black
+      tol_mm: 3
+    - id: usb
+      kind: usb
+      label: USB 3.0 Type A
+      x_mm: 410.99
+      y_mm: 49.24
+      w_mm: 5.27
+      h_mm: 12.95
+      orient: vertical
+      connector: usb-a
+      tol_mm: 3
+    - id: mgt
+      kind: port
+      label: MGT 1GbE RJ45 (upper)
+      x_mm: 425.02
+      y_mm: 53.56
+      w_mm: 15.61
+      h_mm: 11.31
+      connector: rj45
+      port: eth0
+      tol_mm: 3
+    - id: console
+      kind: port
+      label: Console RS-232 RJ45 (lower)
+      x_mm: 425.02
+      y_mm: 42.25
+      w_mm: 15.61
+      h_mm: 11.31
+      connector: rj45
+      port: con0
+      tol_mm: 3
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left, generic EIA-310 flange)
+      x_mm: -11.15
+      y_mm: 44.0
+      w_mm: 22.3
+      h_mm: 88.0
+      z_mm: 3.0
+      tol_mm: 5
+      conf: estimate
+      note: ears not in the measured figure; drawn as flanges to the 482.6 mm panel width
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right, generic EIA-310 flange)
+      x_mm: 449.15
+      y_mm: 44.0
+      w_mm: 22.3
+      h_mm: 88.0
+      z_mm: 3.0
+      tol_mm: 5
+      conf: estimate
+      note: ears not in the measured figure; drawn as flanges to the 482.6 mm panel width
+  rear:
+    src:
+    - sn5k-um
+    inventory:
+    - kind: psu
+      label: PSU
+      count: 2
+    - kind: fan
+      label: fan modules
+      count: 4
+    figure:
+      ref: SN5400 and SN5600 Rear View
+      url: https://networking-docs.nvidia.com/sn5000hw/__attachments/a_c3f553be9a347344913897381d8ee5f0f9c65b637d450ae5973f757da4bb5c95/image-2025-6-25_14-39-1.png
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 4.0228
+        y: 3.9773
+      scale_ref: body side walls x 89-1851 px = 438 mm (rail-kit brackets outside); 350 px = 88 mm
+      check: isotropic scale would give 87.0 mm height (-1.0 mm); fan-module pitch 342.3 px = 85.1 mm x 4 + 2 PSUs 40 mm fill the 438 mm width
+      source:
+        key: sn5k-um-intro
+        title: 'NVIDIA Spectrum-4 SN5000 2U Switch Systems Hardware User Manual: Introduction (front/rear views)'
+        url: https://networking-docs.nvidia.com/sn5000hw/introduction
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: scaled-figure
+    tol_mm: 3
+    src_3d: catalogue/models3d/specs/nvidia-sn5600.yaml
+    zones:
+    - id: z-fans
+      kind: fan_zone
+      label: Fan modules 1-4
+      x_mm: 218.01
+      y_mm: 44.25
+      w_mm: 336.1
+      h_mm: 84.5
+    features:
+    - id: psu1
+      kind: psu
+      label: PSU 1 (3 kW AC)
+      x_mm: 25.36
+      y_mm: 44.75
+      w_mm: 40.27
+      h_mm: 79.45
+      tol_mm: 3
+      psu_slot: 1
+    - id: psu1-inlet
+      kind: power_inlet
+      label: PSU 1 AC inlet
+      x_mm: 25.85
+      y_mm: 62.1
+      w_mm: 31.32
+      h_mm: 21.62
+      connector: c20
+      port: PSU1
+      tol_mm: 3
+    - id: psu1-led
+      kind: led
+      label: PSU 1 status LED
+      x_mm: 12.93
+      y_mm: 77.19
+      w_mm: 2.49
+      h_mm: 2.51
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: psu2
+      kind: psu
+      label: PSU 2 (3 kW AC)
+      x_mm: 411.65
+      y_mm: 44.75
+      w_mm: 40.27
+      h_mm: 79.45
+      tol_mm: 3
+      psu_slot: 2
+    - id: psu2-inlet
+      kind: power_inlet
+      label: PSU 2 AC inlet
+      x_mm: 412.64
+      y_mm: 62.1
+      w_mm: 31.32
+      h_mm: 21.62
+      connector: c20
+      port: PSU2
+      tol_mm: 3
+    - id: psu2-led
+      kind: led
+      label: PSU 2 status LED
+      x_mm: 399.72
+      y_mm: 77.19
+      w_mm: 2.49
+      h_mm: 2.51
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: fan1
+      kind: fan
+      label: Fan module 1
+      x_mm: 90.36
+      y_mm: 44.25
+      w_mm: 80.29
+      h_mm: 84.48
+      tol_mm: 3
+    - id: fan1-led
+      kind: led
+      label: Fan 1 status LED
+      x_mm: 132.74
+      y_mm: 10.06
+      w_mm: 1.99
+      h_mm: 4.53
+      shape: rect
+      colour: green
+      tol_mm: 3
+    - id: fan2
+      kind: fan
+      label: Fan module 2
+      x_mm: 175.45
+      y_mm: 44.25
+      w_mm: 80.29
+      h_mm: 84.48
+      tol_mm: 3
+    - id: fan2-led
+      kind: led
+      label: Fan 2 status LED
+      x_mm: 217.83
+      y_mm: 10.06
+      w_mm: 1.99
+      h_mm: 4.53
+      shape: rect
+      colour: green
+      tol_mm: 3
+    - id: fan3
+      kind: fan
+      label: Fan module 3
+      x_mm: 260.54
+      y_mm: 44.25
+      w_mm: 80.29
+      h_mm: 84.48
+      tol_mm: 3
+    - id: fan3-led
+      kind: led
+      label: Fan 3 status LED
+      x_mm: 302.92
+      y_mm: 10.06
+      w_mm: 1.99
+      h_mm: 4.53
+      shape: rect
+      colour: green
+      tol_mm: 3
+    - id: fan4
+      kind: fan
+      label: Fan module 4
+      x_mm: 345.63
+      y_mm: 44.25
+      w_mm: 80.29
+      h_mm: 84.48
+      tol_mm: 3
+    - id: fan4-led
+      kind: led
+      label: Fan 4 status LED
+      x_mm: 388.01
+      y_mm: 10.06
+      w_mm: 1.99
+      h_mm: 4.53
+      shape: rect
+      colour: green
+      tol_mm: 3
+interfaces:
+- name: swp1
+  label: OSFP 1
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp1
+    sonic: Ethernet0
+  breakout:
+    max: 8
+    child_names:
+    - swp1s0
+    - swp1s1
+    - swp1s2
+    - swp1s3
+    - swp1s4
+    - swp1s5
+    - swp1s6
+    - swp1s7
+  note: 'sn5k-um cable-installation: 800G = swp1..swp64; 2x400G -> swpNs0 (connector C1), swpNs1 (C2); 4x200G -> s0-s1 (C1), s2-s3 (C2); 8x100G
+    -> s0-s3 (C1), s4-s7 (C2). OSFP twin-port optics sit belly-to-belly (top right side up, bottom upside down). SONiC EthernetN names are the
+    usual 8-lane convention (estimate)'
+- name: swp2
+  label: OSFP 2
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp2
+    sonic: Ethernet8
+  breakout:
+    max: 8
+    child_names:
+    - swp2s0
+    - swp2s1
+    - swp2s2
+    - swp2s3
+    - swp2s4
+    - swp2s5
+    - swp2s6
+    - swp2s7
+- name: swp3
+  label: OSFP 3
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp3
+    sonic: Ethernet16
+  breakout:
+    max: 8
+    child_names:
+    - swp3s0
+    - swp3s1
+    - swp3s2
+    - swp3s3
+    - swp3s4
+    - swp3s5
+    - swp3s6
+    - swp3s7
+- name: swp4
+  label: OSFP 4
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp4
+    sonic: Ethernet24
+  breakout:
+    max: 8
+    child_names:
+    - swp4s0
+    - swp4s1
+    - swp4s2
+    - swp4s3
+    - swp4s4
+    - swp4s5
+    - swp4s6
+    - swp4s7
+- name: swp5
+  label: OSFP 5
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp5
+    sonic: Ethernet32
+  breakout:
+    max: 8
+    child_names:
+    - swp5s0
+    - swp5s1
+    - swp5s2
+    - swp5s3
+    - swp5s4
+    - swp5s5
+    - swp5s6
+    - swp5s7
+- name: swp6
+  label: OSFP 6
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp6
+    sonic: Ethernet40
+  breakout:
+    max: 8
+    child_names:
+    - swp6s0
+    - swp6s1
+    - swp6s2
+    - swp6s3
+    - swp6s4
+    - swp6s5
+    - swp6s6
+    - swp6s7
+- name: swp7
+  label: OSFP 7
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp7
+    sonic: Ethernet48
+  breakout:
+    max: 8
+    child_names:
+    - swp7s0
+    - swp7s1
+    - swp7s2
+    - swp7s3
+    - swp7s4
+    - swp7s5
+    - swp7s6
+    - swp7s7
+- name: swp8
+  label: OSFP 8
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp8
+    sonic: Ethernet56
+  breakout:
+    max: 8
+    child_names:
+    - swp8s0
+    - swp8s1
+    - swp8s2
+    - swp8s3
+    - swp8s4
+    - swp8s5
+    - swp8s6
+    - swp8s7
+- name: swp9
+  label: OSFP 9
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp9
+    sonic: Ethernet64
+  breakout:
+    max: 8
+    child_names:
+    - swp9s0
+    - swp9s1
+    - swp9s2
+    - swp9s3
+    - swp9s4
+    - swp9s5
+    - swp9s6
+    - swp9s7
+- name: swp10
+  label: OSFP 10
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp10
+    sonic: Ethernet72
+  breakout:
+    max: 8
+    child_names:
+    - swp10s0
+    - swp10s1
+    - swp10s2
+    - swp10s3
+    - swp10s4
+    - swp10s5
+    - swp10s6
+    - swp10s7
+- name: swp11
+  label: OSFP 11
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp11
+    sonic: Ethernet80
+  breakout:
+    max: 8
+    child_names:
+    - swp11s0
+    - swp11s1
+    - swp11s2
+    - swp11s3
+    - swp11s4
+    - swp11s5
+    - swp11s6
+    - swp11s7
+- name: swp12
+  label: OSFP 12
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp12
+    sonic: Ethernet88
+  breakout:
+    max: 8
+    child_names:
+    - swp12s0
+    - swp12s1
+    - swp12s2
+    - swp12s3
+    - swp12s4
+    - swp12s5
+    - swp12s6
+    - swp12s7
+- name: swp13
+  label: OSFP 13
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp13
+    sonic: Ethernet96
+  breakout:
+    max: 8
+    child_names:
+    - swp13s0
+    - swp13s1
+    - swp13s2
+    - swp13s3
+    - swp13s4
+    - swp13s5
+    - swp13s6
+    - swp13s7
+- name: swp14
+  label: OSFP 14
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp14
+    sonic: Ethernet104
+  breakout:
+    max: 8
+    child_names:
+    - swp14s0
+    - swp14s1
+    - swp14s2
+    - swp14s3
+    - swp14s4
+    - swp14s5
+    - swp14s6
+    - swp14s7
+- name: swp15
+  label: OSFP 15
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp15
+    sonic: Ethernet112
+  breakout:
+    max: 8
+    child_names:
+    - swp15s0
+    - swp15s1
+    - swp15s2
+    - swp15s3
+    - swp15s4
+    - swp15s5
+    - swp15s6
+    - swp15s7
+- name: swp16
+  label: OSFP 16
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp16
+    sonic: Ethernet120
+  breakout:
+    max: 8
+    child_names:
+    - swp16s0
+    - swp16s1
+    - swp16s2
+    - swp16s3
+    - swp16s4
+    - swp16s5
+    - swp16s6
+    - swp16s7
+- name: swp17
+  label: OSFP 17
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp17
+    sonic: Ethernet128
+  breakout:
+    max: 8
+    child_names:
+    - swp17s0
+    - swp17s1
+    - swp17s2
+    - swp17s3
+    - swp17s4
+    - swp17s5
+    - swp17s6
+    - swp17s7
+- name: swp18
+  label: OSFP 18
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp18
+    sonic: Ethernet136
+  breakout:
+    max: 8
+    child_names:
+    - swp18s0
+    - swp18s1
+    - swp18s2
+    - swp18s3
+    - swp18s4
+    - swp18s5
+    - swp18s6
+    - swp18s7
+- name: swp19
+  label: OSFP 19
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp19
+    sonic: Ethernet144
+  breakout:
+    max: 8
+    child_names:
+    - swp19s0
+    - swp19s1
+    - swp19s2
+    - swp19s3
+    - swp19s4
+    - swp19s5
+    - swp19s6
+    - swp19s7
+- name: swp20
+  label: OSFP 20
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp20
+    sonic: Ethernet152
+  breakout:
+    max: 8
+    child_names:
+    - swp20s0
+    - swp20s1
+    - swp20s2
+    - swp20s3
+    - swp20s4
+    - swp20s5
+    - swp20s6
+    - swp20s7
+- name: swp21
+  label: OSFP 21
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp21
+    sonic: Ethernet160
+  breakout:
+    max: 8
+    child_names:
+    - swp21s0
+    - swp21s1
+    - swp21s2
+    - swp21s3
+    - swp21s4
+    - swp21s5
+    - swp21s6
+    - swp21s7
+- name: swp22
+  label: OSFP 22
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp22
+    sonic: Ethernet168
+  breakout:
+    max: 8
+    child_names:
+    - swp22s0
+    - swp22s1
+    - swp22s2
+    - swp22s3
+    - swp22s4
+    - swp22s5
+    - swp22s6
+    - swp22s7
+- name: swp23
+  label: OSFP 23
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp23
+    sonic: Ethernet176
+  breakout:
+    max: 8
+    child_names:
+    - swp23s0
+    - swp23s1
+    - swp23s2
+    - swp23s3
+    - swp23s4
+    - swp23s5
+    - swp23s6
+    - swp23s7
+- name: swp24
+  label: OSFP 24
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp24
+    sonic: Ethernet184
+  breakout:
+    max: 8
+    child_names:
+    - swp24s0
+    - swp24s1
+    - swp24s2
+    - swp24s3
+    - swp24s4
+    - swp24s5
+    - swp24s6
+    - swp24s7
+- name: swp25
+  label: OSFP 25
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp25
+    sonic: Ethernet192
+  breakout:
+    max: 8
+    child_names:
+    - swp25s0
+    - swp25s1
+    - swp25s2
+    - swp25s3
+    - swp25s4
+    - swp25s5
+    - swp25s6
+    - swp25s7
+- name: swp26
+  label: OSFP 26
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp26
+    sonic: Ethernet200
+  breakout:
+    max: 8
+    child_names:
+    - swp26s0
+    - swp26s1
+    - swp26s2
+    - swp26s3
+    - swp26s4
+    - swp26s5
+    - swp26s6
+    - swp26s7
+- name: swp27
+  label: OSFP 27
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp27
+    sonic: Ethernet208
+  breakout:
+    max: 8
+    child_names:
+    - swp27s0
+    - swp27s1
+    - swp27s2
+    - swp27s3
+    - swp27s4
+    - swp27s5
+    - swp27s6
+    - swp27s7
+- name: swp28
+  label: OSFP 28
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp28
+    sonic: Ethernet216
+  breakout:
+    max: 8
+    child_names:
+    - swp28s0
+    - swp28s1
+    - swp28s2
+    - swp28s3
+    - swp28s4
+    - swp28s5
+    - swp28s6
+    - swp28s7
+- name: swp29
+  label: OSFP 29
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp29
+    sonic: Ethernet224
+  breakout:
+    max: 8
+    child_names:
+    - swp29s0
+    - swp29s1
+    - swp29s2
+    - swp29s3
+    - swp29s4
+    - swp29s5
+    - swp29s6
+    - swp29s7
+- name: swp30
+  label: OSFP 30
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp30
+    sonic: Ethernet232
+  breakout:
+    max: 8
+    child_names:
+    - swp30s0
+    - swp30s1
+    - swp30s2
+    - swp30s3
+    - swp30s4
+    - swp30s5
+    - swp30s6
+    - swp30s7
+- name: swp31
+  label: OSFP 31
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp31
+    sonic: Ethernet240
+  breakout:
+    max: 8
+    child_names:
+    - swp31s0
+    - swp31s1
+    - swp31s2
+    - swp31s3
+    - swp31s4
+    - swp31s5
+    - swp31s6
+    - swp31s7
+- name: swp32
+  label: OSFP 32
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp32
+    sonic: Ethernet248
+  breakout:
+    max: 8
+    child_names:
+    - swp32s0
+    - swp32s1
+    - swp32s2
+    - swp32s3
+    - swp32s4
+    - swp32s5
+    - swp32s6
+    - swp32s7
+- name: swp33
+  label: OSFP 33
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp33
+    sonic: Ethernet256
+  breakout:
+    max: 8
+    child_names:
+    - swp33s0
+    - swp33s1
+    - swp33s2
+    - swp33s3
+    - swp33s4
+    - swp33s5
+    - swp33s6
+    - swp33s7
+- name: swp34
+  label: OSFP 34
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp34
+    sonic: Ethernet264
+  breakout:
+    max: 8
+    child_names:
+    - swp34s0
+    - swp34s1
+    - swp34s2
+    - swp34s3
+    - swp34s4
+    - swp34s5
+    - swp34s6
+    - swp34s7
+- name: swp35
+  label: OSFP 35
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp35
+    sonic: Ethernet272
+  breakout:
+    max: 8
+    child_names:
+    - swp35s0
+    - swp35s1
+    - swp35s2
+    - swp35s3
+    - swp35s4
+    - swp35s5
+    - swp35s6
+    - swp35s7
+- name: swp36
+  label: OSFP 36
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp36
+    sonic: Ethernet280
+  breakout:
+    max: 8
+    child_names:
+    - swp36s0
+    - swp36s1
+    - swp36s2
+    - swp36s3
+    - swp36s4
+    - swp36s5
+    - swp36s6
+    - swp36s7
+- name: swp37
+  label: OSFP 37
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp37
+    sonic: Ethernet288
+  breakout:
+    max: 8
+    child_names:
+    - swp37s0
+    - swp37s1
+    - swp37s2
+    - swp37s3
+    - swp37s4
+    - swp37s5
+    - swp37s6
+    - swp37s7
+- name: swp38
+  label: OSFP 38
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp38
+    sonic: Ethernet296
+  breakout:
+    max: 8
+    child_names:
+    - swp38s0
+    - swp38s1
+    - swp38s2
+    - swp38s3
+    - swp38s4
+    - swp38s5
+    - swp38s6
+    - swp38s7
+- name: swp39
+  label: OSFP 39
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp39
+    sonic: Ethernet304
+  breakout:
+    max: 8
+    child_names:
+    - swp39s0
+    - swp39s1
+    - swp39s2
+    - swp39s3
+    - swp39s4
+    - swp39s5
+    - swp39s6
+    - swp39s7
+- name: swp40
+  label: OSFP 40
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp40
+    sonic: Ethernet312
+  breakout:
+    max: 8
+    child_names:
+    - swp40s0
+    - swp40s1
+    - swp40s2
+    - swp40s3
+    - swp40s4
+    - swp40s5
+    - swp40s6
+    - swp40s7
+- name: swp41
+  label: OSFP 41
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp41
+    sonic: Ethernet320
+  breakout:
+    max: 8
+    child_names:
+    - swp41s0
+    - swp41s1
+    - swp41s2
+    - swp41s3
+    - swp41s4
+    - swp41s5
+    - swp41s6
+    - swp41s7
+- name: swp42
+  label: OSFP 42
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp42
+    sonic: Ethernet328
+  breakout:
+    max: 8
+    child_names:
+    - swp42s0
+    - swp42s1
+    - swp42s2
+    - swp42s3
+    - swp42s4
+    - swp42s5
+    - swp42s6
+    - swp42s7
+- name: swp43
+  label: OSFP 43
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp43
+    sonic: Ethernet336
+  breakout:
+    max: 8
+    child_names:
+    - swp43s0
+    - swp43s1
+    - swp43s2
+    - swp43s3
+    - swp43s4
+    - swp43s5
+    - swp43s6
+    - swp43s7
+- name: swp44
+  label: OSFP 44
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp44
+    sonic: Ethernet344
+  breakout:
+    max: 8
+    child_names:
+    - swp44s0
+    - swp44s1
+    - swp44s2
+    - swp44s3
+    - swp44s4
+    - swp44s5
+    - swp44s6
+    - swp44s7
+- name: swp45
+  label: OSFP 45
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp45
+    sonic: Ethernet352
+  breakout:
+    max: 8
+    child_names:
+    - swp45s0
+    - swp45s1
+    - swp45s2
+    - swp45s3
+    - swp45s4
+    - swp45s5
+    - swp45s6
+    - swp45s7
+- name: swp46
+  label: OSFP 46
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp46
+    sonic: Ethernet360
+  breakout:
+    max: 8
+    child_names:
+    - swp46s0
+    - swp46s1
+    - swp46s2
+    - swp46s3
+    - swp46s4
+    - swp46s5
+    - swp46s6
+    - swp46s7
+- name: swp47
+  label: OSFP 47
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp47
+    sonic: Ethernet368
+  breakout:
+    max: 8
+    child_names:
+    - swp47s0
+    - swp47s1
+    - swp47s2
+    - swp47s3
+    - swp47s4
+    - swp47s5
+    - swp47s6
+    - swp47s7
+- name: swp48
+  label: OSFP 48
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp48
+    sonic: Ethernet376
+  breakout:
+    max: 8
+    child_names:
+    - swp48s0
+    - swp48s1
+    - swp48s2
+    - swp48s3
+    - swp48s4
+    - swp48s5
+    - swp48s6
+    - swp48s7
+- name: swp49
+  label: OSFP 49
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp49
+    sonic: Ethernet384
+  breakout:
+    max: 8
+    child_names:
+    - swp49s0
+    - swp49s1
+    - swp49s2
+    - swp49s3
+    - swp49s4
+    - swp49s5
+    - swp49s6
+    - swp49s7
+- name: swp50
+  label: OSFP 50
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp50
+    sonic: Ethernet392
+  breakout:
+    max: 8
+    child_names:
+    - swp50s0
+    - swp50s1
+    - swp50s2
+    - swp50s3
+    - swp50s4
+    - swp50s5
+    - swp50s6
+    - swp50s7
+- name: swp51
+  label: OSFP 51
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp51
+    sonic: Ethernet400
+  breakout:
+    max: 8
+    child_names:
+    - swp51s0
+    - swp51s1
+    - swp51s2
+    - swp51s3
+    - swp51s4
+    - swp51s5
+    - swp51s6
+    - swp51s7
+- name: swp52
+  label: OSFP 52
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp52
+    sonic: Ethernet408
+  breakout:
+    max: 8
+    child_names:
+    - swp52s0
+    - swp52s1
+    - swp52s2
+    - swp52s3
+    - swp52s4
+    - swp52s5
+    - swp52s6
+    - swp52s7
+- name: swp53
+  label: OSFP 53
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp53
+    sonic: Ethernet416
+  breakout:
+    max: 8
+    child_names:
+    - swp53s0
+    - swp53s1
+    - swp53s2
+    - swp53s3
+    - swp53s4
+    - swp53s5
+    - swp53s6
+    - swp53s7
+- name: swp54
+  label: OSFP 54
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp54
+    sonic: Ethernet424
+  breakout:
+    max: 8
+    child_names:
+    - swp54s0
+    - swp54s1
+    - swp54s2
+    - swp54s3
+    - swp54s4
+    - swp54s5
+    - swp54s6
+    - swp54s7
+- name: swp55
+  label: OSFP 55
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp55
+    sonic: Ethernet432
+  breakout:
+    max: 8
+    child_names:
+    - swp55s0
+    - swp55s1
+    - swp55s2
+    - swp55s3
+    - swp55s4
+    - swp55s5
+    - swp55s6
+    - swp55s7
+- name: swp56
+  label: OSFP 56
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp56
+    sonic: Ethernet440
+  breakout:
+    max: 8
+    child_names:
+    - swp56s0
+    - swp56s1
+    - swp56s2
+    - swp56s3
+    - swp56s4
+    - swp56s5
+    - swp56s6
+    - swp56s7
+- name: swp57
+  label: OSFP 57
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp57
+    sonic: Ethernet448
+  breakout:
+    max: 8
+    child_names:
+    - swp57s0
+    - swp57s1
+    - swp57s2
+    - swp57s3
+    - swp57s4
+    - swp57s5
+    - swp57s6
+    - swp57s7
+- name: swp58
+  label: OSFP 58
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp58
+    sonic: Ethernet456
+  breakout:
+    max: 8
+    child_names:
+    - swp58s0
+    - swp58s1
+    - swp58s2
+    - swp58s3
+    - swp58s4
+    - swp58s5
+    - swp58s6
+    - swp58s7
+- name: swp59
+  label: OSFP 59
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp59
+    sonic: Ethernet464
+  breakout:
+    max: 8
+    child_names:
+    - swp59s0
+    - swp59s1
+    - swp59s2
+    - swp59s3
+    - swp59s4
+    - swp59s5
+    - swp59s6
+    - swp59s7
+- name: swp60
+  label: OSFP 60
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp60
+    sonic: Ethernet472
+  breakout:
+    max: 8
+    child_names:
+    - swp60s0
+    - swp60s1
+    - swp60s2
+    - swp60s3
+    - swp60s4
+    - swp60s5
+    - swp60s6
+    - swp60s7
+- name: swp61
+  label: OSFP 61
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp61
+    sonic: Ethernet480
+  breakout:
+    max: 8
+    child_names:
+    - swp61s0
+    - swp61s1
+    - swp61s2
+    - swp61s3
+    - swp61s4
+    - swp61s5
+    - swp61s6
+    - swp61s7
+- name: swp62
+  label: OSFP 62
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp62
+    sonic: Ethernet488
+  breakout:
+    max: 8
+    child_names:
+    - swp62s0
+    - swp62s1
+    - swp62s2
+    - swp62s3
+    - swp62s4
+    - swp62s5
+    - swp62s6
+    - swp62s7
+- name: swp63
+  label: OSFP 63
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp63
+    sonic: Ethernet496
+  breakout:
+    max: 8
+    child_names:
+    - swp63s0
+    - swp63s1
+    - swp63s2
+    - swp63s3
+    - swp63s4
+    - swp63s5
+    - swp63s6
+    - swp63s7
+- name: swp64
+  label: OSFP 64
+  type: 800gbase-x-osfp
+  group: north-south
+  class: en-frontend
+  speed_gbps: 800
+  lanes: 8
+  face: front
+  os_names:
+    cumulus: swp64
+    sonic: Ethernet504
+  breakout:
+    max: 8
+    child_names:
+    - swp64s0
+    - swp64s1
+    - swp64s2
+    - swp64s3
+    - swp64s4
+    - swp64s5
+    - swp64s6
+    - swp64s7
+- name: swp65
+  label: SFP28 65
+  type: 25gbase-x-sfp28
+  group: north-south
+  class: uplink
+  speed_gbps: 25
+  lanes: 1
+  face: front
+  os_names:
+    cumulus: swp65
+  note: 1/10/25G; 1GbE only on SFP28 ports
+- name: eth0
+  label: MGT
+  type: 1000base-t
+  group: mgmt
+  class: oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+  os_names:
+    cumulus: eth0
+    sonic: eth0
+power_ports:
+- name: PSU1
+  label: PSU 1
+  type: iec-60320-c20
+  maximum_draw_w: 3000
+  allocated_draw_w: 470
+  face: rear
+- name: PSU2
+  label: PSU 2
+  type: iec-60320-c20
+  maximum_draw_w: 3000
+  allocated_draw_w: 470
+  face: rear
+console_ports:
+- name: con0
+  type: rj-45
+  label: Console
+  face: front
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: on-request
+    note: No STEP/CAD, Revit/BIM or 3D viewer for NVIDIA switches found on networking-docs.nvidia.com, the product page or the datasheet (checked
+      2026-12-06); NVIDIA networking mechanical drawings/3D models are only via the NVIDIA sales/partner channel (NVOnline / enterprise support
+      portal); web search was unavailable to this agent, so a partner-portal offering is unverified
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: none found (BIMobject / vendor pages not searchable this session)
+  viewer: []
+  drawings:
+  - title: Front/rear renderings
+    src: sn5k-um
+    ref: Introduction
+    orthographic: true
+    labelled: false
+  - title: OSFP connector numbering / breakout reflection in NOS
+    src: sn5k-um
+    ref: Cable Installation > Splitting options
+    orthographic: true
+    labelled: true
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - sn5k-ds
+  warranty:
+    v: null
+    conf: not_published
+    src:
+    - sn5k-ds
+  support: minimum 1 year Enterprise Business-Standard Support required (sn5k-ds)
+compliance:
+  certifications:
+  - CB
+  - cTUVus
+  - CE
+  - CU
+  - S-Mark
+  - FCC
+  - VCCI
+  - ICES
+  - RCM
+  - BSMI
+  - KCC
+  - CCC
+  - RoHS
+sources:
+- key: sn5k-um
+  kind: user_guide
+  title: NVIDIA Spectrum-4 SN5000 2U Switch Systems Hardware User Manual
+  url: https://networking-docs.nvidia.com/sn5000hw/
+  version: null
+  date: '2026-08-25'
+  accessed: '2026-12-06'
+  public: true
+  note: specifications page 2026-06-15; ordering 2026-03-23; parts 2025-12-07
+- key: sn5k-ds
+  kind: datasheet
+  title: NVIDIA Spectrum SN5000 Series Switches datasheet
+  url: https://dam-cdn.nvd.orangelogic.com/AssetLink/hm86386g5i27tj0g7ax45on587s03hb6.pdf
+  version: '4072600'
+  date: 2025-07
+  accessed: '2026-12-06'
+  public: true
+- key: netbox-lib
+  kind: other
+  title: netbox-community/devicetype-library (community device types)
+  url: https://github.com/netbox-community/devicetype-library/tree/master/device-types/Nvidia
+  version: master
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: community-maintained, not NVIDIA; used only to cross-check Cumulus interface names

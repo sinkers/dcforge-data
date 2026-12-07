@@ -1,0 +1,30 @@
+id: nvidia-sn5600
+category: it.network.switch.ethernet
+vendor: NVIDIA
+model: Spectrum-4 SN5600
+description: 64x OSFP 800G (128x 400G), 51.2 Tb/s, 2U. Enterprise RA and SuperPOD Spectrum-X switch (SN5610 interchangeable
+  per ERA).
+ru: 2
+weight_kg: 26.9
+power:
+  nameplate_kw: null
+  basis: not captured in the seed; catalogue/models/nvidia/sn5600.yaml wins
+cooling:
+  method: air
+ports:
+- group: 800g
+  count: 64
+  connector: OSFP
+  speed_gbps: 800
+  breakout: 2x400G
+roles:
+- leaf
+- spine
+confidence: estimate
+public: true
+sources:
+- key: nv-era-hgx
+  title: NVIDIA Enterprise RA
+  HGX AI Factory: null
+  url: https://docs.nvidia.com/reference-architectures/hgx-ai-factory/
+  public: true

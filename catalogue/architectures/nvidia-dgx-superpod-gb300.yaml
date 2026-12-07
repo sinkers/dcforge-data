@@ -1,0 +1,154 @@
+id: nvidia-dgx-superpod-gb300
+title: NVIDIA DGX SuperPOD with DGX GB300 NVL72, Quantum-X800 XDR
+publisher: NVIDIA
+doc: dgx-spod-gb300-ra (no number printed)
+version: null
+date: '2025-11-07 (PDF creation)'
+status: published
+url: https://docs.nvidia.com/pdf/dgx-spod-gb300-ra.pdf
+scale: {su_min: 1, max_stated: "16 SU / 9,216 GPUs", contact_nvidia: "4 SU or more"}
+su: {nodes: 8, gpus: 576, note: "node = one NVL72 rack; SU = 8 racks"}
+node:
+  default_equipment: nvidia-gb300-nvl72-rack
+  pattern: "tray 2-4-5-800 (x18)"
+  bf3_mode_default: dpu
+  rack_system:          # how the rack-scale node is drawn and wired inside its rack (stream A, 2026-12-07)
+    source: "U positions as published for the ASUS XA GB721-E2 (MGX 48U NVL72 rack; equipment/models/asus/xa-gb721-e2.yaml);
+      order (shelves top and bottom, 10 compute trays, 9 NVLink switch trays, 8 compute trays) as in the NVIDIA DGX GB user
+      guide Fig. 1. The tray items are the NVIDIA reference trays; OEM trays differ in detail."
+    tray_role: compute-tray
+    nvlink_switch_role: nvlink-switch-tray
+    nvlink_links_per_pair: 8     # 4 GPUs x 2 NVSwitch chips per switch tray (one NVLink5 link per GPU per chip)
+    port_map: {compute: 4, converged: 2}   # system port k -> compute tray ceil(k / n)
+    items:
+    - {role: oob-leaf, equipment: nvidia-sn2201, u: [46, 45]}
+    - {role: power-shelf, equipment: nvidia-nvl72-power-shelf-33kw, u: [42, 41, 40, 39, 9, 8, 7, 6]}
+    - {role: compute-tray, equipment: nvidia-gb300-compute-tray, u: [37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 18, 17, 16, 15, 14, 13, 12, 11]}
+    - {role: nvlink-switch-tray, equipment: nvidia-nvlink-switch-tray, u: [27, 26, 25, 24, 23, 22, 21, 20, 19]}
+    zero_u:
+    - {role: busbar, equipment: nvidia-nvl72-busbar, qty: 1}
+    - {role: dlc-manifold, equipment: nvidia-nvl72-rack-manifold, qty: 2}
+fabrics:
+- id: ib
+  role: compute
+  tech: InfiniBand XDR (Q3400-RD), 2-tier, 8 leaves per SU
+  topology: rail-optimised
+  roles: {leaf: ib-leaf, spine: ib-spine}
+  node_ports: 72
+  node_port_speed_gbps: 800
+  leaf_downlinks: 72
+  leaf_uplinks: 72
+  block_nodes: 8
+  scaling: [{su: 2, leaf: 16, spine: 8}, {su: 4, leaf: 32, spine: 18}, {su: 8, leaf: 64, spine: 36}, {su: 16, leaf: 128, spine: 72}]
+  note: 1-SU spine count not published
+- id: conv
+  role: converged
+  tech: Spectrum-4 SN5600 storage + in-band; compute leaves 24x400G up (1:3), storage leaves non-blocking
+  roles: {leaf: conv-leaf, spine: conv-spine}
+  scaling: [{su: 2, leaf: 10, spine: 4}, {su: 4, leaf: 18, spine: 8}, {su: 8, leaf: 36, spine: 12}, {su: 16, leaf: 72, spine: 24}]
+fixed:
+- {role: mgmt-node, qty: 10, note: "Mission Control 2.5: 2 BCM + 3 admin K8s + 2 Slurm + 3 user K8s; Arm required for head and Slurm"}
+- {role: ufm, qty: 2}
+role_equipment: {ib-leaf: nvidia-q3400-ra, ib-spine: nvidia-q3400-ra, conv-leaf: nvidia-sn5600, conv-spine: nvidia-sn5600,
+  mgmt-node: generic-mgmt-server-1u, ufm: nvidia-ufm-appliance-3.5}
+oob: {equipment: nvidia-sn2201, note: 2 SN2201 in each NVL72 rack}
+facility:
+  rack_u: 48
+  nodes_per_rack: 1
+  compute_rack_kw: 160
+  rack_kw_stated: "not in the SuperPOD RA; ERA NVL72 up to 142 kW; SU TDP 1.2 MW (text copied from GB200)"
+  cooling: DLC hybrid
+  facility_tier: "Tier 3 / TIA-942 Rated 3 / EN 50600 Class 3"
+  gated: "GB200/GB300/VR NVL72 data-centre design guide is login-gated (NVIDIA content id 1119226)"
+storage_perf_gbps: {standard: {read_per_su: 90, write_per_su: 45}, enhanced: {read_per_su: 280, write_per_su: 140}}
+software: [Mission Control 2.5, NMX (NVLink), UFM, NVIDIA AI Enterprise]
+known_errors: ["'NVL32', 'NDR' and 1.2 MW SU copied from GB200", "4-SU spine count 18 suspect"]
+sources:
+- {key: nv-sp-gb300, url: "https://docs.nvidia.com/pdf/dgx-spod-gb300-ra.pdf", date: '2025-11-07'}
+- {key: nv-mc-2.5, url: "https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/nmc-introduction.html", date: '2026-11-30'}
+control_plane:
+  stack:
+    fabric-ib: ufm
+    fabric-nvlink: nmx
+    scheduler: slurm
+    kubernetes: kubernetes
+    ai-platform: nvaie
+  source: nv-sp-gb300
+  note: 'What the RA publishes for its control plane (TOOLKIT.md section 9). tools[].quote = the RA''s wording as recorded
+    in this file''s software:/fixed: entries; layers are derived in the core from catalogue/software.'
+  tools:
+  - tool: mission_control
+    quote: Mission Control 2.5
+  - tool: bcm
+    quote: 2 BCM
+  - tool: nmx
+    quote: NMX (NVLink)
+  - tool: ufm
+    quote: UFM
+  - tool: nvaie
+    quote: NVIDIA AI Enterprise
+  - tool: slurm
+    quote: 2 Slurm
+  - tool: kubernetes
+    quote: 3 admin K8s + 3 user K8s
+  - tool: netq_nvue
+    quote: 'MC 2.5: admin Kubernetes nodes run ''AHR, AJR, NetQ, NMX, and Observability Stack'''
+  hosts:
+  - host_role: bcm-head
+    qty: 2
+    device_role: mgmt-node
+    services:
+    - bcm
+    - mission_control
+    spec: 2 BCM head nodes; Arm required for head and Slurm; Arm64 per MC 2.5 (DGX GB300 v2.1.0)
+  - host_role: k8s-admin
+    qty: 3
+    device_role: mgmt-node
+    services:
+    - kubernetes
+    - mission_control
+    - nmx
+    - netq_nvue
+    spec: '3 admin Kubernetes nodes (x86): AHR, AJR, NetQ, NMX, Observability Stack (MC 2.5)'
+  - host_role: slurm
+    qty: 2
+    device_role: mgmt-node
+    services:
+    - slurm
+    spec: 2 Slurm nodes; Arm required; Arm64 per MC 2.5 (DGX GB300 v2.1.0)
+  - host_role: k8s-user
+    qty: 3
+    device_role: mgmt-node
+    services:
+    - kubernetes
+    spec: 3 user Kubernetes nodes; Arm64 per MC 2.5 (DGX GB300 v2.1.0)
+  - host_role: ufm
+    qty: 2
+    device_role: ufm
+    services:
+    - ufm
+    spec: 2 UFM
+    ram_gb: 64
+    spec_published: 'UFM Enterprise Appliance Gen 3.5 (XDR): 64 GB DDR5'
+  hosts_basis: Mission Control 2.5 Systems Administration Guide, DGX GB300 (v2.1.0); the SuperPOD GB300 RA PDF gives no management
+    server count or spec table
+workload:
+  classes:
+  - inference
+  basis: stated (RA wording)
+  ra_terms:
+  - ai-factory
+  - hpc
+  - reasoning
+  - inference
+  quotes:
+  - The NVIDIA DGX SuperPOD architecture has been designed to power the next-generation AI factories with unparalleled performance,
+    scalability, and innovation that supports all customers in the enterprise, higher education, research, and the public
+    sector.
+  - The DGX SuperPOD architecture is designed to meet the high demands of AI factories for the era of reasoning.
+  - These factories excel at AI reasoning—enabling faster, more accurate decision-making across industries.
+  - they're optimized for energy efficiency while accelerating AI inference performance
+  src:
+    url: https://docs.nvidia.com/pdf/dgx-spod-gb300-ra.pdf
+    section: Abstract; Key Components of DGX SuperPOD
+    accessed: '2026-12-07'

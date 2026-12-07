@@ -1,0 +1,170 @@
+schema: sd-dc/equipment@0.2
+id: supermicro-as-4125gs-tnhr2-lcc
+category: it.gpu_server
+vendor: Supermicro
+model: AS-4125GS-TNHR2-LCC
+part_numbers:
+- AS-4125GS-TNHR2-LCC
+aliases: []
+platform: hgx-h100
+cooling_variant: dlc
+form: 4U chassis
+status: shipping
+description: 'AS-4125GS-TNHR2-LCC: facts from the Supermicro user manual only (LOD 100).'
+lod: 100
+public: true
+confidence: published
+ru: 4
+mount: rack
+power:
+  nameplate_kw: null
+  basis: PSU-derived in the generator (usable PSU capacity at redundancy)
+  psu:
+    count: 4
+    rating_w: 5250
+    redundancy: 2+2
+cooling:
+  method: dlc
+  liquid_fraction: null
+ports: []
+sources:
+- key: mnl-2704
+  kind: user_guide
+  title: Supermicro AS-4125GS-TNHR2-LCC User's Manual MNL-2704
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2704.pdf
+  version: Revision 1.0a
+  accessed: '2026-12-07'
+  public: true
+  local: vendor-docs/supermicro/MNL-2704.pdf
+gpus:
+  model: NVIDIA HGX H100 8-GPU SXM (80 GB)
+  count: 8
+electrical:
+  psu:
+    count:
+      v: 4
+      conf: published
+      src:
+      - mnl-2704
+      note: p.86; Four 5250 W (2+2) Redundant Titanium Level power supplies
+    rating_w:
+      v: 5250
+      conf: published
+      src:
+      - mnl-2704
+      note: p.86
+    redundancy:
+      v: 2+2
+      conf: published
+      src:
+      - mnl-2704
+      note: p.86
+    rating_by_input:
+      v:
+      - text: 200-240 Vac
+      conf: published
+      src:
+      - mnl-2704
+      note: p.86
+    efficiency:
+      v: Titanium
+      conf: published
+      src:
+      - mnl-2704
+      note: p.86
+    inlet_manual:
+      v: null
+      conf: not_published
+      src:
+      - mnl-2704
+      note: p.86; inlet connector type not stated in the manual
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - mnl-2704
+    note: no maximum system power in the user manual
+physical:
+  manual_dimensions:
+    v:
+      w_mm: 449
+      h_mm: 174
+      d_mm: 842
+    conf: published
+    src:
+    - mnl-2704
+    note: p.86; CSE-GP401TS-R000NP
+  body:
+    w_mm: 449
+    h_mm: 174
+    d_mm: 842
+envelope_mm:
+  w: 449
+  d: 842
+  h: 174
+depth_mm: 842
+thermal:
+  fans_manual:
+    v:
+      count: 4
+      text: Four 8-cm heavy duty fans (mid-fans per p8)
+    conf: published
+    src:
+    - mnl-2704
+    note: p.86
+  liquid:
+    manual_connections:
+      v:
+        connectors:
+          type: null
+          size: null
+          location: front
+          quote: ports used to attach hoses to circulate liquid coolant
+          page: 9
+      conf: published
+      src:
+      - mnl-2704
+      note: p.28
+management:
+  bmc_port_manual:
+    v:
+      count: 1
+      speed: 1 GbE
+      connector: RJ45
+      location: rear I/O panel
+    conf: published
+    src:
+    - mnl-2704
+    note: p.8; One RJ45 1 GbE dedicated IPMI LAN port
+manual_ports:
+  v:
+  - group: PCIe 5.0 x16 LP slots (from PLX switches linked to GPUs)
+    count: 8
+    speed: null
+    connector: null
+    nic_model: null
+    location: rear
+    note: no NICs specified
+    page: 13
+  - group: PCIe 5.0 x16 FHHL slots
+    count: 2 (+2 optional)
+    location: rear
+    page: 13
+  conf: published
+  src:
+  - mnl-2704
+  note: network and expansion ports as listed in the manual (page per entry)
+gpus_manual:
+  v:
+    model: NVIDIA HGX H100 8-GPU SXM (80 GB)
+    count: 8
+  conf: published
+  src:
+  - mnl-2704
+  note: p.86
+manual_notes:
+  src:
+  - mnl-2704
+  notes:
+  - No onboard data LAN; front panel NIC1/NIC2 LEDs exist (p10) but no LAN ports listed.
+  - Two M.2 slots on p14 vs one M.2 on p8/p86.

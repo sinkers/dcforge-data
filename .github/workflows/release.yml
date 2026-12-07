@@ -1,0 +1,45 @@
+name: release
+# On a tag vMAJOR.MINOR.PATCH: validate, build catalogue.json and the SQLite DB, attach them with SHA256SUMS.
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: ref
+        run: echo "ref=$(cat .github/sd-dc-ref)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: sinkers/sd-dc
+          ref: ${{ steps.ref.outputs.ref }}
+          path: .code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2 jsonschema==4.23.0
+      - run: python3 scripts/privacy_scan.py catalogue sources reports schema
+      - run: python3 scripts/check_schema.py
+      - run: python3 .code/dcforge/equipment/tools/validate.py catalogue/models
+      - name: build
+        run: |
+          python3 .code/dcforge/tools/build_db.py --data . --json dist/catalogue.json --db dist/dcforge.sqlite
+          python3 - <<'PY'
+          import json, os
+          p = "dist/catalogue.json"
+          c = json.load(open(p))
+          assert c.get("public", True) is True, "refusing to release a non-public catalogue"
+          c["data_ref"] = os.environ["GITHUB_REF_NAME"]
+          json.dump(c, open(p, "w"), separators=(",", ":"))
+          PY
+          cd dist && sha256sum catalogue.json dcforge.sqlite > SHA256SUMS
+      - name: publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/catalogue.json dist/dcforge.sqlite dist/SHA256SUMS \
+            --title "$GITHUB_REF_NAME" --notes-file <(awk "/^## $GITHUB_REF_NAME/{f=1;next}/^## /{f=0}f" CHANGELOG.md) \
+            || gh release upload "$GITHUB_REF_NAME" dist/catalogue.json dist/dcforge.sqlite dist/SHA256SUMS --clobber

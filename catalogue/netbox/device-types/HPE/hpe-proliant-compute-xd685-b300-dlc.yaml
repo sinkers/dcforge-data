@@ -1,0 +1,21 @@
+---
+manufacturer: HPE
+model: ProLiant Compute XD685 (B300 direct liquid cooling, high power)
+slug: hpe-proliant-compute-xd685-b300-dlc
+part_number: S6Y07A
+u_height: 5
+is_full_depth: true
+airflow: front-to-rear
+weight: 103.0
+weight_unit: kg
+comments: '5U direct-liquid-cooled high-power XD685 chassis for HGX B300 8-GPU (B300
+  DLC kit S4X39A), 2x AMD EPYC 9005, 12 x 3000 W PSUs default.
+
+
+  Sources: https://www.hpe.com/psnow/doc/a00073553enw, https://buy.hpe.com/us/en/compute/rack-servers/proliant-compute-xd600-servers/proliant-compute-xd600-server/hpe-proliant-compute-xd685/p/s6y07a,
+  https://www.hpe.com/'
+interfaces:
+- name: bmc
+  label: mLAN
+  type: 1000base-t
+  mgmt_only: true

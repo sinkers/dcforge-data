@@ -1,0 +1,318 @@
+schema: sd-dc/equipment@0.2
+id: qct-quantagrid-d75t-7u
+category: it.gpu_server
+vendor: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75T-7U
+family: QuantaGrid
+part_numbers: []
+aliases: []
+platform: hgx-h200
+cooling_variant: air
+form: 7U chassis
+status: shipping
+announced: null
+description: 7U air-cooled 8-GPU server on dual AMD EPYC 9005; GPU option 2 = HGX H200 SXM5 8-GPU (option 1 = AMD Instinct MI325X UBB 2.0). 24
+  DDR5-6400 DIMMs, 18x 2.5in NVMe, 2 FHHL + 8 HHHL Gen5 slots, 6x 4000 W PSUs 4+2. This file records the HGX H200 configuration.
+lod: 100
+public: true
+confidence: derived
+ru: 7
+mount: rack
+envelope_mm:
+  w: 447.8
+  d: 950
+  h: 307.85
+depth_mm: 950
+weight_kg: 123
+power:
+  nameplate_kw:
+    v: 16.0
+    conf: derived
+    src:
+    - pp
+    note: 'derived: 4 active x 4000 W (4+2) = 16.0 kW; PSU capacity, not a measured max'
+  typical_kw: null
+  basis: QCT publishes no system max power; PSU-derived upper bound (active PSUs x rating)
+  psu:
+    count: 6
+    rating_w: 4000
+    redundancy: 4+2
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: H200 SXM5 (HGX H200 8-GPU)
+  count: 8
+  hbm_gb: 141
+  tdp_w: null
+ports:
+- group: north-south
+  count: null
+  speed_gbps: null
+  connector: null
+  nic: optional NICs per CCL
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - pp
+  conf: published
+  body:
+    w_mm: 447.8
+    d_mm: 950
+    h_mm: 307.85
+  weight:
+    net_kg: 123
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: null
+      part_number: null
+      type: null
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - pp
+electrical:
+  src:
+  - pp
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  psu:
+    count: 6
+    rating_w: 4000
+    efficiency: 80 PLUS Titanium
+    redundancy: 4+2
+    hot_swap: true
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - pp
+      note: inlet type not stated on product page
+    input_v:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    per_psu_draw_w:
+      at_max:
+        v: null
+        conf: not_published
+        src:
+        - pp
+        note: no system max power published
+thermal:
+  src:
+  - pp
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated; standard front-intake GPU server layout
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  inlet_c:
+    min: 5
+    max: 35
+  humidity: 20-85 % RH operating; 10-95 % RH non-operating
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: 5-35 C operating range stated; no class named
+  acoustics: null
+  fans:
+    count: 8
+    redundancy: 15+1 rotor redundant
+    hot_swap: true
+    location: null
+    note: 8x 9276 dual-rotor fans
+compute:
+  cpu:
+    model: AMD EPYC 9005
+    count: 2
+    tdp_w: 500
+    note: cTDP up to 500 W
+  memory:
+    dimm_slots: 24
+    max_gb: 3072
+    type: DDR5-6400 RDIMM / 3DS
+  gpu_interconnect:
+    kind: NVLink 4
+    bandwidth_gbps: 900
+  storage:
+    os: 2x M.2 2280
+    bays:
+    - form: U.2 2.5in NVMe
+      count: 18
+      face: front
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL DW
+    count: 2
+  - gen: 5
+    lanes: 16
+    form: HHHL SW
+    count: 8
+management:
+  src:
+  - pp
+  conf: published
+  bmc:
+    type:
+      v: AST2600
+      conf: estimate
+      note: page names AST2600 as integrated video controller; BMC chip not named explicitly
+    firmware:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    redfish:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    ipmi: null
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    credential_label: null
+  buttons: []
+  leds: []
+faces:
+  front:
+    src:
+    - pp
+    inventory:
+    - kind: button
+      label: Power button/LED
+      count: 1
+    - kind: button
+      label: Reset button
+      count: 1
+    - kind: button
+      label: ID button/LED
+      count: 1
+    - kind: led
+      label: System status LED
+      count: 1
+    - kind: usb
+      label: USB 3.0
+      count: 2
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: drive_bay
+      label: 2.5in NVMe hot-plug
+      count: 18
+    figure:
+      src: dlc
+      ref: user manual front panel figure (not retrieved)
+      url: null
+      orthographic: null
+      labelled: null
+  rear:
+    src:
+    - pp
+    inventory: []
+    figure:
+      src: dlc
+      ref: user manual rear panel figure (not retrieved)
+      url: null
+      orthographic: null
+      labelled: null
+    note: rear I/O not listed on product page
+interfaces: []
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: https://www.qct.io/Download/index
+    access: none
+    note: qct.io product pages and Download Center checked 2026-12-06; no CAD/STEP, drawing or BIM category exists
+  bim: []
+  viewer: []
+  drawings:
+  - title: Front/rear panel figures
+    src: dlc
+    ref: user manual (registration-gated, not retrieved)
+    orthographic: null
+    labelled: null
+  photos:
+  - face: iso
+    url: null
+    orthographic: false
+    note: product-page gallery images only (front iso / rear iso renders)
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  warranty:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: see qct.io Service-Warranty page; per-contract
+  support: null
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  nvidia_certified: null
+sources:
+- key: pp
+  kind: product_page
+  title: QuantaGrid D75T-7U product page
+  url: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-D75T-7U
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: CCL dated 2025/04/10
+- key: dlc
+  kind: other
+  title: QCT Download Center (datasheets, user manuals, FRU lists; registration form, 24 h link)
+  url: https://www.qct.io/Download/index
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: No CAD, drawings or BIM categories offered; datasheet and user manual not retrieved (registration-gated)

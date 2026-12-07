@@ -1,0 +1,109 @@
+# sd-dc/equipment@0.2 model file. QCT figures from qct.io product pages/press (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: qct-quantagrid-d75b-1u
+category: it.gpu_server
+vendor: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75B-1U
+family: QuantaGrid
+part_numbers: []
+aliases:
+- QuantaGrid D75B-2U
+platform: gb200-nvl72
+cooling_variant: dlc
+form: 1U compute tray in NVL72 rack
+status: shipping
+announced: '2025-05-27'
+description: 1U liquid-cooled GB200 NVL72 compute tray, 2x GB200 superchips (2 Grace + 4 Blackwell GPUs); 18 per QCT GB200 NVL72 rack. The 2024
+  QCT white paper calls it D75B-2U.
+lod: 0
+public: true
+confidence: not_published
+ru: 1
+mount: rack
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - pr-gb200
+  note: no QCT tray dimensions published
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - pr-gb200
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - pr-gb200
+  basis: busbar-fed from NVL72 rack power shelves; not published by QCT
+cooling:
+  method: dlc
+  airflow: front-to-rear
+  liquid_fraction: null
+gpus:
+  model: B200 (GB200 superchip)
+  count: 4
+  hbm_gb: null
+  tdp_w: null
+ports: []
+compute:
+  cpu:
+    model: NVIDIA Grace
+    count: 2
+  gpu_interconnect:
+    kind: NVLink 5
+    bandwidth_gbps: 1800
+thermal:
+  src:
+  - pr-gb200
+  conf: published
+  cooling_method: dlc
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src:
+      - pr-gb200
+    flow_lpm:
+      nominal:
+        v: null
+        conf: not_published
+        src:
+        - pr-gb200
+    connectors: []
+geometry:
+  cad:
+  - format: STEP
+    url: https://www.qct.io/Download/index
+    access: none
+    note: no QCT product page, drawings or CAD found 2026-12-06
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pr-gb200
+sources:
+- key: pr-gb200
+  kind: press
+  title: QCT Announces First Shipment of its NVIDIA GB200 NVL72 System
+  url: https://www.qct.io/Press-Releases/index/PR/Server/QCT-Announces-First-Shipment-of-its-NVIDIA-GB200-NVL72-System/3/0
+  version: null
+  date: '2025-05-27'
+  accessed: '2026-12-06'
+  public: true
+- key: wp-gb200
+  kind: ra_doc
+  title: 'QCT GenAI Solutions: QCT POD with NVIDIA GB200 NVL72 (white paper)'
+  url: https://go.qct.io/wp-content/uploads/2025/03/QCT-GenAI-Solutions_QCT-POD-with-NVIDIA-GB200-NVL72-–-Powering-the-Future-of-Large-Language-Models.pdf
+  version: null
+  date: '2024-12-06'
+  accessed: '2026-12-06'
+  public: true
+  note: says 18x 'QuantaGrid D75B-2U' (conflicts with 1U in 2025 shipment PR); QoolRack Stand-alone up to 120 kW cooling

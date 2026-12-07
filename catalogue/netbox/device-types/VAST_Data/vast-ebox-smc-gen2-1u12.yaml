@@ -1,0 +1,18 @@
+---
+manufacturer: VAST Data
+model: EBox Gen2 1U12Drive (Supermicro AS-1116CS-TN)
+slug: vast-ebox-smc-gen2-1u12
+part_number: AS-1116CS-TN
+u_height: 1
+is_full_depth: true
+airflow: front-to-rear
+weight: 14.5
+weight_unit: kg
+comments: 'VAST EBox (combined CNode and DNode) on Supermicro AS-1116CS-TN (H14 CloudDC,
+  DC-MHS): 1x AMD EPYC 9555P 64C, 384 GB DDR5-6400, 12x U.2 bays (3x SCM + 9x QLC/TLC:
+  15, 30 or 60 TB class), 2x ConnectX-7 400G single-port (OSFP/QSFP112, NCP validated)
+  or 2x CX-7 dual-port 200G QSFP112, 4x 1GbE AIOM, 2x Titanium PSUs, 700 W active
+  / 900 W max.
+
+
+  Sources: https://docs.vastdata.com/reference/docs/smc-gen1-ebox-1u12drive-1, https://www.supermicro.com/manuals/superserver/1U/MNL-2761.pdf'

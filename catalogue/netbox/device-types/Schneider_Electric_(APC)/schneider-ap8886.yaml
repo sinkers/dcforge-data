@@ -1,0 +1,149 @@
+---
+manufacturer: Schneider Electric (APC)
+model: AP8886
+slug: schneider-ap8886
+part_number: AP8886
+u_height: 0
+is_full_depth: false
+airflow: passive
+weight: 8.72
+weight_unit: kg
+comments: 'APC Rack PDU, Metered, 0U, 22 kW, 400 V, 32 A, (30) C13 & (12) C19. Long-running
+  classic 32 A 3-phase metered PDU with dedicated C19 outlets (12) for GPU server
+  PSUs; regions LAM/EMEA/GCN/APJ.
+
+
+  Sources: https://www.se.com/uk/en/product/download-pdf/AP8886, https://www.se.com/uk/en/product/AP8886/,
+  https://download.se.com/files?p_enDocType=Catalog&p_File_Name=APC+NetShelter+rPDU+-+AI+Expansion+One-Pager.pdf&p_Doc_Ref=APCNetShelter_rPDU_AI_1pgr_EN'
+power-ports:
+- name: inlet
+  label: IEC 60309 32 A 3P+N+E
+  type: iec-60309-3p-n-e-6h
+  maximum_draw: 22000
+power-outlets:
+- name: '1'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '2'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '3'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '4'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '5'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '6'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '7'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '8'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '9'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '10'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '11'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '12'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '13'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '14'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '15'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '16'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '17'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '18'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '19'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '20'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '21'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '22'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '23'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '24'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '25'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '26'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '27'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '28'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '29'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '30'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '31'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '32'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '33'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '34'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '35'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '36'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '37'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '38'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '39'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '40'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '41'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '42'
+  type: iec-60320-c13
+  power_port: inlet

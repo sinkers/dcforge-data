@@ -1,0 +1,241 @@
+---
+manufacturer: NVIDIA
+model: Spectrum SN2201
+slug: nvidia-sn2201
+part_number: 920-9N110-00F1-0C0
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+weight: 7.41
+weight_unit: kg
+comments: '1U short-depth out-of-band management switch: 48x 1000BASE-T RJ45 + 4x
+  100GbE QSFP28 uplinks, Spectrum ASIC, 2 hot-swap 250 W AC PSUs, 4 fans, P2C (00F1)
+  or C2P (00R1) airflow, Cumulus Linux. The OOB/BMC switch in DGX SuperPOD / NVL72
+  RAs. SN2201_M (920-9N110-00R1-NC0) is a 48 V busbar MGX variant.
+
+
+  Sources: https://networking-docs.nvidia.com/sn2201hw/, https://github.com/netbox-community/devicetype-library/tree/master/device-types/Nvidia'
+interfaces:
+- name: swp1
+  label: RJ45 1
+  type: 1000base-t
+  mgmt_only: true
+- name: swp2
+  label: RJ45 2
+  type: 1000base-t
+  mgmt_only: true
+- name: swp3
+  label: RJ45 3
+  type: 1000base-t
+  mgmt_only: true
+- name: swp4
+  label: RJ45 4
+  type: 1000base-t
+  mgmt_only: true
+- name: swp5
+  label: RJ45 5
+  type: 1000base-t
+  mgmt_only: true
+- name: swp6
+  label: RJ45 6
+  type: 1000base-t
+  mgmt_only: true
+- name: swp7
+  label: RJ45 7
+  type: 1000base-t
+  mgmt_only: true
+- name: swp8
+  label: RJ45 8
+  type: 1000base-t
+  mgmt_only: true
+- name: swp9
+  label: RJ45 9
+  type: 1000base-t
+  mgmt_only: true
+- name: swp10
+  label: RJ45 10
+  type: 1000base-t
+  mgmt_only: true
+- name: swp11
+  label: RJ45 11
+  type: 1000base-t
+  mgmt_only: true
+- name: swp12
+  label: RJ45 12
+  type: 1000base-t
+  mgmt_only: true
+- name: swp13
+  label: RJ45 13
+  type: 1000base-t
+  mgmt_only: true
+- name: swp14
+  label: RJ45 14
+  type: 1000base-t
+  mgmt_only: true
+- name: swp15
+  label: RJ45 15
+  type: 1000base-t
+  mgmt_only: true
+- name: swp16
+  label: RJ45 16
+  type: 1000base-t
+  mgmt_only: true
+- name: swp17
+  label: RJ45 17
+  type: 1000base-t
+  mgmt_only: true
+- name: swp18
+  label: RJ45 18
+  type: 1000base-t
+  mgmt_only: true
+- name: swp19
+  label: RJ45 19
+  type: 1000base-t
+  mgmt_only: true
+- name: swp20
+  label: RJ45 20
+  type: 1000base-t
+  mgmt_only: true
+- name: swp21
+  label: RJ45 21
+  type: 1000base-t
+  mgmt_only: true
+- name: swp22
+  label: RJ45 22
+  type: 1000base-t
+  mgmt_only: true
+- name: swp23
+  label: RJ45 23
+  type: 1000base-t
+  mgmt_only: true
+- name: swp24
+  label: RJ45 24
+  type: 1000base-t
+  mgmt_only: true
+- name: swp25
+  label: RJ45 25
+  type: 1000base-t
+  mgmt_only: true
+- name: swp26
+  label: RJ45 26
+  type: 1000base-t
+  mgmt_only: true
+- name: swp27
+  label: RJ45 27
+  type: 1000base-t
+  mgmt_only: true
+- name: swp28
+  label: RJ45 28
+  type: 1000base-t
+  mgmt_only: true
+- name: swp29
+  label: RJ45 29
+  type: 1000base-t
+  mgmt_only: true
+- name: swp30
+  label: RJ45 30
+  type: 1000base-t
+  mgmt_only: true
+- name: swp31
+  label: RJ45 31
+  type: 1000base-t
+  mgmt_only: true
+- name: swp32
+  label: RJ45 32
+  type: 1000base-t
+  mgmt_only: true
+- name: swp33
+  label: RJ45 33
+  type: 1000base-t
+  mgmt_only: true
+- name: swp34
+  label: RJ45 34
+  type: 1000base-t
+  mgmt_only: true
+- name: swp35
+  label: RJ45 35
+  type: 1000base-t
+  mgmt_only: true
+- name: swp36
+  label: RJ45 36
+  type: 1000base-t
+  mgmt_only: true
+- name: swp37
+  label: RJ45 37
+  type: 1000base-t
+  mgmt_only: true
+- name: swp38
+  label: RJ45 38
+  type: 1000base-t
+  mgmt_only: true
+- name: swp39
+  label: RJ45 39
+  type: 1000base-t
+  mgmt_only: true
+- name: swp40
+  label: RJ45 40
+  type: 1000base-t
+  mgmt_only: true
+- name: swp41
+  label: RJ45 41
+  type: 1000base-t
+  mgmt_only: true
+- name: swp42
+  label: RJ45 42
+  type: 1000base-t
+  mgmt_only: true
+- name: swp43
+  label: RJ45 43
+  type: 1000base-t
+  mgmt_only: true
+- name: swp44
+  label: RJ45 44
+  type: 1000base-t
+  mgmt_only: true
+- name: swp45
+  label: RJ45 45
+  type: 1000base-t
+  mgmt_only: true
+- name: swp46
+  label: RJ45 46
+  type: 1000base-t
+  mgmt_only: true
+- name: swp47
+  label: RJ45 47
+  type: 1000base-t
+  mgmt_only: true
+- name: swp48
+  label: RJ45 48
+  type: 1000base-t
+  mgmt_only: true
+- name: swp49
+  label: QSFP28 49
+  type: 100gbase-x-qsfp28
+- name: swp50
+  label: QSFP28 50
+  type: 100gbase-x-qsfp28
+- name: swp51
+  label: QSFP28 51
+  type: 100gbase-x-qsfp28
+- name: swp52
+  label: QSFP28 52
+  type: 100gbase-x-qsfp28
+- name: eth0
+  label: MGT
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1
+  label: PSU 1
+  type: iec-60320-c14
+  maximum_draw: 250
+  allocated_draw: 49
+- name: PSU2
+  label: PSU 2
+  type: iec-60320-c14
+  maximum_draw: 250
+  allocated_draw: 49
+console-ports:
+- name: con0
+  label: Console
+  type: rj-45

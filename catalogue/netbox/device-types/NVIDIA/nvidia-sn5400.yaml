@@ -1,0 +1,234 @@
+---
+manufacturer: NVIDIA
+model: Spectrum-4 SN5400
+slug: nvidia-sn5400
+part_number: 920-9N42C-00RB-7C0
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+weight: 23.5
+weight_unit: kg
+comments: '2U Spectrum-4 Ethernet switch (25.6 Tb/s): 64x 400GbE QSFP56-DD (split
+  128x 200G / 256x 10-100G) + 2x SFP28, 2 hot-swap 3 kW AC PSUs (1+1), 4 fans, C2P
+  (00RB) or P2C (00FB) airflow, Cumulus Linux / SONiC. Lifecycle P-Rel per sn5k-um.
+
+
+  Sources: https://networking-docs.nvidia.com/sn5000hw/, https://dam-cdn.nvd.orangelogic.com/AssetLink/hm86386g5i27tj0g7ax45on587s03hb6.pdf'
+interfaces:
+- name: swp1
+  label: QSFP-DD 1
+  type: 400gbase-x-qsfpdd
+- name: swp2
+  label: QSFP-DD 2
+  type: 400gbase-x-qsfpdd
+- name: swp3
+  label: QSFP-DD 3
+  type: 400gbase-x-qsfpdd
+- name: swp4
+  label: QSFP-DD 4
+  type: 400gbase-x-qsfpdd
+- name: swp5
+  label: QSFP-DD 5
+  type: 400gbase-x-qsfpdd
+- name: swp6
+  label: QSFP-DD 6
+  type: 400gbase-x-qsfpdd
+- name: swp7
+  label: QSFP-DD 7
+  type: 400gbase-x-qsfpdd
+- name: swp8
+  label: QSFP-DD 8
+  type: 400gbase-x-qsfpdd
+- name: swp9
+  label: QSFP-DD 9
+  type: 400gbase-x-qsfpdd
+- name: swp10
+  label: QSFP-DD 10
+  type: 400gbase-x-qsfpdd
+- name: swp11
+  label: QSFP-DD 11
+  type: 400gbase-x-qsfpdd
+- name: swp12
+  label: QSFP-DD 12
+  type: 400gbase-x-qsfpdd
+- name: swp13
+  label: QSFP-DD 13
+  type: 400gbase-x-qsfpdd
+- name: swp14
+  label: QSFP-DD 14
+  type: 400gbase-x-qsfpdd
+- name: swp15
+  label: QSFP-DD 15
+  type: 400gbase-x-qsfpdd
+- name: swp16
+  label: QSFP-DD 16
+  type: 400gbase-x-qsfpdd
+- name: swp17
+  label: QSFP-DD 17
+  type: 400gbase-x-qsfpdd
+- name: swp18
+  label: QSFP-DD 18
+  type: 400gbase-x-qsfpdd
+- name: swp19
+  label: QSFP-DD 19
+  type: 400gbase-x-qsfpdd
+- name: swp20
+  label: QSFP-DD 20
+  type: 400gbase-x-qsfpdd
+- name: swp21
+  label: QSFP-DD 21
+  type: 400gbase-x-qsfpdd
+- name: swp22
+  label: QSFP-DD 22
+  type: 400gbase-x-qsfpdd
+- name: swp23
+  label: QSFP-DD 23
+  type: 400gbase-x-qsfpdd
+- name: swp24
+  label: QSFP-DD 24
+  type: 400gbase-x-qsfpdd
+- name: swp25
+  label: QSFP-DD 25
+  type: 400gbase-x-qsfpdd
+- name: swp26
+  label: QSFP-DD 26
+  type: 400gbase-x-qsfpdd
+- name: swp27
+  label: QSFP-DD 27
+  type: 400gbase-x-qsfpdd
+- name: swp28
+  label: QSFP-DD 28
+  type: 400gbase-x-qsfpdd
+- name: swp29
+  label: QSFP-DD 29
+  type: 400gbase-x-qsfpdd
+- name: swp30
+  label: QSFP-DD 30
+  type: 400gbase-x-qsfpdd
+- name: swp31
+  label: QSFP-DD 31
+  type: 400gbase-x-qsfpdd
+- name: swp32
+  label: QSFP-DD 32
+  type: 400gbase-x-qsfpdd
+- name: swp33
+  label: QSFP-DD 33
+  type: 400gbase-x-qsfpdd
+- name: swp34
+  label: QSFP-DD 34
+  type: 400gbase-x-qsfpdd
+- name: swp35
+  label: QSFP-DD 35
+  type: 400gbase-x-qsfpdd
+- name: swp36
+  label: QSFP-DD 36
+  type: 400gbase-x-qsfpdd
+- name: swp37
+  label: QSFP-DD 37
+  type: 400gbase-x-qsfpdd
+- name: swp38
+  label: QSFP-DD 38
+  type: 400gbase-x-qsfpdd
+- name: swp39
+  label: QSFP-DD 39
+  type: 400gbase-x-qsfpdd
+- name: swp40
+  label: QSFP-DD 40
+  type: 400gbase-x-qsfpdd
+- name: swp41
+  label: QSFP-DD 41
+  type: 400gbase-x-qsfpdd
+- name: swp42
+  label: QSFP-DD 42
+  type: 400gbase-x-qsfpdd
+- name: swp43
+  label: QSFP-DD 43
+  type: 400gbase-x-qsfpdd
+- name: swp44
+  label: QSFP-DD 44
+  type: 400gbase-x-qsfpdd
+- name: swp45
+  label: QSFP-DD 45
+  type: 400gbase-x-qsfpdd
+- name: swp46
+  label: QSFP-DD 46
+  type: 400gbase-x-qsfpdd
+- name: swp47
+  label: QSFP-DD 47
+  type: 400gbase-x-qsfpdd
+- name: swp48
+  label: QSFP-DD 48
+  type: 400gbase-x-qsfpdd
+- name: swp49
+  label: QSFP-DD 49
+  type: 400gbase-x-qsfpdd
+- name: swp50
+  label: QSFP-DD 50
+  type: 400gbase-x-qsfpdd
+- name: swp51
+  label: QSFP-DD 51
+  type: 400gbase-x-qsfpdd
+- name: swp52
+  label: QSFP-DD 52
+  type: 400gbase-x-qsfpdd
+- name: swp53
+  label: QSFP-DD 53
+  type: 400gbase-x-qsfpdd
+- name: swp54
+  label: QSFP-DD 54
+  type: 400gbase-x-qsfpdd
+- name: swp55
+  label: QSFP-DD 55
+  type: 400gbase-x-qsfpdd
+- name: swp56
+  label: QSFP-DD 56
+  type: 400gbase-x-qsfpdd
+- name: swp57
+  label: QSFP-DD 57
+  type: 400gbase-x-qsfpdd
+- name: swp58
+  label: QSFP-DD 58
+  type: 400gbase-x-qsfpdd
+- name: swp59
+  label: QSFP-DD 59
+  type: 400gbase-x-qsfpdd
+- name: swp60
+  label: QSFP-DD 60
+  type: 400gbase-x-qsfpdd
+- name: swp61
+  label: QSFP-DD 61
+  type: 400gbase-x-qsfpdd
+- name: swp62
+  label: QSFP-DD 62
+  type: 400gbase-x-qsfpdd
+- name: swp63
+  label: QSFP-DD 63
+  type: 400gbase-x-qsfpdd
+- name: swp64
+  label: QSFP-DD 64
+  type: 400gbase-x-qsfpdd
+- name: swp65
+  label: SFP28 65
+  type: 25gbase-x-sfp28
+- name: swp66
+  label: SFP28 66
+  type: 25gbase-x-sfp28
+- name: eth0
+  label: MGT
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1
+  label: PSU 1
+  type: iec-60320-c20
+  maximum_draw: 3000
+  allocated_draw: 335
+- name: PSU2
+  label: PSU 2
+  type: iec-60320-c20
+  maximum_draw: 3000
+  allocated_draw: 335
+console-ports:
+- name: con0
+  label: Console
+  type: rj-45

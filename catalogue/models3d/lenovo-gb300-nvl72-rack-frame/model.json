@@ -1,0 +1,530 @@
+{
+ "id": "lenovo-gb300-nvl72-rack-frame",
+ "title": "Lenovo GB300 NVL72 rack frame, 600 W x 1068 D x 2294 H mm",
+ "vendor": "Lenovo",
+ "category": "it.rack",
+ "ru": 0,
+ "lod": 200,
+ "lod_note": "Envelope 600 x 1068 x 2294 mm published (Lenovo LP2357); posts, rails and U1 height estimated as for the NVIDIA MGX rack frame.",
+ "tolerance_mm": null,
+ "tolerance_min_mm": null,
+ "method": [],
+ "estimated": true,
+ "sources": [
+  {
+   "key": "lp2357",
+   "kind": "product_guide",
+   "title": "Lenovo Press LP2357 ThinkSystem GB300 NVL72",
+   "url": "https://lenovopress.lenovo.com/lp2357.pdf",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "spec": "catalogue/models3d/specs/lenovo-gb300-nvl72-rack-frame.yaml",
+ "model_file": null,
+ "aliases": [],
+ "flange_setback_mm": null,
+ "mount": null,
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "bbox_mm": {
+  "W": 600.0,
+  "D": 1068.0,
+  "H": 2294.0,
+  "box": [
+   0,
+   0,
+   0,
+   600.0,
+   1068.0,
+   2294.0
+  ]
+ },
+ "generated": "2026-12-07",
+ "notes": null,
+ "warnings": [],
+ "files": {
+  "glb": "model.glb",
+  "step": "model.step",
+  "3d_front_png": "3d-front.png",
+  "3d_rear_png": "3d-rear.png"
+ },
+ "rack": {
+  "u": 48,
+  "u1_z_mm": 80.0,
+  "rail_front_y_mm": 90.0,
+  "rail_rear_y_mm": 880.0,
+  "post_mm": 40,
+  "side_panels": true,
+  "opening_x0_mm": 75.0,
+  "opening_w_mm": 450.0,
+  "top_u_z_mm": 2213.6000000000004,
+  "zero_u_channels": {
+   "rear_left_x_mm": [
+    40.0,
+    58.7
+   ],
+   "rear_right_x_mm": [
+    541.3,
+    560.0
+   ]
+  }
+ },
+ "nodes": {
+  "part:post-fl": {
+   "id": "post-fl",
+   "kind": "frame",
+   "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    40.0,
+    40.0,
+    2294.0
+   ]
+  },
+  "part:post-fr": {
+   "id": "post-fr",
+   "kind": "frame",
+   "bbox_mm": [
+    560.0,
+    0.0,
+    0.0,
+    600.0,
+    40.0,
+    2294.0
+   ]
+  },
+  "part:post-rl": {
+   "id": "post-rl",
+   "kind": "frame",
+   "bbox_mm": [
+    0.0,
+    1028.0,
+    0.0,
+    40.0,
+    1068.0,
+    2294.0
+   ]
+  },
+  "part:post-rr": {
+   "id": "post-rr",
+   "kind": "frame",
+   "bbox_mm": [
+    560.0,
+    1028.0,
+    0.0,
+    600.0,
+    1068.0,
+    2294.0
+   ]
+  },
+  "part:base-front": {
+   "id": "base-front",
+   "kind": "frame",
+   "bbox_mm": [
+    40.0,
+    0.0,
+    0.0,
+    560.0,
+    40.0,
+    40.0
+   ]
+  },
+  "part:base-rear": {
+   "id": "base-rear",
+   "kind": "frame",
+   "bbox_mm": [
+    40.0,
+    1028.0,
+    0.0,
+    560.0,
+    1068.0,
+    40.0
+   ]
+  },
+  "part:base-left": {
+   "id": "base-left",
+   "kind": "frame",
+   "bbox_mm": [
+    0.0,
+    40.0,
+    0.0,
+    40.0,
+    1028.0,
+    40.0
+   ]
+  },
+  "part:base-right": {
+   "id": "base-right",
+   "kind": "frame",
+   "bbox_mm": [
+    560.0,
+    40.0,
+    0.0,
+    600.0,
+    1028.0,
+    40.0
+   ]
+  },
+  "part:top-front": {
+   "id": "top-front",
+   "kind": "frame",
+   "bbox_mm": [
+    40.0,
+    0.0,
+    2254.0,
+    560.0,
+    40.0,
+    2294.0
+   ]
+  },
+  "part:top-rear": {
+   "id": "top-rear",
+   "kind": "frame",
+   "bbox_mm": [
+    40.0,
+    1028.0,
+    2254.0,
+    560.0,
+    1068.0,
+    2294.0
+   ]
+  },
+  "part:top-left": {
+   "id": "top-left",
+   "kind": "frame",
+   "bbox_mm": [
+    0.0,
+    40.0,
+    2254.0,
+    40.0,
+    1028.0,
+    2294.0
+   ]
+  },
+  "part:top-right": {
+   "id": "top-right",
+   "kind": "frame",
+   "bbox_mm": [
+    560.0,
+    40.0,
+    2254.0,
+    600.0,
+    1028.0,
+    2294.0
+   ]
+  },
+  "part:roof": {
+   "id": "roof",
+   "kind": "panel",
+   "bbox_mm": [
+    0.0,
+    0.0,
+    2292.0,
+    600.0,
+    1068.0,
+    2294.0
+   ]
+  },
+  "part:rail-front-left": {
+   "id": "rail-front-left",
+   "kind": "rail",
+   "bbox_mm": [
+    58.7,
+    90.0,
+    80.0,
+    75.0,
+    110.0,
+    2213.6
+   ]
+  },
+  "part:rail-front-right": {
+   "id": "rail-front-right",
+   "kind": "rail",
+   "bbox_mm": [
+    525.0,
+    90.0,
+    80.0,
+    541.3,
+    110.0,
+    2213.6
+   ]
+  },
+  "part:strut-front-l-80": {
+   "id": "strut-front-l-80",
+   "kind": "frame",
+   "bbox_mm": [
+    40.0,
+    90.0,
+    80.0,
+    58.7,
+    110.0,
+    110.0
+   ]
+  },
+  "part:strut-front-r-80": {
+   "id": "strut-front-r-80",
+   "kind": "frame",
+   "bbox_mm": [
+    541.3,
+    90.0,
+    80.0,
+    560.0,
+    110.0,
+    110.0
+   ]
+  },
+  "part:strut-front-l-2183": {
+   "id": "strut-front-l-2183",
+   "kind": "frame",
+   "bbox_mm": [
+    40.0,
+    90.0,
+    2183.6,
+    58.7,
+    110.0,
+    2213.6
+   ]
+  },
+  "part:strut-front-r-2183": {
+   "id": "strut-front-r-2183",
+   "kind": "frame",
+   "bbox_mm": [
+    541.3,
+    90.0,
+    2183.6,
+    560.0,
+    110.0,
+    2213.6
+   ]
+  },
+  "part:rail-rear-left": {
+   "id": "rail-rear-left",
+   "kind": "rail",
+   "bbox_mm": [
+    58.7,
+    880.0,
+    80.0,
+    75.0,
+    900.0,
+    2213.6
+   ]
+  },
+  "part:rail-rear-right": {
+   "id": "rail-rear-right",
+   "kind": "rail",
+   "bbox_mm": [
+    525.0,
+    880.0,
+    80.0,
+    541.3,
+    900.0,
+    2213.6
+   ]
+  },
+  "part:strut-rear-l-80": {
+   "id": "strut-rear-l-80",
+   "kind": "frame",
+   "bbox_mm": [
+    40.0,
+    880.0,
+    80.0,
+    58.7,
+    900.0,
+    110.0
+   ]
+  },
+  "part:strut-rear-r-80": {
+   "id": "strut-rear-r-80",
+   "kind": "frame",
+   "bbox_mm": [
+    541.3,
+    880.0,
+    80.0,
+    560.0,
+    900.0,
+    110.0
+   ]
+  },
+  "part:strut-rear-l-2183": {
+   "id": "strut-rear-l-2183",
+   "kind": "frame",
+   "bbox_mm": [
+    40.0,
+    880.0,
+    2183.6,
+    58.7,
+    900.0,
+    2213.6
+   ]
+  },
+  "part:strut-rear-r-2183": {
+   "id": "strut-rear-r-2183",
+   "kind": "frame",
+   "bbox_mm": [
+    541.3,
+    880.0,
+    2183.6,
+    560.0,
+    900.0,
+    2213.6
+   ]
+  },
+  "part:side-left": {
+   "id": "side-left",
+   "kind": "panel",
+   "bbox_mm": [
+    0.0,
+    40.0,
+    40.0,
+    1.5,
+    1028.0,
+    2254.0
+   ]
+  },
+  "part:side-right": {
+   "id": "side-right",
+   "kind": "panel",
+   "bbox_mm": [
+    598.5,
+    40.0,
+    40.0,
+    600.0,
+    1028.0,
+    2254.0
+   ]
+  },
+  "part:u-mark-1": {
+   "id": "u-mark-1",
+   "kind": "u_mark",
+   "label": "U1",
+   "bbox_mm": [
+    58.7,
+    89.4,
+    80.0,
+    67.0,
+    90.0,
+    82.0
+   ]
+  },
+  "part:u-mark-6": {
+   "id": "u-mark-6",
+   "kind": "u_mark",
+   "label": "U6",
+   "bbox_mm": [
+    58.7,
+    89.4,
+    302.2,
+    67.0,
+    90.0,
+    304.2
+   ]
+  },
+  "part:u-mark-11": {
+   "id": "u-mark-11",
+   "kind": "u_mark",
+   "label": "U11",
+   "bbox_mm": [
+    58.7,
+    89.4,
+    524.5,
+    67.0,
+    90.0,
+    526.5
+   ]
+  },
+  "part:u-mark-16": {
+   "id": "u-mark-16",
+   "kind": "u_mark",
+   "label": "U16",
+   "bbox_mm": [
+    58.7,
+    89.4,
+    746.8,
+    67.0,
+    90.0,
+    748.8
+   ]
+  },
+  "part:u-mark-21": {
+   "id": "u-mark-21",
+   "kind": "u_mark",
+   "label": "U21",
+   "bbox_mm": [
+    58.7,
+    89.4,
+    969.0,
+    67.0,
+    90.0,
+    971.0
+   ]
+  },
+  "part:u-mark-26": {
+   "id": "u-mark-26",
+   "kind": "u_mark",
+   "label": "U26",
+   "bbox_mm": [
+    58.7,
+    89.4,
+    1191.2,
+    67.0,
+    90.0,
+    1193.2
+   ]
+  },
+  "part:u-mark-31": {
+   "id": "u-mark-31",
+   "kind": "u_mark",
+   "label": "U31",
+   "bbox_mm": [
+    58.7,
+    89.4,
+    1413.5,
+    67.0,
+    90.0,
+    1415.5
+   ]
+  },
+  "part:u-mark-36": {
+   "id": "u-mark-36",
+   "kind": "u_mark",
+   "label": "U36",
+   "bbox_mm": [
+    58.7,
+    89.4,
+    1635.8,
+    67.0,
+    90.0,
+    1637.8
+   ]
+  },
+  "part:u-mark-41": {
+   "id": "u-mark-41",
+   "kind": "u_mark",
+   "label": "U41",
+   "bbox_mm": [
+    58.7,
+    89.4,
+    1858.0,
+    67.0,
+    90.0,
+    1860.0
+   ]
+  },
+  "part:u-mark-46": {
+   "id": "u-mark-46",
+   "kind": "u_mark",
+   "label": "U46",
+   "bbox_mm": [
+    58.7,
+    89.4,
+    2080.2,
+    67.0,
+    90.0,
+    2082.2
+   ]
+  }
+ },
+ "triangles": 444,
+ "feature_count": 0,
+ "faces": {}
+}

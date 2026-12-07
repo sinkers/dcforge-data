@@ -1,0 +1,44 @@
+# Template and rules for an equipment/models3d spec. Copy to specs/<equipment-id>.yaml, then:
+#   ~/.venvs/xl/bin/python catalogue/models3d/build.py <equipment-id>
+# and LOOK at <id>/front.png, rear.png, 3d-front.png, 3d-rear.png before calling it done.
+# Full format: lib/spec.py docstring. Frames: SCHEMA.md 5.1 (face frame: mm, origin bottom-left of the body outline
+# AS SEEN FACING THAT FACE, x right, y up; feature x/y = centre of its visible outline).
+#
+# Rules
+#  * Never invent silently. Every face states `method` and `tol_mm`; a feature that is guessed carries
+#    `conf: estimate`, its own `tol_mm` (>= 10) and a `note` saying why.
+#  * method: scaled-figure (orthographic vendor figure scaled by a published dimension; record px_per_mm,
+#    scale_ref and a check against a second known dimension or connector pitch in `figure`), rectified-photo,
+#    dimensioned-drawing, published-dimension, estimate (text-only: laid out on standard pitches, tol 15-30).
+#  * LOD 300 = every port/PSU/fan/bay/button/LED/liquid connector positioned with tol_mm <= 5.
+#    LOD 200 = envelope + zones + port groups on the correct face (positions may be estimates).
+#  * Feature ids: reuse the equipment YAML faces/inventory names where they exist; `port:` = interfaces[].name /
+#    power_ports[].name in the equipment YAML when one matches. Kinds: SCHEMA.md 5.3.
+#  * `connector:` (osfp, qsfp112, sfp28, rj45, usb-a, usb-c, mini-dp, vga, db9, c20, c19, c13, c14, uqd04, uqd08,
+#    nvqd, e1s, e3s, u2) supplies a default outline when w_mm/h_mm are omitted; give w_mm/h_mm when measured.
+#  * Do not copy vendor images into the repo. Downloads go in the scratchpad only.
+id: vendor-model                 # equipment id (models/**.yaml `id`)
+lod: 200
+lod_note: "why this LOD, what is estimated"
+body: {w_mm: 447, d_mm: 900, h_mm: 174, note: "from the equipment YAML unless overridden; say where from"}
+ears: {w_mm: 17.8, t_mm: 3}      # optional rack ears outside the body
+sources:
+- {key: xx-ug, kind: user_guide, title: "...", url: "https://...", date: "2026-01-01", accessed: "2026-12-07"}
+faces:
+  front:
+    method: scaled-figure
+    tol_mm: 3
+    figure: {src: xx-ug, ref: "Figure 1-2 Front panel", url: "https://...", px_per_mm: 2.1,
+             scale_ref: "body width 447 mm = 939 px", check: "OSFP pitch 24.1 mm (expected 23-25)"}
+    zones:
+    - {id: z-io, kind: io_zone, label: "I/O", x_mm: 223, y_mm: 20, w_mm: 440, h_mm: 30}
+    features:
+    - {id: pwr, kind: button, label: "Power button", x_mm: 430, y_mm: 30, shape: round, colour: green}
+    - {id: bmc, kind: port, connector: rj45, label: "BMC 1GbE", x_mm: 300, y_mm: 20, port: bmc}
+    arrays:
+    - {id: "osfp{n}", label: "OSFP {n}", kind: port, connector: osfp, n: 8, start: 1, x0: 40, y0: 20, dx: 25, port: "ib{i}"}
+  rear:
+    method: estimate
+    tol_mm: 20
+    zones: []
+    features: []

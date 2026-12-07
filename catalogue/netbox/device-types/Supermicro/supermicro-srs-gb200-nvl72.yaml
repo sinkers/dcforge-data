@@ -1,0 +1,16 @@
+---
+manufacturer: Supermicro
+model: SRS-GB200-NVL72
+slug: supermicro-srs-gb200-nvl72
+part_number: SRS-GB200-NVL72-M1
+u_height: 48
+is_full_depth: true
+airflow: front-to-rear
+comments: 'Supermicro-integrated NVIDIA GB200 NVL72 rack: 18x 1U liquid-cooled compute
+  trays (72 B200 GPUs, 36 Grace CPUs), 9 NVLink switch trays, 8x 1U 33 kW power shelves
+  (6x 5.5 kW PSUs each, 4+4, 132 kW), cooled by in-rack 250 kW CDU, in-row CDU (1.3
+  MW) or liquid-to-air sidecar.
+
+
+  Sources: https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf,
+  https://www.supermicro.com/en/products/system/gpu/48u/srs-gb200-nvl72, https://www.supermicro.com/solutions/Solution-Brief_Supermicro_Liquid_Cooling_Solution_Guide.pdf'

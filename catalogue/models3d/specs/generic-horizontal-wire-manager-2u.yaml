@@ -1,0 +1,15 @@
+id: generic-horizontal-wire-manager-2u
+title: "Horizontal cable manager, 2U (generic, finger duct)"
+lod: 200
+lod_note: "Generic 2U finger-duct cable manager; dimensions typical, estimate."
+estimated: true
+body: {w_mm: 482.6, d_mm: 100, h_mm: 88.1, note: "typical 2U finger duct"}
+colour: [0.12, 0.12, 0.13, 1]
+sources:
+- {key: generic, kind: other, title: "Generic allowance (catalogue/equipment/generic-horizontal-wire-manager-2u.yaml)", accessed: "2026-12-07"}
+faces:
+  front:
+    method: estimate
+    tol_mm: 10
+    arrays:
+    - {id: "finger{n}", label: "Cable finger {n}", kind: other, n: 12, start: 1, x0: 40, y0: 44, dx: 37, w_mm: 6, h_mm: 70, z_mm: 60, colour: black, conf: estimate}

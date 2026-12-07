@@ -1,0 +1,19 @@
+---
+manufacturer: ASUS
+model: XA GB721-E2
+slug: asus-xa-gb721-e2
+u_height: 48
+is_full_depth: true
+airflow: front-to-rear
+weight: 1600.0
+weight_unit: kg
+comments: 'ASUS AI POD with NVIDIA GB300 NVL72: 48RU NVIDIA MGX-compliant rack with
+  18 XA NMB3N-E1 1U compute trays (2 GB300 superchips, 4 CX-8 800G OSFP each), 9 NVIDIA
+  NVLink switch trays, 6 or 8 x 33 kW power shelves (8 for 6+2), 1400 A rear busbar,
+  rack manifold, 4 NVLink cable cartridges, 2 (+1 optional) SN2201 1GbE switches.
+  PG25 liquid cooling via FD83 couplings to a liquid-to-air sidecar or liquid-to-liquid
+  CDU. U positions from UM 2.5 cabling tables.
+
+
+  Sources: https://dlcdnets.asus.com/pub/ASUS/server/XA%20GB721-E2/Manual/E28914_XA_GB721-E2_UM_V6_WEB.pdf,
+  https://dlcdnets.asus.com/pub/ASUS/server/XA%20GB721-E2/Manual/E27713_XA_GB721-E2_BMC_Redfish_API_v0.02_WEB.pdf'

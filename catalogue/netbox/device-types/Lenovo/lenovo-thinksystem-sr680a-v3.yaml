@@ -1,0 +1,37 @@
+---
+manufacturer: Lenovo
+model: ThinkSystem SR680a V3
+slug: lenovo-thinksystem-sr680a-v3
+part_number: 7DHECTO1WW
+u_height: 8
+is_full_depth: true
+airflow: front-to-rear
+weight: 102.9
+weight_unit: kg
+comments: 'Air-cooled 8U HGX H100/H200 server (product guide marked withdrawn from
+  marketing, June 2026): 2x 5th Gen Intel Xeon Scalable, 32 DDR5 RDIMM slots, eight
+  H100 or H200 700 W SXM5 GPUs behind Broadcom PEX89144 PCIe Gen5 switches. Front:
+  8x PCIe 5.0 x16 FHHL GPU Direct NIC slots (up to 400 Gb/s), 16x 2.5in NVMe bays,
+  USB, Mini DP. Rear: 2x PCIe 5.0 x16 FHHL slots (BlueField-3 B3220 user/control plane,
+  CX-6 Lx management), USB, VGA, XCC2 RJ45, 8x 2600 W PSUs (N+N, C20), 10 fans. The
+  B200 version is a separate machine type (7DM9, see thinksystem-sr680a-v3-b200).
+
+
+  Sources: https://lenovopress.lenovo.com/lp1909-thinksystem-sr680a-v3-server, https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm'
+power-ports:
+- name: PSU1
+  type: iec-60320-c20
+- name: PSU2
+  type: iec-60320-c20
+- name: PSU3
+  type: iec-60320-c20
+- name: PSU4
+  type: iec-60320-c20
+- name: PSU5
+  type: iec-60320-c20
+- name: PSU6
+  type: iec-60320-c20
+- name: PSU7
+  type: iec-60320-c20
+- name: PSU8
+  type: iec-60320-c20

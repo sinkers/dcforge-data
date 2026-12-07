@@ -1,0 +1,139 @@
+# sd-dc/equipment@0.2 - Dell PowerEdge XE9712 (rack-scale, IR9048). Generated from cited vendor pages 2026-12-06; edit freely.
+schema: sd-dc/equipment@0.2
+id: dell-poweredge-xe9712
+category: it.rack.nvl
+vendor: Dell
+model: PowerEdge XE9712 (rack-scale, IR9048)
+family: PowerEdge XE
+part_numbers: []
+aliases: []
+platform: gb200-nvl72
+cooling_variant: dlc
+form: 48RU integrated rack (Dell IR9048) of 1RU compute sleds
+status: shipping
+announced: null
+description: 'Rack-scale NVL72 system: 1RU XE9712 compute sleds (2 Grace + 4 Blackwell GPUs each) in a 48RU Dell IR9048 rack with PS33 33 kW power
+  shelves (6 x 5500 W AC) feeding 54 V DC busbar. NOTE: the live Dell page (Dec 2026) says ''4 Blackwell Ultra GPUs'' and 288 GB HBM3e/GPU, i.e.
+  GB300-class content, while XE9712 was launched as GB200 NVL72; platform set to gb200-nvl72 pending manual check.'
+lod: 0
+public: true
+confidence: published
+ru: 48
+mount: floor
+envelope_mm: {w: 750.0, d: 1200.0, h: 2294.0}
+depth_mm: 1200.0
+weight_kg: {v: 1590.0, conf: published, src: [dell-xe9712-shop], note: "cabinet WET weight (with coolant); no dry figure published - see SCHEMA 3.1"}
+contains:
+- {item: dell-poweredge-xe9712-sled, qty: 18, note: '1RU compute sled; quantity per NVL72 convention (18 x 4 GPUs), not stated on page'}
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src: [dell-xe9712-shop]
+    note: number of PS33 shelves per rack not on page
+  basis: PS33 33 kW shelves, 6 x 5500 W AC each
+  psu: {count: null, rating_w: 5500}
+cooling: {method: dlc, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: Blackwell / Blackwell Ultra (see description), count: 72, hbm_gb: 288, tdp_w: null}
+physical:
+  src: [dell-xe9712-shop]
+  conf: published
+  body: {w_mm: 750.0, d_mm: 1200.0, h_mm: 2294.0}
+  overall: {d_mm: 1340.0, note: with stabilisers}
+  weight:
+    net_kg: {v: null, conf: not_published, src: [dell-xe9712-shop], note: "Dell publishes only the wet weight"}
+    operating_kg: {v: 1590.0, conf: published, src: [dell-xe9712-shop], note: "Tech Specs 'Cabinet wet weight 3505.35 pounds (1590 kg)' (re-read 2026-12-07)"}
+    components_kg: {v: {compute_sled: 30}, conf: estimate, src: [dcatlas-xe9712], note: "30 kg sled from DC Atlas transcription of the Dell spec sheet (Dell PDF returns 403)"}
+    basis: "'Cabinet wet weight' (IR9048 rack, with coolant)"
+  floor_load:
+    footprint_mm: {w: 750, d: 1200}
+    footprint_m2: 0.9
+    distributed_kg_m2: {v: 1767, conf: derived, note: "1590 / (0.750 x 1.200) = 1767 kg/m2 wet (17.3 kPa); stabilisers extend depth to 1340 mm"}
+    point_load_kg: {v: 530, conf: derived, note: "1590 / 3 (NVIDIA DG-11301-001 Table 17 convention); /4 = 398 kg"}
+    required_floor_kg_m2: {v: null, conf: not_published, src: [dell-xe9712-shop, dell-docs-blocked]}
+  rack: {standard: NVIDIA NVL rack, note: 'Dell IR9048 48RU; page notes 1RU = 44.45 mm, 19in'}
+electrical:
+  src: [dell-xe9712-shop]
+  conf: published
+  busbar: {voltage_v: 54, kind: NVL}
+  power_shelf:
+    item: Dell PS33 33 kW (6 x 5500 W AC)
+    count:
+      v: null
+      conf: not_published
+      src: [dell-xe9712-shop]
+  max_system_w:
+    v: null
+    conf: not_published
+    src: [dell-xe9712-shop]
+thermal:
+  src: [dell-xe9712-shop]
+  conf: published
+  cooling_method: dlc
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src: [dell-xe9712-shop]
+    flow_lpm:
+      v: null
+      conf: not_published
+      src: [dell-xe9712-shop]
+    supply_c:
+      v: null
+      conf: not_published
+      src: [dell-xe9712-shop]
+    heat_to_liquid_pct:
+      v: null
+      conf: not_published
+      src: [dell-xe9712-shop]
+compute:
+  cpu: {model: NVIDIA Grace 72c, count: 36, note: 2 per sled}
+  memory: {type: 'LPDDR5X 480 GB per CPU, 5200 MT/s'}
+  storage:
+    bays:
+    - {form: E1.S, count: 8, face: front, note: per sled}
+  dpus:
+  - {model: BlueField-3 SuperNIC, count: 1, note: per sled}
+management:
+  src: [dell-xe9712-shop]
+  conf: published
+  bmc:
+    type: AST2600 (DC-SCM)
+    firmware: OpenBMC
+    redfish:
+      supported:
+        v: null
+        conf: not_published
+        src: [dell-xe9712-shop]
+    default_credentials:
+      v: null
+      conf: not_published
+      src: [dell-xe9712-shop]
+faces:
+  front:
+    src: [dell-xe9712-shop]
+    inventory:
+    - {kind: usb, label: USB3 (per sled), count: 1}
+    - {kind: port, label: RJ45 mgmt LAN (per sled), count: 1}
+    - {kind: video, label: miniDP (per sled), count: 1}
+    - {kind: usb, label: USB 2.0 Micro-B (per sled), count: 1}
+    - {kind: port, label: 1GbE LOM (per sled), count: 1}
+geometry:
+  cad:
+  - {format: STEP, url: null, access: none}
+  viewer:
+  - {kind: AR, url: null, note: page offers 'View Product in Augmented Reality'; model URL not resolved}
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: [dell-xe9712-shop]
+sources:
+- {key: dell-xe9712-shop, kind: product_page, title: PowerEdge XE9712 | Dell USA (Tech Specs), url: 'https://www.dell.com/en-us/shop/ipovw/poweredge-xe9712',
+  version: Tech Specs tab, date: null, accessed: '2026-12-06', public: true}
+- {key: dcatlas-xe9712, kind: other, title: 'DC Atlas: Dell PowerEdge XE9712 in IR9048 rack', url: 'https://dcatlas.io/en/hardware/rack-scale-ai-systems/dell-poweredge-xe9712-ir9048', accessed: '2026-12-07', public: true, note: 'third-party transcription citing the Dell spec sheet; compute tray 30 kg; weight basis unstated there'}
+- {key: dell-docs-blocked, kind: other, title: 'Dell spec sheet PDFs, Technical Guides and Installation and Service Manuals (delltechnologies.com/asset,
+    dell.com/support/manuals)', url: 'https://www.dell.com/support/home/en-us?app=manuals', version: null, date: null, accessed: '2026-12-06',
+  public: true, note: 'spec-sheet and technical-guide PDFs returned HTTP 403 to automated fetch; support manual pages are JS/sign-in gated. Not
+    read; fields only in those documents are recorded not_published here, re-check by hand.'}

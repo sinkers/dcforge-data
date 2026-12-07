@@ -1,0 +1,17 @@
+---
+manufacturer: Lenovo
+model: ThinkSystem SR650a V4 / SR650i V4
+slug: lenovo-thinksystem-sr650a-v4
+part_number: 7DGCCTO1WW
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+weight: 38.8
+weight_unit: kg
+comments: '2U Intel Xeon 6 server with up to 4 double-wide or 8 single-wide PCIe GPUs
+  in front slots (e.g. NVIDIA RTX PRO 6000 Blackwell Server Edition 96 GB 600 W, H200
+  NVL; SR650i V4 inference model ships 2x RTX PRO 6000), up to 6 rear slots + 2x OCP
+  3.0, 2 hot-swap PSUs up to 3200 W (C20). Optional open-loop water cooling for processors.
+
+
+  Sources: https://lenovopress.lenovo.com/lp2128-thinksystem-sr650a-v4-server, https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm'

@@ -1,0 +1,272 @@
+schema: sd-dc/equipment@0.2
+id: hpe-proliant-compute-dl384-gen12
+category: it.gpu_server
+vendor: HPE
+model: ProLiant Compute DL384 Gen12
+family: ProLiant Compute DL
+part_numbers: []
+aliases: []
+platform: mgx-other
+cooling_variant: air
+form: 2U chassis
+status: shipping
+announced: null
+description: '2U air-cooled server with one or two NVIDIA GH200 Grace Hopper superchips (GH200 NVL2: 144 Arm cores, 960 GB LPDDR5X, 288 GB HBM3e),
+  up to 4 FHHL PCIe + 2 OCP, 4x 1800-2200 W Flex Slot PSUs, iLO 6.'
+lod: 100
+public: true
+confidence: published
+ru: 2
+mount: rack
+envelope_mm:
+  w: 448.0
+  d: 789.0
+  h: 87.5
+depth_mm: 789.0
+weight_kg: 31.0
+power:
+  nameplate_kw: 3.048
+  basis: QuickSpecs maximum heat dissipation 3048 W (10.4k BTU/hr)
+  psu:
+    count: 4
+    rating_w: 2200
+    redundancy:
+      v: null
+      conf: not_published
+      src:
+      - hpe-dl384-g12-qs
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0
+  heat_to_air_fraction: 1.0
+gpus:
+  model: GH200 144GB HBM3e (superchip)
+  count: 2
+  hbm_gb: 144
+  tdp_w: null
+ports:
+- group: north-south
+  count: 4
+  connector: FHHL PCIe (2 per riser) + 2x OCP 3.0
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - hpe-dl384-g12-qs
+  conf: published
+  body:
+    w_mm: 448.0
+    d_mm: 789.0
+    h_mm: 87.5
+  weight:
+    net_kg: 31.0
+    note: dual superchip max; single 26 kg
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name:
+        v: null
+        conf: not_published
+        src:
+        - hpe-dl384-g12-qs
+electrical:
+  src:
+  - hpe-dl384-g12-qs
+  conf: published
+  max_system_w: 3048
+  psu:
+    count: 4
+    rating_w: 2200
+    efficiency: 80 PLUS Titanium (Flex Slot)
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    part_number: P44712-B21
+    per_psu_draw_w:
+      at_max:
+        v: 762
+        conf: derived
+        src:
+        - hpe-dl384-g12-qs
+        note: 3048 W / 4 PSUs sharing
+thermal:
+  src:
+  - hpe-dl384-g12-qs
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  inlet_c:
+    min: 10
+    max: 35
+  heat_to_air_w: 3048
+  airflow_cfm:
+    note: idle 52 CFM (entry, no DPU) / 133 CFM (typical with DPU) at 25 C; see QuickSpecs table
+  fans:
+    note: hot-plug redundant fans
+    hot_swap: true
+compute:
+  cpu:
+    model: NVIDIA Grace (in GH200), 72 Arm Neoverse V2 cores per superchip
+    count: 2
+  memory:
+    max_gb: 960
+    type: LPDDR5X (480 GB per superchip)
+  gpu_interconnect:
+    kind: NVLink-C2C + NVLink between 2 GH200 (NVL2)
+  storage:
+    os: up to 2x M.2
+    bays:
+    - form: EDSFF E3.S Gen5 x4 NVMe
+      count: 4
+      face: front
+management:
+  src:
+  - hpe-dl384-g12-qs
+  conf: published
+  bmc:
+    type: HPE iLO 6 ASIC
+    firmware: iLO 6
+    redfish:
+      supported: true
+      note: iLO RESTful API, Redfish conformant
+    ipmi: true
+    port:
+      interface: bmc
+      speed: 1000base-t
+    default_credentials: unique-per-unit
+    credential_label: 'iLO default randomized password on the serial number label pull tab (QuickSpecs: option P08040-B21 ''iLO Common Password
+      FIO Setting'' replaces the randomized default)'
+    licence: iLO Advanced licence for full remote console/KVM
+  buttons: []
+  leds: []
+faces:
+  front:
+    src:
+    - hpe-dl384-g12-qs
+    inventory:
+    - kind: button
+      label: UID button LED
+      callout: '1'
+    - kind: led
+      label: NIC status LED
+      callout: '2'
+    - kind: led
+      label: Health LED
+      callout: '3'
+    - kind: button
+      label: Power On/Standby button/LED
+      callout: '4'
+    - kind: usb
+      label: iLO Service Port
+      callout: '5'
+    - kind: usb
+      label: USB 3.0
+      callout: '6'
+    - kind: drive_bay
+      label: EDSFF Gen5 x4 NVMe
+      callout: 7-8
+      count: 4
+    figure:
+      src: hpe-dl384-g12-qs
+      ref: Front View
+      url: https://www.hpe.com/psnow/doc/a50009209enw
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - hpe-dl384-g12-qs
+    inventory:
+    - kind: pcie_slot
+      label: FHHL (primary riser)
+      callout: '1'
+      count: 2
+    - kind: pcie_slot
+      label: FHHL (secondary riser)
+      callout: '2'
+      count: 2
+    - kind: psu
+      label: PSU 1-4
+      callout: '3'
+      count: 4
+    - kind: video
+      label: VGA
+      callout: '4'
+    - kind: ocp_slot
+      label: OCP 3.0 slot 2
+      callout: '5'
+    - kind: serial
+      label: Serial port
+      callout: '6'
+    - kind: port
+      label: iLO management port
+      callout: '7'
+    - kind: usb
+      label: USB 3.0
+      callout: '8'
+      count: 2
+    - kind: led
+      label: UID indicator
+      callout: '9'
+    - kind: ocp_slot
+      label: OCP 3.0 slot 1
+      callout: '10'
+    figure:
+      src: hpe-dl384-g12-qs
+      ref: Rear View
+      url: https://www.hpe.com/psnow/doc/a50009209enw
+      orthographic: true
+      labelled: true
+interfaces:
+- name: bmc
+  label: iLO
+  type: 1000base-t
+  class: bmc
+  mgmt_only: true
+  face: rear
+power_ports:
+- name: PSU1
+  maximum_draw_w: 2200
+  face: rear
+- name: PSU2
+  maximum_draw_w: 2200
+  face: rear
+- name: PSU3
+  maximum_draw_w: 2200
+  face: rear
+- name: PSU4
+  maximum_draw_w: 2200
+  face: rear
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  drawings:
+  - title: Front/Rear View
+    src: hpe-dl384-g12-qs
+    ref: QuickSpecs Overview
+    orthographic: true
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - hpe-dl384-g12-qs
+sources:
+- key: hpe-dl384-g12-qs
+  kind: product_guide
+  title: HPE ProLiant Compute DL384 Gen12 QuickSpecs
+  url: https://www.hpe.com/psnow/doc/a50009209enw
+  version: Version 17
+  date: '2026-10-05'
+  accessed: '2026-12-06'
+  public: true
+  note: read via https://support.hpe.com/hpesc/public/api/document/a50009209enw (www.hpe.com not reachable from the research host)

@@ -1,0 +1,47 @@
+{
+ "id": "nvidia-nvl72-rack-frame",
+ "spec": "catalogue/models3d/specs/nvidia-nvl72-rack-frame.yaml",
+ "model_file": null,
+ "vendor": "NVIDIA (reference)",
+ "model": "NVIDIA MGX / NVL72 rack frame, 600 W x 1068 D x 2236 H mm",
+ "category": "it.rack",
+ "ru": 0,
+ "W": 600.0,
+ "D": 1068.0,
+ "H": 2236.0,
+ "faces": {},
+ "lod": 200,
+ "lod_note": "Envelope 600 x 1068 x 2236 mm published (HotChips 2025 Norton, DGX GB300 rack); internal post/rail positions and the U1 height are estimates (19in EIA RU pitch per the DGX GB200/GB300 user guide); 48 RU assumed.",
+ "tolerance_mm": null,
+ "tolerance_min_mm": null,
+ "method": [],
+ "sources": [
+  {
+   "key": "hc25-norton",
+   "kind": "other",
+   "title": "HotChips 2025 tutorial, Data center racks (Norton): rack overview with dimensions",
+   "url": "https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "spec_sources": [
+  "hc25-norton"
+ ],
+ "aliases": [],
+ "chassis": "rack",
+ "chassis_params": {
+  "u": 48,
+  "u1_z_mm": 55,
+  "rail_front_y_mm": 90,
+  "rail_rear_y_mm": 880,
+  "post_mm": 40,
+  "side_panels": true
+ },
+ "assembly": null,
+ "colour": null,
+ "notes": null,
+ "estimated": true,
+ "warnings": [],
+ "flange_setback_mm": null,
+ "mount": null
+}

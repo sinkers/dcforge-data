@@ -1,0 +1,57 @@
+# sd-dc/equipment@0.2 - written by rack-infra research agent 2026-12-06. See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: commscope-propel-panel-1u
+category: it.passive.patch_panel
+vendor: CommScope
+model: Propel sliding fibre panel, 1U
+family: Propel (PPL series)
+part_numbers: []
+aliases:
+- PROPEL-PANELS
+platform: none
+cooling_variant: passive
+form: 1U 19in sliding fibre panel for Propel modules/adapter packs/splice cassettes
+status: shipping
+announced: null
+description: 'CommScope Propel high-density sliding panel (base product PROPEL-PANELS): any-size Propel module, adapter pack or splice cassette,
+  front or rear installable; 8/12/16/24-fibre Ultra Low Loss MPO; up to 144 LC-connected fibres per RU; for 100G-800G. Family-level file: CommScope
+  publishes the PROPEL-PANELS base product spec, orderable SKUs (1U/2U/4U) not resolved.'
+lod: 0
+public: true
+confidence: published
+ru: 1
+mount: rack
+envelope_mm: null
+depth_mm: null
+weight_kg: null
+capacity:
+  lc_fibres_per_ru: 144
+  mpo_fibre_counts:
+  - 8
+  - 12
+  - 16
+  - 24
+physical:
+  src:
+  - cs-propel-ss
+  conf: published
+  rack:
+    standard: EIA-310 19in
+  colour: Gray
+  dims: {v: null, conf: not_published, src: [cs-propel-ss], note: base-product spec sheet lists no dimensions; per-SKU sheets not retrieved}
+front_ports: []
+rear_ports: []
+ports_note: front/rear port counts depend on installed Propel modules; not definable at panel level
+compliance:
+  certifications:
+  - c-UL-us
+geometry:
+  cad:
+  - {format: null, url: 'https://www.commscope.com/network-type/data-centers/fiber-panels-and-modules/propel/', access: none, note: product listing
+      exposes spec sheet PDF only; no CAD/BIM link found 2026-12-06}
+  bim: []
+sources:
+- {key: cs-propel-ss, kind: spec_sheet_pdf, title: CommScope PROPEL-PANELS product specifications, url: 'https://productresources.commscope.com/admin/ImageServer.php?ID=23c6b4112e42a93e82b42dc350529d26bc28a08b73037cb9c0ba6cfc430caf63:207750@pjk349&class=Mamfile&rand=05ed62cd503458b37405c83f0bf59f38&omitPreview=true&downloadname=CS_PROPEL-PANELS_external.pdf',
+  version: null, date: '2025-12-03', accessed: '2026-12-06', public: true, note: '''Revised: December 3, 2025'''}
+- {key: cs-propel-pp, kind: product_page, title: Propel Panels for Data Centers, url: 'https://www.commscope.com/network-type/data-centers/fiber-panels-and-modules/propel/',
+  version: null, date: null, accessed: '2026-12-06', public: true}

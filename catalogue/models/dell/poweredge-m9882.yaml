@@ -1,0 +1,60 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: dell-poweredge-m9882
+category: it.rack.cpu
+vendor: Dell
+model: PowerEdge M9882 (Vera CPU rack)
+family: PowerEdge
+part_numbers: []
+aliases: []
+platform: vera-cpu
+cooling_variant: dlc
+form: 48U rack
+status: announced
+announced: '2026-10-21'
+description: 'Dell build of the NVIDIA Vera CPU rack: 48U, 256 Vera CPUs (22,528 cores) for agentic workload execution. Memory, networking, sleds, power
+  and cooling figures not published by Dell. Availability Q1 CY27.'
+lod: 0
+public: true
+confidence: published
+ru: 48
+mount: floor
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - sr-dell-berlin
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - sr-dell-berlin
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - sr-dell-berlin
+  basis: not published
+cooling:
+  method: dlc
+  note: liquid assumed from NVIDIA rack design; Dell cooling detail not published
+compute:
+  src:
+  - sr-dell-berlin
+  conf: published
+  cpu:
+    model: NVIDIA Vera 88-core
+    count: 256
+workload_roles:
+- agent-sandbox
+- tool-execution
+- rl-environments
+sources:
+- key: sr-dell-berlin
+  kind: press
+  title: 'StorageReview: Dell AI Factory with NVIDIA, PowerEdge M9882 Vera CPU rack, XE9810 Groq 3 (GTC Berlin)'
+  date: '2026-10-21'
+  url: https://www.storagereview.com/news/dell-ai-factory-nvidia-poweredge-m9882-vera-cpu-rack-xe9810-groq-3-gtc-berlin
+  accessed: '2026-12-07'
+  public: true

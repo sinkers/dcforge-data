@@ -1,0 +1,22 @@
+schema: sd-dc/equipment@0.2
+id: generic-mpo-panel-1u-72
+category: it.passive.patch_panel
+vendor: generic
+model: Fibre patch panel, 1U, 72 MPO ports
+platform: none
+cooling_variant: passive
+form: 1U panel
+description: Structured-cabling panel the generator places in blank U where a rack's trunked optical links need more panel
+  ports than its existing patch slot gives. 72 MPO ports per 1U is the 1RU maximum US Conec states (264 with MMC); no
+  product is chosen.
+lod: 0
+public: true
+confidence: allowance
+ru: 1
+mount: rack
+weight_kg: {v: 2.0, conf: allowance, note: "planning allowance equal to the seed generic-fibre-panel-1u-4cassette (2 kg); no product chosen"}
+power: {nameplate_kw: 0, basis: passive}
+ports:
+- {group: mpo, count: {v: 72, conf: published, src: [usconec-mmc], note: "1RU maximum 72 MPO ports"}, connector: MPO, fabric_role: patch}
+sources:
+- {key: usconec-mmc, kind: datasheet, title: "US Conec MMC brochure", url: "https://www.usconec.com/media/hohfpwn1/mmc_brochure.pdf", public: true}

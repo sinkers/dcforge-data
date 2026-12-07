@@ -1,0 +1,7 @@
+# One case-insensitive regex per line for generic leaks (names go in privacy-tokens.txt, hashed). A hit fails CI.
+\.ts\.net\b
+op://
+sharepoint\.com
+onedrive
+\b[0-9]{12}\b(?=.*\b(account|aws|arn)\b)
+arn:aws:[a-z0-9-]+:[a-z0-9-]*:[0-9]{12}

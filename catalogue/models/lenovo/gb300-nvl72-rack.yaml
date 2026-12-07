@@ -1,0 +1,314 @@
+schema: sd-dc/equipment@0.2
+id: lenovo-gb300-nvl72-rack
+category: it.rack.nvl
+vendor: Lenovo
+model: Lenovo NVIDIA GB300 NVL72 (rack)
+family: Lenovo Rack Scale AI
+part_numbers:
+- 7DJVCTO2WW
+aliases:
+- GB300 NVL72 Rack Scale AI
+- 48U MGX Rack C5RK (6 shelves) / C5RJ (8 shelves)
+platform: gb300-nvl72
+cooling_variant: hybrid
+form: 48U MGX rack, 600 mm wide
+status: shipping
+announced: null
+description: 'Factory-integrated NVIDIA GB300 NVL72 in a Lenovo 48U MGX rack: 18x 1U GB300 compute trays (7DLZ; 2 Grace + 4 B300 each), 9x 1U
+  NVL switch trays (7DJY, non-scalable, no OSFP), 6 (non-redundant, C5RK) or 8 (redundant, C5RJ) 1U 33 kW 50 V power shelves on a 1400 A centre-rear
+  bus bar, 2x NVIDIA SN2201 management ToR switches, 4 NVLink cable cartridges, rear left/right liquid manifolds (top-feed CA40 or bottom-feed
+  C5RN) with UQDB04 quick disconnects to the trays and 1in FD83 BSPP to the CDU. Rack TDP 135 kW, up to 155 kW peak; about 90 % of heat to liquid,
+  10 % to air. Layout (Fig. 2, top to bottom): 2 ToR, 3-4 power shelves, 10 compute, 9 switch, 8 compute, 3-4 power shelves.'
+lod: 100
+public: true
+confidence: published
+ru: 48
+mount: floor
+envelope_mm:
+  w: 600
+  d: 1068
+  h: 2294
+depth_mm: 1068
+weight_kg:
+  v: 1580
+  conf: published
+  src:
+  - lnv-ug
+  note: 'User Guide 2nd ed. Mechanical specifications: "Rack solution: Approximately 1,580 kg (3,483.3 lbs), depending on the configuration".
+    Wet/dry not stated; LP2357 p.24 says "Rack ships without water", so read as dry (no coolant). Known parts 185 rack + 18x29 + 9x17 + 2x11.39
+    = 882.8 kg leave ~697 kg for 8 power shelves, bus bar, manifolds, 4 cable cartridges, extension frame and cabling (derived).'
+power:
+  nameplate_kw:
+    v: 155
+    conf: published
+    src:
+    - lp2357
+    note: '''135 kW TDP; up to 155 kW peak depending on workload and EDP behavior'''
+  typical_kw:
+    v: 135
+    conf: published
+    src:
+    - lp2357
+    note: TDP
+  basis: vendor rack TDP and peak
+  psu:
+    count: 48
+    rating_w: 5500
+    redundancy: 8 shelves (redundant, 264 kW) or 6 shelves (non-redundant, 198 kW); 6x 5.5 kW PSUs per shelf
+cooling:
+  method: hybrid
+  airflow: front-to-rear
+  liquid_fraction: 0.9
+  heat_to_air_fraction: 0.1
+gpus:
+  model: B300 (GB300 Superchip
+  Blackwell Ultra): null
+  count: 72
+  hbm_gb: 288
+  tdp_w: null
+ports:
+- group: east-west
+  count: 72
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8 (4 per compute tray)
+  fabric_role: compute
+- group: north-south
+  count: 18
+  speed_gbps: null
+  connector: BlueField-3 (1 per compute tray)
+  fabric_role: converged
+- group: bmc
+  count: 27
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+  note: 18 compute + 9 switch tray BMC ports to SN2201
+contains:
+- item: lenovo-gb300-nvl72-compute-tray
+  qty: 18
+  note: 1U each; 10 above, 8 below the switch block
+- item: lenovo-gb300-nvl72-switch-tray
+  qty: 9
+  note: 1U each, mid-rack
+- item: lenovo-power-shelf-33kw
+  qty: 6 or 8
+  note: 1U 33 kW 50 V shelves, half top half bottom; Delta (4XF7B11366) or Liteon (4XF7B11365) or Delta Thailand (4XF7B11367)
+- item: nvidia-sn2201
+  qty: 2
+  note: 1U management ToR, top of rack
+- item: nvidia-nvl72-cable-cartridge
+  qty: 4
+- item: manifold-rear-left-right
+  qty: 2
+  note: top feed CA40 or bottom feed C5RN
+- item: busbar-1400a
+  qty: 1
+physical:
+  src:
+  - lp2357
+  conf: published
+  body:
+    w_mm: 600
+    d_mm: 1068
+    h_mm: 2294
+  overall:
+    w_mm: 600
+    d_mm: 1200
+    h_mm: 2294
+    note: depth 'expands to 1,200 mm with extension frame'
+  weight:
+    net_kg:
+      v: 1580
+      conf: published
+      src:
+      - lnv-ug
+      note: '"Approximately 1,580 kg (3,483.3 lbs), depending on the configuration"; dry by inference (rack ships without water, LP2357 p.24)'
+    rack_empty_kg:
+      v: 185
+      src:
+      - lp2357
+      note: 'LP2357 p.36 "Lenovo 48U MGX Rack ... Weight: 185 kg (407.8 lbs)"'
+    operating_kg:
+      v: null
+      conf: not_published
+      src:
+      - lnv-ug
+      - lp2357
+      note: coolant volume not published; flow only (User Guide p.15 "25°C 59 LPM 2.3 psi ... 40°C 119 LPM 8.5 psi")
+    coolant_l:
+      v: null
+      conf: not_published
+      src:
+      - lp2357
+    components_kg:
+      v: {compute_tray: 29, switch_tray: 17, sn2201: 11.39, rack_empty: 185, power_shelf: null, busbar: null, manifold: null, cable_cartridge: null}
+      conf: published
+      src:
+      - lp2357
+      note: LP2357 p.12, p.13, p.36; power shelf dims only (448 x 718.5 x 43.6 mm), no weight
+    basis: 'Lenovo User Guide "Rack solution: Approximately 1,580 kg ... depending on the configuration"'
+  floor_load:
+    footprint_mm: {w: 600, d: 1068}
+    footprint_m2: 0.641
+    distributed_kg_m2: {v: 2466, conf: derived, note: "1580 / (0.600 x 1.068) = 2466 kg/m2 dry (24.2 kPa), footprint only; with extension frame 1580 / 0.72 = 2194"}
+    point_load_kg: {v: 527, conf: derived, note: "1580 / 3 (NVIDIA DG-11301-001 Table 17 convention); /4 = 395 kg"}
+    required_floor_kg_m2: {v: null, conf: not_published, src: [lnv-ug, lp2357]}
+    seismic: {v: null, conf: not_published, src: [lnv-ug]}
+  rack:
+    standard: MGX rack
+    note: 48U MGX rack; adapters to mount 19in IT gear in ORv3 rack listed as other rack component; Table 26 'detailed dimensions' (Xa 483, Xb
+      448, Xc 540, Ya 572, Za 1062, Zb 1076, Zc 1114, Zd 226, Ze 226 mm) is ambiguous (appears to describe a rack-mounted element, not the whole
+      rack) and is recorded here unverified
+electrical:
+  src:
+  - lp2357
+  conf: published
+  max_system_w: 155000
+  typical_system_w: 135000
+  power_shelf:
+    item: lenovo-power-shelf-33kw
+    count: 6 or 8
+    redundancy: 8 = redundant (264 kW), 6 = non-redundant (198 kW)
+  psu:
+    count: 48
+    rating_w: 5500
+    redundancy: per shelf 6x 5.5 kW single-phase hot-swap modules; shelf count sets rack redundancy
+    efficiency: PSU minimum 97.5 %; peak 96.5 % @230 Vac (as printed)
+    input_v:
+      min: 200
+      max: 277
+      kind: ac
+    input_v_alt: 346-480 Vac WYE 5-wire three-phase
+    phase: 3ph
+    inlet: 7-pin 60 A AC input connector on each shelf
+    cord_connector: 1x 60 A IEC 60309 power whip per shelf (4L67B04869 3.5 m, 4L67B04867 1.5 m)
+  busbar:
+    voltage_v: 50
+    kind: MGX
+    current_a: 1400
+    note: single bus bar middle rear; trays 47.5-51.5 V input
+thermal:
+  src:
+  - lp2357
+  conf: published
+  cooling_method: hybrid
+  airflow: front-to-rear
+  inlet_c:
+    min: 10
+    max: 35
+  ashrae_class: A2
+  heat_to_air_w:
+    v: 15500
+    conf: derived
+    note: 10 % of 155 kW peak
+  liquid:
+    coolant: treated water / PG per Lenovo Neptune standards LP2018 and NVIDIA reference
+    supply_c:
+      min: 2
+      max: 50
+      note: 'switch tray: 2-50 C (W45 compliant); ''allowable inlet temperatures as high as 45 C'' for the rack'
+    ashrae_liquid_class: W45
+    heat_to_liquid_pct:
+      v: 90
+      note: rack-level 'about 10% to air and 90% to liquid'
+    flow_lpm:
+      v: null
+      conf: not_published
+      src:
+      - lp2357
+    pressure_drop_kpa:
+      v: null
+      conf: not_published
+      src:
+      - lp2357
+    max_pressure_kpa:
+      v: 207
+      conf: derived
+      note: '''Static Pressure at QD 30psi'' = 207 kPa'
+    connectors:
+    - id: lq-tray-qd
+      type: UQDB04
+      location: rear manifold to trays
+    - id: lq-bleed
+      type: UQD04
+      location: top of manifold (bleed port)
+    - id: lq-cdu
+      type: 1in FD83 BSPP (tri-clamp hose adaption)
+      location: manifold to CDU
+    manifold: 304L/316L stainless, serviceable from rack rear; top-feed CA40 or bottom-feed C5RN
+    cooled_components:
+    - CPU
+    - GPU
+    - HBM
+    - NVSwitch
+    - ConnectX-8
+management:
+  src:
+  - lp2357
+  conf: published
+  bmc:
+    type: AST2600 per tray (+ HMC on compute trays)
+    redfish:
+      supported: true
+    ipmi: true
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - lp2357
+  rack_manager: optional Lenovo rack manager (power, leak detection, OOB); third-party leak detection modules to OOB switch
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  viewer:
+  - kind: 3D viewer
+    url: https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai
+    note: guide links '360 View / Full 3D Tour'
+  drawings:
+  - title: Rack front elevation, labelled blocks
+    src: lp2357
+    ref: Figure 2
+    orthographic: true
+    labelled: true
+  - title: Compute tray rear (QD in/out, busbar clip)
+    src: lp2357
+    ref: Figure 4
+    orthographic: true
+    labelled: true
+  - title: Water connections to MGX rack
+    src: lp2357
+    ref: Figure 13
+    orthographic: false
+    labelled: true
+  - title: Power shelf
+    src: lp2357
+    ref: Figure 14
+    orthographic: false
+    labelled: false
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: trays 3- or 5-year CRU + onsite 9x5 NBD; 2 % onsite spares recommended for NBD targets
+sources:
+- key: lnv-ug
+  kind: user_guide
+  title: Lenovo NVIDIA GB300 NVL72 User Guide (Mechanical specifications)
+  url: https://pubs.lenovo.com/gb300-nvl72/gb300-nvl72_user_guide.pdf
+  version: Second Edition
+  date: 2026-08
+  accessed: 2026-12-07
+  public: true
+  note: PDF p.14 (printed p.6); same text at https://pubs.lenovo.com/gb300-nvl72/server_specifications_mechanical (rack 600 x 1068 (1200 with extension frame) x 2236 mm)
+- key: lp2357
+  kind: product_guide
+  title: Lenovo NVIDIA GB300 NVL72 Rack Scale AI Product Guide (LP2357)
+  url: https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai
+  version: LP2357
+  date: 2026-05-06
+  accessed: 2026-12-06
+  public: true
+  note: date = power shelf update noted on listing

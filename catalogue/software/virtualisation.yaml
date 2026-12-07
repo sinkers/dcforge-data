@@ -1,0 +1,178 @@
+# Virtualisation layer for the management plane (stream G, 7 Dec 2026). TOOLKIT.md section 11.
+# Facts only: what each hypervisor publishes (host minimum, overhead, HA host count, failover rule) and what each
+# management product's vendor says about running virtualised. No product is recommended.
+# conf: published (vendor doc read) | vendor (vendor doc via search snippet; page blocked) | derived | estimate (planning
+# planning value, labelled) | community (blog/forum/third party).
+# Blocked while collecting (not worked around): docs.redhat.com and docs.openshift.com 403 (OKD docs used instead),
+# portal.nutanix.com login (CVM sizing table), knowledge.broadcom.com JS-only (ESXi overhead KB 420935, VCF KB 392993).
+schema: sd-dc/virtualisation@0.1
+collected: 2026-12-07
+
+# How the generator sizes hypervisor hosts (TOOLKIT §11). Values here are defaults the request may override.
+host_rule:
+  overcommit: {cpu: 1.0, ram: 1.0, basis: "estimate: default, no overcommit for control-plane VMs (etcd/DB latency); request may raise cpu"}
+  failures_to_tolerate: 1          # N+1
+  hosts: >-
+    hosts = max(hypervisor.ha.min_hosts,
+                ceil(sum_vm_vcpu / (host_cores - overhead.cpu_cores)) + failures_to_tolerate,
+                ceil(sum_vm_ram_gb / (host_ram_gb - overhead.ram_gb)) + failures_to_tolerate,
+                ceil(sum_vm_disk_gb / host_usable_disk_gb) + failures_to_tolerate,
+                max_replicas_of_any_role + failures_to_tolerate)
+  anti_affinity: "replicas of one role (e.g. 3 etcd, 2 BCM heads, 3 NetQ) on distinct hosts; after one host fails each
+    replica must still restart on a host not holding a sibling -> hosts >= max_replicas + 1"
+  per_host_fit: "each VM must also fit one host after overhead (largest VM <= host - overhead)"
+  bare_metal_exceptions: "tools with virtualisation unsupported or appliance-only stay physical (vendor_support below)"
+  unstated: "virtualisation unstated -> placed in a VM only when request.mgmt.allow_unstated (default true) and a check
+    WARNs 'vendor states no VM support'"
+
+hypervisors:
+- id: proxmox-ve
+  name: Proxmox VE 9.x
+  host_min: {cpu: "x86-64 with VT-x/AMD-V", ram_gb: 2, disk: "fast redundant storage, SSD", nics: "redundant Gbit NICs (+ storage/cluster NICs)", src: pve-req, conf: published}
+  overhead:
+    ram_gb: 2
+    cpu_cores: null
+    formula: "RAM = 2 GB (OS + PVE) + ~1 GB per TB used Ceph/ZFS storage + Ceph OSD memory (>= 8 GiB per OSD recommended); CPU = >= 1 core per Ceph service (4-6 threads per NVMe OSD for high performance)"
+    planning: {ram_gb: 2, cpu_cores: 1, conf: estimate, basis: "published 2 GB; 1 core is a estimate (no published CPU reserve) -- add Ceph terms when hyper-converged"}
+    src: [pve-req, pve-ceph]
+    conf: published
+  ha: {min_hosts: 3, quorum: "corosync majority", witness: "QDevice gives a 3rd vote to a 2-node cluster", needs: "shared or replicated storage", src: [pve-ha, pve-cluster], conf: published}
+  failover_rule: {method: "none reserved: CRS picks the lowest-load node (static/dynamic load scheduler is tech preview)", quote: "Please design your cluster so that it can handle such worst case scenarios.", src: pve-ha, conf: published}
+  shared_storage: ["Ceph RBD (hyper-converged, >= 3 nodes)", NFS, iSCSI, ZFS replication]
+  licence: "AGPLv3; optional support subscription per CPU socket per year"
+  gpu_passthrough: "PCIe passthrough documented"
+- id: vmware-vsphere-vcf
+  name: VMware vSphere 8 / VCF 9 (ESXi)
+  host_min: {cpu_cores: 2, ram_gb: 8, disk_gb: "32 boot (ESXi 8, third-party) vs 8 (ESX 9 KB snippet): conflicting", src: [esxi8-req, bcom-kb-374490], conf: vendor}
+  overhead:
+    ram_gb: null
+    cpu_cores: null
+    formula: "fixed VMkernel overhead + per-VM overhead (by vCPU and configured RAM); vSAN adds VMkernel memory; 'host overhead is not static and cannot be determined upfront' (KB 420935 snippet)"
+    planning: {ram_gb: 8, cpu_cores: 1, conf: estimate, basis: "estimate: published 8 GB host minimum held back as reserve; vSAN not included"}
+    src: bcom-kb-420935
+    conf: vendor
+  ha: {min_hosts: 3, quorum: "vSAN object quorum (witness for 2-node)", witness: "vSAN witness host/appliance for 2-node and stretched", vcf_mgmt_domain_hosts: 4,
+       quote: "To use vSphere HA admission control you must have at least 3 hosts in the cluster.", src: [vsphere8-ac, bcom-kb-392993], conf: published,
+       note: "VCF 9 management domain: 4 hosts (KB 392993 snippet; 3 for the non-HA 'Simple' model per community blog)"}
+  failover_rule: {method: "vSphere HA admission control: cluster resource percentage (= failures to tolerate / hosts), slot policy, or dedicated failover hosts", src: [vsphere8-ac, vsphere8-pct], conf: published}
+  shared_storage: ["vSAN (2-node+witness or >= 3)", NFS, "VMFS on FC/iSCSI/NVMe-oF"]
+  licence: "VVF/VCF subscription per core, 16-core minimum per CPU (Broadcom SPD June 2026)"
+  gpu_passthrough: "DirectPath I/O and NVIDIA vGPU"
+- id: nutanix-ahv
+  name: Nutanix AHV (AOS)
+  host_min: {note: "appliance/HCL-defined; no public minimum", conf: not_published}
+  overhead:
+    ram_gb: null
+    cpu_cores: null
+    formula: "Controller VM (CVM) per node: official table behind portal login; community 24-32 GB RAM, 8-12 vCPU (~half consumed per Sizer); storage-only node CVM = RAM - 16 GiB (cap 256 GiB, published AHV 6.8)"
+    planning: {ram_gb: 32, cpu_cores: 6, conf: community, basis: "community 32 GB CVM; Sizer ~6 physical cores for a 12 vCPU CVM"}
+    src: [ntnx-ahv-68, ntnx-blog-cpu, ntnx-community-cvm]
+  ha: {min_hosts: 3, quorum: "Cassandra/Zookeeper in CVMs (RF2); 2-node needs a Witness VM", src: ntnx-sizer-community, conf: community}
+  failover_rule: {method: "VM HA Guarantee mode, segment-based reservation (admission control)", quote: "typically at 1 to 1.25 times the resource usage on the most loaded host",
+                  caveat: "no reservation for vGPU VMs", src: ntnx-ahv-68, conf: published}
+  shared_storage: [Nutanix DSF (built in)]
+  licence: "NCI subscription per physical core, AHV included"
+  gpu_passthrough: "passthrough and NVIDIA vGPU; not live-migrated by default"
+- id: openshift-virtualization
+  name: Red Hat OpenShift Virtualization 4.x (OKD docs)
+  host_min: {control_plane: {cpu_cores: 4, ram_gb: 16, disk_gb: 100, iops: 300}, note: "virt workers bare metal (or nested-capable)", src: okd-420-min, conf: vendor}
+  overhead:
+    ram_gb: 0.36
+    cpu_cores: 2
+    formula: "worker: ~2 cores + ~360 MiB; infra node ~4 cores + ~150 MiB; per VM RAM = 0.002 x requested MiB + 218 MiB + 8 MiB x vCPU (+1 GiB per GPU/SR-IOV device); storage ~10 GiB per node"
+    per_vm: {ram_mib: "0.002*req + 218 + 8*vcpu"}
+    src: okd-virt-req
+    conf: published
+  ha: {min_hosts: 3, quorum: "etcd on 3 control-plane nodes (compact 3-node cluster allowed)", src: okd-419-ipi, conf: vendor}
+  failover_rule: {method: "reschedule after node fencing / node health remediation; no reserved-capacity admission control documented", src: okd-virt-req, conf: published}
+  shared_storage: [ODF/Ceph, any RWX CSI for live migration]
+  licence: "OpenShift Virtualization Engine (VM-only) or OCP, bare-metal socket-pair subscription"
+  gpu_passthrough: "PCI passthrough / vGPU via NVIDIA GPU Operator"
+- id: kubevirt
+  name: KubeVirt (upstream)
+  host_min: {note: "hardware virtualisation recommended; inherits Kubernetes minimums (sizing.yaml kubernetes)", src: kubevirt-install, conf: published}
+  overhead: {ram_gb: null, cpu_cores: null, formula: "per-VM virt-launcher overhead computed by KubeVirt; downstream OKD formula applies", planning: {ram_gb: 2, cpu_cores: 1, conf: estimate, basis: "estimate (kubelet/system reserve)"}}
+  ha: {min_hosts: 3, quorum: "Kubernetes etcd", src: etcd-faq, conf: derived}
+  failover_rule: {method: "Kubernetes scheduling, RunStrategy restarts; no admission-control reserve"}
+  shared_storage: ["any CSI (RWX for live migration)", Rook-Ceph, Longhorn]
+  licence: Apache-2.0
+  gpu_passthrough: "host devices / mediated devices"
+- id: kvm-libvirt
+  name: KVM / libvirt (RHEL, Ubuntu)
+  host_min: {note: "VT-x/AMD-V; no published minimum collected", conf: not_published}
+  overhead: {ram_gb: null, cpu_cores: null, planning: {ram_gb: 2, cpu_cores: 1, conf: estimate, basis: "estimate (host OS)"}}
+  ha: {min_hosts: null, note: "no native HA; Pacemaker/corosync add-on (3 nodes or 2 + qdevice) -- not researched in depth", conf: not_published}
+  failover_rule: {method: "none built in"}
+  shared_storage: [NFS, iSCSI, Ceph RBD, GFS2]
+  licence: "GPL; RHEL / Ubuntu Pro for support"
+  gpu_passthrough: VFIO
+  note: "NetQ and NMX-M ship KVM QCOW2 images"
+- id: harvester
+  name: SUSE Harvester 1.6
+  host_min: {testing: {cpu_cores: 8, ram_gb: 32, disk_gb: 250}, production: {cpu_cores: 16, ram_gb: 64, disk_gb: 500, disk_iops: 5000, nics: "mgmt 2 + VM 2 recommended, 10 GbE"}, src: harvester-req, conf: published}
+  overhead: {ram_gb: null, cpu_cores: null, formula: "Kubernetes resource reservation per node; per-VM reserved overhead memory taken from the VM allocation (harvesterhci.io/reservedMemory)",
+             planning: {ram_gb: 4, cpu_cores: 2, conf: estimate, basis: "estimate; not published per node"}, src: harvester-overcommit, conf: vendor}
+  ha: {min_hosts: 3, quorum: "embedded RKE2 etcd on 3 management nodes; witness node role allowed", src: harvester-req, conf: published}
+  failover_rule: {method: "KubeVirt reschedule; no admission-control reserve documented"}
+  shared_storage: [Longhorn (built in), external CSI]
+  licence: "Apache-2.0; optional SUSE support per node"
+  gpu_passthrough: "PCI passthrough add-on; vGPU from v1.3; passthrough VMs cannot live-migrate"
+
+# What each management product's vendor says about running in a VM.
+vendor_support:
+- {tool: bcm, role: head, virtualised: supported, hypervisors: [VMware, VirtualBox, KVM], src: bcm-install-3.3, conf: published,
+   quote: "a bare metal installation can be a physical machine ... but it can also be a virtual machine-such as a VMware, VirtualBox, or KVM instance-with nothing running on it",
+   caveat: "HA heads on different hypervisors cannot STONITH automatically (Admin Manual 15.1.9.1); VM details in login-gated KB"}
+- {tool: mission_control, virtualised: unstated, src: nv-mc-matrix, conf: published, note: "10 control-plane nodes; no VM statement; hardware guide gated"}
+- {tool: ufm, role: ufm-enterprise, virtualised: unsupported, src: ufm-deprecated-vm, conf: published, quote: "Deprecated Features: UFM on VM (UFM with remote fabric collector)",
+   note: "bare metal, Docker/Podman, Helm on K8s (6.24.1+), or UFM appliance"}
+- {tool: ufm, role: ufm-cyber-ai, virtualised: appliance-only, src: ufm-cyberai-install, conf: vendor}
+- {tool: netq_nvue, virtualised: supported, hypervisors: ["KVM QCOW2 (Ubuntu)", "VMware ESXi 6.5+ OVA"], src: netq-53-before, conf: published, note: "ships only as VM images"}
+- {tool: nmx, role: nmx-m, virtualised: supported, hypervisors: [KVM, VMware], src: nmxm-install, conf: published}
+- {tool: nmx, role: nmx-c, virtualised: not-applicable, note: "runs on NVSwitch trays"}
+- {tool: runai, virtualised: unstated, note: "any conformant Kubernetes / OpenShift; no VM or bare-metal statement", src: runai-cp-req, conf: published}
+- {tool: slurm, virtualised: unstated, note: "no SchedMD statement; SchedMD GCP toolkit deploys slurmctld as a VM", src: slurm-quickstart, conf: published}
+- {tool: maas, virtualised: unstated, src: maas-req, conf: published}
+- {tool: kubernetes, virtualised: unstated, note: "kubeadm requirements are machine-agnostic", src: k8s-kubeadm}
+- {tool: foreman, virtualised: supported, note: "Satellite docs (snippet)", src: satellite-plan, conf: vendor}
+- {tool: confluent, virtualised: supported, src: confluent-ds, conf: vendor}
+- {tool: ansible, virtualised: supported, note: "AAP tested topologies are VMs", src: aap-topologies, conf: vendor}
+- {tool: dgx-superpod-ra, virtualised: unstated, note: "B300 RA Table 6 lists physical management servers (2 BCM, 3 K8s, 2 login) with form-factor table (AC/EIA or DC/MGX); no VM statement", src: nv-sp-b300-mgmt, conf: published}
+
+sources:
+  pve-req: {url: "https://www.proxmox.com/en/products/proxmox-virtual-environment/requirements", version: unversioned, date: "fetched 2026-12-07", section: "Recommended / Minimum hardware"}
+  pve-ha: {url: "https://pve.proxmox.com/wiki/High_Availability", version: "PVE 9.x", date: "fetched 2026-12-07", section: "Requirements; Cluster Resource Scheduling"}
+  pve-cluster: {url: "https://pve.proxmox.com/wiki/Cluster_Manager", version: "PVE 9.3+", date: "fetched 2026-12-07", section: "Requirements; Corosync External Vote Support"}
+  pve-ceph: {url: "https://pve.proxmox.com/wiki/Deploy_Hyper-Converged_Ceph_Cluster", version: "PVE 9.x", date: "fetched 2026-12-07", section: "Precondition / recommendations"}
+  esxi8-req: {url: "https://docs.vmware.com/en/VMware-vSphere/8.0/vsphere-esxi-upgrade/GUID-DEB8086A-306B-4239-BF76-E354679202FC.html", version: "ESXi 8.0", date: "search snippet 2026-12-07", section: "ESXi Hardware Requirements"}
+  bcom-kb-374490: {url: "https://knowledge.broadcom.com/", version: "ESX 9.0", date: "search snippet; JS-only page", section: "KB 374490"}
+  bcom-kb-420935: {url: "https://knowledge.broadcom.com/external/article/420935/estimated-memory-requirements-for-esxi-h.html", version: "ESXi 8.x/9.x", date: "search snippet; JS-only page", section: "KB 420935"}
+  bcom-kb-392993: {url: "https://knowledge.broadcom.com/external/article/392993/minimum-number-of-esxi-hosts-required-on.html", version: "VCF 9.x", date: "search snippet; JS-only page", section: "KB 392993"}
+  vsphere8-ac: {url: "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-availability/creating-and-using-vsphere-ha-clusters/vsphere-ha-admission-control.html", version: "vSphere 8.0", date: "fetched 2026-12-07", section: "vSphere HA Admission Control"}
+  vsphere8-pct: {url: "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-availability/creating-and-using-vsphere-ha-clusters/vsphere-ha-admission-control/cluster-resources-percentage-admission-control.html", version: "vSphere 8.0", date: "fetched 2026-12-07", section: "Cluster Resources Percentage Admission Control"}
+  ntnx-ahv-68: {url: "https://www.nutanix.com/content/dam/nutanix/documents/certifications/ahv-admin.pdf", version: "AHV 6.8", date: 2024-05-21, section: "VM High Availability in Acropolis; Never-schedulable node"}
+  ntnx-blog-cpu: {url: "https://www.nutanix.com/tech-center/blog/understanding-cpu-resource-management-in-nutanix-ahv", version: null, date: 2025-10-13, section: blog, conf: vendor}
+  ntnx-community-cvm: {url: "https://next.nutanix.com/ahv-virtualization-27/cvm-resources-allocation-17651", version: "AOS 6.1", date: community, section: forum, conf: community}
+  ntnx-sizer-community: {url: "https://sizing-workshop.readthedocs.io/en/latest/discovery/ntnx/ntnx.html", version: null, date: community, section: "Nutanix Specific Considerations", conf: community}
+  okd-virt-req: {url: "https://docs.okd.io/latest/virt/install/virt-requirements.html", version: "OKD latest", date: "fetched 2026-12-07", section: "Physical resource overhead requirements"}
+  okd-420-min: {url: "https://docs.okd.io/4.20/installing/installing_platform_agnostic/installing-platform-agnostic.html", version: "OKD 4.20", date: "search snippet", section: "Minimum resource requirements"}
+  okd-419-ipi: {url: "https://docs.okd.io/4.19/installing/installing_bare_metal/ipi/ipi-install-prerequisites.html", version: "OKD 4.19", date: "search snippet", section: "IPI prerequisites"}
+  kubevirt-install: {url: "https://kubevirt.io/user-guide/cluster_admin/installation/", version: latest, date: "fetched 2026-12-07", section: "Requirements"}
+  etcd-faq: {url: "https://etcd.io/docs/v3.6/faq/", version: "etcd v3.6", date: "fetched 2026-12-07", section: "optimal cluster size"}
+  harvester-req: {url: "https://docs.harvesterhci.io/v1.6/install/requirements", version: "v1.6", date: "fetched 2026-12-07", section: "Hardware Requirements; Network"}
+  harvester-overcommit: {url: "https://docs.harvesterhci.io/v1.6/vm/resource-overcommit", version: "v1.6", date: "search snippet", section: "Reserved memory"}
+  # tool sources: same keys as catalogue/software/sizing.yaml sources
+  bcm-install-3.3: {see: sizing.yaml}
+  nv-mc-matrix: {see: sizing.yaml}
+  ufm-deprecated-vm: {see: sizing.yaml}
+  ufm-cyberai-install: {see: sizing.yaml}
+  netq-53-before: {see: sizing.yaml}
+  nmxm-install: {see: sizing.yaml}
+  runai-cp-req: {see: sizing.yaml}
+  slurm-quickstart: {see: sizing.yaml}
+  maas-req: {see: sizing.yaml}
+  k8s-kubeadm: {see: sizing.yaml}
+  satellite-plan: {see: sizing.yaml}
+  confluent-ds: {see: sizing.yaml}
+  aap-topologies: {see: sizing.yaml}
+  nv-sp-b300-mgmt: {see: sizing.yaml}

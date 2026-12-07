@@ -1,0 +1,213 @@
+# Cabling rules for tools/refarch/cabling.py (TOOLKIT.md section 10), with sources.
+# schema: sd-dc/cabling-rules@0.1. Research: reports/2026-12-07-cabling-trays-and-structured-cabling.md.
+# All sources read on 2026-12-07 unless marked. `verified: false` = read from a search snippet or a secondary summary,
+# not the page itself. `assumption` = no published figure found; the value is a tool default, change it per project.
+# The `engine:` block, `media:` and `physical:` are what the code reads (cabling.rules_section). The code embeds a copy
+# as cabling.DEFAULT_RULES so it runs without this file (Pyodide); `tools/cabling_demo.py --write-defaults` regenerates
+# that copy and `--check-rules` compares them.
+schema: sd-dc/cabling-rules@0.1
+date: 2026-12-07
+
+sources:
+  nv-interconnect: {url: "https://www.nvidia.com/en-us/networking/interconnect.md", title: "NVIDIA LinkX interconnect overview (reach table)"}
+  nv-mca4k50: {url: "https://networking-docs.nvidia.com/mca4k50osfp1600/specifications", title: "NVIDIA MCA4K50 1.6T OSFP ACC specifications"}
+  nv-mca7k10: {url: "https://networking-docs.nvidia.com/9809iao500xxxxrhs2x800/specifications", title: "NVIDIA MCA7K10 1.6T to 2x800G ACC splitter specifications"}
+  nv-mms4a00: {url: "https://networking-docs.nvidia.com/9iahx00xmosfptcvr1600", title: "NVIDIA MMS4A00 1.6T OSFP 2xDR4 transceiver"}
+  nv-mms4c1x: {url: "https://networking-docs.nvidia.com/9iau000xmosfptcvr1600", title: "NVIDIA MMS4C10/C11 1.6T 2xDR4 FRO transceiver"}
+  nv-mms4a50: {url: "https://networking-docs.nvidia.com/mms4a501600gosfp", title: "NVIDIA MMS4A50 1.6T 2xFR4 transceiver"}
+  nv-mms4b10: {url: "https://networking-docs.nvidia.com/mms4b10xmtro1600g", title: "NVIDIA MMS4B10-XM 1.6T 2xDR4 TRO (Spectrum-X)"}
+  nv-mcp4y10: {url: "https://networking-docs.nvidia.com/mcp4y10nxxx2x400pub", title: "NVIDIA MCP4Y10 800G twin-port OSFP passive DAC"}
+  nv-mcp4y10-spec: {url: "https://networking-docs.nvidia.com/mcp4y10nxxx2x400pub/specifications", title: "NVIDIA MCP4Y10 specifications (OD, bend radius)"}
+  nv-mca4j80: {url: "https://networking-docs.nvidia.com/mca4j80nxxx800pub", title: "NVIDIA MCA4J80 800G LACC"}
+  nv-mms4x00-nm: {url: "https://networking-docs.nvidia.com/mms4x00nm800g500m", title: "NVIDIA MMS4X00-NM 800G 2xDR4 transceiver"}
+  nv-mms4x00-ns: {url: "https://networking-docs.nvidia.com/800gmms4x00ns", title: "NVIDIA MMS4X00-NS 800G 2xDR4 100 m transceiver"}
+  nv-mms4x50: {url: "https://networking-docs.nvidia.com/mms4x50nm800g2kmpub", title: "NVIDIA MMS4X50-NM 800G 2xFR4 transceiver"}
+  nv-mma4z00: {url: "https://networking-docs.nvidia.com/800gmma4z00ns/", title: "NVIDIA MMA4Z00-NS 800G 2xSR4 multimode transceiver"}
+  nv-mfp7e30: {url: "https://networking-docs.nvidia.com/mfp7e30nxxxpub/specifications", title: "NVIDIA MFP7E30 MPO-12/APC single-mode fibre cable"}
+  nv-mfp7e10: {url: "https://networking-docs.nvidia.com/mfp7e10nxxx/specifications", title: "NVIDIA MFP7E10 MPO-12/APC multimode fibre cable"}
+  nv-h100-net: {url: "https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/networking.html", title: "NVIDIA DGX SuperPOD data center design (H100): networking"}
+  nv-h100-layouts: {url: "https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/layouts.html", title: "NVIDIA DGX SuperPOD data center design (H100): layouts"}
+  nv-cabling-guide: {url: "https://docs.nvidia.com/dgx-superpod/design-guide-cabling-data-centers/latest/_downloads/007b75019903bb70b2c53693fceb9e15/TEMD025-DU10438001-CablingDataCenters.pdf", title: "NVIDIA Cabling Data Centers design guide (TEMD025)"}
+  nv-cabling-considerations: {url: "https://docs.nvidia.com/dgx-superpod/design-guide-cabling-data-centers/latest/considerations.html", title: "NVIDIA cabling design guide: considerations"}
+  nv-b300-ra: {url: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/dgx-superpod-architecture.html", title: "NVIDIA DGX SuperPOD B300 reference architecture"}
+  nv-vr-ra: {url: "https://docs.nvidia.com/dgx-superpod-reference-architecture-with-dgx-vera-rubin-nvl72.pdf", title: "NVIDIA DGX SuperPOD reference architecture with DGX Vera Rubin NVL72"}
+  nv-gb200-ocp: {url: "https://developer.nvidia.com/blog/nvidia-contributes-nvidia-gb200-nvl72-designs-to-open-compute-project", title: "NVIDIA blog: GB200 NVL72 designs contributed to OCP"}
+  nv-gb200-blog: {url: "https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/", title: "NVIDIA blog: GB200 NVL72"}
+  nv-era-nvl72-oob: {url: "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/network-logical-architecture.html", title: "NVIDIA Enterprise RA NVL72: network logical architecture"}
+  credo-aec: {url: "https://credosemi.com/wp-content/uploads/Credo_AEC_800G_SPAN_O_O_RHS_Product_Brief_2025Sept26.pdf", title: "Credo 800G AEC SPAN product brief"}
+  cisco-800g: {url: "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/osfp-800g-transceiver-modules-ds.pdf", title: "Cisco OSFP 800G transceiver modules data sheet"}
+  jabil-1p6t: {url: "https://jabil.com/dam/jcr:9e9b1eaf-b060-46a1-aca4-e62e12133b8f/Jabil_1.6T%20DR8-DR8+-2xDR4-2xDR4+%20Transceiver%20Datasheet_05.pdf", title: "Jabil 1.6T DR8 / 2xDR4 transceiver data sheet"}
+  jabil-aoc: {url: "https://jabil.com/dam/jcr:77a0337a-4d3a-423b-82cf-2cab1bf6ee15/Jabil_800G%20Active%20Optical%20Cable_02.pdf", title: "Jabil 800G active optical cable"}
+  te-224g: {url: "https://www.te.com/content/dam/te-com/documents/consumer-devices/global/ddn-fly-osfp-224g-copper-cable-assemblies.pdf", title: "TE OSFP 224G copper cable assemblies"}
+  volex-dac: {url: "https://www.volex.com/media/fyop0pca/volex-16t-osfp1600-passive-dac-data-sheet.pdf", title: "Volex 1.6T OSFP1600 passive DAC"}
+  volex-acc: {url: "https://www.volex.com/media/oxtf5qtp/volex-16t-osfp1600-acc-cable-data-sheet.pdf", title: "Volex 1.6T OSFP1600 ACC"}
+  ieee-dj: {url: "https://www.ieee802.org/3/dj/projdoc/objectives_P802d3dj_240314.pdf", title: "IEEE P802.3dj objectives"}
+  ieee-df: {url: "https://www.ieee802.org/3/df/proj_doc/objectives_P802d3df_221117.pdf", title: "IEEE P802.3df objectives"}
+  siemon-sm: {url: "https://files.siemon.com/en/whitepaper/23-01-26-optimizing-new-short-reach-singlemode-deployments.pdf", title: "Siemon: optimising short-reach singlemode deployments"}
+  siemon-ai: {url: "https://files.siemon.com/en/guide/guide-siemon-emerging-ai-data-center-network-architectures-and-applications.pdf", title: "Siemon: emerging AI data centre network architectures"}
+  corning-96f: {url: "https://ecatalog.corning.com/optical-communications/US/en/Products/Fiber-Optic-Cable-Assemblies/Multifiber-Cable-Assemblies/EDGE%E2%84%A2-Trunk/p/G909096GPNDDU100F", title: "Corning EDGE MTP trunk 96F SM"}
+  corning-144f: {url: "https://ecatalog.corning.com/optical-communications/US/en/Products/Fiber-Optic-Cable-Assemblies/Multifiber-Cable-Assemblies/EDGE%E2%84%A2-MTP%C2%AE-Trunk/p/G9090E4GPNDDU060F", title: "Corning EDGE MTP trunk 144F SM ultra-bendable"}
+  leviton-cat6a: {url: "https://leviton.com/content/dam/leviton/network-solutions/product_documents/product_specification/Leviton-Spec-RDT-Cat-6A-UTP-CMR-Cable.pdf", title: "Leviton BERK-TEK RDT Cat 6A U/UTP CMR"}
+  wiki-cat6: {url: "https://en.wikipedia.org/wiki/Category_6_cable", title: "Category 6 cable (Wikipedia, citing TIA-568)"}
+  lcom-loss: {url: "https://www.l-com.com/resources/blog/insertion-loss-return-loss-fiber-links", title: "L-com: insertion loss and return loss (citing TIA-568.3-D)"}
+  cablesplus-ull: {url: "https://store.cablesplususa.com/cabling-insider-blog/ultralow-loss-fiber-connectivity-why-it-matters-in-modern-data-centers/", title: "Cables Plus: ultra-low-loss fibre connectivity"}
+  panduit-nvidia: {url: "https://www.panduit.com/content/dam/panduit/en/fiber-optic-systems/documents/fbag15-sa-eng-nvidia-ai/nvidia-ai-web-fbag15-sa-eng.pdf", title: "Panduit: NVIDIA AI infrastructure guide"}
+  panduit-wp: {url: "https://www.panduit.com/content/dam/panduit/en/fiber-optic-systems/documents/fbat9-sa-eng-ai-network-performance-testing-white-paper/white%20paper/ai-network-performance-testing-white-paper-web-fbat9-sa-eng.pdf", title: "Panduit: AI network performance testing white paper"}
+  panduit-fr2x2: {url: "https://www.panduit.com/content/dam/panduit/en/wire-routing-management-protection/documents/fiberrunner-2x2-routing-system-frsp19-ww-eng/fiberrunner-2x2-routing-system-na-frsp19-ww-eng.pdf", title: "Panduit FiberRunner 2x2"}
+  panduit-fr4x4: {url: "https://www.panduit.com/content/dam/panduit/en/wire-routing-management-protection/documents/fiberrunner-4x4-routing-system-frsp16-ww-eng/fiberrunner-4x4-routing-system-na-frsp16-ww-eng.pdf", title: "Panduit FiberRunner 4x4"}
+  panduit-fr6x4: {url: "https://www.panduit.com/content/dam/panduit/en/wire-routing-management-protection/documents/fiberrunner-6x4-lszh-routing-system-na-frsp30-ww-eng/fiberrunner-6x4-lszh-routing-system-na-frsp30-ww-eng.pdf", title: "Panduit FiberRunner 6x4"}
+  panduit-fr12x4: {url: "https://www.panduit.com/content/dam/panduit/en/wire-routing-management-protection/documents/fiberrunner-12x4-routing-system-na-frsp21-ww-eng/fiberrunner-12x4-routing-system-na-frsp21-ww-eng.pdf", title: "Panduit FiberRunner 12x4"}
+  panduit-fr24x4: {url: "https://www.panduit.com/content/dam/panduit/en/wire-routing-management-protection/documents/fiberrunner-24x4-lszh-routing-system-na-frsp29-ww-eng/fiberrunner-24x4-lszh-routing-system-na-frsp29-ww-eng.pdf", title: "Panduit FiberRunner 24x4"}
+  panduit-basket: {url: "https://www.panduit.com/content/dam/panduit/en/wire-routing-management-protection/documents/frag01-sa-eng-wire-basket-overhead-cable-tray/wire-basket-overhead-cable-tray-web-frag01-sa-eng.pdf", title: "Panduit wire basket overhead cable tray"}
+  usconec-mmc: {url: "https://www.usconec.com/media/hohfpwn1/mmc_brochure.pdf", title: "US Conec MMC brochure"}
+  leviton-mmc: {url: "https://leviton.com/markets/data-centers/hyperscale-ai-network-infrastructure/mmc", title: "Leviton STRATA MMC"}
+  commscope-order: {url: "https://commscope.com/globalassets/digizuite/1008695-ai-ordering-guide-co-119128-en.pdf", title: "CommScope AI ordering guide"}
+  commscope-nvl72: {url: "https://webresources.commscope.com/download/assets/CO-120443-EN_NVIDIA+NVL72+DC+Ordering+Guide.pdf/e6cd640a10b611f1944a3a47d01923dd", title: "CommScope NVIDIA NVL72 data centre ordering guide"}
+  commscope-wp: {url: "https://COMMSCOPE.COM/globalassets/digizuite/973303-ai-data-centers-wp-117872-en.pdf", title: "CommScope: AI data centers white paper"}
+  ocp-colo: {url: "https://www.opencompute.org/documents/colo-facility-guidelines-for-deployment-of-open-racks-v4-0-pdf", title: "OCP colo facility guidelines for deployment of open racks v4.0"}
+  iso14763-2: {url: "https://www.ieee802.org/3/bq/public/sep14/flatman_3bq_01_0914.pdf", title: "Flatman, IEEE 802.3bq: reproduction of ISO/IEC 14763-2 (FDIS) separation tables"}
+  ascas009: {url: "https://www.commsalliance.com.au/wp-content/uploads/2025/06/S009_2020.pdf", title: "AS/CA S009:2020 Installation requirements for customer cabling (Wiring Rules)"}
+  tmu-spec: {url: "https://www.torontomu.ca/content/dam/ccs/services/cabling/27_05_36_tmu_final.pdf", title: "Toronto Metropolitan University 27 05 36 cable trays for communications"}
+  gmu-spec: {url: "https://facilities.gmu.edu/wp-content/uploads/DIV-27-05-36-Cable-Tray-for-Communications-Systems.pdf", title: "George Mason University 27 05 36 cable tray"}
+  houston-spec: {url: "https://houstontx.gov/sites/default/files/migrated/hits/dc-standards/270528-INTERIOR-PATHWAYS-FOR-COMMUNICATIONS-SYSTEMS.pdf", title: "City of Houston 27 05 28 interior pathways"}
+  msu-guide: {url: "https://montana.edu/uit/wiringguidelines/horiz-cabling-support-struct.html", title: "Montana State University wiring guidelines"}
+  exam-bicsi: {url: "https://open-exam-prep.com/study-guides/bicsi-dcdc/ch10-communications-cabling/sec04-pathways-fill-ratios-emi-separation", title: "BICSI DCDC study guide: pathways, fill ratios, EMI separation (secondary summary of TIA-569, NEC)"}
+  exam-rcdd: {url: "https://open-exam-prep.com/study-guides/bicsi-rcdd/specialized-environments/data-centers", title: "BICSI RCDD study guide: data centres (secondary summary of TIA-942)"}
+  nec-392: {url: "https://solar365.com/green-homes/national-electric-code-2008/cable-trays/page/0/4", title: "NEC 2008 Article 392 cable trays (reproduction)"}
+  osha-sprinkler: {url: "https://osha.gov/laws-regs/standardinterpretations/2008-09-29", title: "OSHA 29 CFR 1910.159(c)(10) interpretation (18 in below sprinklers)"}
+  cse-nfpa13: {url: "https://www.csemag.com/sprinkler-installations-and-obstructions/", title: "CSE magazine: NFPA 13 sprinklers and obstructions"}
+  commscope-blog-942: {url: "https://www.commscope.com/blog/2011/where-to-place-your-data-center-cabling-overhead-or-underfloor-is-one-better-than-the-other/", title: "CommScope blog: overhead or underfloor (cites TIA-942)"}
+  legrand-containment: {url: "https://www.legrand.com/datacenter/au-en/faq/how-are-cable-openings-power-whips-and-overhead-trays-handled", title: "Legrand: containment, power whips and overhead trays"}
+  snaketray: {url: "https://www.snaketray.com/wp-content/uploads/2026/03/Cable-Pathway-Systems-for-Modern-Data-Centers.pdf", title: "Snake Tray: cable pathway systems for modern data centers"}
+  nexans-lan: {url: "../sd-dc/cables/data_comms_cables.md", title: "sd-dc cables/ (Nexans AU catalogue transcription), Cat6 underground 6.3 mm, 4.15 kg/100 m", accessed: "repo file"}
+
+# --------------------------------------------------------------------------------------------- engine (code reads)
+engine:
+  version: sd-dc/cabling-rules@0.1
+  # fabric -> technology class for media rows. "auto" classes ib/ethernet fabrics from layout.fabric_roles[].tech:
+  # XDR -> ib-xdr (200G/lane), NDR -> ib-ndr, 'SN6'/'1.6T'/'Spectrum-6' -> eth-200g, other Ethernet -> eth-100g.
+  fabric_tech: {ib: auto, ew: auto, conv: auto, stor: auto, inband: auto, eth: auto, oob: oob, nvlink: nvlink}
+  default_speed_gbps: {stor: 400, inband: 400, conv: 400, eth: 400}   # assumption: links that carry no speed
+  media_preference: [dac, acc, aec, aoc, mmf, smf]                      # order of trial, not a recommendation
+  reach_use_frac: 0.9        # nv-cabling-guide: "keep runs under 90% of media max distance"
+  oob: {channel_max_m: 100}  # wiki-cat6: 90 m permanent link + 10 m cords
+  length: {service_loop_mm: 500, slack: 0.1, plinth_mm: 100, round_m: 0.1}   # same as core hall.cable_rule (assumption)
+  tiers:
+    power: {type: busway, z_above_rack_mm: 300, depth_mm: 150}                 # 300: tmu-spec tray to cabinet top; busway depth 150 assumption
+    copper: {type: wire-basket, z_above_rack_mm: 750, lateral_from_front_frac: 0.35}   # power top + 300 (tmu-spec tier spacing)
+    fibre: {type: fibre-runner, z_above_rack_mm: 1160, lateral_from_front_frac: 0.15}  # copper top + 300; front/top feed: ocp-colo
+    cross_every_racks: 8     # assumption: a bridge tray between rows every 8 racks plus both row ends (nv-h100-layouts: "route to nearest bridge between rows")
+    end_offset_mm: 300       # assumption
+  tray_types:
+    wire-basket:             # panduit-basket: widths 4..36 in, 4 in sidewall; fitting radius not published (null)
+      fill_limit_pct: 50     # nv-h100-net: do not fill trays above 50%; exam-bicsi (TIA-569 summary) 50% max, 25% initial design
+      max_parallel: 4
+      load_growth: 0.25      # sd-dc trays/tray.py SupportOptions.growth (spare capacity on the cable load)
+      sizes:
+        - {width_mm: 102, depth_mm: 102, fitting_radius_mm: null}
+        - {width_mm: 152, depth_mm: 102, fitting_radius_mm: null}
+        - {width_mm: 203, depth_mm: 102, fitting_radius_mm: null}
+        - {width_mm: 305, depth_mm: 102, fitting_radius_mm: null, load_ratings: [[1219, 151.8], [1524, 125.0], [1829, 111.6], [2134, 84.8]]}   # panduit-basket PWB4X12 102/84/75/57 lb/ft at 4/5/6/7 ft
+        - {width_mm: 457, depth_mm: 102, fitting_radius_mm: null}
+        - {width_mm: 610, depth_mm: 102, fitting_radius_mm: null}
+        - {width_mm: 762, depth_mm: 102, fitting_radius_mm: null}
+        - {width_mm: 914, depth_mm: 102, fitting_radius_mm: null}
+    fibre-runner:            # Panduit FiberRunner channel areas (panduit-fr*); 2x2 fittings 2 in radius, 24x4 3 in
+      fill_limit_pct: 50
+      max_parallel: 4
+      sizes:
+        - {name: "2x2", width_mm: 51, depth_mm: 51, area_mm2: 2195, fitting_radius_mm: 51}
+        - {name: "4x4", width_mm: 102, depth_mm: 102, area_mm2: 11354, fitting_radius_mm: null}
+        - {name: "6x4", width_mm: 152, depth_mm: 102, area_mm2: 15354, fitting_radius_mm: null}
+        - {name: "12x4", width_mm: 305, depth_mm: 102, area_mm2: 32900, fitting_radius_mm: null}
+        - {name: "24x4", width_mm: 610, depth_mm: 102, area_mm2: 63613, fitting_radius_mm: 76}
+  separation:
+    power_data_min_mm: 300     # houston-spec 305 mm parallel to power; gmu-spec 305; tmu-spec 300 mm <1 kV distribution
+    tier_clear_min_mm: 300     # tmu-spec 300 mm between tiers
+    access_above_top_mm: 300   # tmu-spec / msu-guide / houston-spec 300-305 mm above tray (TIA-942 per commscope-blog-942: 457)
+  clearances:
+    sprinkler_below_deflector_mm: 457   # osha-sprinkler / cse-nfpa13 (NFPA 13): 18 in
+    containment_roof_mm: 300            # assumption, taken equal to tray-to-cabinet-top (tmu-spec)
+    ceiling_mm: null                    # project input
+  structured:
+    mode: auto
+    # No source gives a numeric cut-over (see report section 4). Default: on above one NVIDIA SU of GPUs (B300 SU 512,
+    # Vera Rubin NVL72 SU 576: nv-b300-ra, nv-vr-ra), reading Panduit's "as the network grows from one to multiple
+    # clusters" (panduit-wp). OCP's "home-run only for 1 to 2 racks" (ocp-colo) is metric racks gt 2.
+    auto:
+      any:
+        - {metric: gpus, gt: 576}
+    patchable_media: [mmf, smf]         # nv-cabling-guide: AOCs are not compatible with optical patch panels
+    convert_aoc: true
+    fabrics: [ib, ew, conv, stor, inband, eth]
+    mated_pairs_added: 2                # two panels per link (port-cord-panel-trunk-panel-cord-port)
+    loss_per_mated_pair_db: 0.35        # nv-mfp7e30 MPO-12/APC <= 0.35 dB; lcom-loss low-loss MPO 0.35, TIA max 0.75
+    fibre_loss_db_per_km: {smf: 0.4, mmf: 3.0}   # siemon-sm 0.2 dB / 500 m; lcom-loss MMF 850 nm 3.0 dB/km
+    budget_db: {smf: 3.0, mmf: 1.7}     # cisco-800g DR8 3.0 dB, VR8 OM4 1.7 dB; siemon-sm DR4 3 dB
+    trunk_fibres: [96, 144]             # sizes with published OD and weight (corning-96f, corning-144f)
+    trunk_od_mm: {"96": 11.9, "144": 12.5}
+    trunk_kg_m: {"96": 0.111, "144": 0.122}
+    trunk_bend_radius_mm: {"96": 59.5, "144": 62.5}   # operation (installed); installation 178.5 / 187.5
+    link_fibres: 8                      # DR4 per 400G/800G port: nv-mms4x00-nm "using 8 single mode fibers"
+    panel_ports_per_ru: 72              # usconec-mmc: 1RU max 72 MPO ports (264 with MMC)
+    cord_slack_m: 1.0                   # assumption
+  objective: {max_weight: 1.0, quadratic_l0_m: 30.0, media_cost: null}
+
+# --------------------------------------------------------------------------------------------- media reach (code reads)
+# tech: ib-xdr | ib-ndr | eth-100g | eth-200g. speeds: link speeds in the layout (Gb/s) the row applies to.
+# use: false keeps a fact in the file that the engine does not offer as a choice.
+media:
+  - {tech: [ib-xdr], speeds: [800, 1600], media: dac, form: "1.6T/800G OSFP passive DAC", max_m: 0.7, use: false, src: nv-interconnect, quote: "passive DAC cables have a maximum usable length of under 0.7 meters", note: "NVIDIA table lists XDR max DAC reach n/a"}
+  - {tech: [ib-xdr], speeds: [800, 1600], media: acc, form: "1.6T/800G OSFP LACC", max_m: 2.5, src: nv-interconnect, quote: "1.6T/800G OSFP | Max DAC reach n/a | Max LACC reach 2.5 m"}
+  - {tech: [ib-xdr], speeds: [1600], media: acc, form: "MCA4K50 OSFP-OSFP 1.6T ACC (switch to switch)", max_m: 3.0, use: false, src: nv-mca4k50, quote: "980-9IAM3-00X003 | 3.0 | 26AWG"}
+  - {tech: [ib-xdr], speeds: [800], media: acc, form: "MCA7K10 1.6T to 2x800G ACC splitter", max_m: 2.0, use: false, src: nv-mca7k10, quote: "MCA7K10 | up to 2"}
+  - {tech: [ib-xdr], speeds: [800, 1600], media: aec, form: "1.6T OSFP AEC (switch to switch)", max_m: 3, src: nv-interconnect, quote: "enabling reach up to three meters, primarily for switch-to-switch connections"}
+  - {tech: [ib-xdr], speeds: [800, 1600], media: smf, form: "OSFP 2xDR4 (MMS4A00 / MMS4C1x), MPO-12/APC", max_m: 500, src: nv-mms4a00, quote: "Maximum reach: 500-meters", note: "reach assumes two patch panels / four connectors"}
+  - {tech: [ib-xdr, eth-200g], speeds: [800, 1600], media: smf, form: "OSFP 2xFR4 (MMS4A50), duplex LC", max_m: 2000, use: false, src: nv-mms4a50, quote: "maximum fiber reach of 2,000-meters"}
+  - {tech: [ib-ndr, eth-100g], speeds: [400, 800], media: dac, form: "800G/400G OSFP passive DAC", max_m: 3, src: nv-interconnect, quote: "800G/400G OSFP | Max DAC reach 3 m | Max LACC reach 5 m", note: "MCP4Y10 parts list 0.5-2 m (nv-mcp4y10); MCP7Y00 splitter to 3 m"}
+  - {tech: [eth-100g], speeds: [400], media: dac, form: "400G QSFP-DD passive DAC", max_m: 2.5, use: false, src: nv-interconnect, quote: "400G QSFP-DD | Max DAC reach 2.5 m"}
+  - {tech: [ib-ndr, eth-100g], speeds: [400, 800], media: acc, form: "800G/400G OSFP LACC (MCA4J80)", max_m: 5, src: nv-mca4j80, quote: "extend the length to 3, 4, and 5 meters"}
+  - {tech: [eth-100g], speeds: [400, 800], media: aec, form: "800G OSFP AEC (Credo SPAN)", max_m: 7.0, src: credo-aec, quote: "Length of Copper AEC 4.0m - 7.0m"}
+  - {tech: [eth-100g], speeds: [400, 800], media: aoc, form: "800G OSFP AOC (Jabil, 850 nm VCSEL)", max_m: 50, src: jabil-aoc, quote: "interconnections inside datacenter at 800Gb/s up to 50m", note: "no current NVIDIA NDR/XDR AOC found on networking-docs"}
+  - {tech: [ib-ndr, eth-100g], speeds: [400, 800], media: mmf, form: "OSFP 2xSR4 (MMA4Z00-NS), OM4", max_m: 50, src: nv-mma4z00, quote: "30m using OM3 fiber ... 50m using OM4 fiber"}
+  - {tech: [eth-100g], speeds: [800], media: mmf, form: "800GBASE-VR8 OSFP, OM4", max_m: 50, use: false, src: cisco-800g, quote: "800GBASE-VR8, Dual MPO-12 APC, 30/50m (OM3/OM4)"}
+  - {tech: [ib-ndr, eth-100g], speeds: [400, 800], media: smf, form: "OSFP 2xDR4 (MMS4X00-NM), MPO-12/APC", max_m: 500, src: nv-mms4x00-nm, quote: "maximum fiber reach of 500-meters using 8 single mode fibers"}
+  - {tech: [ib-ndr, eth-100g], speeds: [400, 800], media: smf, form: "OSFP 2xDR4 short (MMS4X00-NS)", max_m: 100, use: false, src: nv-mms4x00-ns, quote: "Maximum reach: 100m"}
+  - {tech: [ib-ndr, eth-100g], speeds: [400, 800], media: smf, form: "OSFP 2xFR4 (MMS4X50-NM)", max_m: 2000, use: false, src: nv-mms4x50, quote: "maximum fiber reach of 2,000-meters"}
+  - {tech: [eth-200g], speeds: [800, 1600], media: dac, form: "OSFP 224G passive DAC (TE)", max_m: 1.3, src: te-224g, quote: "DAC can reach up to 1.3 meters", note: "Volex lists 0.5-1.5 m (1.5 m preliminary, volex-dac); IEEE 802.3dj objective 'at least 1.0 m' (ieee-dj)"}
+  - {tech: [eth-200g], speeds: [800, 1600], media: acc, form: "OSFP 224G ACC (TE)", max_m: 2.5, src: te-224g, quote: "ACC extend the range from 1.2 to 2.5 meters", note: "Volex ACC to 2.5 m (volex-acc)"}
+  - {tech: [eth-200g], speeds: [1600], media: smf, form: "OSFP 2xDR4 1.6T TRO (MMS4B10-XM)", max_m: 500, src: nv-mms4b10, quote: "Maximum reach: 500-meters"}
+  - {tech: [eth-200g], speeds: [800], media: smf, form: "800G DR4 (200G/lane, IEEE 802.3dj 500 m objective)", max_m: 500, src: ieee-dj, quote: "over 4 pairs of SMF with lengths up to at least 500 m", verified: partial}
+  - {tech: [eth-200g], speeds: [1600], media: smf, form: "1.6T DR8+ / 2xDR4+ (Jabil)", max_m: 2000, use: false, src: jabil-1p6t, quote: "Operating link reach DR8+/2xDR4+ product variant 2 - 2000 m"}
+
+# ------------------------------------------------------------------------------------------- physical (code reads)
+# key: media or media@speed. od_mm outer diameter; bend_radius_mm minimum installed (static); kg_m; fibres per link.
+physical:
+  dac: {od_mm: 8.9, bend_radius_mm: 89, kg_m: null, src: nv-mcp4y10-spec, quote: "2.0 | 26AWG, 2x8pairs | 8.9 | 89 | 156", note: "30AWG (to 1.5 m) is 7.2 mm / 72 mm; weight not published"}
+  acc: {od_mm: 8.9, bend_radius_mm: 89, kg_m: null, src: nv-mca4j80, note: "MCA4J80 26AWG 5 m: 8.9 mm, 89 mm"}
+  acc@1600: {od_mm: 11.5, bend_radius_mm: 90, kg_m: null, src: nv-mca4k50, quote: "26AWG, 2x8pairs | 10.5-11.5 | 90"}
+  acc@800: {od_mm: 10.0, bend_radius_mm: 90, kg_m: null, src: nv-mca7k10, quote: "26AWG, 2x8pairs | 9-10 | 14-15 | 90 | 100", note: "single-end OD of the MCA7K10 splitter; combined end 14-15 mm, 100 mm"}
+  aec: {od_mm: null, bend_radius_mm: null, kg_m: 0.08, od_fallback: dac, src: credo-aec, note: "kg/m derived from the Credo assembly weights (500 g at 4 m, 740 g at 7 m); OD and bend radius not published, fill uses the DAC OD"}
+  aoc: {od_mm: 3.0, bend_radius_mm: 30, kg_m: 0.009, src: nv-h100-net, quote: "AOC 3.0 +/- 0.4 mm; 0.009 kg/m", note: "bend radius from the NVIDIA MFA7U10 400G AOC page"}
+  smf: {od_mm: 3.0, bend_radius_mm: 30, kg_m: 0.009, fibres: 8, src: nv-mfp7e30, quote: "3 ± 0.2 ... Minimum bending radius 30 ... Anywhere on the cable", note: "MPO-12/APC SM cable, 8 fibres used; kg/m not published, taken equal to the 3 mm AOC (nv-h100-net) - assumption"}
+  mmf: {od_mm: 3.0, bend_radius_mm: 30, kg_m: 0.009, fibres: 8, src: nv-mfp7e10, quote: "3 ± 0.2 mm ... Minimum bending radius 30 mm", note: "kg/m as smf (assumption)"}
+  cat6a: {od_mm: 6.22, bend_radius_mm: 25, kg_m: 0.043, src: leviton-cat6a, quote: "Nom. Cable Diameter 0.245 (6.22) ... Nom. Cable Weight 29 (43) kg/km", note: "average Cat 6A 6.6 mm per Leviton; sd-dc cables/ Cat6 6.3 mm 4.15 kg/100 m (nexans-lan)"}
+  default: {od_mm: 8.0, bend_radius_mm: null, kg_m: null, note: "assumption for media without data"}
+
+# ----------------------------------------------------------------------------------------- research facts (report)
+nvlink:
+  - {fact: "GB200 NVL72: four NVLink cartridges at the rear of the rack with over 5,000 copper cables; rack-only", src: nv-gb200-ocp}
+  - {fact: "NVLink 5 domain up to 576 GPUs; no media or reach published for multi-rack NVLink", src: nv-gb200-blog}
+  - {fact: "GB300 NVL72 NVLink domain is the 72-GPU rack", src: nv-gb200-blog}
+oob:
+  - {fact: "Twisted pair channel 100 m = 90 m permanent link + 10 m cords (TIA-568.2-D)", max_m: 100, src: wiki-cat6}
+  - {fact: "Cat6 carries 10GBASE-T to 55 m; Cat6A to 100 m", src: wiki-cat6}
+  - {fact: "NVIDIA ERA NVL72 OOB: SN2201 48x 1 Gb RJ45 + 4x 100 Gb", src: nv-era-nvl72-oob}
+loss:
+  - {fact: "IEEE max channel insertion loss: SR4 100 m 1.9 dB; DR4 500 m 3.0 dB incl. 0.2 dB fibre; FR4 2 km 4.0 dB incl. 0.8 dB fibre; LR4 10 km 6.3 dB", src: siemon-sm}
+  - {fact: "DR4 reflectance: at -45 dB per mated connector only 4 connectors; at -49 dB up to 10", src: siemon-sm}
+  - {fact: "NVIDIA DR/FR optics reach assumes two optical patch panels or four optical connectors in the link", src: nv-mms4b10}
+  - {fact: "NVIDIA MPO-12/APC fibre cable connector loss <= 0.35 + 0.0004 x L(m) dB", src: nv-mfp7e30}
+  - {fact: "TIA-568.3-D mated pair max 0.75 dB; low-loss MPO commonly 0.35 dB", src: lcom-loss, verified: secondary}
+  - {fact: "IEEE 802.3df allows about 1.5 dB connector loss for 800GBASE-SR8 and about 2.5 dB for DR8", src: panduit-wp}
+  - {fact: "Derived: DR channel 3.0 - 0.2 fibre = 2.8 dB for connections = 3 mated pairs at 0.75, 5 at 0.5, 8 at 0.35 dB", src: siemon-sm, derived: true}

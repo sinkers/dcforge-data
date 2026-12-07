@@ -1,0 +1,113 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: pure-flashblade-s500-r2
+category: it.storage.node
+vendor: Pure Storage (Everpure)
+model: FlashBlade//S500 (R2 blades) chassis
+family: FlashBlade//S
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 5U chassis, up to 10 blades x 4 DirectFlash Modules; 2x XFM (1U each) for multi-chassis
+status: shipping
+announced: null
+description: 'FlashBlade//S500 R2: 5U, 10 blades, up to 4 DFMs per blade (24/48/75 TB), up to 300 TB raw per blade. Typical 2,600 W per chassis,
+  XFM 310 W each. Uplinks 16x 400GbE via 2x XFM-8400 in the B300 SuperPOD RA. Minimum 7 blades.'
+lod: 0
+public: true
+confidence: estimate
+ru: 5
+mount: rack
+envelope_mm:
+  w: 447
+  d: 813
+  h: 221
+depth_mm: 813
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - pure-fbs-ds
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - pure-fbs-ds
+  typical_kw:
+    v: 2.6
+    conf: published
+    src:
+    - pure-fbs-ds
+  basis: typical per chassis; XFM 310 W each extra
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 3000
+    conf: derived
+    src:
+    - pure-fbs-ds
+    note: 10 blades x 300 TB max
+  ra_example_raw_tb:
+    v: 1651.6
+    conf: published
+    src:
+    - pure-b300-ra
+    note: 'B300 SuperPOD 1 SU: 10 blades x 3 DFM x 37.5 TB (as stated)'
+performance:
+  read_gbs:
+    v: null
+    conf: not_published
+    src:
+    - pure-fbs-ds
+    note: no per-chassis GB/s in documents read
+  min_blades:
+    v: 7
+    conf: published
+    src:
+    - pure-fbs-ds
+  nvidia_cert:
+    v: Foundation, Enterprise, NCP, DGX SuperPOD
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 16
+  speed_gbps: 400
+  connector: null
+  fabric_role: storage
+  note: via 2x XFM-8400 (B300 RA)
+sources:
+- key: pure-fbs-ds
+  kind: datasheet
+  title: FlashBlade//S datasheet PS2266-02
+  url: https://wwt.com/api-new/attachments/66f41b86f89a58bbddf20f53/file
+  date: 2024-05
+  accessed: '2026-12-07'
+  public: true
+  section: p4 Table 1
+- key: pure-b300-ra
+  kind: reference_architecture
+  title: Reference design NVIDIA DGX B300 SuperPOD with FlashBlade//S R2
+  url: https://www.everpuredata.com/content/dam/pdf/en/reference-architectures/ra-reference-design-nvidia-dgx-b300-superpod-flashblade-s-r2.pdf
+  date: 2025-11
+  accessed: '2026-12-07'
+  public: true
+  section: p9-10
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

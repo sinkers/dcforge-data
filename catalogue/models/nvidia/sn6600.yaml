@@ -1,0 +1,56 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: nvidia-sn6600
+category: it.network.switch.ethernet
+vendor: NVIDIA
+model: Spectrum-6 SN6600 (air, AC)
+family: Spectrum-6 SN6000
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 3U switch
+status: announced
+announced: '2026-03-16'
+description: 102.4 Tb/s, single Spectrum-6 ASIC, 64 OSFP (128x 800GbE / 256x 400GbE / 512x 200GbE), 1 QSFP112 + 2 SFP28 service ports, 3RU AC-powered air-cooled,
+  connector-to-power airflow, 'up to 4 kW maximum system power'.
+lod: 0
+public: true
+confidence: published
+ru: 3
+mount: rack
+power:
+  nameplate_kw:
+    v: 4.0
+    conf: published
+    src:
+    - nv-vr-ra-net
+  typical_kw: null
+  basis: RA Networking Hardware page
+cooling:
+  method: air
+  airflow: front-to-rear
+ports:
+- group: east-west
+  count: 64
+  speed_gbps: 1600
+  connector: OSFP
+  fabric_role: compute
+  note: 128 x 800GbE logical
+roles:
+- leaf
+- spine
+workload_roles: []
+sources:
+- key: nv-vr-ra-net
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Networking Hardware'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/networking-hardware
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-logical
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Network Logical Architecture'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/network-logical-architecture
+  accessed: '2026-12-07'
+  public: true

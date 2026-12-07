@@ -1,0 +1,47 @@
+{
+ "id": "generic-rack-48u-800x1200",
+ "spec": "catalogue/models3d/specs/generic-rack-48u-800x1200.yaml",
+ "model_file": null,
+ "vendor": "generic",
+ "model": "Generic 48U rack cabinet, 800 W x 1200 D x 2265 H mm",
+ "category": "it.rack",
+ "ru": 0,
+ "W": 800.0,
+ "D": 1200.0,
+ "H": 2265.0,
+ "faces": {},
+ "lod": 200,
+ "lod_note": "Generic EIA-310 19in cabinet frame for assembling racks: corner posts, top/base frames, front and rear mounting rails (450 mm opening), side panels (translucent), U marks every 5 U. No doors. Dimensions are typical catalogue values (e.g. APC NetShelter SX AR3300-series 48U: 2265 mm high), not one vendor's drawing.",
+ "tolerance_mm": null,
+ "tolerance_min_mm": null,
+ "method": [],
+ "sources": [
+  {
+   "key": "eia-310",
+   "kind": "other",
+   "title": "EIA/ECA-310-E cabinet, rack, panel standard: 19 in (482.6 mm) panel, 450 mm opening, 465.1 mm hole pitch, 1U = 44.45 mm",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "spec_sources": [
+  "eia-310"
+ ],
+ "aliases": [
+  "rack-48u-800x1200"
+ ],
+ "chassis": "rack",
+ "chassis_params": {
+  "u": 48,
+  "u1_z_mm": 90,
+  "rail_front_y_mm": 120,
+  "rail_rear_y_mm": 900,
+  "post_mm": 45
+ },
+ "assembly": null,
+ "colour": null,
+ "notes": null,
+ "estimated": true,
+ "warnings": [],
+ "flange_setback_mm": null,
+ "mount": null
+}

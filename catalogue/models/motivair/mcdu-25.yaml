@@ -1,0 +1,199 @@
+schema: sd-dc/equipment@0.2
+id: motivair-mcdu-25
+category: cooling.cdu.in_row
+vendor: Motivair (Schneider Electric)
+model: MCDU-25
+family: Motivair CDU
+part_numbers:
+- MCDU-25
+aliases: []
+platform: none
+cooling_variant: dlc
+form: floor-mount CDU (in-row footprint ~800 x 1080 mm)
+status: shipping
+announced: null
+description: Motivair floor-mount CDU, 606 kW at 32 C facility water / 45 C secondary; smallest of the floor range, 230 V 3-ph, top/bottom 2-1/2in
+  connections.
+lod: 0
+public: true
+confidence: published
+ru: 0
+mount: floor
+envelope_mm:
+  w: 800.1
+  d: 1079.5
+  h: 1870.1
+depth_mm: 1079.5
+weight_kg: null
+power:
+  nameplate_kw: null
+  basis: 'derived: FLA 8.89 A listed under 460V/3PH/60HZ row; supply option 230 V 3 ph - not converted'
+cooling:
+  method: liquid
+  capacity_kw: 606
+  capacity_basis: primary (building) supply 90 F (32.2 C); secondary 25 % PG 113/149 F (45/65 C)
+  airflow: passive
+  liquid_fraction_basis: not published by the vendor; the layout uses the architecture/facility default
+physical:
+  src:
+  - mot-cdu-br
+  conf: published
+  body:
+    w_mm:
+      v: 800.1
+      note: 31.5 in (Width)
+    d_mm:
+      v: 1079.5
+      note: 42.5 in (Length)
+    h_mm:
+      v: 1870.1
+      note: 73.625 in (Height)
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src:
+      - mot-cdu-br
+      note: dry/wet weight not in brochure
+electrical:
+  src:
+  - mot-cdu-br
+  conf: published
+  supply: 230 V / 3 ph / 50-60 Hz
+  fla_a:
+    v: 8.89
+    note: row heading 460V/3PH/60HZ
+  power_feeds: 2
+  redundant_ab_power: true
+  max_system_w:
+    v: null
+    conf: derived
+    src:
+    - mot-cdu-br
+    note: FLA 8.89 A listed under 460V/3PH/60HZ row; supply option 230 V 3 ph - not converted
+thermal:
+  src:
+  - mot-cdu-br
+  conf: published
+  cooling_method: liquid
+  airflow: passive
+  acoustics:
+    dba: 68
+    condition: at 3 ft (1 m), '<' value as printed
+  cdu:
+    type: liquid-to-liquid (stainless-steel heat exchanger), PLC controlled
+    capacity_points:
+    - kw: 606
+      basis: primary (building) supply 90 F (32.2 C); secondary 25 % PG 113/149 F (45/65 C)
+    - kw: 231
+      basis: primary (building) supply 105.8 F (41 C); secondary 25 % PG supply 113 F (45 C)
+    - kw: 168
+      basis: primary (building) supply 90 F (32.2 C); secondary 25 % PG 112/122 F (44.4/50 C)
+    - kw: 403
+      basis: primary (building) supply 45 F (7.2 C); secondary 60/84 F (15.6/28.9 C)
+    primary_flow_lpm:
+      v: 700.3
+      conf: derived
+      src:
+      - mot-cdu-br
+      note: 185 GPM nominal x 3.785
+    secondary_flow_lpm:
+      v: 454.2
+      conf: derived
+      src:
+      - mot-cdu-br
+      note: 120 GPM nominal x 3.785
+    pump_head_kpa:
+      v: 103.4
+      conf: derived
+      src:
+      - mot-cdu-br
+      note: 15 psi nominal available pump head x 6.895
+    pumps:
+      count: 2
+      optional_count: 1
+      redundancy: 2 std (N+1), 1 optional
+    vfd: true
+    filtration: optional secondary strainer
+    primary_flow_meter: 'yes'
+    secondary_flow_meter: calculated (footnote 7)
+    leak_detection:
+      standard: redundant WDS
+      optional: single
+    dew_point_monitoring: true
+    controls: PLC; BACnet, SNMP, Modbus
+    protocols:
+    - BACnet
+    - SNMP
+    - Modbus
+    fluids: 'water or glycol (custom fluids: consult factory)'
+    secondary_supply_range: 55-113 F+ (12.8-45 C+), ASHRAE W1-W5 (brochure text)
+  liquid:
+    coolant: water / PG25 (secondary)
+    connectors:
+    - id: primary-supply
+      type: pipe
+      size: 2-1/2in
+      location: Top/Bottom
+    - id: primary-return
+      type: pipe
+      size: 2-1/2in
+      location: Top/Bottom
+    - id: secondary-supply
+      type: pipe
+      size: 2-1/2in
+      location: Top/Bottom
+    - id: secondary-return
+      type: pipe
+      size: 2-1/2in
+      location: Top/Bottom
+    connectors_note: brochure gives one size for primary & secondary connections; optional connection types on request
+liquid_ports:
+- name: primary-supply
+  type: pipe
+  size: 2-1/2in
+  direction: in
+  face: top
+- name: primary-return
+  type: pipe
+  size: 2-1/2in
+  direction: out
+  face: top
+- name: secondary-supply
+  type: pipe
+  size: 2-1/2in
+  direction: out
+  face: top
+- name: secondary-return
+  type: pipe
+  size: 2-1/2in
+  direction: in
+  face: top
+geometry:
+  cad:
+  - format: null
+    url: https://www.motivaircorp.com/brochures/
+    access: none
+    note: brochures only on public site; ChilledDoor Partner Portal and Chiller Rep Portal (registration) not checked
+  bim: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+compliance:
+  certifications:
+  - UL
+  - CSA
+  - CE
+sources:
+- key: mot-cdu-br
+  kind: spec_sheet_pdf
+  title: Motivair by Schneider Electric - Coolant Distribution Units brochure (technical specifications table)
+  url: https://www.motivaircorp.com/uploads/files/brochures/CDU%20Nov2026%20Motivair%20by%20SE.pdf
+  version: CDU Nov2026
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: 'footnote 1: capacities rated with 100 % water; table rows state 25 % PG secondary - as printed'

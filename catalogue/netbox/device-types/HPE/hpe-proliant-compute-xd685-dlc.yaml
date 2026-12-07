@@ -1,0 +1,21 @@
+---
+manufacturer: HPE
+model: ProLiant Compute XD685 (direct liquid cooling)
+slug: hpe-proliant-compute-xd685-dlc
+part_number: S4R96A
+u_height: 5
+is_full_depth: true
+airflow: front-to-rear
+weight: 103.0
+weight_unit: kg
+comments: '5U direct-liquid-cooled 8-GPU server for HGX B200 (or H200), 2x AMD EPYC
+  9005, front I/O, 12 x 3000 W PSUs default for B200. 8 nodes per rack per HPE.
+
+
+  Sources: https://www.hpe.com/psnow/doc/a00073553enw, https://buy.hpe.com/us/en/compute/rack-servers/proliant-compute-xd600-servers/proliant-compute-xd600-server/hpe-proliant-compute-xd685/p/s4r96a,
+  https://www.hpe.com/'
+interfaces:
+- name: bmc
+  label: mLAN
+  type: 1000base-t
+  mgmt_only: true

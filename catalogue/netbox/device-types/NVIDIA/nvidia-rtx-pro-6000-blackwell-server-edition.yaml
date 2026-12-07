@@ -1,0 +1,20 @@
+---
+manufacturer: NVIDIA
+model: RTX PRO 6000 Blackwell Server Edition
+slug: nvidia-rtx-pro-6000-blackwell-server-edition
+part_number: 900-2G153-xx00-xxx (NVPN, board PG153 SKU 210)
+u_height: 0
+is_full_depth: false
+airflow: mixed
+weight: 1.194
+weight_unit: kg
+comments: 'Passively cooled FHFL dual-slot PCIe Gen5 x16 Blackwell GPU for servers
+  (RTX PRO Servers are built by OEMs; NVIDIA publishes no system spec of its own,
+  so the card is recorded). 96 GB GDDR7 ECC, 1,597 GB/s, 600 W max board power (300-600
+  W configurable; 450 W mode when the 16-pin cable is strapped for 450 W), one PCIe
+  CEM5 16-pin (12V-2x6 / 12VHPWR) auxiliary connector on the east edge, bidirectional
+  heat sink, MIG up to 4 instances, no NVLink, 4x DisplayPort 2.1b.
+
+
+  Sources: https://www.pny.com/en-eu/file%20library/professional/rtx-pro-6000-server-product-brief.pdf,
+  https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/'

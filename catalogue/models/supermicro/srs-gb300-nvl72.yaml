@@ -1,0 +1,264 @@
+# sd-dc/equipment@0.2 model file. Supermicro figures from supermicro.com datasheets/product pages (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: supermicro-srs-gb300-nvl72
+category: it.rack.nvl
+vendor: Supermicro
+model: SRS-GB300-NVL72
+family: SuperCluster
+part_numbers:
+- SRS-GB300-NVL72-M1
+- SRS-GB300-NVL72-M0
+aliases:
+- Supermicro NVIDIA GB300 NVL72 SuperCluster
+platform: gb300-nvl72
+cooling_variant: dlc
+form: 48U 19in NVL72 rack (600 x 1068 x 2236 mm)
+status: shipping
+announced: null
+description: 'Supermicro-integrated NVIDIA GB300 NVL72 rack: 18x 1U liquid-cooled compute trays (72 B300 GPUs, 36 Grace CPUs),
+  9 NVLink switch trays, 8x 1U 33 kW power shelves (6x 5.5 kW PSUs each, 4+4, 132 kW), cooled by in-rack 250 kW CDU, in-row
+  CDU (1.8 MW) or liquid-to-air sidecar.'
+lod: 0
+public: true
+confidence: published
+ru:
+  v: 48
+  conf: published
+  src:
+  - pp
+  note: 48U per product page; Supermicro LC solution guide (Mar 2025) shows GB200 NVL72 'in a 52U rack'
+mount: floor
+envelope_mm:
+  w: 600
+  d: 1068
+  h: 2236
+depth_mm: 1068
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - sc-gb300
+  - pp
+  note: 'Re-checked 2026-12-07 (stream F): no rack weight in the Sep 2025 datasheet, the product page or any rack-scale manual found. The auto-generated spec PDF https://www.supermicro.com/en/products/system/datasheet/srs-gb300-nvl72 (generated 2026-12-01) says "Gross Weight: 65.5 lbs (29.7 kg) Net Weight: 48.5 lbs (22 kg)" beside template data ("Motherboard Super X14-TEST", 2x 2700 W PSUs) - not a rack weight, not used. Cisco resale datasheet for this rack: "verify delivery path, floor loading", packaging weight on request. For planning use the OEM builds of the same NVIDIA reference rack (Lenovo 1,580 kg, ASUS 1,600 kg net), see reports/2026-12-07-nvl72-rack-weight-and-floor-loading.md'
+power:
+  nameplate_kw:
+    v: 132
+    conf: published
+    src:
+    - sc-gb300
+    note: 8x 33 kW shelves in 4+4 = 132 kW usable
+  typical_kw:
+    v: 132
+    conf: published
+    src:
+    - sc-gb300
+    note: operating power 132-140 kW
+  basis: power-shelf capacity 4 x 33 kW; operating 132-140 kW
+  psu:
+    count: 48
+    rating_w: 5500
+    redundancy: 4+4 shelves
+cooling:
+  method: dlc
+  airflow: front-to-rear
+  liquid_fraction: null
+gpus:
+  model: B300
+  count: 72
+  hbm_gb: 288
+ports:
+- group: east-west
+  count: 72
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8 SuperNIC
+  fabric_role: compute
+- group: north-south
+  count:
+    v: null
+    conf: published
+    src:
+    - sc-gb300
+    note: up to 2 BlueField-3 per tray (36 per rack)
+  speed_gbps: 200
+  nic: BlueField-3
+  fabric_role: converged
+- group: bmc
+  count: null
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+  note: out-of-band 1G/10G IPMI switch per rack
+contains:
+- item: supermicro-ars-121gl-nb3-lc
+  qty: 18
+  u: null
+  note: 1U compute trays, 10 above and 8 below the NVLink switch trays (datasheet figure); U numbers not published
+- item: nvidia-nvlink-switch-tray
+  qty: 9
+  u: null
+  note: NVLink switch trays; Supermicro gives no tray model number
+- item: supermicro-power-shelf-33kw
+  qty: 8
+  u: null
+  note: 1U 33 kW, 6x 5.5 kW PSUs, built-in capacitor; not modelled as a file (no part number published)
+- item: supermicro-in-rack-cdu-250kw
+  qty: 1
+  u: null
+  note: option (in-rack CDU); alternatives in-row CDU or sidecar
+- item: supermicro-vertical-cdm
+  qty: 2
+  u: 0
+  note: per Liquid Cooling Solution Guide GB200 NVL72 BOM
+physical:
+  src:
+  - sc-gb300
+  - pp
+  conf: published
+  body:
+    w_mm: 600
+    d_mm: 1068
+    h_mm: 2236
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb300
+      - pp
+  rack:
+    standard: NVIDIA NVL rack (19in EIA mounting)
+electrical:
+  src:
+  - sc-gb300
+  conf: published
+  max_system_w:
+    v: 140000
+    conf: published
+    src:
+    - sc-gb300
+    note: top of operating power range 132-140 kW
+  typical_system_w:
+    v: 132000
+    conf: published
+    src:
+    - sc-gb300
+    note: bottom of operating power range
+  power_shelf:
+    item: supermicro-power-shelf-33kw
+    count: 8
+    redundancy: 4+4
+    note: 1U 33 kW, 6x 5.5 kW PSUs each
+  busbar:
+    voltage_v:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb300
+    kind: NVL
+  note: Facility feed (PDU/whip) for the power shelves not published; B300 SuperCluster datasheet uses 415 V 60 A 3-ph PDUs
+    for HGX racks
+thermal:
+  src:
+  - sc-gb300
+  - pp
+  conf: published
+  cooling_method: dlc
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb300
+      - pp
+      note: Supermicro sells SMC PG25-A (25 % PG)
+    flow_lpm:
+      nominal:
+        v: null
+        conf: not_published
+        src:
+        - sc-gb300
+        - pp
+    supply_c:
+      max:
+        v: null
+        conf: not_published
+        src:
+        - sc-gb300
+        - pp
+    cdu_options:
+    - in-rack 250 kW (N+1 pumps)
+    - in-row 1.8 MW (N+1 pumps, up to 8 racks)
+    - L2A sidecar 200 kW (no facility water)
+faces:
+  front:
+    src:
+    - sc-gb300
+    inventory:
+    - kind: module_bay
+      label: compute tray 1U
+      count: 18
+    - kind: module_bay
+      label: NVLink switch tray
+      count: 9
+    - kind: module_bay
+      label: power shelf 1U 33 kW
+      count: 8
+    figure:
+      src: sc-gb300
+      ref: page 2 'Rack Scale Design Close-up' rendering
+      orthographic: false
+      labelled: true
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: 'No STEP/IGES/Revit download found: product pages, Product Resources, Manuals and Quick-Reference index pages checked
+      2026-12-06; Supermicro publishes none publicly. CAD may be available on request via sales/rack integration (not confirmed).'
+  bim: []
+  viewer: []
+  drawings:
+  - title: Rack Scale Design Close-up
+    src: sc-gb300
+    ref: page 2
+    orthographic: false
+    labelled: true
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  support: 'Supermicro: consultation to onsite installation services included in offering'
+compliance:
+  certifications: []
+  nvidia_certified: null
+sources:
+- key: sc-gb300
+  kind: datasheet
+  title: Supermicro NVIDIA GB300 NVL72 datasheet
+  url: https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB300_NVL72.pdf
+  version: null
+  date: '2025-09-12'
+  accessed: '2026-12-06'
+  public: true
+- key: pp
+  kind: product_page
+  title: Supermicro SRS-GB300-NVL72 product page
+  url: https://www.supermicro.com/en/products/system/gpu/48u/srs-gb300-nvl72
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: lc-guide
+  kind: other
+  title: Supermicro Rack Scale Liquid Cooling Solutions guide (March 2025)
+  url: https://www.supermicro.com/solutions/Solution-Brief_Supermicro_Liquid_Cooling_Solution_Guide.pdf
+  version: null
+  date: 2025-03
+  accessed: '2026-12-06'
+  public: true
+  note: 'GB200 NVL72 sample BOM: 18 compute, 8x 33 kW power shelves, 1 CDU, 2 vertical CDM, 9 NVLink switch, 1 mgmt switch;
+    ''in a 52U rack'''

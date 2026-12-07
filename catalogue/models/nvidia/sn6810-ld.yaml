@@ -1,0 +1,55 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: nvidia-sn6810-ld
+category: it.network.switch.ethernet
+vendor: NVIDIA
+model: Spectrum-6 SN6810-LD (liquid, co-packaged optics)
+family: Spectrum-6 SN6000
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: dlc
+form: 2U switch
+status: announced
+announced: '2026-03-16'
+description: 102.4 Tb/s, single Spectrum-6 ASIC with co-packaged optics (silicon photonics), MMC-12 single-mode fibre, 2RU liquid-cooled, 'estimated 2.1
+  kW total power'. No switch-side transceivers.
+lod: 0
+public: true
+confidence: estimate
+ru: 2
+mount: rack
+power:
+  nameplate_kw:
+    v: 2.1
+    conf: estimate
+    src:
+    - nv-vr-ra-net
+  typical_kw: null
+  basis: RA Networking Hardware page
+cooling:
+  method: dlc
+  airflow: null
+ports:
+- group: east-west
+  count: 128
+  speed_gbps: 800
+  connector: MMC-12 (CPO)
+  fabric_role: compute
+roles:
+- leaf
+- spine
+workload_roles: []
+sources:
+- key: nv-vr-ra-net
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Networking Hardware'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/networking-hardware
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-logical
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Network Logical Architecture'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/network-logical-architecture
+  accessed: '2026-12-07'
+  public: true

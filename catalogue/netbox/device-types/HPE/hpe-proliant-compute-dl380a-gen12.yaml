@@ -1,0 +1,55 @@
+---
+manufacturer: HPE
+model: ProLiant Compute DL380a Gen12
+slug: hpe-proliant-compute-dl380a-gen12
+part_number: P76706-B21
+u_height: 4
+is_full_depth: true
+airflow: front-to-rear
+weight: 62.5
+weight_unit: kg
+comments: '4U air-cooled PCIe GPU server, 2x Intel Xeon 6, up to 10 double-wide GPUs
+  (RTX PRO 6000 Blackwell Server Edition max 8, H200 NVL, L40S...), up to 8 M-CRPS
+  PSUs, iLO 7 (8DW/16SW CTO P76706-B21).
+
+
+  Sources: https://www.hpe.com/psnow/doc/a00047453enw, https://buy.hpe.com/us/en/compute/rack-servers/proliant-dl300-servers/hpe-proliant-compute-dl380a-gen12/p/1014846947,
+  https://buy.hpe.com/us/en/options/mounting-rack-rail-options/rail-kits/hpe-proliant-compute-dl380a-gen12-ball-bearing-rail-kit/p/p69770-b21'
+interfaces:
+- name: bmc
+  label: iLO
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1
+  label: PS1
+  type: iec-60320-c20
+  maximum_draw: 3200
+- name: PSU2
+  label: PS2
+  type: iec-60320-c20
+  maximum_draw: 3200
+- name: PSU3
+  label: PS3
+  type: iec-60320-c20
+  maximum_draw: 3200
+- name: PSU4
+  label: PS4
+  type: iec-60320-c20
+  maximum_draw: 3200
+- name: PSU5
+  label: PS5
+  type: iec-60320-c20
+  maximum_draw: 3200
+- name: PSU6
+  label: PS6
+  type: iec-60320-c20
+  maximum_draw: 3200
+- name: PSU7
+  label: PS7
+  type: iec-60320-c20
+  maximum_draw: 3200
+- name: PSU8
+  label: PS8
+  type: iec-60320-c20
+  maximum_draw: 3200

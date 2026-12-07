@@ -1,0 +1,339 @@
+# sd-dc/equipment@0.2 model file. QCT figures from qct.io product pages/press (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: qct-quantagrid-d75l-3u
+category: it.gpu_server
+vendor: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75L-3U
+family: QuantaGrid
+part_numbers: []
+aliases:
+- QuantaGrid D75L-2U
+platform: hgx-b300
+cooling_variant: dlc
+form: 3U node in 19in MGX 1.1 rack
+status: shipping
+announced: null
+description: 3U liquid-cooled HGX B300 8-GPU server for the 19in NVIDIA MGX 1.1 rack (1400 A busbar, power shelves), up to 9 nodes / 72 GPUs per
+  rack; dual Intel Xeon 6 (350 W), 8x onboard ConnectX-8 800G, up to 3 N-S NICs. Announced at Computex 2025 as D75L-2U.
+lod: 0
+public: true
+confidence: not_published
+ru: 3
+mount: rack
+envelope_mm:
+  w: 438
+  d: 864.5
+  h: 131.7
+depth_mm: 864.5
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - pp
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: no system power published; busbar-fed
+  typical_kw: null
+  basis: not published
+  psu:
+    count:
+      v: null
+      conf: not_published
+      src:
+      - pp
+      note: busbar-fed from rack power shelves
+    rating_w: null
+    redundancy: null
+cooling:
+  method: dlc
+  airflow: front-to-rear
+  liquid_fraction: null
+gpus:
+  model: B300 SXM (HGX B300 8-GPU)
+  count: 8
+  hbm_gb: 2300
+  tdp_w: null
+  note: hbm_gb is per system (2.3 TB)
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: null
+  nic: ConnectX-8
+  fabric_role: compute
+  note: connector type not listed
+- group: north-south
+  count: 3
+  speed_gbps: null
+  connector: null
+  nic: PCIe NIC (up to 3)
+  fabric_role: converged
+physical:
+  src:
+  - pp
+  conf: published
+  body:
+    w_mm: 438
+    d_mm: 864.5
+    h_mm: 131.7
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  rack:
+    standard: MGX rack
+    note: 19in NVIDIA MGX 1.1 rack, 1400 A busbar with power shelves; up to 9 nodes per rack
+    rail_kit:
+      name: null
+      part_number: null
+      type: null
+electrical:
+  src:
+  - pp
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  psu:
+    count:
+      v: null
+      conf: not_published
+      src:
+      - pp
+      note: node fed from rack busbar via power shelves
+  busbar:
+    voltage_v: null
+    kind: MGX 1.1
+    current_a: 1400
+    note: rack busbar rating per product page
+thermal:
+  src:
+  - pp
+  conf: published
+  cooling_method: dlc
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: residual air via 8 fans; not stated
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  inlet_c:
+    min: 5
+    max: 35
+  humidity: 20-85 % RH operating; 10-95 % RH non-operating
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: 5-35 C operating range stated; no class named
+  acoustics: null
+  fans:
+    count: 8
+    hot_swap: null
+    location: front
+    note: 8x 6056 fans (residual air cooling)
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    flow_lpm:
+      nominal:
+        v: null
+        conf: not_published
+        src:
+        - pp
+    supply_c:
+      max:
+        v: null
+        conf: not_published
+        src:
+        - pp
+    pressure_drop_kpa:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    heat_to_liquid_pct:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    connectors: []
+    note: QCT AI POD pairs it with QCT QoolRack Sidecar liquid-to-air cooling; no liquid parameters published
+compute:
+  cpu:
+    model: Intel Xeon 6 (P-core)
+    count: 2
+    tdp_w: 350
+  memory:
+    dimm_slots: 32
+    max_gb: null
+    type: DDR5-6400 RDIMM (or 16x MRDIMM-8000)
+  gpu_interconnect:
+    kind: NVLink 5
+    bandwidth_gbps: 1800
+  storage:
+    os: 2x 22110 NVMe
+    bays:
+    - form: E1.S
+      count: 8
+      face: front
+  nics:
+  - model: ConnectX-8 SuperNIC (onboard)
+    count: 8
+    ports_each: 1
+    speed_gbps: 800
+    connector: null
+    form: integrated
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL SW
+    count: 3
+    note: up to 3 N-S NICs
+management:
+  src:
+  - pp
+  conf: published
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - pp
+      note: DC-SCM supported
+    redfish:
+      v: null
+      conf: not_published
+      src:
+      - pp
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - pp
+  buttons: []
+  leds: []
+faces:
+  front:
+    src:
+    - pp
+    inventory:
+    - kind: drive_bay
+      label: E1.S Gen5 hot-swap
+      count: 8
+    figure:
+      src: dlc
+      ref: user manual front panel figure (not retrieved)
+      url: null
+      orthographic: null
+      labelled: null
+  rear:
+    src:
+    - pp
+    inventory: []
+    figure:
+      src: dlc
+      ref: user manual rear panel figure (not retrieved)
+      url: null
+      orthographic: null
+      labelled: null
+    note: rear I/O not listed on product page
+interfaces: []
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: https://www.qct.io/Download/index
+    access: none
+    note: qct.io product pages and Download Center checked 2026-12-06; no CAD/STEP, drawing or BIM category exists
+  bim: []
+  viewer: []
+  drawings:
+  - title: Front/rear panel figures
+    src: dlc
+    ref: user manual (registration-gated, not retrieved)
+    orthographic: null
+    labelled: null
+  photos:
+  - face: iso
+    url: null
+    orthographic: false
+    note: product-page gallery images only (front iso / rear iso renders)
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  warranty:
+    v: null
+    conf: not_published
+    src:
+    - pp
+    note: see qct.io Service-Warranty page; per-contract
+  support: null
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src:
+    - pp
+  nvidia_certified: null
+sources:
+- key: pp
+  kind: product_page
+  title: QuantaGrid D75L-3U product page
+  url: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-D75L-3U
+  version: null
+  date: '2026-07-22'
+  accessed: '2026-12-06'
+  public: true
+  note: datasheet D75L-3U dated 2026/07/22 listed (link gated); page has 'Content to be Updated' placeholders
+- key: dlc
+  kind: other
+  title: QCT Download Center (datasheets, user manuals, FRU lists; registration form, 24 h link)
+  url: https://www.qct.io/Download/index
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: No CAD, drawings or BIM categories offered; datasheet and user manual not retrieved (registration-gated)
+- key: pr-cx25
+  kind: press
+  title: QCT Brings Extensive Line-up of NVIDIA-Accelerated Infrastructure to COMPUTEX 2025
+  url: https://www.qct.io/Press-Releases/index/PR/Server/QCT-Brings-Extensive-Line-up-of-NVIDIA-Accelerated-Infrastructure-to-COMPUTEX-2025/3/0
+  version: null
+  date: '2025-05-19'
+  accessed: '2026-12-06'
+  public: true
+- key: aipod
+  kind: other
+  title: QCT AI POD solution page
+  url: https://go.qct.io/qct-ai-pod/
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true

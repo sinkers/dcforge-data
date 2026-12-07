@@ -1,0 +1,47 @@
+{
+ "id": "lenovo-gb300-nvl72-rack-frame",
+ "spec": "catalogue/models3d/specs/lenovo-gb300-nvl72-rack-frame.yaml",
+ "model_file": null,
+ "vendor": "Lenovo",
+ "model": "Lenovo GB300 NVL72 rack frame, 600 W x 1068 D x 2294 H mm",
+ "category": "it.rack",
+ "ru": 0,
+ "W": 600.0,
+ "D": 1068.0,
+ "H": 2294.0,
+ "faces": {},
+ "lod": 200,
+ "lod_note": "Envelope 600 x 1068 x 2294 mm published (Lenovo LP2357); posts, rails and U1 height estimated as for the NVIDIA MGX rack frame.",
+ "tolerance_mm": null,
+ "tolerance_min_mm": null,
+ "method": [],
+ "sources": [
+  {
+   "key": "lp2357",
+   "kind": "product_guide",
+   "title": "Lenovo Press LP2357 ThinkSystem GB300 NVL72",
+   "url": "https://lenovopress.lenovo.com/lp2357.pdf",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "spec_sources": [
+  "lp2357"
+ ],
+ "aliases": [],
+ "chassis": "rack",
+ "chassis_params": {
+  "u": 48,
+  "u1_z_mm": 80,
+  "rail_front_y_mm": 90,
+  "rail_rear_y_mm": 880,
+  "post_mm": 40,
+  "side_panels": true
+ },
+ "assembly": null,
+ "colour": null,
+ "notes": null,
+ "estimated": true,
+ "warnings": [],
+ "flange_setback_mm": null,
+ "mount": null
+}

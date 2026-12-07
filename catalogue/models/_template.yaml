@@ -1,0 +1,129 @@
+# sd-dc/equipment@0.2 template. Copy to models/<vendor>/<model-slug>.yaml. Delete what you cannot fill;
+# record "looked and not found" as {v: null, conf: not_published, src: [key]}. See ../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: vendor-model-slug
+category: it.gpu_server
+vendor: Vendor
+model: Model name as marketed
+family: product line
+part_numbers: []
+aliases: []
+platform: hgx-b300            # hgx-h200 | hgx-b200 | hgx-b300 | gb200-nvl72 | gb300-nvl72 | rtx-pro-6000-bse | mgx-other | none
+cooling_variant: air          # air | dlc | hybrid | immersion | passive
+form: 8U chassis
+status: shipping              # announced | shipping | eol
+announced: null
+description: >-
+  One paragraph: what it is, GPUs, CPUs, NICs, cooling.
+lod: 100
+public: true
+confidence: published         # lowest of ru/kW/kg confidence
+
+# ---- 0.1 summary fields (ref-arch generator reads these) ----
+ru: 8
+mount: rack
+envelope_mm: {w: 447, d: 900, h: 351}
+depth_mm: 900
+weight_kg: 100
+power:
+  nameplate_kw: 10.2
+  typical_kw: null
+  basis: "vendor max system power"
+  psu: {count: 6, rating_w: 3000, redundancy: "3+3"}
+cooling: {method: air, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: B300 SXM, count: 8, hbm_gb: 288, tdp_w: null}
+ports:
+  - {group: east-west, count: 8, speed_gbps: 800, connector: OSFP, nic: ConnectX-8, fabric_role: compute}
+  - {group: north-south, count: 2, speed_gbps: 400, connector: QSFP112, nic: BlueField-3, fabric_role: converged}
+  - {group: bmc, count: 1, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+
+# ---- 0.2 detail ----
+physical:
+  src: [ds]
+  conf: published
+  body: {w_mm: 447, d_mm: 900, h_mm: 351}
+  weight: {net_kg: 100, shipping_kg: null}
+  rack:
+    standard: EIA-310 19in
+    rail_kit: {name: null, part_number: null, type: sliding}
+    rack_depth_min_mm: null
+electrical:
+  src: [ds]
+  conf: published
+  max_system_w: null
+  typical_system_w: null
+  psu:
+    count: 6
+    rating_w: 3000
+    efficiency: 80 PLUS Titanium
+    redundancy: "3+3"
+    hot_swap: true
+    input_v: {min: 200, max: 240, kind: ac}
+    inlet: iec-60320-c20
+    cord_connector: C19
+    per_psu_draw_w: {at_max: {v: null, conf: derived, note: "max_system_w / active PSUs"}}
+thermal:
+  src: [ds]
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_cfm: {max: null}
+  inlet_c: {min: 10, max: 35}
+  ashrae_class: A2
+  acoustics: null
+  fans: {count: null, hot_swap: true, location: front}
+  # liquid: {coolant: , flow_lpm: {nominal: }, supply_c: {max: }, pressure_drop_kpa: {v: , at_flow_lpm: }, heat_to_liquid_pct: {v: }, connectors: []}
+compute:
+  cpu: {model: null, count: 2, tdp_w: null}
+  memory: {dimm_slots: 32, max_gb: null, type: DDR5}
+  gpu_interconnect: {kind: NVLink 5, bandwidth_gbps: 1800}
+  storage: {bays: [{form: E1.S, count: 8, face: front}]}
+  nics: [{model: ConnectX-8 SuperNIC, count: 8, ports_each: 1, speed_gbps: 800, connector: OSFP, form: integrated}]
+  dpus: [{model: BlueField-3, count: 2, ports_each: 2, speed_gbps: 200, connector: QSFP112}]
+management:
+  src: [ug]
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: null
+    redfish: {supported: true}
+    ipmi: true
+    port: {face: rear, speed: 1000base-t}
+    default_credentials: unique-per-unit
+    credential_label: null
+  buttons: []
+  leds: []
+faces:
+  front:
+    src: [ug]
+    inventory:
+      - {kind: drive_bay, label: "E1.S", count: 8}
+      - {kind: button, label: Power, count: 1}
+    figure: {src: ug, ref: "Front panel figure", url: null, orthographic: true, labelled: true}
+  rear:
+    src: [ug]
+    inventory:
+      - {kind: psu, label: PSU, count: 6}
+      - {kind: port, label: "OSFP 800G (CX-8)", count: 8}
+      - {kind: port, label: "BMC RJ45", count: 1}
+    figure: {src: ug, ref: "Rear panel figure", url: null, orthographic: true, labelled: true}
+interfaces: []        # fill per connector where the manual labels them (OS names per SCHEMA.md section 6)
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad: [{format: STEP, url: null, access: none, note: "searched vendor site and support portal 2026-12-06"}]
+  bim: []
+  viewer: []
+  drawings: [{title: "Front and rear panel", src: ug, ref: "section 1.2", orthographic: true, labelled: true}]
+  photos: []
+commercial:
+  list_price: {v: null, conf: not_published}
+  warranty: null
+  support: null
+compliance:
+  certifications: []
+  nvidia_certified: null
+sources:
+  - {key: ds, kind: datasheet, title: "...", url: "https://...", version: null, date: null, accessed: 2026-12-06, public: true}
+  - {key: ug, kind: user_guide, title: "...", url: "https://...", version: null, date: null, accessed: 2026-12-06, public: true}

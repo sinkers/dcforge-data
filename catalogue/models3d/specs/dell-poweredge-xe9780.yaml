@@ -1,0 +1,133 @@
+id: dell-poweredge-xe9780
+lod: 300
+lod_note: >-
+  Front and rear scaled from Dell's orthographic product renders (dell.com gallery images 3 and 4, B300 configuration,
+  bezel fitted). Scale = full chassis width 482.3 mm (published; the 10U chassis is full 19 in wide, no separate ears),
+  checked against published height 439.5 mm (+0.3 mm) and PCIe slot pitch 20.3-20.5 mm (standard 20.32). Every port,
+  PSU, fan, bay, button and LED positioned at tol 2-3 mm, except the E3.S bays (behind the bezel, tol 5) and the rail
+  handles (tol 5). The Installation and Service Manual figures (front/rear view, LCP/RCP) were not readable (403 to
+  automated fetch), so callout names come from the render labels and the ISM table of contents.
+body:
+  w_mm: 482.3
+  h_mm: 439.5
+  d_mm: 1023.0
+  note: equipment YAML (Dell Tech Specs). 482.3 mm is the chassis itself (the render shows the same width at front and rear); depth without bezel.
+notes: >-
+  The renders put the 8 OSFP (CX8), the OCP 3.0 NIC, the PCIe slots and both iDRAC ports on the FRONT (cold aisle);
+  the equipment YAML's faces.rear.inventory (OSFP, PCIe, OCP at rear) was inferred from the spec list and is contradicted
+  by these figures. Rear = 15 GPU fans + 12 PSUs only.
+sources:
+- key: dell-xe9780-gallery
+  kind: product_render
+  title: Dell PowerEdge XE9780 product gallery renders (3 = front elevation, 4 = rear elevation), dell.com shop page
+  url: https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-enterprise-products/enterprise-systems/poweredge/xe9780/mg/server-dell-xe9780-c-gallery-3.psd
+  accessed: '2026-12-07'
+- key: dell-xe9780-ism
+  kind: user_guide
+  title: Dell PowerEdge XE9780 Installation and Service Manual (front view of the system, LCP, RCP, rear view)
+  url: https://www.dell.com/support/manuals/en-au/poweredge-xe9780/xe9780_ism_pub/front-view-of-the-system
+  accessed: '2026-12-07'
+  note: table of contents and callout summary read; figure images (dl.dell.com/content/guides/public/Html/xe9780_ism_pub/images/GUID-ECA1739A-...) return 403 to automated fetch
+faces:
+  front:
+    src: [dell-xe9780-gallery, dell-xe9780-ism]
+    conf: derived
+    method: scaled-figure
+    tol_mm: 3
+    figure:
+      src: dell-xe9780-gallery
+      ref: gallery image 3, front elevation (B300, bezel fitted)
+      url: https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-enterprise-products/enterprise-systems/poweredge/xe9780/mg/server-dell-xe9780-c-gallery-3.psd?fmt=jpg&wid=2400
+      orthographic: true
+      labelled: true
+      px_per_mm: 4.709
+      scale_ref: chassis width 2271 px = 482.3 mm (published), image 2400 px wide
+      check: chassis height 2071 px = 439.8 mm (published 439.5, +0.3 mm); PCIe slot pitch 20.3-20.5 mm (20.32 standard); OSFP 1-8 centred on the chassis centreline (241.1 vs 241.15 mm)
+    zones:
+    - {id: z-gpu, kind: zone, label: "GPU tray air intake (HGX B300)", x_mm: 241.15, y_mm: 372.5, w_mm: 432, h_mm: 134}
+    - {id: z-osfp, kind: io_zone, label: "GPU tray OSFP row (CX8 800G)", x_mm: 241.15, y_mm: 283, w_mm: 432, h_mm: 40}
+    - {id: z-hpm, kind: io_zone, label: "HPM I/O row (OCP 3.0, iDRAC)", x_mm: 241.15, y_mm: 249, w_mm: 432, h_mm: 24}
+    - {id: z-bezel, kind: drive_zone, label: "Front bezel over 16 x E3.S bays and BOSS-N1", x_mm: 241.15, y_mm: 177, w_mm: 438, h_mm: 92}
+    - {id: z-pcie, kind: zone, label: "PCIe slot tray (slots 2-13)", x_mm: 241.15, y_mm: 70, w_mm: 432, h_mm: 130}
+    features:
+    - {id: ocp1, kind: ocp_slot, label: "OCP 3.0 NIC slot (4-port card shown)", x_mm: 120, y_mm: 248.9, w_mm: 80, h_mm: 19}
+    - {id: idrac1, kind: port, connector: rj45, label: "iDRAC 1 (1GbE RJ45)", x_mm: 344.5, y_mm: 248.3, w_mm: 18, h_mm: 13.5, port: bmc}
+    - {id: idrac2, kind: port, connector: rj45, label: "iDRAC 2 (1GbE RJ45)", x_mm: 380.5, y_mm: 248.3, w_mm: 18, h_mm: 13.5, port: bmc1}
+    - {id: boss, kind: module_bay, label: "BOSS-N1 (2x M.2 NVMe, RAID1), front-accessible", x_mm: 240.5, y_mm: 200.1, w_mm: 76, h_mm: 16}
+    - {id: lcp-usb, kind: usb, connector: usb-a, orient: vertical, label: "LCP USB 2.0 Type-A", x_mm: 19.4, y_mm: 212.5, w_mm: 6.3, h_mm: 13.3}
+    - {id: lcp-mdp, kind: video, connector: mini-dp, orient: vertical, label: "LCP Mini-DisplayPort", x_mm: 19.4, y_mm: 197.3, w_mm: 6.0, h_mm: 8.7}
+    - {id: rcp-pwr, kind: button, label: "Power button (RCP)", x_mm: 464.1, y_mm: 219.2, w_mm: 10, h_mm: 11.5, colour: green}
+    - {id: rcp-usbc, kind: usb, connector: usb-c, orient: vertical, label: "iDRAC Direct USB-C (RCP)", x_mm: 464.1, y_mm: 205.0, w_mm: 4.0, h_mm: 9.0}
+    - {id: rcp-idrac-led, kind: led, label: "iDRAC Direct LED", x_mm: 463.8, y_mm: 197.7, w_mm: 1.5, h_mm: 1.5, colour: green}
+    - {id: rcp-id, kind: button, label: "System ID button (RCP)", x_mm: 463.9, y_mm: 192.3, w_mm: 6, h_mm: 5.5, colour: blue}
+    - {id: health-bar, kind: led, label: "System health / ID light bar", x_mm: 458.0, y_mm: 204.2, w_mm: 2, h_mm: 41.7, shape: rect, colour: blue}
+    - {id: handle-tl, kind: handle, label: "Chassis handle (left, upper)", x_mm: 9.4, y_mm: 354.5, w_mm: 10, h_mm: 95, z_mm: 3, tol_mm: 5, note: "flush with the side rail in the render"}
+    - {id: handle-bl, kind: handle, label: "Chassis handle (left, lower)", x_mm: 9.4, y_mm: 85.0, w_mm: 10, h_mm: 95, z_mm: 3, tol_mm: 5}
+    - {id: handle-tr, kind: handle, label: "Chassis handle (right, upper)", x_mm: 472.9, y_mm: 354.5, w_mm: 10, h_mm: 95, z_mm: 3, tol_mm: 5}
+    - {id: handle-br, kind: handle, label: "Chassis handle (right, lower)", x_mm: 472.9, y_mm: 85.0, w_mm: 10, h_mm: 95, z_mm: 3, tol_mm: 5}
+    # BlueField-3 class cards shown in slots 3, 6, 9, 12 (the B300 configuration's 4 usable FHHL x16 slots)
+    - {id: s3-rj45, kind: port, connector: rj45, orient: vertical, label: "Slot 3 NIC/DPU OOB RJ45", x_mm: 63.75, y_mm: 112.0, w_mm: 13.5, h_mm: 17.5}
+    - {id: s3-p1, kind: port, connector: qsfp112, orient: vertical, label: "Slot 3 NIC/DPU port 1 (QSFP112)", x_mm: 61.25, y_mm: 75.75, w_mm: 10, h_mm: 20}
+    - {id: s3-p2, kind: port, connector: qsfp112, orient: vertical, label: "Slot 3 NIC/DPU port 2 (QSFP112)", x_mm: 61.25, y_mm: 53.25, w_mm: 10, h_mm: 20}
+    - {id: s6-rj45, kind: port, connector: rj45, orient: vertical, label: "Slot 6 NIC/DPU OOB RJ45", x_mm: 215.5, y_mm: 112.0, w_mm: 13.5, h_mm: 17.5}
+    - {id: s6-p1, kind: port, connector: qsfp112, orient: vertical, label: "Slot 6 NIC/DPU port 1 (QSFP112)", x_mm: 212.5, y_mm: 75.75, w_mm: 10, h_mm: 20}
+    - {id: s6-p2, kind: port, connector: qsfp112, orient: vertical, label: "Slot 6 NIC/DPU port 2 (QSFP112)", x_mm: 212.5, y_mm: 53.25, w_mm: 10, h_mm: 20}
+    - {id: s9-rj45, kind: port, connector: rj45, orient: vertical, label: "Slot 9 NIC/DPU OOB RJ45", x_mm: 274.75, y_mm: 112.0, w_mm: 13.5, h_mm: 17.5}
+    - {id: s9-p1, kind: port, connector: qsfp112, orient: vertical, label: "Slot 9 NIC/DPU port 1 (QSFP112)", x_mm: 273.5, y_mm: 75.75, w_mm: 10, h_mm: 20}
+    - {id: s9-p2, kind: port, connector: qsfp112, orient: vertical, label: "Slot 9 NIC/DPU port 2 (QSFP112)", x_mm: 273.5, y_mm: 53.25, w_mm: 10, h_mm: 20}
+    - {id: s12-rj45, kind: port, connector: rj45, orient: vertical, label: "Slot 12 NIC/DPU OOB RJ45", x_mm: 423.5, y_mm: 112.0, w_mm: 13.5, h_mm: 17.5}
+    - {id: s12-p1, kind: port, connector: qsfp112, orient: vertical, label: "Slot 12 NIC/DPU port 1 (QSFP112)", x_mm: 422.25, y_mm: 75.75, w_mm: 10, h_mm: 20}
+    - {id: s12-p2, kind: port, connector: qsfp112, orient: vertical, label: "Slot 12 NIC/DPU port 2 (QSFP112)", x_mm: 422.25, y_mm: 53.25, w_mm: 10, h_mm: 20}
+    arrays:
+    - {id: "osfp{n}", label: "OSFP {n} (ConnectX-8 800G)", kind: port, connector: osfp, n: 4, start: 1,
+       x0: 64.0, y0: 276.1, dx: 41.0, w_mm: 24.5, h_mm: 10.8}
+    - {id: "osfp{n}", label: "OSFP {n} (ConnectX-8 800G)", kind: port, connector: osfp, n: 4, start: 5,
+       x0: 295.0, y0: 276.1, dx: 41.0, w_mm: 24.5, h_mm: 10.8}
+    - {id: "ocp-p{n}", label: "OCP NIC port {n}", kind: port, connector: rj45, n: 4, start: 1, x0: 102.5, y0: 249.0, dx: 14.17,
+       w_mm: 13, h_mm: 10, note: "4-port RJ45 OCP card as rendered; the OCP card fitted varies by order"}
+    - {id: "e3s{n}", label: "E3.S bay {n}", kind: drive_bay, connector: e3s, n: 8, start: 0, cols: 2, order: column-major,
+       x0: 77.5, y0: 178.25, dx: 82.0, row_dy: -10.0, w_mm: 76, h_mm: 9, tol_mm: 5,
+       note: "behind the bezel in the render (left group, 77.5 mm carrier face = E3.S 76 mm check); bay numbers from the bezel legend (0-3 left column top to bottom, 4-7 next)"}
+    - {id: "e3s{n}", label: "E3.S bay {n}", kind: drive_bay, connector: e3s, n: 8, start: 8, cols: 2, order: column-major,
+       x0: 322.8, y0: 178.25, dx: 82.0, row_dy: -10.0, w_mm: 76, h_mm: 9, tol_mm: 5,
+       note: "behind the bezel in the render (right group); bays 8-11, 12-15"}
+    - {id: "slot{n}", label: "PCIe slot {n} (Gen5 x16 FHHL)", kind: pcie_slot, n: 3, start: 2, x0: 42.5, y0: 78.0, dx: 20.4, w_mm: 18, h_mm: 100}
+    - {id: "slot{n}", label: "PCIe slot {n} (Gen5 x16 FHHL)", kind: pcie_slot, n: 6, start: 5, x0: 193.0, y0: 78.0, dx: 20.35, w_mm: 18, h_mm: 100}
+    - {id: "slot{n}", label: "PCIe slot {n} (Gen5 x16 FHHL)", kind: pcie_slot, n: 3, start: 11, x0: 402.5, y0: 78.0, dx: 20.25, w_mm: 18, h_mm: 100,
+       note: "slot numbers 2-13 from the render legend; B300 configuration uses slots 3, 6, 9, 12 (4 x 150 W), the rest blanked"}
+  rear:
+    src: [dell-xe9780-gallery]
+    conf: derived
+    method: scaled-figure
+    tol_mm: 3
+    figure:
+      src: dell-xe9780-gallery
+      ref: gallery image 4, rear elevation
+      url: https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-enterprise-products/enterprise-systems/poweredge/xe9780/mg/server-dell-xe9780-c-gallery-4.psd?fmt=jpg&wid=2400
+      orthographic: true
+      labelled: true
+      px_per_mm: 4.707
+      scale_ref: chassis width 2270 px = 482.3 mm (published)
+      check: chassis height 2070 px = 439.8 mm (published 439.5, +0.3 mm); fan pitch 82.5 mm uniform; PSU pitch 41.8 mm uniform
+    zones:
+    - {id: z-fans, kind: fan_zone, label: "GPU fan wall (fans 6-20, hot swap)", x_mm: 241, y_mm: 307.3, w_mm: 412, h_mm: 262}
+    - {id: z-psu, kind: psu_zone, label: "PSU bank (12 x 3200 W)", x_mm: 241, y_mm: 82, w_mm: 412, h_mm: 162}
+    - {id: z-vent, kind: zone, label: "HPM exhaust grille", x_mm: 241, y_mm: 123, w_mm: 300, h_mm: 70}
+    features:
+    - {id: psu1, kind: psu, label: "PSU 1 (3200 W)", x_mm: 52.0, y_mm: 124.0, w_mm: 41, h_mm: 74}
+    - {id: psu11, kind: psu, label: "PSU 11 (3200 W)", x_mm: 430.0, y_mm: 124.0, w_mm: 41, h_mm: 74}
+    - {id: psu1-in, kind: power_inlet, label: "PSU 1 AC inlet", x_mm: 52.0, y_mm: 142.0, w_mm: 24, h_mm: 20, tol_mm: 3,
+       note: "position measured; C20 appearance in the render, inlet type not published"}
+    - {id: psu11-in, kind: power_inlet, label: "PSU 11 AC inlet", x_mm: 430.0, y_mm: 142.0, w_mm: 24, h_mm: 20, tol_mm: 3,
+       note: "position measured; C20 appearance in the render, inlet type not published"}
+    - {id: psu12, kind: psu, label: "PSU 12 (3200 W)", x_mm: 430.0, y_mm: 43.5, w_mm: 40, h_mm: 77}
+    - {id: psu12-in, kind: power_inlet, label: "PSU 12 AC inlet", x_mm: 430.0, y_mm: 61.5, w_mm: 24, h_mm: 20,
+       note: "position measured; C20 appearance in the render, inlet type not published"}
+    - {id: sysid-r, kind: button, label: "System ID button (rear)", x_mm: 92.5, y_mm: 94.5, w_mm: 6, h_mm: 6, colour: blue}
+    arrays:
+    - {id: "fan{n}", label: "GPU fan {n}", kind: fan, n: 15, start: 6, cols: 5, x0: 76.0, y0: 393.25, dx: 82.5, row_dy: -86.0,
+       w_mm: 80, h_mm: 82, note: "numbering 6-10 top row left to right as seen from the rear (labels 6/10, 11/15, 16/20 on the rails); fans 1-5 are internal CPU fans"}
+    - {id: "psu{n}", label: "PSU {n} (3200 W)", kind: psu, n: 9, start: 2, x0: 52.5, y0: 43.5, dx: 42.0, w_mm: 40, h_mm: 77,
+       note: "bottom row; PSU numbers from the render labels (2, 3, 4-10, then 12)"}
+    - {id: "psu{n}-in", label: "PSU {n} AC inlet", kind: power_inlet, n: 9, start: 2, x0: 52.5, y0: 61.5, dx: 42.0, w_mm: 24, h_mm: 20,
+       note: "position measured; C20 appearance in the render, inlet type not published"}

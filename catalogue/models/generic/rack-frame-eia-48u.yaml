@@ -1,0 +1,24 @@
+schema: sd-dc/equipment@0.2
+id: generic-rack-frame-eia-48u
+category: it.rack.frame
+vendor: generic
+model: IT cabinet, empty (EIA-310 19in, 48U class)
+platform: none
+cooling_variant: passive
+form: empty rack cabinet
+description: Empty cabinet weight the generator adds to every rack that is not a rack-scale system (whose published weight
+  already includes its frame). Weight is NVIDIA's typical IT cabinet figure; no product is chosen.
+lod: 0
+public: true
+confidence: published
+ru: 0
+mount: floor
+weight_kg: {v: 158, conf: published, src: [nv-dg-11301], note: "'typical IT cabinet ... 350 Pounds (158 Kg)' (DG-11301-001 v4 p.30); a typical figure, not a product"}
+physical:
+  weight: {rack_empty_kg: {v: 158, conf: published, src: [nv-dg-11301]}}
+  floor_load: {rack_rating_kg: {v: null, conf: not_published, note: "no product chosen"}, supports: {count: 4, kind: "caster+leveller", conf: estimate}}
+power: {nameplate_kw: 0, basis: passive}
+sources:
+- {key: nv-dg-11301, kind: install_guide, title: "NVIDIA DGX SuperPOD Data Center Design (DGX H100), DG-11301-001 v4",
+   url: "https://docs.nvidia.com/dgx-superpod/design-guides/dgx-superpod-data-center-design-h100/latest/_downloads/9928713c379aa7ae4ab09fc22506fa01/nvidia-dgx-superpod-data-center-design-dgx-h100.pdf",
+   public: true, note: "p.30 Table 17 (point load = total / 3)"}

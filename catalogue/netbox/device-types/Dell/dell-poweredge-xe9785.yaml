@@ -1,0 +1,24 @@
+---
+manufacturer: Dell
+model: PowerEdge XE9785
+slug: dell-poweredge-xe9785
+u_height: 10
+is_full_depth: true
+airflow: front-to-rear
+weight: 163.65
+weight_unit: kg
+comments: '10U air-cooled 8-GPU server, 2x AMD EPYC 9005 (up to 192c), NVIDIA HGX
+  B300 NVL8 (270 GB, 1100 W) with 8 embedded ConnectX-8 OSFP, or AMD MI355X. 12 x
+  3200 W Titanium PSUs. iDRAC10.
+
+
+  Sources: https://www.dell.com/en-us/shop/ipovw/poweredge-xe9785, https://www.dell.com/support/home/en-us?app=manuals'
+interfaces:
+- name: bmc
+  label: iDRAC 1
+  type: 1000base-t
+  mgmt_only: true
+- name: bmc1
+  label: iDRAC 2
+  type: 1000base-t
+  mgmt_only: true

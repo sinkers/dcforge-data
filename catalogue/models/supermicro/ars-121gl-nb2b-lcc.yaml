@@ -1,0 +1,158 @@
+schema: sd-dc/equipment@0.2
+id: supermicro-ars-121gl-nb2b-lcc
+category: it.gpu_server
+vendor: Supermicro
+model: ARS-121GL-NB2B-LCC
+part_numbers:
+- ARS-121GL-NB2B-LCC
+aliases: []
+platform: gb200-nvl4
+cooling_variant: dlc
+form: '1U busbar-fed tray (GB200 NVL4: 2 Grace + 4 B200)'
+status: shipping
+description: 'ARS-121GL-NB2B-LCC: facts from the Supermicro user manual only (LOD 100).'
+lod: 100
+public: true
+confidence: published
+ru: 1
+mount: rack
+power:
+  nameplate_kw: null
+  basis: PSU-derived in the generator (usable PSU capacity at redundancy)
+  psu: {}
+cooling:
+  method: dlc
+  liquid_fraction: null
+ports: []
+sources:
+- key: mnl-2880
+  kind: user_guide
+  title: Supermicro ARS-121GL-NB2B-LCC User's Manual MNL-2880
+  url: https://www.supermicro.com/manuals/superserver/1U/MNL-2880.pdf
+  version: Revision 1.0a
+  accessed: '2026-12-07'
+  public: true
+  local: vendor-docs/supermicro/MNL-2880.pdf
+gpus:
+  model: NVIDIA Blackwell B200 186 GB HBM3E, 1200 W TDP
+  count: 4
+electrical:
+  psu:
+    inlet_manual:
+      v: rear busbar connection; busbar cable from rack to PDB
+      conf: published
+      src:
+      - mnl-2880
+      note: p.15
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - mnl-2880
+    note: no maximum system power in the user manual; no maximum system power in the user manual
+physical:
+  manual_dimensions:
+    v:
+      w_mm: 438.4
+      h_mm: 43.6
+      d_mm: 766
+    conf: published
+    src:
+    - mnl-2880
+    note: p.125; CSE-MG104TS-V000DP-NVL4
+  body:
+    w_mm: 438.4
+    h_mm: 43.6
+    d_mm: 766
+envelope_mm:
+  w: 438.4
+  d: 766
+  h: 43.6
+depth_mm: 766
+thermal:
+  fans_manual:
+    v:
+      count: 8
+      text: Eight 4-cm 28,000 RPM counter-rotating fans
+    conf: published
+    src:
+    - mnl-2880
+    note: p.16
+  liquid:
+    manual_connections:
+      v:
+        connectors:
+          type: Quick disconnect (QD)
+          size: null
+          location: rear
+          supply: Cold (rear)
+          return: Hot (rear)
+          page: 15
+      conf: published
+      src:
+      - mnl-2880
+      note: p.15
+management:
+  bmc_port_manual:
+    v:
+      count: 1
+      speed: 1G
+      connector: RJ45
+      location: front I/O panel
+    conf: published
+    src:
+    - mnl-2880
+    note: p.125; One dedicated RJ45 1G BMC LAN port
+manual_ports:
+  v:
+  - group: CX-8 800G Mezz OSFP card (Option A)
+    count: 2
+    ports_each: 2
+    speed: 800G
+    connector: OSFP
+    nic_model: NVIDIA ConnectX-8
+    location: front
+    slots: 2 and 4
+    quote: Two 800G NVIDIA ConnectX-8 Ethernet/InfiniBand Networking
+    page: 13
+    slot_page: 12
+  - group: BlueField-3 DPU (PCIe CEM slots 1 and 3, Option A)
+    count: 2
+    ports_each: 2
+    speed: 400G
+    connector: QSFP112
+    nic_model: NVIDIA BlueField-3 GPU-NVDPU-BA3240-C-CA (optional part)
+    location: front
+    page: 13
+    model_page: 50
+  - group: 1G LAN (Option A only)
+    count: 1
+    speed: 1G
+    connector: null
+    location: null
+    page: 125
+  - group: Option B MCIO
+    count: 4
+    note: four PCIe 5.0 x16 CEM slots, no CX-8; NICs not specified
+    page: 14
+  conf: published
+  src:
+  - mnl-2880
+  note: network and expansion ports as listed in the manual (page per entry)
+gpus_manual:
+  v:
+    model: NVIDIA Blackwell B200 186 GB HBM3E, 1200 W TDP
+    count: 4
+    quote: Two Blackwell B200 186 GB HBM3E 1200 W TDP GPUs on each HPM
+  conf: published
+  src:
+  - mnl-2880
+  note: p.125
+manual_notes:
+  src:
+  - mnl-2880
+  notes:
+  - This is a GB200 NVL4 (two GPU-NVGB200-NVL4 HPMs, 4 GPUs), not an NVL72 compute tray.
+  - Figure 1-6 labels the CX-8 card ports 'QSFP Ports' while the table says OSFP; BF-3 table (p13) calls its LAN port 'One
+    1G RJ45 BMC port'.
+  - Busbar current/power rating not stated.

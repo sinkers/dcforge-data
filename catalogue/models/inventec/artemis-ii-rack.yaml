@@ -1,0 +1,141 @@
+# sd-dc/equipment@0.2 model file. Inventec EBG product page + product brief (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: inventec-artemis-ii-rack
+category: it.rack.nvl
+vendor: Inventec
+model: Artemis II Rack (NVIDIA GB300 NVL72)
+family: Artemis
+part_numbers: []
+aliases: [Inventec GB300 NVL72]
+platform: gb300-nvl72
+cooling_variant: dlc
+form: 48RU NVIDIA MGX rack
+status: shipping
+announced: null
+description: >-
+  Inventec-integrated NVIDIA GB300 NVL72 rack on the 48RU NVIDIA MGX rack: 18x 1RU compute trays (4 Blackwell Ultra
+  GPUs + 2 Grace per tray, 72 GPUs / 36 Grace in total), 9x 1RU NVLink switch trays, NVLink passive copper cable
+  cartridge and blind-mate manifold at the rear, 6x 1RU 33 kW power shelves (3 at each end, N+N feed), 1400 A busbar,
+  3x 1GbE OOB management switches. ConnectX-8 SuperNICs on two I/O boards per tray (E-W 800G), BlueField-3 400G N-S.
+  Liquid cooling via sidecar (L2A), in-row CDU (L2L) or an optional Inventec 4U rack-mounted CDU; leak detection.
+lod: 0
+public: true
+confidence: not_published   # lowest of ru/kW/kg: kW and/or kg not published
+
+# ---- 0.1 summary fields ----
+ru: 48
+mount: floor
+envelope_mm: {w: 600, d: 1068, h: 2236}
+depth_mm: 1068
+weight_kg: {v: null, conf: not_published, src: [inv-a2-pb, inv-a2-page]}
+power:
+  nameplate_kw: 136
+  typical_kw: {v: null, conf: not_published, src: [inv-a2-pb]}
+  basis: "Inventec 'Max 136kW for NVIDIA GB300 NVL72 building blocks'"
+  psu: {count: 6, rating_w: 33000, redundancy: "N+N feed (3+3 shelves)"}
+cooling: {method: dlc, airflow: front-to-rear, liquid_fraction: {v: null, conf: not_published, src: [inv-a2-pb]}}
+gpus: {model: B300 (GB300 Grace Blackwell Ultra Superchip), count: 72, hbm_gb: null, tdp_w: null}
+ports:
+  - {group: east-west, count: null, speed_gbps: 800, connector: null, nic: ConnectX-8 SuperNIC, fabric_role: compute, note: "per tray: two I/O boards x two CX-8 = 4 SuperNICs; connector type not published"}
+  - {group: north-south, count: null, speed_gbps: 400, connector: null, nic: BlueField-3, fabric_role: converged}
+  - {group: oob, count: null, speed_gbps: 1, connector: RJ45, fabric_role: oob, note: "3x 1GbE management switches in rack"}
+
+contains:
+  - {item: inventec-gb300-compute-tray, qty: 18, u: null, note: "1RU; 10 above and 8 below the switch trays (brief front view); tray not separately published"}
+  - {item: nvidia-nvlink-switch-tray, qty: 9, u: null, note: "1RU non-scalable NVLink switch trays"}
+  - {item: inventec-33kw-power-shelf, qty: 6, u: null, note: "1RU 33 kW, 3 at top and 3 at bottom; 60 A single AC input each"}
+  - {item: generic-1gbe-mgmt-switch, qty: 3, u: null, note: "1GbE OOB management switch"}
+  - {item: inventec-blind-mate-manifold, qty: 1, u: null, note: "rear, integrated to 48RU MGX rack"}
+  - {item: nvidia-nvlink-cable-cartridge, qty: 1, u: null, note: "rear"}
+
+# ---- 0.2 detail ----
+physical:
+  src: [inv-a2-pb]
+  conf: published
+  body: {w_mm: 600, d_mm: 1068, h_mm: 2236}
+  overall: {w_mm: 600, d_mm: 1068, h_mm: 2236}
+  rolling_height_mm: {v: 2230, conf: published, note: "brief: 'rolling height is 2230mm' (less than the 2236 mm standing height as printed)"}
+  weight: {net_kg: {v: null, conf: not_published, src: [inv-a2-pb]}, shipping_kg: {v: null, conf: not_published, src: [inv-a2-pb]}}
+  rack:
+    standard: MGX rack
+    rail_kit: null
+    rack_depth_min_mm: null
+    note: "48RU NVIDIA MGX rack; fits standard 600 mm rows (solution page)"
+electrical:
+  src: [inv-a2-pb, inv-a2-page]
+  conf: published
+  max_system_w: 136000
+  typical_system_w: {v: null, conf: not_published, src: [inv-a2-pb]}
+  psu:
+    count: 6
+    rating_w: 33000
+    redundancy: "N+N feed redundancy"
+    redundancy_note: "6x 33 kW shelves, 3 at each end of the rack; per-shelf PSU modules not published by Inventec"
+    input_v: {v: null, conf: not_published, src: [inv-a2-pb], note: "AC; voltage not stated"}
+    inlet: {v: null, conf: not_published, src: [inv-a2-page], note: "60 A single AC input per power shelf; connector type not stated"}
+    max_input_a: {v: 60, conf: published, note: "per power shelf"}
+    per_psu_draw_w: {at_max: {v: 22667, conf: derived, note: "per shelf, all 6 sharing: 136000 W / 6. Note 3 shelves x 33 kW = 99 kW < 136 kW, so Inventec's 'N+N feed' cannot carry full 136 kW on one feed; vendor does not explain"}}
+  busbar: {voltage_v: {v: null, conf: not_published, src: [inv-a2-pb]}, kind: NVL, current_a: 1400}
+  power_shelf: {item: inventec-33kw-power-shelf, count: 6, redundancy: "N+N feed"}
+thermal:
+  src: [inv-a2-pb, inv-a2-page]
+  conf: published
+  cooling_method: dlc
+  airflow: front-to-rear
+  airflow_note: "trays 100% or hybrid liquid cooled per Inventec; residual air path not published"
+  inlet_c: {v: null, conf: not_published, src: [inv-a2-pb]}
+  liquid:
+    coolant: {v: null, conf: not_published, src: [inv-a2-pb]}
+    flow_lpm: {v: null, conf: not_published, src: [inv-a2-pb]}
+    supply_c: {v: null, conf: not_published, src: [inv-a2-pb]}
+    heat_to_liquid_pct: {v: null, conf: not_published, src: [inv-a2-pb], note: "compute and switch trays 100% or hybrid liquid cooled (options)"}
+    connectors: [{id: lq-manifold, type: blind-mate manifold, location: rear}]
+    cdu_options: "sidecar L2A; row-based L2L in-row CDU; optional Inventec self-developed 4U rack-mounted CDU"
+    leak_detection: true
+    cooled_components: [GPU, CPU, NVSwitch]
+compute:
+  cpu: {model: NVIDIA Grace 72-core, count: 36}
+  gpu_interconnect: {kind: NVLink 5, switch: "9x NVLink switch trays, passive copper cable cartridge"}
+  nics: [{model: ConnectX-8 SuperNIC, count: 72, ports_each: null, speed_gbps: 800, connector: null, form: "I/O board (2 per tray, 2 CX-8 each)", note: "count derived 18 trays x 4"}]
+  dpus: [{model: BlueField-3, count: null, speed_gbps: 400}]
+management:
+  src: [inv-a2-pb]
+  conf: published
+  oob_switches: "3x 1GbE management switch with DC solution"
+  bmc: {type: {v: null, conf: not_published, src: [inv-a2-pb]}}
+faces:
+  front:
+    src: [inv-a2-pb]
+    inventory:
+      - {kind: other, label: "1GbE MGMT switch", count: 3}
+      - {kind: module_bay, label: "1RU 33 kW power shelf (top)", count: 3}
+      - {kind: module_bay, label: "1U compute tray (upper)", count: 10}
+      - {kind: module_bay, label: "1U NVLink switch tray", count: 9}
+      - {kind: module_bay, label: "1U compute tray (lower)", count: 8}
+      - {kind: module_bay, label: "1RU 33 kW power shelf (bottom)", count: 3}
+    figure: {src: inv-a2-pb, ref: "page 2, front view (labelled)", orthographic: true, labelled: true}
+  rear:
+    src: [inv-a2-pb]
+    inventory:
+      - {kind: liquid_connector, label: "Blind mate manifold", count: 1}
+      - {kind: other, label: "NVLink cable cartridge", count: 1}
+    figure: {src: inv-a2-pb, ref: "page 2, rear view (labelled)", orthographic: true, labelled: true}
+interfaces: []
+power_ports: []
+liquid_ports: []
+geometry:
+  cad: [{format: STEP, url: null, access: none, note: "no CAD on ebg.inventec.com product page or download centre 2026-12-06"}]
+  bim: []
+  viewer: []
+  drawings: [{title: "Front and rear rack elevation", src: inv-a2-pb, ref: "page 2", orthographic: true, labelled: true}]
+  photos: [{face: front, url: "https://ebg.inventec.com/en/product/Rack/Artemis/Artemis%20II%20Rack", orthographic: false}]
+commercial:
+  list_price: {v: null, conf: not_published, src: [inv-a2-page]}
+  warranty: null
+compliance:
+  certifications: []
+  nvidia_certified: null
+sources:
+  - {key: inv-a2-page, kind: product_page, title: "Inventec Artemis II Rack product page", url: "https://ebg.inventec.com/en/product/Rack/Artemis/Artemis%20II%20Rack", accessed: 2026-12-06, public: true}
+  - {key: inv-a2-sol, kind: product_page, title: "Inventec solution page Artemis II Rack", url: "https://ebg.inventec.com/en/solution/NVIDIA/Artemis%20II%20Rack", accessed: 2026-12-06, public: true}
+  - {key: inv-a2-pb, kind: spec_sheet_pdf, title: "Inventec_Artemis II Rack_EN_PB_v1_20250815 (product brief)", url: "https://ebg.inventec.com/en/tool-download/product_files/file/206", version: v1, date: 2025-08-15, accessed: 2026-12-06, public: true, note: "listed on site as dated 2025/12/12"}

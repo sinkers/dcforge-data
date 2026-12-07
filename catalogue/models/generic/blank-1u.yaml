@@ -1,0 +1,18 @@
+schema: sd-dc/equipment@0.2
+id: blank-1u
+category: it.passive.blank
+vendor: generic
+model: Blanking panel, 1U
+platform: none
+cooling_variant: passive
+form: 1U panel
+description: Filler for one free U so air cannot bypass the equipment (front of rack). The generator places one in every
+  free single U; no product is chosen.
+lod: 100
+public: true
+confidence: allowance
+ru: 1
+mount: rack
+weight_kg: {v: 1.0, conf: allowance, note: "planning allowance, 1 kg per U, the same allowance as the seed item generic-blanking-panel-1u; no product chosen"}
+power: {nameplate_kw: 0, basis: passive}
+sources: []

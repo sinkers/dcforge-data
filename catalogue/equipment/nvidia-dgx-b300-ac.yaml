@@ -1,0 +1,59 @@
+id: nvidia-dgx-b300-ac
+category: it.gpu_server
+vendor: NVIDIA
+model: DGX B300 (AC power)
+description: 8x B300 (2.3 TB HBM per user guide; RA says 2.1 TB), 2x Xeon 6776P, 2 TB RAM, 8x ConnectX-8 800G via 8 OSFP,
+  2x BlueField-3 dual-port 400G (storage and in-band), 8x 3.84 TB E1.S, 2x 1.92 TB M.2. 12x 3.3 kW PSU N+N.
+ru: 10
+envelope_mm:
+  w: 482
+  d: 897
+  h: 444
+depth_mm: 897
+weight_kg: 168
+power:
+  nameplate_kw: 19.7
+  typical_kw: 15.0
+  basis: 'DCBP-B300 v1.0: AC version 15 kW average, 19.7 kW peak. nameplate_kw here = published peak.'
+  psu:
+    count: 12
+    rating_w: 3300
+    redundancy: N+N
+cooling:
+  method: air
+  airflow: front-to-rear
+  cfm: 1500
+  inlet_c: 10-35
+gpus:
+  model: B300 SXM
+  count: 8
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8
+  fabric_role: compute
+- group: storage-inband
+  count: 4
+  speed_gbps: 400
+  connector: QSFP112
+  nic: BlueField-3 x2
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+confidence: published
+public: true
+sources:
+- key: nv-dcbp-b300
+  title: Data Center Best Practices with DGX B300 v1.0
+  url: https://docs.nvidia.com/dgx-pdf/data-center-best-practices-with-dgx-b300-v1.pdf
+  date: '2026-02-27'
+  public: true
+- key: nv-ug-b300
+  title: DGX B300 User Guide
+  url: https://docs.nvidia.com/dgx/dgxb300-user-guide/
+  public: true

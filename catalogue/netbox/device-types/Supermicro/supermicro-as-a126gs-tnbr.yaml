@@ -1,0 +1,79 @@
+---
+manufacturer: Supermicro
+model: AS-A126GS-TNBR
+slug: supermicro-as-a126gs-tnbr
+part_number: AS-A126GS-TNBR
+u_height: 10
+is_full_depth: true
+airflow: front-to-rear
+weight: 133.0
+weight_unit: kg
+comments: 'Dual AMD EPYC 9005/9004 10U air-cooled system with NVIDIA HGX B200 8-GPU,
+  24 DIMMs (6 TB DDR5-6400), 8x PCIe 5.0 x16 LP + 2x FHHL, 8 front NVMe + 2 SATA bays,
+  6x 5250 W (3+3).
+
+
+  Sources: https://www.supermicro.com/en/products/system/datasheet/as-a126gs-tnbr,
+  https://www.supermicro.com/en/products/system/gpu/10u/as-a126gs-tnbr, https://www.supermicro.com/products/powersupply/80PLUS/80PLUS_PWS-5K26G-2R1.pdf,
+  https://www.supermicro.com/en/support/BMC_Unique_Password, https://www.supermicro.com/en/support/security_center,
+  https://www.supermicro.com/manuals/other/redfish-ref-guide-html'
+interfaces:
+- name: eth0
+  label: 10GbE LAN1 (Intel X710)
+  type: 10gbase-t
+- name: eth1
+  label: 10GbE LAN2 (Intel X710)
+  type: 10gbase-t
+- name: bmc
+  label: Dedicated BMC LAN (IPMI)
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1-A
+  label: PSU1 input A
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU1-B
+  label: PSU1 input B
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU2-A
+  label: PSU2 input A
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU2-B
+  label: PSU2 input B
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU3-A
+  label: PSU3 input A
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU3-B
+  label: PSU3 input B
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU4-A
+  label: PSU4 input A
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU4-B
+  label: PSU4 input B
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU5-A
+  label: PSU5 input A
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU5-B
+  label: PSU5 input B
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU6-A
+  label: PSU6 input A
+  type: iec-60320-c20
+  maximum_draw: 2625
+- name: PSU6-B
+  label: PSU6 input B
+  type: iec-60320-c20
+  maximum_draw: 2625

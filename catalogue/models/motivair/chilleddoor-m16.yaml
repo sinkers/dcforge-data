@@ -1,0 +1,66 @@
+# sd-dc/equipment@0.2 - written by rack-infra research agent 2026-12-06. See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: motivair-chilleddoor-m16
+category: cooling.rdhx
+vendor: Motivair (Schneider Electric)
+model: ChilledDoor M16
+family: ChilledDoor
+part_numbers: []
+aliases:
+- M16
+platform: none
+cooling_variant: air
+form: active rear-door heat exchanger, 48U-60U, 750-800 mm wide racks
+status: shipping
+announced: null
+description: Active rear-door heat exchanger (EC fans) for 750-800 mm wide, 48U-60U racks; 75 kW nominal at 75 F room, 55-65 F water; 5 hot-swappable
+  EC fans, individual fan-fail sensing, leak prevention/detection, top or bottom water connections.
+lod: 0
+public: true
+confidence: published
+ru: 0
+mount: rear-door
+envelope_mm: null
+depth_mm: {v: 444.5, conf: derived, src: [mot-cd-br], note: table 'Depth 17.5' without unit; read as inches (17.5 x 25.4); not confirmed}
+weight_kg: null
+power:
+  nameplate_kw: null
+  basis: fan power not in brochure
+cooling:
+  method: liquid
+  capacity_kw: 75
+  capacity_basis: nominal, 35 % RH and 75 F (23.9 C) room, supply 55-65 F (12.8-18.3 C), 100 % water
+physical:
+  src:
+  - mot-cd-br
+  conf: published
+  height_range: 48U-60U
+  width_range_mm: {min: 750, max: 800}
+  weight: {net_kg: {v: null, conf: not_published, src: [mot-cd-br]}}
+thermal:
+  src:
+  - mot-cd-br
+  conf: published
+  cooling_method: liquid
+  airflow: front-to-rear
+  fans: {count: 5, hot_swap: true, location: rear, kind: 'EC centrifugal, variable speed'}
+  liquid:
+    coolant: water
+    flow_lpm: {min: 0, max: {v: 87.1, conf: derived, src: [mot-cd-br], note: 0-23 GPM x 3.785}}
+    supply_c: {min: 12.8, max: 18.3}
+    connectors:
+    - {id: supply, type: null, location: top or bottom}
+    - {id: return, type: null, location: top or bottom}
+  range_note: 'ChilledDoor family M4..M16: 12-75 kW nominal; 2-6 fans; heights 42U-60U'
+geometry:
+  cad:
+  - {format: null, url: 'https://www.motivaircorp.com/products/chilleddoor/', access: partner-portal, note: public site has brochure; 'ChilledDoor
+      Partner Portal' (login) not checked for drawings/BIM}
+  bim: []
+commercial:
+  list_price: {v: null, conf: not_published}
+sources:
+- {key: mot-cd-br, kind: spec_sheet_pdf, title: Motivair by Schneider Electric - ChilledDoor brochure, url: 'https://www.motivaircorp.com/uploads/files/brochures/CHILLEDDOOR%20Motivair%20by%20SE.pdf',
+  version: null, date: null, accessed: '2026-12-06', public: true}
+- {key: mot-cd-pp, kind: product_page, title: Motivair ChilledDoor, url: 'https://www.motivaircorp.com/products/chilleddoor/', version: null,
+  date: null, accessed: '2026-12-06', public: true}

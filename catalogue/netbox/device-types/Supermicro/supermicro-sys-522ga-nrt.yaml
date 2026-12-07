@@ -1,0 +1,26 @@
+---
+manufacturer: Supermicro
+model: SYS-522GA-NRT
+slug: supermicro-sys-522ga-nrt
+part_number: SYS-522GA-NRT
+u_height: 5
+is_full_depth: true
+airflow: front-to-rear
+weight: 29.7
+weight_unit: kg
+comments: 'Dual Intel Xeon 6900 (P-core, 500 W) 5U dual-root PCIe-switch system for
+  up to 8 double-width (10 single-width) GPUs incl. RTX PRO 6000 Blackwell Server
+  Edition, 24 DIMMs, 13 PCIe 5.0 x16 FHFL, 24 front U.2/U.3 NVMe, 6x 2700 W (4+2).
+
+
+  Sources: https://www.supermicro.com/en/products/system/datasheet/sys-522ga-nrt,
+  https://www.supermicro.com/en/products/system/gpu/5u/sys-522ga-nrt, https://www.supermicro.com/en/products/supercluster/srs-48uac-rtxpro,
+  https://www.supermicro.com/datasheet/datasheet_Supermicro_RTX_PRO_BSE.pdf, https://www.supermicro.com/en/support/BMC_Unique_Password,
+  https://www.supermicro.com/en/support/security_center, https://www.supermicro.com/manuals/other/redfish-ref-guide-html'
+interfaces:
+- name: eth0
+  label: 10GbE LAN1 (Intel X710)
+  type: 10gbase-t
+- name: eth1
+  label: 10GbE LAN2 (Intel X710)
+  type: 10gbase-t

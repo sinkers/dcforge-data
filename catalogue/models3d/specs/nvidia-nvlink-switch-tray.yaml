@@ -1,0 +1,58 @@
+id: nvidia-nvlink-switch-tray
+title: "NVLink Switch tray (1U, NVL72, GB300 front panel)"
+lod: 300
+lod_note: >-
+  Front scaled from the NVIDIA GB300 port figure (tol 2.5 mm); rear scaled from the Lenovo GB300 NVL72 docs
+  orthographic rear-view drawing (tol 3 mm). Body from Lenovo LP2357.
+body: {w_mm: 438, d_mm: 770, h_mm: 43.6, note: "Lenovo LP2357 'GB300 NVL Switch Tray' 438 x 770 x 43.6 mm (the NVIDIA tray); NVIDIA publishes none. NVIDIA figure scaled at 438 mm gives 43.15 mm height (-0.45)"}
+ears: {w_mm: 32, t_mm: 20, tol_mm: 5}
+sources:
+- {key: lnv-docs-swrear, kind: user_guide, title: "Lenovo GB300 NVL72 documentation: NVLink switch tray rear view", url: "https://pubs.lenovo.com/gb300-nvl72/nvlink_switch_rear_view", accessed: "2026-12-07"}
+- {key: nv-gb-ug-ports, kind: user_guide, title: "NVIDIA DGX GB user guide: GB300 compute and switch trays, identification of network port locations (lower panel = switch tray)", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/network-numbered-ports-gb300.png", accessed: "2026-12-07"}
+- {key: lp2357, kind: product_guide, title: "Lenovo LP2357: Fig. 6 internal view of the GB300 NVL Switch Tray, Fig. 7 front view, physical specifications", url: "https://lenovopress.lenovo.com/lp2357.pdf", accessed: "2026-12-07"}
+faces:
+  front:
+    method: scaled-figure
+    tol_mm: 2.5
+    figure: {src: nv-gb-ug-ports, ref: "GB300 network port locations figure, lower panel (switch tray)", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/network-numbered-ports-gb300.png",
+             px_per_mm: {x: 2.3379, y: 2.3624}, scale_ref: "body width 438 mm = 1024 px (x 76-1100, ears excluded); height 103 px (y 131-234)",
+             check: "height 43.15 mm vs 43.6 (-0.45 mm, 1.0 %); USB-A 13.7 x 6.1 mm (receptacle ~14 x 6.5); RJ45 pitch 24.8 mm; port order matches LP2357 Fig. 7"}
+    note: "Port names: NVIDIA UG Table 4 order (USB, RS232, BMC, 2x mgmt, leakage); Lenovo Fig. 7 calls ports 3/4 CPU Eth1/Eth0 and port 5 'Link Group RJ45' where NVIDIA's icon is a leak drop"
+    zones:
+    - {id: z-mgmt, kind: io_zone, label: "Management I/O module", x_mm: 67, y_mm: 21.8, w_mm: 134, h_mm: 43.6}
+    - {id: z-blank, kind: zone, label: "Blank panel", x_mm: 286.5, y_mm: 21.8, w_mm: 303, h_mm: 43.6}
+    features:
+    - {id: btn-power, kind: button, label: "Power button LED", x_mm: 13.3, y_mm: 32.9, w_mm: 4.3, h_mm: 4.3, shape: round}
+    - {id: btn-reset, kind: button, label: "Reset button LED", x_mm: 23.6, y_mm: 32.9, w_mm: 4.3, h_mm: 4.3, shape: round}
+    - {id: btn-id, kind: button, label: "ID button LED", x_mm: 34.0, y_mm: 32.9, w_mm: 4.3, h_mm: 4.3, shape: round}
+    - {id: led-status, kind: led, label: "Status LED", x_mm: 47.7, y_mm: 32.9, w_mm: 1.7, h_mm: 1.7, shape: round}
+    - {id: usb, kind: usb, connector: usb-a, label: "USB-A (service)", x_mm: 116.6, y_mm: 32.5, w_mm: 13.7, h_mm: 6.1}
+    - {id: con0, kind: serial, connector: rj45, label: "RS232 RJ45 (CPU UART / BMC)", port: con0, x_mm: 19.5, y_mm: 12.8, w_mm: 16.8, h_mm: 12.1}
+    - {id: bmc, kind: port, connector: rj45, label: "1GbE BMC (local BMC Eth)", port: bmc, x_mm: 43.2, y_mm: 13.3, w_mm: 18.5, h_mm: 12.3}
+    - {id: eth1, kind: port, connector: rj45, label: "1GbE switch management (CPU Eth1)", port: eth1, x_mm: 68.0, y_mm: 13.3, w_mm: 18.6, h_mm: 12.3}
+    - {id: eth0, kind: port, connector: rj45, label: "1GbE switch management (CPU Eth0)", port: eth0, x_mm: 92.8, y_mm: 13.3, w_mm: 18.5, h_mm: 12.3}
+    - {id: leak, kind: port, connector: rj45, label: "Leakage connector RJ45 (Lenovo: Link Group RJ45)", x_mm: 116.8, y_mm: 12.8, w_mm: 16.8, h_mm: 12.1}
+    arrays:
+    - {id: "led-cart{n}", label: "Cable cartridge LED {n}", kind: led, n: 4, start: 1, x0: 54.3, y0: 32.9, dx: 3.0, w_mm: 1.7, h_mm: 1.7, shape: round}
+  rear:
+    method: scaled-figure
+    tol_mm: 3
+    figure: {src: lnv-docs-swrear, ref: "Lenovo GB300 NVL72 docs, Figure 1 NVLink switch tray rear view (line drawing, 1803 x 495)", url: "https://pubs.lenovo.com/gb300-nvl72/wgb300-022-rv-400.png",
+             px_per_mm: 3.752, scale_ref: "body width 438 mm = 1643.5 px (x 80.5-1724; slide-rail brackets outside); same scale on y (orthographic drawing)",
+             check: "body height 165 px = 43.98 mm vs 43.6 (+0.4); busbar connector centre 219.1 mm vs W/2 219.0; QD x 16.1/421.6 vs compute tray photo 16.9/420.2 and LP2357 Fig. 6 top view 18.8/423.4"}
+    note: "Lenovo callouts: 1 coolant return, 2 cable cartridge connectors (4 pairs), 3 coolant supply, 4 busbar connector"
+    zones:
+    - {id: z-nvlink, kind: io_zone, label: "Cable cartridge (NVLink) connectors", x_mm: 218.7, y_mm: 24.7, w_mm: 362, h_mm: 31}
+    features:
+    - {id: lq-return, kind: liquid_connector, connector: uqd04, label: "Coolant return QD", x_mm: 16.1, y_mm: 26.4, w_mm: 27.2, h_mm: 27.2, z_mm: 35, shape: round,
+       note: "outer ring of the drawing; proud 34.6 mm from LP2357 Fig. 6; QD type not stated (UQD04 as compute tray, assumed)"}
+    - {id: lq-supply, kind: liquid_connector, connector: uqd04, label: "Coolant supply QD", x_mm: 421.6, y_mm: 26.4, w_mm: 27.2, h_mm: 27.2, z_mm: 35, shape: round}
+    - {id: busbar-clip, kind: other, label: "Busbar connector", x_mm: 219.1, y_mm: 21.4, w_mm: 26.7, h_mm: 30.0}
+    - {id: nvlink-1, kind: port, label: "Cable cartridge connector 1", x_mm: 53.8, y_mm: 24.7, w_mm: 29.9, h_mm: 30.6}
+    - {id: nvlink-2, kind: port, label: "Cable cartridge connector 2", x_mm: 93.2, y_mm: 24.7, w_mm: 29.9, h_mm: 30.6}
+    - {id: nvlink-3, kind: port, label: "Cable cartridge connector 3", x_mm: 128.8, y_mm: 24.7, w_mm: 29.9, h_mm: 30.6}
+    - {id: nvlink-4, kind: port, label: "Cable cartridge connector 4", x_mm: 168.0, y_mm: 24.7, w_mm: 29.9, h_mm: 30.6}
+    - {id: nvlink-5, kind: port, label: "Cable cartridge connector 5", x_mm: 269.7, y_mm: 24.7, w_mm: 29.9, h_mm: 30.6}
+    - {id: nvlink-6, kind: port, label: "Cable cartridge connector 6", x_mm: 308.7, y_mm: 24.7, w_mm: 29.9, h_mm: 30.6}
+    - {id: nvlink-7, kind: port, label: "Cable cartridge connector 7", x_mm: 344.7, y_mm: 24.7, w_mm: 29.9, h_mm: 30.6}
+    - {id: nvlink-8, kind: port, label: "Cable cartridge connector 8", x_mm: 383.6, y_mm: 24.7, w_mm: 29.9, h_mm: 30.6}

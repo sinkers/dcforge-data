@@ -1,0 +1,266 @@
+# Research record (stream A, 2026-12-07): each RA's own workload wording. Applied by tools/apply_workload.py.
+# Workload statements in reference architectures, in each document's own words. Accessed 2026-12-07.
+# Quotes are verbatim from fetched text (curl+html-strip or pdftotext), unless the note says WebFetch summariser.
+# terms = only words that appear literally in the quotes.
+- id: sp-b300-xdr
+  url: https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300-xdr/latest/abstract.html
+  section: Abstract
+  quotes:
+    - "The NVIDIA DGX SuperPOD architecture has been designed to power the next-generation AI factories with unparalleled performance, scalability, and innovation that supports all customers in the enterprise, higher education, research, and the public sector."
+    - "NVIDIA DGX B300 system provides one of the most powerful computational building block for AI and HPC."
+    - "It is designed for single-tenant, multi-user enterprise environment."   # 'Scope of DGX SuperPOD' (operating model, not workload)
+  terms: [ai-factory, hpc]
+  stated: true
+  checked: "Abstract page full text; keyword scan (training/inference/agentic/fine-tun/reasoning/HPC/workload). No training/inference wording on this page."
+  accessed: 2026-12-07
+- id: sp-b300-sx
+  url: https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/abstract.html
+  section: Abstract
+  quotes:
+    - "The NVIDIA DGX SuperPOD architecture has been designed to power the next-generation AI factories with unparalleled performance, scalability, and innovation that supports all customers in the enterprise, higher education, research, and the public sector."
+    - "NVIDIA DGX B300 system provides the most powerful computational building block for AI and HPC."
+  terms: [ai-factory, hpc]
+  stated: true
+  checked: "Abstract page full text; keyword scan. No training/inference wording on this page."
+  accessed: 2026-12-07
+- id: sp-b200
+  url: https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/abstract.html
+  section: Abstract (index.html is a TOC only, RA-11334-001 V08)
+  quotes:
+    - "Designed to provide the levels of computing performance required to solve advanced computational challenges in AI, high performance computing (HPC), and hybrid applications where the two are combined to improve prediction performance and time-to-solution."
+  terms: [hpc]
+  stated: true
+  checked: "index.html (TOC) and abstract.html full text; keyword scan."
+  accessed: 2026-12-07
+- id: sp-h100-h200
+  url: https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-h200/latest/abstract.html
+  section: Abstract (index.html is a TOC only, RA-11336-001 V2)
+  quotes:
+    - "Designed to provide the levels of computing performance required to solve advanced computational challenges in AI, high performance computing (HPC), and hybrid applications where the two are combined to improve prediction performance and time-to-solution."
+  terms: [hpc]
+  stated: true
+  checked: "index.html (TOC) and abstract.html full text; keyword scan."
+  accessed: 2026-12-07
+- id: sp-gb200
+  url: https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/abstract.html
+  section: Abstract (RA-11338-001 V01)
+  quotes:
+    - "The NVIDIA DGX SuperPOD architecture has been designed to power the next-generation AI factories with unparalleled performance, scalability, and innovation that supports all customers in the enterprise, higher education, research, and the public sector."
+    - "NVIDIA DGX GB200 systems: Powerful computational building block for AI and HPC."
+  terms: [ai-factory, hpc]
+  stated: true
+  checked: "index.html (TOC) and abstract.html full text; keyword scan."
+  accessed: 2026-12-07
+- id: sp-gb300
+  url: https://docs.nvidia.com/pdf/dgx-spod-gb300-ra.pdf
+  section: "Abstract; Key Components of DGX SuperPOD"
+  quotes:
+    - "The NVIDIA DGX SuperPOD architecture has been designed to power the next-generation AI factories with unparalleled performance, scalability, and innovation that supports all customers in the enterprise, higher education, research, and the public sector."
+    - "The DGX SuperPOD architecture is designed to meet the high demands of AI factories for the era of reasoning."
+    - "These factories excel at AI reasoning—enabling faster, more accurate decision-making across industries."
+    - "they're optimized for energy efficiency while accelerating AI inference performance"
+  terms: [ai-factory, hpc, reasoning, inference]
+  stated: true
+  checked: "Full PDF text (pdftotext); keyword scan. Also says DGX GB300 systems are 'Powerful computational building block for AI and HPC.'"
+  accessed: 2026-12-07
+- id: sp-vr
+  url: https://docs.nvidia.com/dgx-superpod-reference-architecture-with-dgx-vera-rubin-nvl72.pdf
+  section: "Abstract; Key Components of DGX SuperPOD"
+  quotes:
+    - "The NVIDIA DGX SuperPOD architecture has been designed to power next-generation AI factories with unparalleled performance, scalability, and innovation that supports all customers in the enterprise, finance, higher education, research, and th[e public sector]"
+    - "The DGX SuperPOD architecture is designed to meet the high demands of AI factories for the era of reasoning & reinforced learning."
+    - "they're optimized for energy efficiency while accelerating AI inference performance"
+    - "NVIDIA DGX Vera Rubin NVL72 systems: Powerful computational building block for AI and HPC."
+  terms: [ai-factory, reasoning, reinforced-learning, inference, hpc]
+  stated: true
+  checked: "Full PDF text (pdftotext); keyword scan."
+  accessed: 2026-12-07
+- id: basepod
+  url: https://docs.nvidia.com/dgx-basepod/reference-architecture-infrastructure-foundation-enterprise-ai/latest/abstract.html
+  section: Abstract (RA-11127-001 V5)
+  quotes:
+    - "The system required to process, train, and serve these next generation models must also grow. Training models commonly use dozens of GPUs for evaluating and optimizing different model configurations and parameters."
+    - "NVIDIA DGX BasePOD provides the underlying infrastructure and software to accelerate deployment and execution of these AI workloads."
+    - "DGX BasePOD provides the essential foundation for AI development optimized for enterprise."
+  terms: [training, train, serve]
+  stated: true
+  checked: "index.html (TOC) and abstract.html full text."
+  accessed: 2026-12-07
+- id: era-hgx-b300
+  url: https://docs.nvidia.com/reference-architectures/hgx-ai-factory/
+  section: Abstract
+  quotes:
+    - "The NVIDIA HGX AI Factory is designed to support enterprise AI inference workloads with industry-leading performance in an air-cooled form factor, AI training and fine-tuning, and high-performance computing (HPC) applications."
+  terms: [inference, training, fine-tuning, hpc]
+  stated: true
+  checked: "Abstract page full text."
+  accessed: 2026-12-07
+- id: era-hgx-b200
+  url: https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/
+  section: Abstract
+  quotes:
+    - "The NVIDIA HGX AI Factory is designed to support enterprise AI training, fine-tuning, and inference workloads with industry-leading performance in an air-cooled form factor, as well as high-performance computing (HPC) applications."
+  terms: [training, fine-tuning, inference, hpc]
+  stated: true
+  checked: "Abstract page full text."
+  accessed: 2026-12-07
+- id: era-rtx
+  url: https://docs.nvidia.com/reference-architectures/rtx-pro-ai-factory/
+  section: Abstract
+  quotes:
+    - "The NVIDIA RTX PRO AI Factory supports a range of enterprise workloads, including agentic AI inference, physical and industrial AI, visual computing, and high-performance computing for data analytics and simulation."
+  terms: [agentic, inference, physical-ai, visual-computing, hpc]
+  stated: true
+  checked: "Abstract page full text."
+  accessed: 2026-12-07
+- id: era-nvl72
+  url: https://docs.nvidia.com/reference-architectures/nvl72-ai-factory/
+  section: Abstract
+  quotes:
+    - "The NVIDIA Enterprise Reference Architecture (Enterprise RA) with NVIDIA GB300 NVL72 and NVIDIA Spectrum-X Networking powers enterprise data centers for AI training and inference at massive scale, enabling real-time applications and trillion-parameter models."
+  terms: [training, inference]
+  stated: true
+  checked: "Abstract page full text."
+  accessed: 2026-12-07
+- id: era-vr
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/
+  section: Abstract
+  quotes:
+    - "Enterprise AI is moving from pilots to production as reasoning models and long-running agents increase demand for inference, context retrieval, and tool execution."
+    - "The NVIDIA® Reference Architecture (RA) with NVIDIA Vera Rubin NVL72 systems and the NVIDIA Spectrum-X™ Ethernet networking platform delivers a rack-scale AI infrastructure design for enterprise data centers."
+  terms: [reasoning, agents, inference]
+  stated: true
+  note: "No 'designed for <workload>' sentence in the abstract; the first quote is the abstract's motivating context. A 'Workload-specific Cluster Extensions' section exists but was not read."
+  checked: "Abstract page full text only."
+  accessed: 2026-12-07
+- id: ncp
+  url: https://docs.nvidia.com/dsx/ncp/inference-ready-infrastructure/home
+  section: "Inference Ready Infrastructure (IRI) > Purpose"
+  quotes:
+    - "This document specifies the requirements for an NVIDIA Cloud Partner (NCP) to build a GB300 NVL72 compute cluster that minimizes friction for Inference Service Providers (ISPs) deploying and running their inference platforms."
+  terms: [inference]
+  stated: true
+  checked: "IRI home page (Purpose). Also software-reference-guide/data-center-architecture.md: full text read; it states no design workload (only 'Storage bandwidth (BW) per GPU is highly variable based on workload, model, and performance requirements')."
+  accessed: 2026-12-07
+- id: ncp-dc-arch
+  url: https://docs.nvidia.com/dsx/ncp/software-reference-guide/data-center-architecture.md
+  section: Data Center Architecture
+  quotes: []
+  terms: []
+  stated: false
+  checked: "Full page (GPU Compute Node, Networking, Rack, Storage, Data Center View). Not stated."
+  accessed: 2026-12-07
+- id: smc-era
+  url: https://www.supermicro.com/datasheet/Datasheet_Supermicro_NVIDIA_AI_Factories_HGX_B300.pdf
+  section: "Specification table: Target Deployment Use Cases; body text"
+  quotes:
+    - "Target Deployment Use Cases High-volume AI inference, foundation AI model training, FP32 HPC, large scale Agentic AI workloads"
+    - "highest-performing AI infrastructure to tackle the largest-scale AI training, real-time AI reasoning, agentic AI applications, multimodal AI inference, and physical AI applications."
+  terms: [inference, training, hpc, agentic, reasoning, physical-ai]
+  stated: true
+  note: "curl got 403; PDF obtained via WebFetch and extracted with pdftotext. Body is two-column, so the second quote was reassembled from interleaved columns."
+  checked: "Full PDF text."
+  accessed: 2026-12-07
+- id: smc-72lc
+  url: https://www.supermicro.com/datasheet/datasheet_SuperCluster_B300_Front_IO.pdf
+  section: "Intro: 'The Proven Platform for Large-Scale AI Workloads, Upgraded with Ultra Performance'"
+  quotes:
+    - "The Supermicro NVIDIA HGX platform is the building block of the world's largest AI training clusters"
+    - "Supermicro's NVIDIA HGX B300 solutions enable rapid deployment of the industry's highest-performing AI infrastructure to tackle the largest-scale AI training, real-time AI reasoning, agentic AI applications, multimodal AI inference, and physical AI applications."
+  terms: [training, reasoning, agentic, inference, physical-ai]
+  stated: true
+  note: "Document title is 'Air & Liquid-Cooled B300 Systems' (HGX B300 8U air / 4U liquid), not 'SuperCluster'. curl got 403; fetched via WebFetch (identical bytes to an earlier scratchpad copy)."
+  checked: "Full PDF text."
+  accessed: 2026-12-07
+- id: smc-gb300
+  url: https://www.supermicro.com/en/products/rack/srs-gb300-nvl72
+  section: Key Applications
+  quotes:
+    - "AI/Deep Learning Training and Inference"
+  terms: [training, inference]
+  stated: true
+  note: "curl got 403; quote via WebFetch summariser (not raw text). The Supermicro GB300 NVL72 datasheet (earlier scratchpad copy) says: 'built to tackle the rapidly-scaling computational demands of AI, ranging from training massive foundational models to employing large scale reasoning model inference'."
+  checked: "Product page via WebFetch."
+  accessed: 2026-12-07
+- id: dell
+  url: https://www.dell.com/en-us/infohub/articles/dell-ai-factory-with-nvidia-including-nvidia-gpus-and-spectrum-4-switches-with-dell-sonic
+  section: "Executive summary; Overview"
+  quotes:
+    - "the solution enables enterprises to efficiently train, fine‑tune, and deploy LLMs using resilient, predictable, cost‑effective, on‑premises infrastructure."
+    - "This document provides validated architectural guidance and configuration recommendations for deploying enterprise‑grade generative AI using Dell infrastructure with NVIDIA technologies."
+  terms: [train, fine-tune, generative-ai]
+  stated: true
+  checked: "Full article text; keyword scan. Audience section adds: 'building scalable, high‑performance environments for LLM training, fine‑tuning, and inference.'"
+  accessed: 2026-12-07
+- id: lenovo-289
+  url: https://lenovopress.lenovo.com/lp2286-lenovo-hybrid-ai-289-platform-guide
+  section: "Abstract; Lenovo Hybrid AI 289 platform overview"
+  quotes:
+    - "is ideally suited for model training and large-scale inference use cases."
+    - "and is ideally suited for model training, fine-tuning, and large-scale inference use cases."
+  terms: [training, inference, fine-tuning]
+  stated: true
+  checked: "Full page text; keyword scan."
+  accessed: 2026-12-07
+- id: lenovo-gb300
+  url: https://lenovopress.lenovo.com/lp2357
+  section: "Introduction / Key features"
+  quotes:
+    - "The NVIDIA GB300 NVL72 is a platform designed for AI reasoning performance and efficiency, a scalable building block approach design"
+    - "forming a single high performance compute domain ideal for large‑scale multimodal reasoning, high‑performance inference and LLM training workloads."
+  terms: [reasoning, inference, training]
+  stated: true
+  checked: "Full page text; keyword scan."
+  accessed: 2026-12-07
+- id: cisco-b300
+  url: https://www.cisco.com/c/en/us/products/collateral/data-center-networking/nexus-hyperfabric/n9000-hgx-b300-era.html
+  section: Testing and certification
+  quotes:
+    - "a number of enterprise-centric customer use cases around fine-tuning, inferencing, and RAG"
+  terms: [fine-tuning, inferencing, rag]
+  stated: false
+  note: "curl got 403; WebFetch summariser reports no explicit design-workload statement; quote is a fragment about tested use cases."
+  checked: "Page via WebFetch summariser."
+  accessed: 2026-12-07
+- id: cisco-gb300
+  url: https://www.cisco.com/c/en/us/products/collateral/data-center-networking/n9000-gb300-nvl72-era.html
+  section: Testing and certification
+  quotes:
+    - "several enterprise-centric customer use cases around fine-tuning, inferencing, and RAG"
+  terms: [fine-tuning, inferencing, rag]
+  stated: false
+  note: "curl got 403; WebFetch summariser reports no explicit design-workload statement; quote is a fragment about tested use cases."
+  checked: "Page via WebFetch summariser."
+  accessed: 2026-12-07
+- id: cisco-ncp
+  url: https://www.cisco.com/c/en/us/products/collateral/data-center-networking/n9000-cloud-partner-b300-ra.html
+  section: "East-West compute network; Testing and certification"
+  quotes:
+    - "meant for collective communications between the GPUs while solving a scientific problem or executing AI training"
+    - "use cases around Model Training, Fine-tuning, Inferencing, and RAG"
+  terms: [training, fine-tuning, inferencing, rag]
+  stated: false
+  note: "curl got 403; fragments via WebFetch summariser. No single design-workload statement."
+  checked: "Page via WebFetch summariser."
+  accessed: 2026-12-07
+- id: gigabyte
+  url: https://www.gigabyte.com/Enterprise/GIGAPOD-Pod-Scale/AI-DLC-POD_NVIDIA-HGX-B300
+  section: null
+  quotes: []
+  terms: []
+  stated: false
+  checked: "Page would not load: HTTP 403 via curl and via WebFetch. Not stated / not verified."
+  accessed: 2026-12-07
+- id: asus
+  url: https://www.asus.com/event/ASUS-AI-Factory/
+  section: "AI Factory with ASUS AI POD"
+  quotes:
+    - "The AI Factory with ASUS AI POD, validated by NVIDIA, provides guidance for developing, deploying, and managing agentic AI, physical AI, and HPC workloads on the NVIDIA Blackwell platform on-premises."
+  terms: [agentic, physical-ai, hpc, ai-factory]
+  stated: true
+  checked: "Full event page text; keyword scan."
+  accessed: 2026-12-07
+- {id: hpe, url: null, section: null, quotes: [], terms: [], stated: false, checked: "not checked", accessed: 2026-12-07}
+- {id: vertiv-rd027, url: null, section: null, quotes: [], terms: [], stated: false, checked: "not checked", accessed: 2026-12-07}
+- {id: se-rd110, url: null, section: null, quotes: [], terms: [], stated: false, checked: "not checked", accessed: 2026-12-07}
+- {id: eaton-rd505, url: null, section: null, quotes: [], terms: [], stated: false, checked: "not checked", accessed: 2026-12-07}

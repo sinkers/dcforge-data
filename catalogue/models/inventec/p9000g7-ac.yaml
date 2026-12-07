@@ -1,0 +1,257 @@
+schema: sd-dc/equipment@0.2
+id: inventec-p9000g7-ac
+category: it.gpu_server
+vendor: Inventec
+model: P9000G7 (AC)
+family: P9000
+part_numbers: []
+aliases:
+- Inventec HGX B300 10U
+platform: hgx-b300
+cooling_variant: air
+form: 10U chassis
+status: shipping
+announced: null
+description: 10U air-cooled NVIDIA HGX B300 8-GPU server with dual Intel Xeon 6 (6700E, or 6700P/6500P), ConnectX-8 SuperNICs integrated on the
+  GPU board (8x 800G OSFP E-W), Inventec retimer board, up to 8 (+4 optional) U.2 NVMe, decoupled 54 V (6x 3300 W ATS, 5+1) and 12 V (2x 2000
+  W, 1+1) power, 15x 8086 GPU fans + 5x 8056 CPU fans, AST2600 BMC.
+lod: 0
+public: true
+confidence: not_published
+ru: 10
+mount: rack
+envelope_mm:
+  w: 448
+  d: 850
+  h: 441
+depth_mm: 850
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - inv-p9g7-pb
+  - inv-p9g7-page
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - inv-p9g7-pb
+    note: system power not published; PSU capacity 5x3300 W (54 V, N) + 1x2000 W (12 V, N) = 18.5 kW installed-N, not a draw figure
+  typical_kw: null
+  basis: not published
+  psu:
+    count: 8
+    rating_w: null
+    redundancy: 54 V 5+1 (3300 W) + 12 V 1+1 (2000 W)
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B300 SXM
+  count: 8
+  hbm_gb: 288
+  tdp_w: null
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8 SuperNIC (on GPU board)
+  fabric_role: compute
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - inv-p9g7-pb
+  conf: published
+  body:
+    w_mm: 448
+    d_mm: 850
+    h_mm: 441
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src:
+      - inv-p9g7-pb
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name:
+        v: null
+        conf: not_published
+        src:
+        - inv-p9g7-pb
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - inv-p9g7-pb
+electrical:
+  src:
+  - inv-p9g7-pb
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - inv-p9g7-pb
+    - inv-p9g7-page
+  psu:
+    count: 8
+    rating_w: 3300
+    rating_by_input:
+    - input: 54 V rail PSU (ATS)
+      w: 3300
+    - input: 12 V rail PSU
+      w: 2000
+    redundancy: '54 V: 5+1; 12 V: 1+1'
+    redundancy_note: '''ATS PSU'' = PSU with built-in automatic transfer switch (dual-input); counts derived from redundancy schemes (6x 3300
+      W + 2x 2000 W)'
+    hot_swap:
+      v: null
+      conf: not_published
+      src:
+      - inv-p9g7-pb
+    input_v:
+      v: null
+      conf: not_published
+      src:
+      - inv-p9g7-pb
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - inv-p9g7-pb
+thermal:
+  src:
+  - inv-p9g7-pb
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated; HGX air chassis convention
+  inlet_c:
+    v: null
+    conf: not_published
+    src:
+    - inv-p9g7-pb
+  fans:
+    count: 20
+    note: 15x 8086 (80x80x86 mm) for GPU tray + 5x 8056 for CPU tray
+compute:
+  cpu:
+    model: Intel Xeon 6 6700E / 6700P / 6500P
+    count: 2
+  memory:
+    dimm_slots:
+      v: null
+      conf: not_published
+      src:
+      - inv-p9g7-pb
+    type: DDR5 RDIMM, 6400 MT/s 1DPC / 5200 MT/s 2DPC
+  gpu_interconnect:
+    kind: NVLink 5
+    bandwidth_gbps: 1800
+  storage:
+    os: 2x M.2 SATA or NVMe
+    data: 8x U.2 NVMe (+4x U.2 optional)
+    bays:
+    - form: U.2
+      count: 8
+    - form: U.2
+      count: 4
+      note: optional
+  nics:
+  - model: ConnectX-8 SuperNIC
+    count: 8
+    ports_each: 1
+    speed_gbps: 800
+    connector: OSFP
+    form: integrated
+  pcie_slots:
+  - note: 'from MLB, one of: 1x FHHL DW; 2x FHHL SW; 1x OCP 3.0 SFF + 1x FHHL DW'
+management:
+  src:
+  - inv-p9g7-pb
+  conf: published
+  bmc:
+    type: AST2600
+    redfish:
+      supported:
+        v: null
+        conf: not_published
+        src:
+        - inv-p9g7-pb
+    port:
+      face: null
+      speed: 1000base-t
+    default_credentials: not_published
+faces:
+  front:
+    src:
+    - inv-p9g7-pb
+    inventory: []
+    figure:
+      src: inv-p9g7-pb
+      ref: product photo page 1 (not labelled)
+      orthographic: false
+      labelled: false
+  rear:
+    src:
+    - inv-p9g7-pb
+    inventory:
+    - kind: port
+      label: 800G OSFP (E-W)
+      count: 8
+    - kind: port
+      label: BMC RJ45
+      count: 1
+    note: face of OSFP and BMC ports not stated
+interfaces: []
+power_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: none on ebg.inventec.com 2026-12-06
+  bim: []
+  viewer: []
+  drawings: []
+  photos:
+  - face: iso
+    url: https://ebg.inventec.com/en/product/Server/10U/P9000G7(AC)
+    orthographic: false
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - inv-p9g7-page
+compliance:
+  certifications: []
+  nvidia_certified: null
+sources:
+- key: inv-p9g7-page
+  kind: product_page
+  title: Inventec P9000G7 (AC) product page
+  url: https://ebg.inventec.com/en/product/Server/10U/P9000G7(AC)
+  accessed: 2026-12-06
+  public: true
+- key: inv-p9g7-pb
+  kind: spec_sheet_pdf
+  title: Inventec_P9000G7 (AC)_EN_PB_v2_20260116 (product brief)
+  url: https://ebg.inventec.com/en/tool-download/product_files/file/207
+  version: v2
+  date: 2026-01-16
+  accessed: 2026-12-06
+  public: true

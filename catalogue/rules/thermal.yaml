@@ -1,0 +1,39 @@
+# sd-dc/thermal-config@0.1 - stream H (TOOLKIT.md section 12). Read by tools/to_cfd.py and tools/thermal.py and
+# merged over refarch.thermal.DEFAULTS; a layout request's `thermal:` block overrides both.
+#
+# Inlet limits are named by class. The numbers below are USER-CONFIGURABLE settings, not quotations: the defaults
+# were copied from the sd-dc CFD case-hall hallParameters comment and the twin's hall.json. Set them from your own
+# licensed copy of the thermal guidelines before relying on a margin.
+
+supply_temp_c: 24.0          # fan wall supply air setpoint (user-configurable default)
+design_delta_t_k: 15.0       # server air rise where a device publishes no airflow (CFD and twin default)
+inlet_class: A2              # class whose limit applies (each rack is also capped at its devices' published inlet max)
+limit_basis: allowable       # allowable | recommended: which configured number margin_c is measured against
+hot_margin_k: 2.0            # a rack with margin_c below this is listed in thermal.hot_spots
+
+classes:                     # user-configured numbers per class name (see note above)
+  A1: {recommended_max_c: 27.0, allowable_max_c: 32.0}
+  A2: {recommended_max_c: 27.0, allowable_max_c: 35.0}
+  A3: {recommended_max_c: 27.0, allowable_max_c: 40.0}
+  A4: {recommended_max_c: 27.0, allowable_max_c: 45.0}
+
+cooling:
+  kind: fanwall              # fan walls at both ends of each pod (the only kind the twin and CFD case model today)
+  redundancy: 1              # N+1 modules per pod
+  modules_stacked: 2         # an L2 unit = 2 stacked modules
+  clearance_mm: 4000         # fan wall face to the pod end (case-hall)
+  rear_gap_mm: 1600          # return corridor behind each bank
+  duty_margin: 0.10          # fan duty = modelled rack draw x (1 + margin), all modules on
+
+room:
+  eave_mm: 4600              # assumed hall height (set per project)
+  apex_mm: 5200
+  plenum_floor_mm: 4000      # return plenum deck at the fan wall top (case-hall arrangement)
+
+calibration: case-hall       # twin ROM coefficients: case-hall (contained HAC); a project overlay may add its own calibrations
+
+placement:
+  w_air: 1.0                 # weight on air cost / its starting value
+  w_cable: 1.0               # weight on cabling.py's cable energy / its starting value
+  n1: true                   # include every single fan wall module off in the air cost
+  seed: 1

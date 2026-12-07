@@ -1,0 +1,24 @@
+---
+manufacturer: NVIDIA
+model: BlueField-3 B3140L
+slug: nvidia-bluefield3-b3140l
+part_number: 900-9D3B4-00EN-EA0
+u_height: 0
+is_full_depth: false
+airflow: passive
+comments: 'BlueField-3 SuperNIC B3140L: FHHL single-slot, 1x QSFP112 up to 400 Gb/s,
+  PCIe Gen5 x16, E-Series 8 Arm A78 cores 505/2000 MHz, 16 GB DDR5-5200 + 40 GB pSLC
+  eMMC + 128 GB SSD, integrated BMC with 1GbE RJ45 OOB port, NC-SI 20-pin. 1x QSFP112
+  400G (NDR IB default). Listed under EOL''ed platforms in bf3-ug; B3140H (HHHL) is
+  the current single-port 400G part. Role: superseded by B3140H.
+
+
+  Sources: https://networking-docs.nvidia.com/bf3dpu/'
+interfaces:
+- name: p0
+  label: Port 1 (QSFP112)
+  type: 400gbase-x-qsfp112
+- name: oob_net0
+  label: 1GbE OOB MGMT (RJ45)
+  type: 1000base-t
+  mgmt_only: true

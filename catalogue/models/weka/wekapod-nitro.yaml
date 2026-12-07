@@ -1,0 +1,144 @@
+schema: sd-dc/equipment@0.2
+id: weka-wekapod-nitro
+category: it.storage.node
+vendor: WEKA
+model: WEKApod Nitro
+family: WEKApod (2026 custom 2U chassis)
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 2U, 4 servers (custom WEKA chassis)
+status: shipping
+announced: null
+description: 'WEKApod Nitro: WEKA-designed custom 2U chassis (2U, 4 servers) with PCIe Gen6 internal fabric and cable-based backplane-free drive
+  interconnect, 56 NVMe slots (TLC), 1.72 PB raw per 2U; performance; 4 failure domains per 2U. Data network NVIDIA ConnectX-8/9, NDR / 800GbE.
+  Ships factory-installed (Ubuntu, NeuralMesh, iDRAC pre-set). 56U rack: 48.2 PB raw / 40.7 PB usable / 122.0 PB effective; 10.2 TB/s, 210M IOPS.
+  WEKA publishes no dimensions, weight, power, PSU or port counts.'
+lod: 0
+public: true
+confidence: not_published
+ru: 2
+mount: rack
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - weka-ds
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - weka-ds
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - weka-ds
+    - weka-page
+  basis: not published
+  psu:
+    count: null
+    rating_w: null
+    redundancy: null
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb: 1720
+  note: 'per 2U; 56U rack: 48.2 PB raw / 40.7 PB usable / 122.0 PB effective; 10.2 TB/s, 210M IOPS'
+ports:
+- group: data
+  count: null
+  speed_gbps: 800
+  connector: null
+  nic: NVIDIA ConnectX-8 / ConnectX-9
+  fabric_role: storage
+  note: NDR / 800GbE; port count per server not published
+physical:
+  src:
+  - weka-ds
+  conf: not_published
+  rack:
+    standard: EIA-310 19in
+electrical:
+  src:
+  - weka-ds
+  conf: not_published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - weka-ds
+    - weka-page
+thermal:
+  src:
+  - weka-page
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated
+  inlet_c:
+    max: 35
+    note: '''designed for 35 C ambient operation'' (product page)'
+compute:
+  nodes_per_chassis: 4
+  storage:
+    data: 56x NVMe (TLC)
+    bays:
+    - form: NVMe
+      count: 56
+  internal_fabric: PCIe Gen 6
+  nics:
+  - model: ConnectX-8 / ConnectX-9
+    speed_gbps: 800
+  software: NeuralMesh 6.0, Drive Sharing, Augmented Memory Grid
+management:
+  src:
+  - weka-ds
+  conf: published
+  bmc:
+    type: iDRAC
+    note: 'datasheet: ''iDRAC pre-set'' at factory; implies Dell-built server sleds'
+    default_credentials: not_published
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: none found 2026-12-06
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - weka-ds
+compliance:
+  certifications: []
+sources:
+- key: weka-ds
+  kind: datasheet
+  title: 'WEKApod: Next-Generation AI Storage Appliances (data sheet)'
+  url: https://www.weka.io/resources/datasheet/wekapod-next-generation-ai-storage-appliances/
+  version: 07/26
+  date: 2026-07-01
+  accessed: 2026-12-06
+  public: true
+  note: PDF via /api/resource-pdf?slug=wekapod-next-generation-ai-storage-appliances
+- key: weka-page
+  kind: product_page
+  title: WEKApod product page
+  url: https://www.weka.io/product/wekapod/
+  accessed: 2026-12-06
+  public: true

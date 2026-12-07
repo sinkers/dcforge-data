@@ -1,0 +1,120 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: ddn-ai400x3i
+category: it.storage.node
+vendor: DDN
+model: AI400X3i
+family: AI400X3 (EXAScaler)
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 2U all-NVMe appliance (combined, or -OSS data / -MDS metadata)
+status: shipping
+announced: null
+description: 'DDN AI400X3i: 2U all-NVMe EXAScaler appliance, 120/250/500 TB usable options; ''Every AI400X3I appliance delivers 140 GB/s read,
+  110 GB/s write and 3.5M IOPS directly to HGX systems'' (DDN NCP RA s2.1). 4x 400GbE storage ports per appliance (derived from RA Table 1). Power
+  not published.'
+lod: 0
+public: true
+confidence: not_published
+ru: 2
+mount: rack
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - ddn-ncp-ra
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - ddn-ncp-ra
+  typical_kw: null
+  basis: not published
+  psu:
+    count: 2
+    rating_w: null
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: null
+    conf: not_published
+    src:
+    - ddn-ncp-ra
+  usable_tb:
+    v:
+    - 120
+    - 250
+    - 500
+    conf: published
+    src:
+    - ddn-ncp-ra
+    note: usable capacity options
+performance:
+  read_gbs:
+    v: 140
+    conf: published
+    src:
+    - ddn-ncp-ra
+  write_gbs:
+    v: 110
+    conf: published
+    src:
+    - ddn-ncp-ra
+  iops:
+    v: 3500000
+    conf: published
+    src:
+    - ddn-ncp-ra
+  basis: per appliance, DDN NCP RA s2.1 p8
+  min_nodes:
+    v: 2
+    conf: published
+    src:
+    - ddn-ncp-ra
+    note: smallest RA config (Table 1)
+  nvidia_cert:
+    v: Foundation, Enterprise, NCP (not SuperPOD)
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 4
+  speed_gbps: 400
+  connector: OSFP
+  fabric_role: storage
+  note: 'derived: RA Table 1 8 ports for 2 appliances'
+- group: mgmt
+  count: 4
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+  note: derived from RA Table 1
+sources:
+- key: ddn-ncp-ra
+  kind: reference_architecture
+  title: DDN AI400X3i with NVIDIA HGX H200, B200 and B300
+  url: https://www.ddn.com/download/ddn-ai400x3i-with-nvidia-hgx-h200-b200-and-b300/
+  date: '2026-06-01'
+  accessed: '2026-12-07'
+  public: true
+  section: s2.1 p8; s3.1.1 Table 1 p11
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

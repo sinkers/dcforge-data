@@ -1,0 +1,23 @@
+---
+manufacturer: Cisco
+model: UCS C885A M8 Rack Server (H200)
+slug: cisco-ucs-c885a-m8
+u_height: 8
+is_full_depth: true
+airflow: front-to-rear
+weight: 120.0
+weight_unit: kg
+comments: 'Air-cooled dense GPU server (released Dec 2024): 2x AMD EPYC 9004/9005,
+  24 DDR5 RDIMMs, 8x NVIDIA H100/H200 SXM ("H" models) or AMD MI300X/MI350X OAM ("M"
+  models; MI350X end-of-sale announced Aug 2026). Up to 8 east-west NICs (ConnectX-7,
+  BlueField-3 B3140H or AMD Pollara 400), up to 2 north-south (BlueField-3 B3220 or
+  CX-7), OCP 3.0 2x10GBase-T, 2 M.2 boot + up to 16 U.2 NVMe. Six 54 V 3000 W PSUs
+  (4+2) for the GPU tray plus two 12 V 2700 W CRPS (1+1) for the CPU tray (EU SKUs
+  as listed); about 12.5 kW (14.5 kW with MI350X). Rear: HGX tray, CPU tray, PSUs.
+  Front: bezel, power/UID buttons, 2 USB 2.0. OpenBMC-based BMC on DC-SCM.
+
+
+  Sources: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c885A/install/b_c885a-m8-server-hig/m_server-specifications.html,
+  https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c885A/install/b_c885a-m8-server-hig/m_overview.html,
+  https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c885A/install/b_c885a-m8-server-hig/m_installing-the-server.html,
+  https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/release/notes/M8_gpu-server-guide.html'

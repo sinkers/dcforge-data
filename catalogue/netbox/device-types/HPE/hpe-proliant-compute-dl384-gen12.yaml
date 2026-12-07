@@ -1,0 +1,29 @@
+---
+manufacturer: HPE
+model: ProLiant Compute DL384 Gen12
+slug: hpe-proliant-compute-dl384-gen12
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+weight: 31.0
+weight_unit: kg
+comments: '2U air-cooled server with one or two NVIDIA GH200 Grace Hopper superchips
+  (GH200 NVL2: 144 Arm cores, 960 GB LPDDR5X, 288 GB HBM3e), up to 4 FHHL PCIe + 2
+  OCP, 4x 1800-2200 W Flex Slot PSUs, iLO 6.
+
+
+  Sources: https://www.hpe.com/psnow/doc/a50009209enw'
+interfaces:
+- name: bmc
+  label: iLO
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1
+  maximum_draw: 2200
+- name: PSU2
+  maximum_draw: 2200
+- name: PSU3
+  maximum_draw: 2200
+- name: PSU4
+  maximum_draw: 2200

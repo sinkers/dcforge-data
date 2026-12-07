@@ -1,0 +1,10 @@
+<h2>Installer-grade detail is reachable from published figures at ±2.5–3 mm</h2>
+<p style="max-width:80ch">Proof of concept on the NVIDIA DGX B200: 107 front and rear features measured from the three labelled orthographic figures in NVIDIA's user guide, written into <code>models/nvidia/dgx-b200.yaml</code>, and built by headless FreeCAD into STEP and glTF with one named node per port, button, LED, PSU, fan and bay. Every interface and power port in the model file points at its feature, so a cable end in the layout resolves to a position in millimetres.</p>
+<figure>
+<img src="{{IMG:nvidia-dgx-b200-3d-rear-io.png}}" alt="3D render of the DGX B200 rear: GPU tray above, motherboard tray with QSFP, OSFP and RJ45 port pockets, buttons and POST display, and six PSUs with C20 inlets below" style="width:100%;max-width:1100px;border:1px solid var(--line);border-radius:10px">
+<figcaption><b>Figure 1.</b> Rear I/O of the generated DGX B200 model (glTF rendered in three.js). Port pockets are cut 8–14 mm into the chassis; colours distinguish OSFP, QSFP and RJ45. Tolerance ±2.5 mm (scaled-figure method, checked against OSFP pitch, DE-15 shell and U.2 carrier sizes).</figcaption>
+</figure>
+<figure>
+<img src="{{IMG:nvidia-dgx-b200-rear.png}}" alt="Orthographic rear elevation of the DGX B200 with 62 numbered callouts and a legend of label, logical port name and x/y position in mm" style="width:100%;max-width:1100px;border:1px solid var(--line);border-radius:10px;background:#fff">
+<figcaption><b>Figure 2.</b> Rear elevation generated from the same feature table: numbered callouts, logical port names in brackets (for example <code>[bmc]</code>, <code>[bf0p0]</code>, <code>[PSU0]</code>) and centre positions in mm from the bottom-left corner of the chassis body, as seen from the rear.</figcaption>
+</figure>

@@ -1,0 +1,1456 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-qm9700
+category: it.network.switch.infiniband
+vendor: NVIDIA
+model: Quantum-2 QM9700
+family: Quantum-2 (NDR InfiniBand)
+part_numbers:
+- 920-9B210-00FN-0M0
+- 920-9B210-00RN-0M2
+aliases:
+- MQM9700-NS2F
+- MQM9700-NS2R
+platform: none
+cooling_variant: air
+form: 1U switch
+status: shipping
+announced: null
+description: '1U NDR InfiniBand switch, Quantum-2 ASIC (25.6 Tb/s): 64x 400 Gb/s NDR on 32 OSFP cages (2 ports per cage; each splittable to 2x
+  NDR200 -> 128x 200 Gb/s), 2 hot-swap 2000 W AC PSUs (1+1), 7 fans (6+1), P2C (-F, 920-...-00FN-) or C2P (-R, 920-...-00RN-) airflow. Internally
+  managed: x86 i3 CPU, MLNX-OS (NVOS also offered by NVIDIA for Quantum-2), on-board subnet manager up to 2,048 nodes, RJ45 mgmt + RS-232 console.'
+lod: 100
+public: true
+confidence: published
+ru: 1
+mount: rack
+envelope_mm:
+  w: 438
+  d: 660
+  h: 43.6
+depth_mm: 660
+weight_kg: 14.8
+power:
+  nameplate_kw: 1.72
+  typical_kw: 0.747
+  basis: 'qm97-um specifications: QM9700 max with active cables 1720 W, typical passive (ATIS) 747 W'
+  psu:
+    count: 2
+    rating_w: 2000
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+ports:
+- group: east-west
+  count: 64
+  speed_gbps: 400
+  connector: OSFP (32 cages, 2 ports each)
+  fabric_role: compute
+  note: split to 128x 200G NDR200
+- group: mgmt
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: console
+  count: 1
+  speed_gbps: null
+  connector: RJ45 RS-232
+  fabric_role: console
+roles:
+- ib-leaf
+- ib-spine
+physical:
+  src:
+  - qm97-um
+  conf: published
+  body:
+    w_mm: 438
+    d_mm: 660
+    h_mm: 43.6
+    note: 'manual table swaps H/W labels (''438mm (H) x 43.6mm (H) x 660mm (D)''); datasheet: 43.6 H x 438 W x 660.4 D'
+  weight:
+    net_kg:
+      v: 14.8
+      note: 2 PSUs; 13.6 kg with 1 PSU; datasheet says 14.5 kg
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: QM9700/QM9790 tool-less rail kit
+      part_number: 930-9BRKT-00JM-000 (legacy MTEF-KIT-I-TL)
+      type: tool-less
+      adjust_mm:
+        min: 600
+        max: 800
+    rack_depth_min_mm: 600
+    note: alternative replacement kit 930-9BRKT-00YS-000 (MTEF-KIT-T-TL), 600-800 mm; rails attach from port side or FRU side (adjustable side)
+electrical:
+  src:
+  - qm97-um
+  conf: published
+  max_system_w:
+    v: 1720
+    note: max with active cables
+  typical_system_w:
+    v: 747
+    note: typical passive (ATIS)
+  psu:
+    count: 2
+    rating_w: 2000
+    rating_by_input:
+    - input: 200-240 Vac
+      w: 2000
+    - input: 200-300 VDC HVDC (China only)
+      w: null
+    efficiency:
+      v: 80 PLUS Gold+ / ENERGY STAR
+      src:
+      - qm97-ds
+    redundancy: 1+1
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet:
+      v: iec-60320-c16
+      conf: derived
+      src:
+      - qm97-um
+      note: replacement PSU 'power cord included'; listed cords are C14-to-C15 (ACC001897 US 15A, ACC001899 EU/CN 10A), C15 mates C16/C14 inlet;
+        NetBox library QM9700 uses module bays only
+    cord_connector: C15 (PSU end) / C14 (PDU end)
+    max_input_a: 10
+    part_number: 930-9NPSU-00JN-000 (C2P, MTEF-PSR-AC-K) / 930-9NPSU-00J6-000 (P2C, MTEF-PSF-AC-K)
+    per_psu_draw_w:
+      at_max:
+        v: 1720
+        conf: derived
+        src:
+        - qm97-um
+        note: '1+1: one PSU must carry max'
+      at_typical:
+        v: 373.5
+        conf: derived
+        src:
+        - qm97-um
+        note: typical / 2
+  power_cords_supplied: true
+thermal:
+  src:
+  - qm97-um
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_note: 'two OPNs: -F/00FN = power-side inlet to connector-side outlet (P2C, blue dots; = rear-to-front with front = ports); -R/00RN =
+    connector-side inlet to power-side outlet (C2P, red dots; = front-to-rear). Value here is for the C2P OPN. NetBox library QM9700 lists rear-to-front.'
+  inlet_c:
+    min: 0
+    max:
+      v: 40
+      note: C2P (reverse) 0-40 C; P2C (forward) 0-35 C
+  humidity: 10-85 % RH non-condensing
+  altitude_m_max: 3050
+  acoustics:
+    dba: 78.4
+    condition: room temperature
+  fans:
+    count: 7
+    redundancy: 6+1
+    hot_swap: true
+    location: rear
+    part_number: 930-9BFAN-00JA-000 (C2P) / 930-9BFAN-00IW-000 (P2C)
+compute:
+  cpu:
+    model: Intel Core i3 Coffee Lake
+    count: 1
+  memory:
+    max_gb: 8
+    type: DDR4-2666 SO-DIMM
+  storage:
+    os: 16 GB M.2 SATA 2242
+  switch_asic:
+    model: Quantum-2
+    count: 1
+  throughput_tbps: 51.2
+management:
+  src:
+  - qm97-um
+  conf: published
+  nos:
+  - MLNX-OS
+  - NVOS
+  nos_note: qm97-um software-management names MLNX-OS; NVOS support for Quantum-2 is from NVIDIA software docs, not this manual
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - qm97-um
+      note: no BMC listed
+    port:
+      interface: eth0
+      face: front
+      speed: 1000base-t
+    default_credentials: fixed-default (change on first login)
+  buttons:
+  - reset
+  leds:
+  - system status
+  - fan
+  - PSU
+  - UID
+  - port LEDs
+  inventory_tab: pull-out tab (Inventory Pull-out Tab section)
+  usb: USB 3.0 Type A front
+faces:
+  front:
+    src:
+    - qm97-um
+    inventory:
+    - kind: port
+      label: OSFP NDR cages 1-32
+      count: 32
+    - kind: port
+      label: MGT RJ45
+      count: 1
+    - kind: serial
+      label: Console RS-232 RJ45
+      count: 1
+    - kind: usb
+      label: USB 3.0 A
+      count: 1
+    - kind: button
+      label: Reset
+      count: 1
+    - kind: led
+      label: status LEDs
+      count: 4
+    figure:
+      src: qm97-um
+      ref: Introduction, Front View QM9700
+      url: https://networking-docs.nvidia.com/qm97x0hw/introduction
+      orthographic: true
+      labelled: false
+  rear:
+    src:
+    - qm97-um
+    inventory:
+    - kind: psu
+      label: PSU 1-2
+      count: 2
+    - kind: fan
+      label: Fan 1-7
+      count: 7
+    figure:
+      src: qm97-um
+      ref: Introduction, Rear View QM9700 and QM9790
+      url: https://networking-docs.nvidia.com/qm97x0hw/introduction
+      orthographic: true
+      labelled: false
+interfaces:
+- name: 1/1/1
+  label: OSFP 1 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/1/1/1
+    - 1/1/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/1/1
+    nvos: sw1p1
+    netbox-lib: P1.0
+  note: 'qm97-um: notation ASIC/Cage/Port (x/y/z), split adds /i (e.g. 1/5/1 -> 1/5/1/1, 1/5/1/2); two selectable notation profiles. NVOS sw<c>p<p>
+    by analogy with the XDR manual (estimate). The NetBox community type uses P<c>.<0|1>.'
+- name: 1/1/2
+  label: OSFP 1 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/1/2/1
+    - 1/1/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/1/2
+    nvos: sw1p2
+    netbox-lib: P1.1
+- name: 1/2/1
+  label: OSFP 2 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/2/1/1
+    - 1/2/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/2/1
+    nvos: sw2p1
+    netbox-lib: P2.0
+- name: 1/2/2
+  label: OSFP 2 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/2/2/1
+    - 1/2/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/2/2
+    nvos: sw2p2
+    netbox-lib: P2.1
+- name: 1/3/1
+  label: OSFP 3 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/3/1/1
+    - 1/3/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/3/1
+    nvos: sw3p1
+    netbox-lib: P3.0
+- name: 1/3/2
+  label: OSFP 3 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/3/2/1
+    - 1/3/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/3/2
+    nvos: sw3p2
+    netbox-lib: P3.1
+- name: 1/4/1
+  label: OSFP 4 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/4/1/1
+    - 1/4/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/4/1
+    nvos: sw4p1
+    netbox-lib: P4.0
+- name: 1/4/2
+  label: OSFP 4 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/4/2/1
+    - 1/4/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/4/2
+    nvos: sw4p2
+    netbox-lib: P4.1
+- name: 1/5/1
+  label: OSFP 5 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/5/1/1
+    - 1/5/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/5/1
+    nvos: sw5p1
+    netbox-lib: P5.0
+- name: 1/5/2
+  label: OSFP 5 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/5/2/1
+    - 1/5/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/5/2
+    nvos: sw5p2
+    netbox-lib: P5.1
+- name: 1/6/1
+  label: OSFP 6 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/6/1/1
+    - 1/6/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/6/1
+    nvos: sw6p1
+    netbox-lib: P6.0
+- name: 1/6/2
+  label: OSFP 6 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/6/2/1
+    - 1/6/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/6/2
+    nvos: sw6p2
+    netbox-lib: P6.1
+- name: 1/7/1
+  label: OSFP 7 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/7/1/1
+    - 1/7/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/7/1
+    nvos: sw7p1
+    netbox-lib: P7.0
+- name: 1/7/2
+  label: OSFP 7 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/7/2/1
+    - 1/7/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/7/2
+    nvos: sw7p2
+    netbox-lib: P7.1
+- name: 1/8/1
+  label: OSFP 8 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/8/1/1
+    - 1/8/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/8/1
+    nvos: sw8p1
+    netbox-lib: P8.0
+- name: 1/8/2
+  label: OSFP 8 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/8/2/1
+    - 1/8/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/8/2
+    nvos: sw8p2
+    netbox-lib: P8.1
+- name: 1/9/1
+  label: OSFP 9 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/9/1/1
+    - 1/9/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/9/1
+    nvos: sw9p1
+    netbox-lib: P9.0
+- name: 1/9/2
+  label: OSFP 9 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/9/2/1
+    - 1/9/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/9/2
+    nvos: sw9p2
+    netbox-lib: P9.1
+- name: 1/10/1
+  label: OSFP 10 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/10/1/1
+    - 1/10/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/10/1
+    nvos: sw10p1
+    netbox-lib: P10.0
+- name: 1/10/2
+  label: OSFP 10 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/10/2/1
+    - 1/10/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/10/2
+    nvos: sw10p2
+    netbox-lib: P10.1
+- name: 1/11/1
+  label: OSFP 11 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/11/1/1
+    - 1/11/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/11/1
+    nvos: sw11p1
+    netbox-lib: P11.0
+- name: 1/11/2
+  label: OSFP 11 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/11/2/1
+    - 1/11/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/11/2
+    nvos: sw11p2
+    netbox-lib: P11.1
+- name: 1/12/1
+  label: OSFP 12 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/12/1/1
+    - 1/12/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/12/1
+    nvos: sw12p1
+    netbox-lib: P12.0
+- name: 1/12/2
+  label: OSFP 12 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/12/2/1
+    - 1/12/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/12/2
+    nvos: sw12p2
+    netbox-lib: P12.1
+- name: 1/13/1
+  label: OSFP 13 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/13/1/1
+    - 1/13/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/13/1
+    nvos: sw13p1
+    netbox-lib: P13.0
+- name: 1/13/2
+  label: OSFP 13 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/13/2/1
+    - 1/13/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/13/2
+    nvos: sw13p2
+    netbox-lib: P13.1
+- name: 1/14/1
+  label: OSFP 14 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/14/1/1
+    - 1/14/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/14/1
+    nvos: sw14p1
+    netbox-lib: P14.0
+- name: 1/14/2
+  label: OSFP 14 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/14/2/1
+    - 1/14/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/14/2
+    nvos: sw14p2
+    netbox-lib: P14.1
+- name: 1/15/1
+  label: OSFP 15 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/15/1/1
+    - 1/15/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/15/1
+    nvos: sw15p1
+    netbox-lib: P15.0
+- name: 1/15/2
+  label: OSFP 15 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/15/2/1
+    - 1/15/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/15/2
+    nvos: sw15p2
+    netbox-lib: P15.1
+- name: 1/16/1
+  label: OSFP 16 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/16/1/1
+    - 1/16/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/16/1
+    nvos: sw16p1
+    netbox-lib: P16.0
+- name: 1/16/2
+  label: OSFP 16 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/16/2/1
+    - 1/16/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/16/2
+    nvos: sw16p2
+    netbox-lib: P16.1
+- name: 1/17/1
+  label: OSFP 17 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/17/1/1
+    - 1/17/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/17/1
+    nvos: sw17p1
+    netbox-lib: P17.0
+- name: 1/17/2
+  label: OSFP 17 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/17/2/1
+    - 1/17/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/17/2
+    nvos: sw17p2
+    netbox-lib: P17.1
+- name: 1/18/1
+  label: OSFP 18 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/18/1/1
+    - 1/18/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/18/1
+    nvos: sw18p1
+    netbox-lib: P18.0
+- name: 1/18/2
+  label: OSFP 18 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/18/2/1
+    - 1/18/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/18/2
+    nvos: sw18p2
+    netbox-lib: P18.1
+- name: 1/19/1
+  label: OSFP 19 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/19/1/1
+    - 1/19/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/19/1
+    nvos: sw19p1
+    netbox-lib: P19.0
+- name: 1/19/2
+  label: OSFP 19 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/19/2/1
+    - 1/19/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/19/2
+    nvos: sw19p2
+    netbox-lib: P19.1
+- name: 1/20/1
+  label: OSFP 20 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/20/1/1
+    - 1/20/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/20/1
+    nvos: sw20p1
+    netbox-lib: P20.0
+- name: 1/20/2
+  label: OSFP 20 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/20/2/1
+    - 1/20/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/20/2
+    nvos: sw20p2
+    netbox-lib: P20.1
+- name: 1/21/1
+  label: OSFP 21 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/21/1/1
+    - 1/21/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/21/1
+    nvos: sw21p1
+    netbox-lib: P21.0
+- name: 1/21/2
+  label: OSFP 21 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/21/2/1
+    - 1/21/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/21/2
+    nvos: sw21p2
+    netbox-lib: P21.1
+- name: 1/22/1
+  label: OSFP 22 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/22/1/1
+    - 1/22/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/22/1
+    nvos: sw22p1
+    netbox-lib: P22.0
+- name: 1/22/2
+  label: OSFP 22 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/22/2/1
+    - 1/22/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/22/2
+    nvos: sw22p2
+    netbox-lib: P22.1
+- name: 1/23/1
+  label: OSFP 23 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/23/1/1
+    - 1/23/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/23/1
+    nvos: sw23p1
+    netbox-lib: P23.0
+- name: 1/23/2
+  label: OSFP 23 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/23/2/1
+    - 1/23/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/23/2
+    nvos: sw23p2
+    netbox-lib: P23.1
+- name: 1/24/1
+  label: OSFP 24 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/24/1/1
+    - 1/24/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/24/1
+    nvos: sw24p1
+    netbox-lib: P24.0
+- name: 1/24/2
+  label: OSFP 24 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/24/2/1
+    - 1/24/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/24/2
+    nvos: sw24p2
+    netbox-lib: P24.1
+- name: 1/25/1
+  label: OSFP 25 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/25/1/1
+    - 1/25/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/25/1
+    nvos: sw25p1
+    netbox-lib: P25.0
+- name: 1/25/2
+  label: OSFP 25 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/25/2/1
+    - 1/25/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/25/2
+    nvos: sw25p2
+    netbox-lib: P25.1
+- name: 1/26/1
+  label: OSFP 26 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/26/1/1
+    - 1/26/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/26/1
+    nvos: sw26p1
+    netbox-lib: P26.0
+- name: 1/26/2
+  label: OSFP 26 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/26/2/1
+    - 1/26/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/26/2
+    nvos: sw26p2
+    netbox-lib: P26.1
+- name: 1/27/1
+  label: OSFP 27 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/27/1/1
+    - 1/27/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/27/1
+    nvos: sw27p1
+    netbox-lib: P27.0
+- name: 1/27/2
+  label: OSFP 27 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/27/2/1
+    - 1/27/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/27/2
+    nvos: sw27p2
+    netbox-lib: P27.1
+- name: 1/28/1
+  label: OSFP 28 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/28/1/1
+    - 1/28/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/28/1
+    nvos: sw28p1
+    netbox-lib: P28.0
+- name: 1/28/2
+  label: OSFP 28 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/28/2/1
+    - 1/28/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/28/2
+    nvos: sw28p2
+    netbox-lib: P28.1
+- name: 1/29/1
+  label: OSFP 29 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/29/1/1
+    - 1/29/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/29/1
+    nvos: sw29p1
+    netbox-lib: P29.0
+- name: 1/29/2
+  label: OSFP 29 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/29/2/1
+    - 1/29/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/29/2
+    nvos: sw29p2
+    netbox-lib: P29.1
+- name: 1/30/1
+  label: OSFP 30 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/30/1/1
+    - 1/30/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/30/1
+    nvos: sw30p1
+    netbox-lib: P30.0
+- name: 1/30/2
+  label: OSFP 30 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/30/2/1
+    - 1/30/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/30/2
+    nvos: sw30p2
+    netbox-lib: P30.1
+- name: 1/31/1
+  label: OSFP 31 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/31/1/1
+    - 1/31/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/31/1
+    nvos: sw31p1
+    netbox-lib: P31.0
+- name: 1/31/2
+  label: OSFP 31 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/31/2/1
+    - 1/31/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/31/2
+    nvos: sw31p2
+    netbox-lib: P31.1
+- name: 1/32/1
+  label: OSFP 32 port 1
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/32/1/1
+    - 1/32/1/2
+  face: front
+  os_names:
+    mlnx-os: IB1/32/1
+    nvos: sw32p1
+    netbox-lib: P32.0
+- name: 1/32/2
+  label: OSFP 32 port 2
+  type: 400gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  lanes: 4
+  breakout:
+    max: 2
+    child_names:
+    - 1/32/2/1
+    - 1/32/2/2
+  face: front
+  os_names:
+    mlnx-os: IB1/32/2
+    nvos: sw32p2
+    netbox-lib: P32.1
+- name: mgmt0
+  label: MGT
+  type: 1000base-t
+  group: mgmt
+  class: oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+  os_names:
+    mlnx-os: mgmt0
+    nvos: eth0
+  note: MLNX-OS names the RJ45 mgmt port mgmt0 (MLNX-OS convention, not in the HW manual)
+power_ports:
+- name: PSU1
+  label: PS1
+  type: iec-60320-c16
+  maximum_draw_w: 2000
+  allocated_draw_w: 860
+  face: rear
+- name: PSU2
+  label: PS2
+  type: iec-60320-c16
+  maximum_draw_w: 2000
+  allocated_draw_w: 860
+  face: rear
+console_ports:
+- name: con0
+  type: rj-45
+  label: Console
+  face: front
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: on-request
+    note: No STEP/CAD, Revit/BIM or 3D viewer for NVIDIA switches found on networking-docs.nvidia.com, the product page or the datasheet (checked
+      2026-12-06); NVIDIA networking mechanical drawings/3D models are only via the NVIDIA sales/partner channel (NVOnline / enterprise support
+      portal); web search was unavailable to this agent, so a partner-portal offering is unverified
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: none found (BIMobject / vendor pages not searchable this session)
+  viewer: []
+  drawings:
+  - title: Front/rear views
+    src: qm97-um
+    ref: Introduction
+    orthographic: true
+    labelled: false
+  - title: Port notation schematics (ASIC/Cage/Port and split profiles)
+    src: qm97-um
+    ref: Cable Installation > Port Notation Schematics
+    orthographic: true
+    labelled: true
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - qm97-ds
+  warranty:
+    v: 1 year
+    src:
+    - qm97-ds
+  support: minimum 1 year Enterprise Business-Standard Support required
+compliance:
+  certifications:
+  - CB
+  - cTUVus
+  - CE
+  - CU
+  - S-Mark
+  - FCC
+  - VCCI
+  - ICES
+  - RCM
+  - CQC
+  - BSMI
+  - KCC
+  - TEC
+  - ANATEL
+  - RoHS
+sources:
+- key: qm97-um
+  kind: user_guide
+  title: QM97XX 1U NDR 400Gbps InfiniBand Switch Systems User Manual
+  url: https://networking-docs.nvidia.com/qm97x0hw/
+  version: null
+  date: '2026-07-20'
+  accessed: '2026-12-06'
+  public: true
+  note: landing page (ordering) 2026-07-20; specifications page 2025-06-25; parts page 2025-11-10
+- key: qm97-ds
+  kind: datasheet
+  title: NVIDIA Quantum-2 QM9700 Series datasheet
+  url: https://dam-cdn.nvd.orangelogic.com/AssetLink/mc366rv00iswoow1c8k3bc3ush2pdo11.pdf
+  version: '4519551'
+  date: 2025-11
+  accessed: '2026-12-06'
+  public: true
+- key: netbox-lib
+  kind: other
+  title: netbox-community/devicetype-library (community device types)
+  url: https://github.com/netbox-community/devicetype-library/tree/master/device-types/Nvidia
+  version: master
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: community-maintained, not NVIDIA; used only to cross-check Cumulus interface names

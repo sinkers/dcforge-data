@@ -1,0 +1,233 @@
+---
+manufacturer: NVIDIA
+model: Spectrum-4 SN5600
+slug: nvidia-sn5600
+part_number: 920-9N42F-00RI-7C0
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+weight: 23.5
+weight_unit: kg
+comments: '2U Spectrum-4 Ethernet switch (51.2 Tb/s): 64x 800GbE OSFP (split 128x
+  400G / 256x 200G or 100G) + 1x SFP28 25GbE, 2 hot-swap 3 kW AC PSUs (1+1), 4 fans
+  (N+1), Intel Xeon E-2276ME 6-core, C2P airflow only, Cumulus Linux / SONiC. NVIDIA
+  lists this OPN as End of Life (sn5k-um ordering, 2026-03-23)
+
+
+  Sources: https://networking-docs.nvidia.com/sn5000hw/, https://dam-cdn.nvd.orangelogic.com/AssetLink/hm86386g5i27tj0g7ax45on587s03hb6.pdf,
+  https://github.com/netbox-community/devicetype-library/tree/master/device-types/Nvidia'
+interfaces:
+- name: swp1
+  label: OSFP 1
+  type: 800gbase-x-osfp
+- name: swp2
+  label: OSFP 2
+  type: 800gbase-x-osfp
+- name: swp3
+  label: OSFP 3
+  type: 800gbase-x-osfp
+- name: swp4
+  label: OSFP 4
+  type: 800gbase-x-osfp
+- name: swp5
+  label: OSFP 5
+  type: 800gbase-x-osfp
+- name: swp6
+  label: OSFP 6
+  type: 800gbase-x-osfp
+- name: swp7
+  label: OSFP 7
+  type: 800gbase-x-osfp
+- name: swp8
+  label: OSFP 8
+  type: 800gbase-x-osfp
+- name: swp9
+  label: OSFP 9
+  type: 800gbase-x-osfp
+- name: swp10
+  label: OSFP 10
+  type: 800gbase-x-osfp
+- name: swp11
+  label: OSFP 11
+  type: 800gbase-x-osfp
+- name: swp12
+  label: OSFP 12
+  type: 800gbase-x-osfp
+- name: swp13
+  label: OSFP 13
+  type: 800gbase-x-osfp
+- name: swp14
+  label: OSFP 14
+  type: 800gbase-x-osfp
+- name: swp15
+  label: OSFP 15
+  type: 800gbase-x-osfp
+- name: swp16
+  label: OSFP 16
+  type: 800gbase-x-osfp
+- name: swp17
+  label: OSFP 17
+  type: 800gbase-x-osfp
+- name: swp18
+  label: OSFP 18
+  type: 800gbase-x-osfp
+- name: swp19
+  label: OSFP 19
+  type: 800gbase-x-osfp
+- name: swp20
+  label: OSFP 20
+  type: 800gbase-x-osfp
+- name: swp21
+  label: OSFP 21
+  type: 800gbase-x-osfp
+- name: swp22
+  label: OSFP 22
+  type: 800gbase-x-osfp
+- name: swp23
+  label: OSFP 23
+  type: 800gbase-x-osfp
+- name: swp24
+  label: OSFP 24
+  type: 800gbase-x-osfp
+- name: swp25
+  label: OSFP 25
+  type: 800gbase-x-osfp
+- name: swp26
+  label: OSFP 26
+  type: 800gbase-x-osfp
+- name: swp27
+  label: OSFP 27
+  type: 800gbase-x-osfp
+- name: swp28
+  label: OSFP 28
+  type: 800gbase-x-osfp
+- name: swp29
+  label: OSFP 29
+  type: 800gbase-x-osfp
+- name: swp30
+  label: OSFP 30
+  type: 800gbase-x-osfp
+- name: swp31
+  label: OSFP 31
+  type: 800gbase-x-osfp
+- name: swp32
+  label: OSFP 32
+  type: 800gbase-x-osfp
+- name: swp33
+  label: OSFP 33
+  type: 800gbase-x-osfp
+- name: swp34
+  label: OSFP 34
+  type: 800gbase-x-osfp
+- name: swp35
+  label: OSFP 35
+  type: 800gbase-x-osfp
+- name: swp36
+  label: OSFP 36
+  type: 800gbase-x-osfp
+- name: swp37
+  label: OSFP 37
+  type: 800gbase-x-osfp
+- name: swp38
+  label: OSFP 38
+  type: 800gbase-x-osfp
+- name: swp39
+  label: OSFP 39
+  type: 800gbase-x-osfp
+- name: swp40
+  label: OSFP 40
+  type: 800gbase-x-osfp
+- name: swp41
+  label: OSFP 41
+  type: 800gbase-x-osfp
+- name: swp42
+  label: OSFP 42
+  type: 800gbase-x-osfp
+- name: swp43
+  label: OSFP 43
+  type: 800gbase-x-osfp
+- name: swp44
+  label: OSFP 44
+  type: 800gbase-x-osfp
+- name: swp45
+  label: OSFP 45
+  type: 800gbase-x-osfp
+- name: swp46
+  label: OSFP 46
+  type: 800gbase-x-osfp
+- name: swp47
+  label: OSFP 47
+  type: 800gbase-x-osfp
+- name: swp48
+  label: OSFP 48
+  type: 800gbase-x-osfp
+- name: swp49
+  label: OSFP 49
+  type: 800gbase-x-osfp
+- name: swp50
+  label: OSFP 50
+  type: 800gbase-x-osfp
+- name: swp51
+  label: OSFP 51
+  type: 800gbase-x-osfp
+- name: swp52
+  label: OSFP 52
+  type: 800gbase-x-osfp
+- name: swp53
+  label: OSFP 53
+  type: 800gbase-x-osfp
+- name: swp54
+  label: OSFP 54
+  type: 800gbase-x-osfp
+- name: swp55
+  label: OSFP 55
+  type: 800gbase-x-osfp
+- name: swp56
+  label: OSFP 56
+  type: 800gbase-x-osfp
+- name: swp57
+  label: OSFP 57
+  type: 800gbase-x-osfp
+- name: swp58
+  label: OSFP 58
+  type: 800gbase-x-osfp
+- name: swp59
+  label: OSFP 59
+  type: 800gbase-x-osfp
+- name: swp60
+  label: OSFP 60
+  type: 800gbase-x-osfp
+- name: swp61
+  label: OSFP 61
+  type: 800gbase-x-osfp
+- name: swp62
+  label: OSFP 62
+  type: 800gbase-x-osfp
+- name: swp63
+  label: OSFP 63
+  type: 800gbase-x-osfp
+- name: swp64
+  label: OSFP 64
+  type: 800gbase-x-osfp
+- name: swp65
+  label: SFP28 65
+  type: 25gbase-x-sfp28
+- name: eth0
+  label: MGT
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: PSU1
+  label: PSU 1
+  type: iec-60320-c20
+  maximum_draw: 3000
+  allocated_draw: 470
+- name: PSU2
+  label: PSU 2
+  type: iec-60320-c20
+  maximum_draw: 3000
+  allocated_draw: 470
+console-ports:
+- name: con0
+  label: Console
+  type: rj-45

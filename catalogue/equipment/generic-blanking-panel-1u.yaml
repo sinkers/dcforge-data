@@ -1,0 +1,15 @@
+id: generic-blanking-panel-1u
+category: it.passive.blank
+vendor: generic
+model: Blanking panel, 1U
+ru: 1
+weight_kg: 1
+power:
+  nameplate_kw: 0
+confidence: allowance
+public: true
+sources:
+- key: eia-310
+  public: true
+  title: 'EIA/ECA-310-E cabinet, rack and panel standard: 1U = 44.45 mm, 19 in panel 482.6 mm'
+note: Generic filler, no product chosen. weight_kg is a 1 kg per U planning allowance (as models/generic/blank-1u.yaml).

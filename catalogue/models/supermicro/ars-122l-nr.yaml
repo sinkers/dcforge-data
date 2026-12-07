@@ -1,0 +1,115 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: supermicro-ars-122l-nr
+category: it.server.cpu
+vendor: Supermicro
+model: ARS-122L-NR (MGX SuperServer)
+family: MGX
+part_numbers: []
+aliases: []
+platform: vera-cpu
+cooling_variant: air
+form: 1U chassis CSE-MG107TS-R000NDFP, motherboard Super G3DBV
+status: announced
+announced: null
+description: 1U air-cooled dual NVIDIA Vera (176 cores) CPU server, 480 W TDP per processor, up to 3 TB SOCAMM2 LPDDR5X, 4 x PCIe 6.0 x16 FHFL NIC slots
+  (max 2 BlueField-3 DPUs), no GPU support, 8 E1.S bays, 2 x 2700 W Titanium (1+1). Datasheet lists Agentic AI among key applications.
+lod: 0
+public: true
+confidence: published
+ru: 1
+mount: rack
+envelope_mm:
+  w: 438.4
+  d: 900
+  h: 43.6
+depth_mm: 900
+weight_kg: 15.26
+physical:
+  src:
+  - smc-ars-122l-ds
+  conf: published
+  body:
+    w_mm: 438.4
+    d_mm: 900
+    h_mm: 43.6
+  weight:
+    net_kg: 15.26
+    shipping_kg: 22.32
+  shipping:
+    w_mm: 695
+    d_mm: 1170
+    h_mm: 230
+power:
+  nameplate_kw:
+    v: 2.7
+    conf: derived
+    src:
+    - smc-ars-122l-ds
+    note: PSU capacity 1 x 2700 W active (1+1); system max not published
+  typical_kw: null
+  basis: PSU-derived
+  psu:
+    count: 2
+    rating_w: 2700
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  note: up to 9 heavy-duty fans; 10-35 C
+ports:
+- group: north-south
+  count: null
+  speed_gbps: null
+  connector: null
+  nic: up to 2 BlueField-3 in 4 PCIe 6.0 x16 slots
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: mgmt
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: inband
+compute:
+  src:
+  - smc-ars-122l-ds
+  conf: published
+  cpu:
+    model: NVIDIA Vera 88C/176T, 176 MB cache
+    count: 2
+    tdp_w: 480
+  memory:
+    dimm_slots: 16
+    max_gb: 3000
+    type: SOCAMM2 LPDDR5X 9600 MT/s ECC
+  storage:
+    data: 8 x E1.S NVMe (front)
+    os: 2 x M.2 NVMe
+  pcie_slots:
+  - gen: 6
+    lanes: 16
+    form: FHFL
+    count: 4
+management:
+  bmc:
+    type: null
+    firmware: Supermicro BMC
+    redfish:
+      supported: true
+    ipmi: true
+workload_roles:
+- agent-sandbox
+- tool-execution
+- data-processing
+sources:
+- key: smc-ars-122l-ds
+  kind: datasheet
+  title: Supermicro MGX SuperServer ARS-122L-NR datasheet
+  date: '2026'
+  url: https://www.supermicro.com/en/products/system/datasheet/ars-122l-nr
+  accessed: '2026-12-07'
+  public: true

@@ -1,0 +1,193 @@
+# sd-dc/equipment@0.2 - Dell PowerEdge XE9685L. Generated from cited vendor pages 2026-12-06; edit freely.
+schema: sd-dc/equipment@0.2
+id: dell-poweredge-xe9685l
+category: it.gpu_server
+vendor: Dell
+model: PowerEdge XE9685L
+family: PowerEdge XE
+part_numbers: []
+aliases: []
+platform: hgx-b200
+cooling_variant: dlc
+form: 4U chassis (upper 2U 447 mm wide, lower 2U 434 mm)
+status: shipping
+announced: null
+description: 4U direct-liquid-cooled 8-GPU server, 2x AMD EPYC 9005 (up to 192c), NVIDIA HGX B200 180GB 1000 W, up to 12 PCIe Gen5 x16 FHHL. iDRAC9.
+lod: 0
+public: true
+confidence: published
+ru: 4
+mount: rack
+envelope_mm: {w: 447.0, d: 1025.62, h: 174.3}
+depth_mm: 1025.62
+weight_kg: 94.6
+power:
+  nameplate_kw: null
+  basis: not published on product page
+  psu: {count: null, rating_w: 3000, redundancy: null}
+cooling: {method: dlc, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: B200 SXM 180GB, count: 8, hbm_gb: 180, tdp_w: 1000}
+ports:
+- {group: north-south, count: null, connector: PCIe FHHL (up to 12 x16 Gen5), fabric_role: compute/converged}
+- {group: bmc, count: 1, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+physical:
+  src: [dell-xe9685l-shop]
+  conf: published
+  body: {w_mm: 447.0, d_mm: 1025.62, h_mm: 174.3, note: 'width: upper 2U 447 mm, lower 2U 434 mm'}
+  overall: {d_mm: 1037.57, note: with bezel}
+  weight:
+    net_kg: 94.6
+    note: '''up to'''
+    shipping_kg:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop]
+  rack:
+    standard: EIA-310 19in
+    rail_kit: {name: Generic tool-less stab-in sliding rail, type: sliding, note: 19in EIA-310-E square hole and unthreaded round hole 4-post;
+        partial extension}
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop, dell-docs-blocked]
+electrical:
+  src: [dell-xe9685l-shop]
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src: [dell-xe9685l-shop, dell-docs-blocked]
+  psu:
+    count:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop, dell-docs-blocked]
+    rating_w: 3000
+    efficiency: 80 PLUS Titanium
+    redundancy: hot swap redundant (scheme not on page)
+    hot_swap: true
+    input_v: {min: 200, max: 240, kind: ac, note: also 240 VDC}
+    inlet:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop]
+    cord_connector:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop]
+thermal:
+  src: [dell-xe9685l-shop]
+  conf: published
+  cooling_method: dlc
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    src: [dell-xe9685l-shop]
+  fans: {count: 12, note: up to 6 HPR gold top layer + 6 bottom layer, location: internal}
+  inlet_c:
+    v: null
+    conf: not_published
+    src: [dell-xe9685l-shop, dell-docs-blocked]
+  ashrae_class:
+    v: null
+    conf: not_published
+    src: [dell-xe9685l-shop, dell-docs-blocked]
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop, dell-docs-blocked]
+    flow_lpm:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop, dell-docs-blocked]
+    supply_c:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop, dell-docs-blocked]
+    pressure_drop_kpa:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop, dell-docs-blocked]
+    heat_to_liquid_pct:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop, dell-docs-blocked]
+    connectors:
+      v: null
+      conf: not_published
+      src: [dell-xe9685l-shop, dell-docs-blocked]
+    cooled_components: [CPU, GPU, NVSwitch]
+compute:
+  cpu: {model: AMD EPYC 9005 up to 192c, count: 2, cooling: liquid}
+  memory: {dimm_slots: 24, max_gb: 3072, type: DDR5 RDIMM 6400 MT/s}
+  storage:
+    os: BOSS-N1 2x M.2 HW RAID1
+    bays:
+    - {form: 2.5in NVMe, count: 8, face: front}
+  nics:
+  - {model: OCP 3.0 (x8), count: 1, form: OCP3}
+  pcie_slots:
+  - {gen: 5, lanes: 16, form: FHHL, count: 12}
+management:
+  src: [dell-xe9685l-shop]
+  conf: published
+  bmc:
+    type: iDRAC9 (Dell iDRAC)
+    firmware: iDRAC9
+    redfish: {supported: true}
+    ipmi: true
+    port: {interface: bmc, face: rear, speed: 1000base-t, count: 1}
+    default_credentials:
+      v: unique-per-unit
+      conf: estimate
+      src: [dell-xe9685l-shop]
+      note: 'Dell default since 14G: unique random iDRAC password printed on the system information tag (pull-out luggage tag); legacy root/calvin
+        only if ordered. Not stated on the product page; confirm in the Installation and Service Manual.'
+    credential_label: information tag (pull-out luggage tag) - per Dell convention, not verified for this model
+  buttons: []
+  leds: []
+  front_panel_display: optional LCD bezel
+faces:
+  front:
+    src: [dell-xe9685l-shop]
+    inventory:
+    - {kind: usb, label: iDRAC Direct (Micro-AB USB), count: 1}
+    - {kind: usb, label: USB 2.0, count: 1}
+    - {kind: video, label: VGA, count: 1}
+    - {kind: drive_bay, label: 2.5in NVMe, count: 8}
+  rear:
+    src: [dell-xe9685l-shop]
+    inventory:
+    - {kind: usb, label: USB 2.0, count: 1}
+    - {kind: usb, label: USB 3.0, count: 1}
+    - {kind: port, label: iDRAC ethernet, count: 1}
+    - {kind: pcie_slot, label: PCIe Gen5 x16 FHHL, count: 12}
+    - {kind: liquid_connector, label: DLC supply/return, count: null}
+interfaces:
+- {name: bmc, label: iDRAC, type: 1000base-t, class: bmc, mgmt_only: true, face: rear}
+geometry:
+  cad:
+  - {format: STEP, url: null, access: none, note: none found}
+  bim: []
+  viewer:
+  - {kind: AR, url: null, note: no hmxmedia glTF found for xe9685l}
+  drawings:
+  - {title: ISM front/rear views, src: dell-docs-blocked, ref: not read, orthographic: true, labelled: true}
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: [dell-xe9685l-shop]
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src: [dell-xe9685l-shop]
+sources:
+- {key: dell-xe9685l-shop, kind: product_page, title: PowerEdge XE9685L | Dell Australia (Tech Specs), url: 'https://www.dell.com/en-au/shop/ipovw/poweredge-xe9685l',
+  version: Tech Specs tab, date: null, accessed: '2026-12-06', public: true}
+- {key: dell-docs-blocked, kind: other, title: 'Dell spec sheet PDFs, Technical Guides and Installation and Service Manuals (delltechnologies.com/asset,
+    dell.com/support/manuals)', url: 'https://www.dell.com/support/home/en-us?app=manuals', version: null, date: null, accessed: '2026-12-06',
+  public: true, note: 'spec-sheet and technical-guide PDFs returned HTTP 403 to automated fetch; support manual pages are JS/sign-in gated. Not
+    read; fields only in those documents are recorded not_published here, re-check by hand.'}

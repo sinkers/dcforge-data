@@ -1,0 +1,21 @@
+---
+manufacturer: NVIDIA
+model: ConnectX-7 MCX75310AAS-NEAT (single-port OSFP 400G)
+slug: nvidia-connectx7-mcx75310aas-neat
+part_number: 900-9X766-003N-SQ0
+u_height: 0
+is_full_depth: false
+airflow: passive
+comments: 'ConnectX-7 HCA, HHHL PCIe card, single OSFP (riding heatsink cage) NDR
+  400 Gb/s InfiniBand (default) or 400GbE, PCIe Gen5 x16. 900-9X766-003N-SQ0 = MCX75310AAS-NEAT
+  (secure boot, no crypto), -SR0 = MCX75310AAC-NEAT (crypto). The east-west NIC of
+  HGX H100/H200/B200 OEM servers (8 per node); DGX H100/H200/B200 integrate equivalent
+  single-port OSFP ConnectX-7 on internal modules that are not separately orderable.
+  Sister part MCX75310AAS-HEAT (900-9X766-003N-ST0) is NDR200 200G.
+
+
+  Sources: https://networking-docs.nvidia.com/connectx7hw/'
+interfaces:
+- name: ib0
+  label: OSFP
+  type: 400gbase-x-osfp

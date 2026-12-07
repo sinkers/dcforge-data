@@ -1,0 +1,182 @@
+# sd-dc/equipment@0.2 model file. Supermicro figures from supermicro.com datasheets/product pages (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: supermicro-in-rack-cdu-250kw
+category: cooling.cdu.in_rack
+vendor: Supermicro
+model: In-Rack CDU 250 kW (4U)
+family: DCBBS liquid cooling
+part_numbers: []
+aliases:
+- Supermicro 250kW CDU
+platform: none
+cooling_variant: dlc
+form: 4U in-rack CDU
+status: shipping
+announced: null
+description: 4U liquid-to-liquid coolant distribution unit mounted in the rack, up to 250 kW, two hot-swap redundant pump
+  modules (N+1) and redundant PSUs, touchscreen, web UI, SuperCloud Composer integration; handles facility warm water up to
+  45 C. Used in Supermicro GB200/GB300 NVL72 and 4U HGX liquid racks.
+lod: 0
+public: true
+confidence: not_published
+ru:
+  v: 4
+  conf: published
+  src:
+  - lc-page
+  - sc-gb200
+mount: rack
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - lc-page
+  note: in datasheet_In_Rack_CDU.pdf (not read)
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - lc-page
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - lc-page
+    note: own electrical draw not read
+  basis: not published (read)
+capacity:
+  cooling_kw:
+    v: 250
+    conf: published
+    src:
+    - lc-page
+    - sc-gb300
+cooling:
+  method: liquid
+  airflow: null
+  liquid_fraction: null
+thermal:
+  src:
+  - lc-page
+  conf: published
+  cooling_method: liquid
+  liquid:
+    coolant:
+      v: PG25 (Supermicro SMC PG25-A)
+      conf: estimate
+      src:
+      - coolant-ds
+      note: Supermicro markets PG25-A for its DLC components; CDU fluid spec not read
+    facility_supply_c:
+      max:
+        v: 45
+        conf: published
+        src:
+        - lc-page
+        note: '''supports warm water to 45 C'''
+    flow_lpm:
+      nominal:
+        v: null
+        conf: not_published
+        src:
+        - lc-page
+    pumps: 2 hot-swap redundant pump modules (N+1)
+    connectors:
+    - id: facility
+      type:
+        v: null
+        conf: not_published
+        src:
+        - lc-page
+electrical:
+  src:
+  - lc-page
+  conf: published
+  psu:
+    count:
+      v: 2
+      conf: estimate
+      src:
+      - lc-guide
+      note: '''2 hot-swappable and redundant pumping modules and power supply modules'''
+    redundancy: redundant
+    hot_swap: true
+management:
+  bmc:
+    type: CDU controller (touchscreen, web UI)
+    redfish:
+      supported: null
+    note: SuperCloud Composer LCCM integration
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: 'No STEP/IGES/Revit download found: product pages, Product Resources, Manuals and Quick-Reference index pages checked
+      2026-12-06; Supermicro publishes none publicly. CAD may be available on request via sales/rack integration (not confirmed).'
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - lc-page
+notes: Older solution guide (Mar 2025) says the CDU is offered at 100 kW or 250 kW. Datasheet PDF (too large to fetch) holds
+  dimensions, flow, connectors.
+sources:
+- key: lc-page
+  kind: product_page
+  title: Supermicro Liquid Cooling (DLC-2) solutions page
+  url: https://www.supermicro.com/en/solutions/liquid-cooling
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: 'In-rack CDU: 4U, up to 250 kW, redundant pumps and PSUs, warm water to 45 C'
+- key: ircdu-ds
+  kind: datasheet
+  title: Supermicro In-Rack CDU datasheet
+  url: https://www.supermicro.com/datasheet/datasheet_In_Rack_CDU.pdf
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: exists (linked from liquid cooling page) but exceeded 10 MB fetch limit 2026-12-06; not read
+- key: coolant-ds
+  kind: datasheet
+  title: Supermicro Coolant SMC PG25-A datasheet
+  url: https://www.supermicro.com/datasheet/datasheet_Supermicro_Coolant.pdf
+  version: null
+  date: '2026-09-20'
+  accessed: '2026-12-06'
+  public: true
+- key: lc-guide
+  kind: other
+  title: Supermicro Rack Scale Liquid Cooling Solutions guide (March 2025)
+  url: https://www.supermicro.com/solutions/Solution-Brief_Supermicro_Liquid_Cooling_Solution_Guide.pdf
+  version: null
+  date: 2025-03
+  accessed: '2026-12-06'
+  public: true
+  note: 'GB200 NVL72 sample BOM: 18 compute, 8x 33 kW power shelves, 1 CDU, 2 vertical CDM, 9 NVLink switch, 1 mgmt switch;
+    ''in a 52U rack'''
+- key: sc-gb300
+  kind: datasheet
+  title: Supermicro NVIDIA GB300 NVL72 datasheet
+  url: https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB300_NVL72.pdf
+  version: null
+  date: '2025-09-12'
+  accessed: '2026-12-06'
+  public: true
+- key: sc-gb200
+  kind: datasheet
+  title: Supermicro NVIDIA GB200 NVL72 datasheet
+  url: https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf
+  version: null
+  date: '2025-09-12'
+  accessed: '2026-12-06'
+  public: true

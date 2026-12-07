@@ -1,0 +1,207 @@
+schema: sd-dc/equipment@0.2
+id: vast-cbox-smc-gen6
+category: it.storage.node
+vendor: VAST Data
+model: CBox Gen6 1U-1N (Supermicro AS-1115CS-TNR)
+family: CBox (CNode)
+part_numbers:
+- 1U-1N-GEN6-1NIC
+- 1U-1N-GEN6-2NIC
+- 890-00059
+- AS-1115CS-TNR-VD004
+aliases:
+- SMC 6th Generation CBox
+- VAST CNode Gen6
+platform: none
+cooling_variant: air
+form: 1U single-node server
+status: shipping
+announced: null
+description: 'VAST CNode (protocol/compute node, no data drives) on Supermicro AS-1115CS-TNR: 1x AMD EPYC 9555P 64C, 384 GB DDR5-6400, 1 or 2
+  ConnectX-7 dual-port 200G QSFP112 (MCX755106AS-HEAT), 4x 1GbE AIOM, 1x 960 GB U.3 boot, 2x 860 W Platinum PSUs (C14), 550 W active / 775 W max,
+  600 mm deep.'
+lod: 100
+public: true
+confidence: published
+ru: 1
+mount: rack
+envelope_mm:
+  w: 437
+  d: 600
+  h: 43
+depth_mm: 600
+weight_kg: 11.3
+power:
+  nameplate_kw: 0.775
+  typical_kw: 0.55
+  basis: 'VAST datasheet: Active 550 W, Max 775 W'
+  psu:
+    count: 2
+    rating_w: 860
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+ports:
+- group: data
+  count: 4
+  speed_gbps: 200
+  connector: QSFP112
+  nic: 2x ConnectX-7 MCX755106AS-HEAT (2NIC model; 1NIC model = 2 ports)
+  fabric_role: converged
+  note: 200GbE / NDR200 IB; front-end + back-end to DBoxes
+- group: mgmt
+  count: 4
+  speed_gbps: 1
+  connector: RJ45
+  nic: AIOM AOC-AG-I4M-P (i350)
+  fabric_role: oob
+physical:
+  src:
+  - vast-cbox6
+  conf: published
+  body:
+    w_mm: 437
+    d_mm: 600
+    h_mm: 43
+  weight:
+    net_kg: 11.3
+    shipping_kg: 20.9
+  shipping:
+    w_mm: 605
+    d_mm: 1031
+    h_mm: 206
+    note: package 23.8 x 40.6 x 8.1 in
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: Rail set, default for 1U 17.2in W for SC113/SC116
+      part_number: MCP-290-00063-0N
+      type: sliding
+electrical:
+  src:
+  - vast-cbox6
+  conf: published
+  max_system_w: 775
+  typical_system_w: 550
+  psu:
+    count: 2
+    rating_w: 860
+    efficiency: 80 PLUS Platinum
+    redundancy: 1+1
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    inlet: iec-60320-c14
+    cord_connector: C13
+    max_input_a:
+      v: 5.0
+      note: 5.0-4.2 A at 200-240 Vac
+    per_psu_draw_w:
+      at_max:
+        v: 388
+        conf: derived
+        note: 775 / 2
+      at_typical:
+        v: 275
+        conf: derived
+        note: 550 / 2
+    part_number: PWS-860P-1R2
+thermal:
+  src:
+  - vast-cbox6
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: direction not stated
+  airflow_cfm:
+    max: 81
+    typical: 47
+    note: 81 cfm at 100 % load (23300 rpm), 72 at ~90 %, 47 at ~50 %, 39 idle
+  inlet_c:
+    min: 10
+    max: 35
+  humidity: 8-90 % RH non-condensing
+  fans:
+    count: 6
+    note: FAN-0163L4 40x40x56 mm (BOM)
+compute:
+  cpu:
+    model: AMD EPYC 9555P (Turin) 64C
+    count: 1
+    tdp_w: 360
+  memory:
+    dimm_slots: 12
+    max_gb: 384
+    type: DDR5-6400 RDIMM
+  storage:
+    os: 1x 960 GB U.3 NVMe Micron 7500 PRO
+    bays:
+    - form: 2.5in
+      count: 10
+      face: front
+      note: 10 carriers in BOM, only boot drive fitted
+  nics:
+  - model: ConnectX-7 MCX755106AS-HEAT
+    count: 2
+    ports_each: 2
+    speed_gbps: 200
+    connector: QSFP112
+    form: PCIe
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    count: 2
+    note: LHS + RHS risers
+management:
+  src:
+  - vast-cbox6
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: Supermicro BMC 1.03.11.01
+    ipmi: true
+    default_credentials: not_published
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: VAST publishes none
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - vast-cbox6
+compliance:
+  certifications:
+  - FCC
+  - ICES
+  - CE
+  - VCCI
+  - RCM
+  - UKCA
+  - NRTL
+  - CB
+  - UL/CSA 62368-1
+  - IEC/EN 62368-1
+sources:
+- key: vast-cbox6
+  kind: datasheet
+  title: SMC 6th Generation CBox Datasheet
+  url: https://docs.vastdata.com/reference/docs/smc-6th-generation-cbox-datasheet
+  date: 2026-11-12
+  accessed: 2026-12-06
+  public: true

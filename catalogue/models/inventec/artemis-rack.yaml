@@ -1,0 +1,89 @@
+# sd-dc/equipment@0.2 model file. Inventec EBG product + solution pages (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: inventec-artemis-rack
+category: it.rack.nvl
+vendor: Inventec
+model: Artemis Rack (NVIDIA GB200 NVL72)
+family: Artemis
+part_numbers: []
+aliases: [Inventec GB200 NVL72]
+platform: gb200-nvl72
+cooling_variant: dlc
+form: 48RU NVIDIA MGX rack
+status: shipping
+announced: null
+description: >-
+  Inventec-integrated NVIDIA GB200 NVL72 rack (first-generation Artemis) on the 48RU MGX rack: 18x 1RU compute trays
+  (4 Blackwell GPUs per tray, 72 total), 9x 1RU NVLink switch trays, passive copper NVLink cable cartridge and
+  blind-mate manifold. ConnectX-7 400G InfiniBand E-W, BlueField-3 400G N-S. Liquid cooled via rack-mounted (L2L,
+  Inventec self-developed CDU), row-based (L2L) or sidecar (L2A); leak detection. Max 125 kW.
+lod: 0
+public: true
+confidence: not_published   # lowest of ru/kW/kg: kW and/or kg not published
+
+ru: 48
+mount: floor
+envelope_mm: {w: 600, d: 1068, h: 2236}
+depth_mm: 1068
+weight_kg: {v: null, conf: not_published, src: [inv-a1-page, inv-a1-sol]}
+power:
+  nameplate_kw: 125
+  typical_kw: {v: null, conf: not_published, src: [inv-a1-page]}
+  basis: "Inventec 'Max 125kW for NVIDIA GB200 NVL72 building blocks'"
+  psu: {count: null, rating_w: null, redundancy: null}
+cooling: {method: dlc, airflow: front-to-rear, liquid_fraction: {v: null, conf: not_published, src: [inv-a1-page]}}
+gpus: {model: B200 (GB200 Grace Blackwell Superchip), count: 72, hbm_gb: null, tdp_w: null}
+ports:
+  - {group: east-west, count: null, speed_gbps: 400, connector: null, nic: ConnectX-7, fabric_role: compute}
+  - {group: north-south, count: null, speed_gbps: 400, connector: null, nic: BlueField-3, fabric_role: converged}
+
+contains:
+  - {item: inventec-gb200-compute-tray, qty: 18, u: null, note: "1RU, 4 GPUs per tray"}
+  - {item: nvidia-nvlink-switch-tray, qty: 9, u: null, note: "1RU NVL72 NVLink switch trays"}
+
+physical:
+  src: [inv-a1-page]
+  conf: published
+  body: {w_mm: 600, d_mm: 1068, h_mm: 2236}
+  rolling_height_mm: 2296
+  weight: {net_kg: {v: null, conf: not_published, src: [inv-a1-page]}}
+  rack: {standard: MGX rack, rail_kit: null}
+electrical:
+  src: [inv-a1-page]
+  conf: published
+  max_system_w: 125000
+  psu:
+    count: {v: null, conf: not_published, src: [inv-a1-page, inv-a1-sol], note: "power shelves not listed on Inventec pages"}
+  busbar: {current_a: {v: null, conf: not_published, src: [inv-a1-page]}, kind: NVL}
+thermal:
+  src: [inv-a1-page, inv-a1-sol]
+  conf: published
+  cooling_method: dlc
+  liquid:
+    coolant: {v: null, conf: not_published, src: [inv-a1-page]}
+    flow_lpm: {v: null, conf: not_published, src: [inv-a1-page]}
+    connectors: [{id: lq-manifold, type: blind-mate manifold, location: rear}]
+    cdu_options: "rack-mounted Inventec CDU (L2L), row-based (L2L), sidecar (L2A)"
+    leak_detection: true
+compute:
+  cpu: {model: NVIDIA Grace 72-core, count: 36}
+  gpu_interconnect: {kind: NVLink 5, switch: "9x NVLink switch trays"}
+  nics: [{model: ConnectX-7, speed_gbps: 400, connector: null}]
+  dpus: [{model: BlueField-3, speed_gbps: 400}]
+management:
+  src: [inv-a1-page]
+  conf: not_published
+  bmc: {type: null}
+geometry:
+  cad: [{format: STEP, url: null, access: none, note: "none found 2026-12-06; product page Download tab empty"}]
+  bim: []
+  viewer: []
+  drawings: []
+  photos: [{face: front, url: "https://ebg.inventec.com/en/product/Rack/Artemis/Artemis%20Rack", orthographic: false}]
+commercial:
+  list_price: {v: null, conf: not_published, src: [inv-a1-page]}
+compliance:
+  certifications: []
+sources:
+  - {key: inv-a1-page, kind: product_page, title: "Inventec Artemis Rack product page", url: "https://ebg.inventec.com/en/product/Rack/Artemis/Artemis%20Rack", accessed: 2026-12-06, public: true}
+  - {key: inv-a1-sol, kind: product_page, title: "Inventec solution page Artemis Rack", url: "https://ebg.inventec.com/en/solution/NVIDIA/Artemis%20%20Rack", accessed: 2026-12-06, public: true}

@@ -1,0 +1,783 @@
+# sd-dc/equipment@0.2 model file. Supermicro figures from supermicro.com datasheets/product pages (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: supermicro-ars-121gl-nb3-lc
+category: it.gpu_server
+vendor: Supermicro
+model: ARS-121GL-NB3-LC
+family: SuperCluster NVL72 compute tray
+part_numbers:
+- ARS-121GL-NB3-LC
+aliases: []
+platform: gb300-nvl72
+cooling_variant: dlc
+form: 1U compute tray in NVL72 rack
+status: shipping
+announced: null
+description: 1U liquid-cooled compute tray with 2 NVIDIA GB300 superchips (4 B300 GPUs, 2 Grace CPUs), 1.15 TB HBM3e and 960
+  GB LPDDR5X per tray, 4 ConnectX-8 800G, up to 2 BlueField-3 (front), up to 8 E1.S, 4 NVLink switch ports (rear); powered
+  from rack power shelves (4+4).
+lod: 0
+public: true
+confidence: not_published
+ru: 1
+mount: rack
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - sc-gb300
+  - pp
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - sc-gb300
+  - pp
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - sc-gb300
+    note: shared power through 4+4 rack power shelves; rack operating power / 18 is not a tray rating
+  basis: not published
+cooling:
+  method: dlc
+  airflow: front-to-rear
+  liquid_fraction: null
+gpus:
+  model: B300
+  count: 4
+  hbm_gb: 288
+ports:
+- group: east-west
+  count: 4
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8 SuperNIC
+  fabric_role: compute
+  face: null
+- group: north-south
+  count:
+    v: 2
+    conf: published
+    src:
+    - sc-gb300
+    note: up to 2 BlueField-3 DPUs
+  nic: BlueField-3
+  fabric_role: converged
+  face: front
+- group: nvlink
+  count: 4
+  connector: NVLink switch port
+  fabric_role: nvlink
+  face: rear
+electrical:
+  src:
+  - sc-gb300
+  conf: published
+  busbar:
+    voltage_v:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb300
+    kind: NVL
+  power_shelf:
+    item: supermicro-power-shelf-33kw
+    count: 8
+    redundancy: 4+4
+thermal:
+  src:
+  - sc-gb300
+  conf: published
+  cooling_method: dlc
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb300
+    connectors:
+    - id: lq
+      type:
+        v: null
+        conf: not_published
+        src:
+        - sc-gb300
+compute:
+  cpu:
+    model: NVIDIA Grace 72-core Arm Neoverse V2
+    count: 2
+  memory:
+    max_gb: 960
+    type: LPDDR5X
+  gpu_interconnect:
+    kind: NVLink 5 via 9 NVLink switch trays
+    bandwidth_gbps: 14400
+    note: 1.8 TB/s per GPU
+  storage:
+    bays:
+    - form: E1.S PCIe 5.0
+      count: 8
+      face: null
+  nics:
+  - model: ConnectX-8 SuperNIC
+    count: 4
+    ports_each: 1
+    speed_gbps: 800
+  dpus:
+  - model: BlueField-3
+    count: 2
+management:
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb300
+    redfish:
+      supported: null
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - sc-gb300
+      note: tray BMC is NVIDIA MGX/NVL reference; Supermicro unique-password policy not confirmed for this tray
+faces:
+  front:
+    src:
+    - sc-gb300
+    inventory:
+    - kind: port
+      label: ConnectX-8 800G
+      count: 4
+      conf: estimate
+    - kind: pcie_slot
+      label: BlueField-3 DPU
+      count: 2
+    figure:
+      ref: 'MNL-2846 rev 1.0 Figure 1-1 System: Front View p. 9 (sibling ARS-121GL-NBO-LCC; = QRG-2846 photo, 1943 x 326 px)'
+      url: https://www.supermicro.com/QuickRefs/superserver/1U/QRG-2846.pdf
+      orthographic: false
+      labelled: true
+      px_per_mm:
+        x: 4.266
+        y: 4.128
+      scale_ref: body 1870 x 180 px = 438 x 43.6 mm
+      check: OSFP cage 23.4 mm wide (OSFP ~23); sx/sy differ 3 % (camera above)
+      source:
+        key: qrg-2846
+        title: SuperServer ARS-121GL-NBO-LCC Quick Reference Guide (MNL-2846-QRG-100), sibling NVL72 tray
+        url: https://www.supermicro.com/QuickRefs/superserver/1U/QRG-2846.pdf
+        date: '2026'
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: rectified-photo
+    tol_mm: 10
+    src_3d: catalogue/models3d/specs/supermicro-ars-121gl-nb3-lc.yaml
+    zones:
+    - id: z-left
+      kind: io_zone
+      label: 'Left: BlueField-3 (top) + OSFP card (bottom)'
+      x_mm: 66.8
+      y_mm: 21.8
+      w_mm: 133.6
+      h_mm: 43.6
+    - id: z-drives
+      kind: drive_zone
+      label: 8x E1.S
+      x_mm: 202.1
+      y_mm: 21.8
+      w_mm: 131.3
+      h_mm: 43.6
+    - id: z-fio
+      kind: io_zone
+      label: Front I/O panel
+      x_mm: 283.7
+      y_mm: 21.8
+      w_mm: 37.5
+      h_mm: 43.6
+    - id: z-right
+      kind: io_zone
+      label: 'Right: BlueField-3 (top) + OSFP card (bottom)'
+      x_mm: 366.9
+      y_mm: 21.8
+      w_mm: 138.3
+      h_mm: 43.6
+    features:
+    - id: osfp1
+      kind: port
+      label: OSFP 1 (ConnectX-8 800G)
+      x_mm: 27.7
+      y_mm: 10.4
+      w_mm: 23.4
+      h_mm: 12.1
+      connector: osfp
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: osfp2
+      kind: port
+      label: OSFP 2 (ConnectX-8 800G)
+      x_mm: 73.8
+      y_mm: 10.4
+      w_mm: 23.4
+      h_mm: 12.1
+      connector: osfp
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: osfp3
+      kind: port
+      label: OSFP 3 (ConnectX-8 800G)
+      x_mm: 332.4
+      y_mm: 10.4
+      w_mm: 23.4
+      h_mm: 12.1
+      connector: osfp
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: osfp4
+      kind: port
+      label: OSFP 4 (ConnectX-8 800G)
+      x_mm: 378.6
+      y_mm: 10.4
+      w_mm: 23.4
+      h_mm: 12.1
+      connector: osfp
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bf3-1-p1
+      kind: port
+      label: BlueField-3 DPU 1 port 1 (QSFP112)
+      x_mm: 70.8
+      y_mm: 33.4
+      w_mm: 20.4
+      h_mm: 11.1
+      connector: qsfp112
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bf3-1-p2
+      kind: port
+      label: BlueField-3 DPU 1 port 2 (QSFP112)
+      x_mm: 92.6
+      y_mm: 33.4
+      w_mm: 20.4
+      h_mm: 11.1
+      connector: qsfp112
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bf3-1-oob
+      kind: port
+      label: BlueField-3 DPU 1 OOB 1GbE RJ45
+      x_mm: 34.0
+      y_mm: 33.4
+      w_mm: 17.3
+      h_mm: 11.1
+      connector: rj45
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bf3-2-p1
+      kind: port
+      label: BlueField-3 DPU 2 port 1 (QSFP112)
+      x_mm: 375.1
+      y_mm: 33.9
+      w_mm: 20.4
+      h_mm: 11.1
+      connector: qsfp112
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bf3-2-p2
+      kind: port
+      label: BlueField-3 DPU 2 port 2 (QSFP112)
+      x_mm: 397.1
+      y_mm: 33.9
+      w_mm: 20.4
+      h_mm: 11.1
+      connector: qsfp112
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bf3-2-oob
+      kind: port
+      label: BlueField-3 DPU 2 OOB 1GbE RJ45
+      x_mm: 338.3
+      y_mm: 33.4
+      w_mm: 17.3
+      h_mm: 11.1
+      connector: rj45
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: lan
+      kind: port
+      label: LAN port (RJ45, on the left OSFP card bracket)
+      x_mm: 110.9
+      y_mm: 10.4
+      w_mm: 16.6
+      h_mm: 12.1
+      connector: rj45
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bay0
+      kind: drive_bay
+      label: E1.S NVMe bay 0
+      x_mm: 145.4
+      y_mm: 21.8
+      w_mm: 15.0
+      h_mm: 41.2
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bay1
+      kind: drive_bay
+      label: E1.S NVMe bay 1
+      x_mm: 161.6
+      y_mm: 21.8
+      w_mm: 15.0
+      h_mm: 41.2
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bay2
+      kind: drive_bay
+      label: E1.S NVMe bay 2
+      x_mm: 178.2
+      y_mm: 21.8
+      w_mm: 15.0
+      h_mm: 41.2
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bay3
+      kind: drive_bay
+      label: E1.S NVMe bay 3
+      x_mm: 194.5
+      y_mm: 21.8
+      w_mm: 15.0
+      h_mm: 41.2
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bay4
+      kind: drive_bay
+      label: E1.S NVMe bay 4
+      x_mm: 210.5
+      y_mm: 21.8
+      w_mm: 15.0
+      h_mm: 41.2
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bay5
+      kind: drive_bay
+      label: E1.S NVMe bay 5
+      x_mm: 226.7
+      y_mm: 21.8
+      w_mm: 15.0
+      h_mm: 41.2
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bay6
+      kind: drive_bay
+      label: E1.S NVMe bay 6
+      x_mm: 243.0
+      y_mm: 21.8
+      w_mm: 15.0
+      h_mm: 41.2
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bay7
+      kind: drive_bay
+      label: E1.S NVMe bay 7
+      x_mm: 258.9
+      y_mm: 21.8
+      w_mm: 15.0
+      h_mm: 41.2
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: pwr
+      kind: button
+      label: Power button
+      x_mm: 272.4
+      y_mm: 38.3
+      w_mm: 5.0
+      h_mm: 5.0
+      shape: round
+      colour: green
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: uid
+      kind: button
+      label: UID button / LED
+      x_mm: 282.7
+      y_mm: 38.3
+      w_mm: 5.0
+      h_mm: 5.0
+      shape: round
+      colour: blue
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: reset
+      kind: button
+      label: Reset button
+      x_mm: 292.8
+      y_mm: 38.3
+      w_mm: 5.0
+      h_mm: 5.0
+      shape: round
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: led-bmc1
+      kind: led
+      label: BMC LED
+      x_mm: 271.2
+      y_mm: 26.9
+      w_mm: 2.5
+      h_mm: 2.0
+      colour: green
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: led-bmc2
+      kind: led
+      label: BMC LED
+      x_mm: 283.4
+      y_mm: 26.9
+      w_mm: 2.5
+      h_mm: 2.0
+      colour: amber
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: bmc
+      kind: port
+      label: BMC 1GbE RJ45
+      x_mm: 276.2
+      y_mm: 20.8
+      w_mm: 12.7
+      h_mm: 10.2
+      connector: rj45
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: usb
+      kind: usb
+      label: USB 3.0 Type-A
+      x_mm: 276.2
+      y_mm: 10.7
+      w_mm: 12.7
+      h_mm: 4.8
+      colour: blue
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: micro-usb
+      kind: usb
+      label: Micro-USB (console)
+      x_mm: 291.9
+      y_mm: 26.9
+      w_mm: 8.0
+      h_mm: 3.5
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: led-nvl
+      kind: led
+      label: NVLink LED
+      x_mm: 294.5
+      y_mm: 21.8
+      w_mm: 2.5
+      h_mm: 2.5
+      shape: round
+      colour: green
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: led-fault
+      kind: led
+      label: System fault LED
+      x_mm: 294.5
+      y_mm: 17.2
+      w_mm: 2.5
+      h_mm: 2.5
+      shape: round
+      colour: amber
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: minidp
+      kind: video
+      label: Mini DisplayPort
+      x_mm: 292.3
+      y_mm: 9.7
+      w_mm: 7.0
+      h_mm: 5.3
+      tol_mm: 10
+      conf: estimate
+      note: position from the sibling ARS-121GL-NBO-LCC front photo (QRG-2846); GB300 tray front not published
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -11.05
+      y_mm: 21.8
+      w_mm: 22.1
+      h_mm: 43.6
+      z_mm: 2.0
+      tol_mm: 10
+      note: '[x -22.3..0.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 449.45
+      y_mm: 21.8
+      w_mm: 22.1
+      h_mm: 43.6
+      z_mm: 2.0
+      tol_mm: 10
+      note: '[x 438.4..460.7 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+  rear:
+    src:
+    - sc-gb300
+    inventory:
+    - kind: port
+      label: NVLink switch port
+      count: 4
+    method: scaled-figure
+    tol_mm: 4
+    src_3d: catalogue/models3d/specs/supermicro-ars-121gl-nb3-lc.yaml
+    zones:
+    - id: z-nvlink
+      kind: io_zone
+      label: NVLink spine connectors (4x2)
+      x_mm: 216.5
+      y_mm: 22
+      w_mm: 360
+      h_mm: 35
+    features:
+    - id: lq-return
+      kind: liquid_connector
+      label: Liquid QD out (return, red ring)
+      x_mm: 17.7
+      y_mm: 24.9
+      w_mm: 20.0
+      h_mm: 20.0
+      shape: round
+      z_mm: 33
+      tol_mm: 4
+      note: blind-mate QD to the rack manifold; reference tray 16.9, 27.1
+    - id: lq-supply
+      kind: liquid_connector
+      label: Liquid QD in (supply, blue ring)
+      x_mm: 419.8
+      y_mm: 24.4
+      w_mm: 20.0
+      h_mm: 20.0
+      shape: round
+      z_mm: 33
+      tol_mm: 4
+      note: reference tray 420.2, 27.8
+    - id: busbar-clip
+      kind: other
+      label: Bus bar clip (50 V DC)
+      x_mm: 216.9
+      y_mm: 20.1
+      w_mm: 24.1
+      h_mm: 35.5
+      tol_mm: 4
+      note: reference tray 217.7, 25.5; photo is slightly from above, so y may read low
+    - id: nvlink1
+      kind: port
+      label: NVLink cartridge connector 1
+      x_mm: 57.1
+      y_mm: 13.7
+      w_mm: 30.6
+      h_mm: 13.7
+      tol_mm: 4
+    - id: nvlink1-guide
+      kind: latch
+      label: NVLink connector 1 guide/latch block
+      x_mm: 53.2
+      y_mm: 29.5
+      w_mm: 11.9
+      h_mm: 14.4
+      tol_mm: 4
+    - id: nvlink2
+      kind: port
+      label: NVLink cartridge connector 2
+      x_mm: 89.5
+      y_mm: 13.7
+      w_mm: 30.6
+      h_mm: 13.7
+      tol_mm: 4
+    - id: nvlink2-guide
+      kind: latch
+      label: NVLink connector 2 guide/latch block
+      x_mm: 91.5
+      y_mm: 29.5
+      w_mm: 11.9
+      h_mm: 14.4
+      tol_mm: 4
+    - id: nvlink3
+      kind: port
+      label: NVLink cartridge connector 3
+      x_mm: 131.8
+      y_mm: 13.7
+      w_mm: 30.6
+      h_mm: 13.7
+      tol_mm: 4
+    - id: nvlink3-guide
+      kind: latch
+      label: NVLink connector 3 guide/latch block
+      x_mm: 128.0
+      y_mm: 29.5
+      w_mm: 11.9
+      h_mm: 14.4
+      tol_mm: 4
+    - id: nvlink4
+      kind: port
+      label: NVLink cartridge connector 4
+      x_mm: 164.3
+      y_mm: 13.7
+      w_mm: 30.6
+      h_mm: 13.7
+      tol_mm: 4
+    - id: nvlink4-guide
+      kind: latch
+      label: NVLink connector 4 guide/latch block
+      x_mm: 166.2
+      y_mm: 29.5
+      w_mm: 11.9
+      h_mm: 14.4
+      tol_mm: 4
+    - id: nvlink5
+      kind: port
+      label: NVLink cartridge connector 5
+      x_mm: 273.0
+      y_mm: 13.7
+      w_mm: 30.6
+      h_mm: 13.7
+      tol_mm: 4
+    - id: nvlink5-guide
+      kind: latch
+      label: NVLink connector 5 guide/latch block
+      x_mm: 269.2
+      y_mm: 29.5
+      w_mm: 11.9
+      h_mm: 14.4
+      tol_mm: 4
+    - id: nvlink6
+      kind: port
+      label: NVLink cartridge connector 6
+      x_mm: 305.5
+      y_mm: 13.7
+      w_mm: 30.6
+      h_mm: 13.7
+      tol_mm: 4
+    - id: nvlink6-guide
+      kind: latch
+      label: NVLink connector 6 guide/latch block
+      x_mm: 307.4
+      y_mm: 29.5
+      w_mm: 11.9
+      h_mm: 14.4
+      tol_mm: 4
+    - id: nvlink7
+      kind: port
+      label: NVLink cartridge connector 7
+      x_mm: 348.1
+      y_mm: 13.7
+      w_mm: 30.6
+      h_mm: 13.7
+      tol_mm: 4
+    - id: nvlink7-guide
+      kind: latch
+      label: NVLink connector 7 guide/latch block
+      x_mm: 344.3
+      y_mm: 29.5
+      w_mm: 11.9
+      h_mm: 14.4
+      tol_mm: 4
+    - id: nvlink8
+      kind: port
+      label: NVLink cartridge connector 8
+      x_mm: 380.6
+      y_mm: 13.7
+      w_mm: 30.6
+      h_mm: 13.7
+      tol_mm: 4
+    - id: nvlink8-guide
+      kind: latch
+      label: NVLink connector 8 guide/latch block
+      x_mm: 382.5
+      y_mm: 29.5
+      w_mm: 11.9
+      h_mm: 14.4
+      tol_mm: 4
+    figure:
+      ref: 'MNL-2846 rev 1.0 Figure 1-7 System: Rear View p. 13 (sibling ARS-121GL-NBO-LCC; = QRG-2846 photo, 1950 x 335 px)'
+      url: https://www.supermicro.com/QuickRefs/superserver/1U/QRG-2846.pdf
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 4.188
+        y: 4.174
+      scale_ref: body 1836 px = 438 mm; 182 px = 43.6 mm
+      check: sx/sy differ 0.4 %; QD centres 17.7 / 419.6 mm vs reference tray 16.9 / 420.2; busbar 216.7 vs 217.7 mm
+      source:
+        key: qrg-2846
+        title: SuperServer ARS-121GL-NBO-LCC Quick Reference Guide (MNL-2846-QRG-100), sibling NVL72 tray
+        url: https://www.supermicro.com/QuickRefs/superserver/1U/QRG-2846.pdf
+        date: '2026'
+        accessed: '2026-12-07'
+        kind: user_guide
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: 'No STEP/IGES/Revit download found: product pages, Product Resources, Manuals and Quick-Reference index pages checked
+      2026-12-06; Supermicro publishes none publicly. CAD may be available on request via sales/rack integration (not confirmed).'
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - pp
+notes: Model number from GB300 datasheet ('18x 1U ARS-121GL-NB3-LC'); product page says 'ARS-121GL-NB3'. No standalone product
+  page or datasheet for the tray.
+sources:
+- key: sc-gb300
+  kind: datasheet
+  title: Supermicro NVIDIA GB300 NVL72 datasheet
+  url: https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB300_NVL72.pdf
+  version: null
+  date: '2025-09-12'
+  accessed: '2026-12-06'
+  public: true
+- key: pp
+  kind: product_page
+  title: Supermicro SRS-GB300-NVL72 product page
+  url: https://www.supermicro.com/en/products/system/gpu/48u/srs-gb300-nvl72
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true

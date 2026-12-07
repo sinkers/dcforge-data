@@ -1,0 +1,1194 @@
+# sd-dc/equipment@0.2 - HPE ProLiant Compute XD685 (B300 direct liquid cooling, high power). Generated from cited vendor pages 2026-12-06; edit freely.
+schema: sd-dc/equipment@0.2
+id: hpe-proliant-compute-xd685-b300-dlc
+category: it.gpu_server
+vendor: HPE
+model: ProLiant Compute XD685 (B300 direct liquid cooling, high power)
+family: ProLiant Compute XD
+part_numbers: [S6Y07A, S6Y07A#GTA (TAA)]
+aliases: []
+platform: hgx-b300
+cooling_variant: dlc
+form: 5U chassis
+status: shipping
+announced: null
+description: 5U direct-liquid-cooled high-power XD685 chassis for HGX B300 8-GPU (B300 DLC kit S4X39A), 2x AMD EPYC 9005, 12 x 3000 W PSUs default.
+lod: 0
+public: true
+confidence: published
+ru: 5
+mount: rack
+envelope_mm: {w: 448.0, d: 1049.0, h: 217.7}
+depth_mm: 1049.0
+weight_kg:
+  v: 103
+  conf: published
+  src: [hpe-xd685-qs]
+  note: QuickSpecs 'fully loaded' 103 kg, one figure for both chassis; empty 40.15 kg
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src: [hpe-xd685-qs]
+    note: system max power not published; installed PSU capacity 12 x 3000 W
+  basis: QuickSpecs gives per-PSU input only
+  psu: {count: 12, rating_w: 3000, redundancy: null}
+cooling: {method: dlc, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: B300 SXM 288GB (S4W08A), count: 8, hbm_gb: 288, tdp_w: null}
+ports:
+- {group: east-west, count: 8, connector: 'HHHL PCIe Gen5 x16 slots (GPU-attached) for customer NICs, e.g. CX-7 400G OSFP or CX-8 XDR OSFP', fabric_role: compute}
+- {group: north-south, count: 4, connector: 'FHHL PCIe Gen5 x16 (fabric/NIC/DPU, e.g. BlueField-3)', fabric_role: converged}
+- {group: bmc, count: 1, speed_gbps: 1, connector: 'RJ45 (mLAN, front)', fabric_role: oob}
+physical:
+  src: [hpe-xd685-qs]
+  conf: published
+  body: {w_mm: 448.0, d_mm: 1049.0, h_mm: 217.7}
+  weight:
+    net_kg: 103
+    empty_kg: 40.15
+    lift: lift and multiple people recommended; customer-provided server lift required for break-fix
+    shipping_kg:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs]
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name:
+        v: null
+        conf: not_published
+        src: [hpe-xd685-qs, hpe-docs-blocked]
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs]
+    service_clearance_mm: {front: 150, rear: 100, note: 'non-HPE racks: space for cable bend radius to close doors, plus PDUs and DLC manifolds'}
+    note: HPE rack option S4H39A required for 48U racks, S4H40A for 42U racks
+electrical:
+  src: [hpe-xd685-qs]
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src: [hpe-xd685-qs]
+  psu:
+    count:
+      v: 12
+      conf: published
+      src: [hpe-xd685-qs]
+      note: B200/B300/MI355X default 12 PSUs; 10 allowed where PDUs/manifolds limit space; B200 base kit S4X40A is '6-PSU', S6V19A adds N+3 12-PSU
+    rating_w: 3000
+    rating_by_input:
+    - {input: 200 Vac, w: 2900}
+    - {input: 207-277 Vac, w: 3000}
+    efficiency: 80 PLUS Titanium (HPE 3000 W CRPS Titanium)
+    redundancy:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs]
+    hot_swap: true
+    input_v: {min: 200, max: 277, kind: ac}
+    inlet:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    cord_connector:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs]
+    part_number: S4R02A (listed as 'HPE ProLiant Compute XD 3000W 54VDC Power Supply')
+    per_psu_draw_w:
+      at_max:
+        v: 2333
+        conf: derived
+        src: [hpe-xd685-qs]
+        note: QuickSpecs max 7962 BTU/hr per PSU at 240 VAC / 3.412 = 2333 W input
+thermal:
+  src: [hpe-xd685-qs]
+  conf: published
+  cooling_method: dlc
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    src: [hpe-xd685-qs]
+  inlet_c:
+    v: null
+    conf: not_published
+    src: [hpe-xd685-qs, hpe-docs-blocked]
+    note: QuickSpecs v16 Technical Specifications give humidity and altitude but no inlet range
+  humidity: 8-90 % RH non-condensing, 28 C max wet bulb
+  ashrae_class:
+    v: null
+    conf: not_published
+    src: [hpe-xd685-qs]
+  altitude_m: 3050
+  fans:
+    count:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs]
+    hot_swap: null
+    location: internal
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    flow_lpm:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    supply_c:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    pressure_drop_kpa:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    heat_to_liquid_pct:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    connectors:
+      v: null
+      conf: not_published
+      src: [hpe-xd685-qs, hpe-docs-blocked]
+    cooled_components: [CPU, GPU]
+    note: QuickSpecs internal view shows processors with cold plates; DLC kit per GPU type (B300 S4X39A, MI355X S6M06A)
+compute:
+  cpu: {model: 'AMD EPYC 9005 (9645/9655/9565/9535/9555/9455/9365/9355/9575F), 280-400 W', count: 2}
+  memory: {dimm_slots: 24, max_gb: 3072, type: DDR5-6400 RDIMM 1DPC}
+  storage:
+    os: NS204i-u 2x M.2 NVMe RAID1 (front accessible)
+    bays:
+    - {form: E3.S NVMe, count: 8, face: front, note: +4 with SR932i-p controller (bays 9-12)}
+  nics:
+  - {model: 'customer-selected: CX-7 NDR OSFP/QSFP112, CX-8 XDR OSFP (P79114-H21) / QSFP112 (P79115-H21), Broadcom 57608, AMD Pollara 400G', form: PCIe}
+  dpus:
+  - {model: BlueField-3 B3220 / B3140H / BF3 3240, form: PCIe}
+  pcie_slots:
+  - {gen: 5, lanes: 16, form: HHHL, count: 8, note: GPU-attached}
+  - {gen: 5, lanes: 16, form: FHHL, count: 4, note: fabric/NIC/DPU}
+management:
+  src: [hpe-xd685-qs]
+  conf: published
+  bmc:
+    type: HPE iLO 6 ASIC
+    firmware: iLO 6
+    redfish: {supported: true, note: 'iLO RESTful API, Redfish conformant'}
+    ipmi: true
+    port: {interface: bmc, speed: 1000base-t}
+    default_credentials: unique-per-unit
+    credential_label: 'iLO default randomized password on the serial number label pull tab (QuickSpecs: option P08040-B21 ''iLO Common Password
+      FIO Setting'' replaces the randomized default)'
+    licence: iLO Advanced licence for full remote console/KVM
+  buttons: []
+  leds: []
+faces:
+  front:
+    src:
+    - hpe-xd685-qs
+    inventory:
+    - kind: usb
+      label: USB 3.0
+      callout: '1'
+      count: 3
+      note: 3x USB 3.0 front per Interfaces table
+    - kind: port
+      label: mLAN (iLO 1GbE)
+      callout: '2'
+      count: 1
+    - kind: other
+      label: quick removal access panel
+      callout: '3'
+      count: 1
+    - kind: button
+      label: UID button/LED
+      callout: '4'
+      count: 1
+    - kind: led
+      label: NIC status LED
+      callout: '5'
+      count: 1
+    - kind: led
+      label: Health LED
+      callout: '6'
+      count: 1
+    - kind: button
+      label: Power On/Standby button and system power LED
+      callout: '7'
+      count: 1
+    - kind: pcie_slot
+      label: HHHL PCIe (GPU-attached)
+      callout: '8'
+      count: 8
+    - kind: pcie_slot
+      label: FHHL PCIe (fabric/NIC/DPU)
+      callout: '9'
+      count: null
+    - kind: drive_bay
+      label: Drive Box 1 (EDSFF)
+      callout: '10'
+      count: 8
+    - kind: pcie_slot
+      label: FHHL PCIe
+      callout: '11'
+      count: null
+    - kind: video
+      label: VGA
+      count: 1
+    figure:
+      src: hpe-xd685-qs
+      ref: QuickSpecs page 2 'Front View' (DLC chassis shown), embedded image 1804 x 1107 px
+      url: https://support.hpe.com/hpesc/public/api/document/a00073553enw
+      orthographic: false
+      labelled: true
+      px_per_mm: 4.0
+      scale_ref: homography from body corners TL(180,285) TR(1640,285) BR(1620,982) BL(190,982) px to 448 x 217.7 mm, resampled at 4 px/mm (measure/rectify.py);
+        raw scale ~3.24 px/mm
+      check: raw aspect 1445 x 697 px = 2.073 vs 448/217.7 = 2.058 (0.7 %); HHHL slot pitch 19.8-20.0 mm (20.32 standard); VGA shell 16 mm (16.9);
+        RJ45 housing 15 mm
+    method: rectified-photo
+    tol_mm: 6
+    src_3d: catalogue/models3d/specs/hpe-proliant-compute-xd685-b300-dlc.yaml
+    zones:
+    - id: z-upper
+      kind: zone
+      label: 'Upper tier: slot 1 riser and vents (CPU tray)'
+      x_mm: 224
+      y_mm: 206
+      w_mm: 448
+      h_mm: 23
+    - id: z-io
+      kind: io_zone
+      label: Front I/O row (USB, iLO, VGA)
+      x_mm: 224
+      y_mm: 184.5
+      w_mm: 448
+      h_mm: 19
+    - id: z-drives
+      kind: drive_zone
+      label: Drive Box 1 (EDSFF E3.S, 8 + 4 bays)
+      x_mm: 135
+      y_mm: 150
+      w_mm: 260
+      h_mm: 45
+    - id: z-mid
+      kind: zone
+      label: FHHL fabric slots and NS204i-u boot module
+      x_mm: 224
+      y_mm: 103
+      w_mm: 448
+      h_mm: 36
+    - id: z-gpu
+      kind: zone
+      label: 'GPU tray: HHHL slots 3-6, 10-13, intake grille'
+      x_mm: 224
+      y_mm: 45
+      w_mm: 448
+      h_mm: 85
+    features:
+    - id: usb1
+      kind: usb
+      label: USB 3.0 (front, upper)
+      x_mm: 105.3
+      y_mm: 188.1
+      w_mm: 14.0
+      h_mm: 6.5
+      connector: usb-a
+      callout: '1'
+      tol_mm: 6
+      size_note: 'outline from connector standard: USB-A receptacle 12.5 x 5.1 mm opening + shell'
+    - id: usb2
+      kind: usb
+      label: USB 3.0 (front, lower)
+      x_mm: 105.3
+      y_mm: 180.4
+      w_mm: 14.0
+      h_mm: 6.5
+      connector: usb-a
+      callout: '1'
+      tol_mm: 6
+      size_note: 'outline from connector standard: USB-A receptacle 12.5 x 5.1 mm opening + shell'
+    - id: mlan
+      kind: port
+      label: mLAN (iLO 6, 1GbE)
+      x_mm: 125.9
+      y_mm: 185.0
+      w_mm: 15.0
+      h_mm: 12.0
+      connector: rj45
+      port: bmc
+      callout: '2'
+      tol_mm: 6
+    - id: serial
+      kind: serial
+      label: Serial port (M&S front view callout 5; shown blanked in the QuickSpecs photo)
+      x_mm: 153.5
+      y_mm: 184.4
+      w_mm: 30.0
+      h_mm: 9.0
+      connector: db9
+      tol_mm: 6
+    - id: vga
+      kind: video
+      label: VGA
+      x_mm: 273.9
+      y_mm: 185.3
+      w_mm: 16.0
+      h_mm: 8.5
+      connector: vga
+      tol_mm: 6
+    - id: slot1
+      kind: pcie_slot
+      label: PCIe slot 1 (FHHL, upper riser)
+      x_mm: 50.0
+      y_mm: 206.0
+      w_mm: 95.0
+      h_mm: 20.0
+      tol_mm: 10
+      conf: estimate
+      note: slot label '1' visible at the left of the upper tier; bracket extent not distinguishable in the photo
+    - id: drivebox-handle
+      kind: handle
+      label: Drive Box 1 release handle (presumed)
+      x_mm: 293.5
+      y_mm: 150.0
+      w_mm: 50.0
+      h_mm: 44.0
+      tol_mm: 10
+      conf: estimate
+      note: black pull handle beside the drive box; function not called out in QuickSpecs
+    - id: slot7
+      kind: pcie_slot
+      label: PCIe slot 7 (FHHL)
+      x_mm: 380.0
+      y_mm: 161.3
+      w_mm: 120.0
+      h_mm: 17.0
+      callout: '11'
+      tol_mm: 6
+    - id: slot8
+      kind: pcie_slot
+      label: PCIe slot 8 (FHHL)
+      x_mm: 380.0
+      y_mm: 140.7
+      w_mm: 120.0
+      h_mm: 17.0
+      callout: '11'
+      tol_mm: 6
+    - id: slot2
+      kind: pcie_slot
+      label: PCIe slot 2 (FHHL, fabric/NIC/DPU)
+      x_mm: 78.8
+      y_mm: 103.2
+      w_mm: 110.0
+      h_mm: 30.0
+      callout: '9'
+      tol_mm: 6
+      note: slot number label hidden by a callout line; taken as 2
+    - id: slot9
+      kind: pcie_slot
+      label: PCIe slot 9 (FHHL, fabric/NIC/DPU)
+      x_mm: 375.0
+      y_mm: 103.2
+      w_mm: 111.0
+      h_mm: 30.0
+      callout: '9'
+      tol_mm: 6
+    - id: ns204
+      kind: module_bay
+      label: NS204i-u boot device (2x M.2 NVMe RAID1)
+      x_mm: 291.8
+      y_mm: 80.7
+      w_mm: 22.0
+      h_mm: 31.0
+      tol_mm: 6
+    - id: pwr
+      kind: button
+      label: Power On/Standby button and system power LED
+      x_mm: 234.3
+      y_mm: 21.8
+      w_mm: 4.5
+      h_mm: 4.5
+      colour: green
+      callout: '7'
+      tol_mm: 6
+    - id: health-led
+      kind: led
+      label: Health LED
+      x_mm: 241.3
+      y_mm: 21.8
+      w_mm: 4.0
+      h_mm: 4.0
+      shape: rect
+      colour: green
+      callout: '6'
+      tol_mm: 6
+    - id: nic-led
+      kind: led
+      label: NIC status LED
+      x_mm: 247.5
+      y_mm: 21.8
+      w_mm: 4.0
+      h_mm: 4.0
+      shape: rect
+      colour: green
+      callout: '5'
+      tol_mm: 6
+    - id: uid
+      kind: button
+      label: UID button/LED
+      x_mm: 254.8
+      y_mm: 21.8
+      w_mm: 4.5
+      h_mm: 4.5
+      colour: blue
+      callout: '4'
+      tol_mm: 6
+    - id: usb3
+      kind: usb
+      label: USB 3.0 (front, lower panel)
+      x_mm: 276.3
+      y_mm: 24.3
+      w_mm: 14.0
+      h_mm: 6.5
+      connector: usb-a
+      callout: '1'
+      tol_mm: 6
+      size_note: 'outline from connector standard: USB-A receptacle 12.5 x 5.1 mm opening + shell'
+    - id: e3s1
+      kind: drive_bay
+      label: E3.S bay 1
+      x_mm: 52.5
+      y_mm: 160.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s2
+      kind: drive_bay
+      label: E3.S bay 2
+      x_mm: 52.5
+      y_mm: 151.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s3
+      kind: drive_bay
+      label: E3.S bay 3
+      x_mm: 52.5
+      y_mm: 142.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s4
+      kind: drive_bay
+      label: E3.S bay 4
+      x_mm: 52.5
+      y_mm: 133.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s5
+      kind: drive_bay
+      label: E3.S bay 5
+      x_mm: 138.5
+      y_mm: 160.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s6
+      kind: drive_bay
+      label: E3.S bay 6
+      x_mm: 138.5
+      y_mm: 151.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s7
+      kind: drive_bay
+      label: E3.S bay 7
+      x_mm: 138.5
+      y_mm: 142.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s8
+      kind: drive_bay
+      label: E3.S bay 8
+      x_mm: 138.5
+      y_mm: 133.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s9
+      kind: drive_bay
+      label: E3.S bay 9
+      x_mm: 224.5
+      y_mm: 160.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s10
+      kind: drive_bay
+      label: E3.S bay 10
+      x_mm: 224.5
+      y_mm: 151.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s11
+      kind: drive_bay
+      label: E3.S bay 11
+      x_mm: 224.5
+      y_mm: 142.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: e3s12
+      kind: drive_bay
+      label: E3.S bay 12
+      x_mm: 224.5
+      y_mm: 133.5
+      w_mm: 80.0
+      h_mm: 8.5
+      connector: e3s
+      callout: '10'
+      tol_mm: 6
+      note: bays 1-4 left column top to bottom (labels in photo); bays 9-12 need the SR932i-p controller
+    - id: slot3
+      kind: pcie_slot
+      label: PCIe slot 3 (HHHL, GPU-attached)
+      x_mm: 57.5
+      y_mm: 51.2
+      w_mm: 16.0
+      h_mm: 68.0
+      orient: vertical
+      callout: '8'
+      tol_mm: 6
+    - id: slot4
+      kind: pcie_slot
+      label: PCIe slot 4 (HHHL, GPU-attached)
+      x_mm: 77.3
+      y_mm: 51.2
+      w_mm: 16.0
+      h_mm: 68.0
+      orient: vertical
+      callout: '8'
+      tol_mm: 6
+    - id: slot5
+      kind: pcie_slot
+      label: PCIe slot 5 (HHHL, GPU-attached)
+      x_mm: 97.1
+      y_mm: 51.2
+      w_mm: 16.0
+      h_mm: 68.0
+      orient: vertical
+      callout: '8'
+      tol_mm: 6
+    - id: slot6
+      kind: pcie_slot
+      label: PCIe slot 6 (HHHL, GPU-attached)
+      x_mm: 116.9
+      y_mm: 51.2
+      w_mm: 16.0
+      h_mm: 68.0
+      orient: vertical
+      callout: '8'
+      tol_mm: 6
+    - id: slot10
+      kind: pcie_slot
+      label: PCIe slot 10 (HHHL, GPU-attached)
+      x_mm: 346.8
+      y_mm: 51.2
+      w_mm: 16.0
+      h_mm: 68.0
+      orient: vertical
+      callout: '8'
+      tol_mm: 6
+    - id: slot11
+      kind: pcie_slot
+      label: PCIe slot 11 (HHHL, GPU-attached)
+      x_mm: 366.8
+      y_mm: 51.2
+      w_mm: 16.0
+      h_mm: 68.0
+      orient: vertical
+      callout: '8'
+      tol_mm: 6
+    - id: slot12
+      kind: pcie_slot
+      label: PCIe slot 12 (HHHL, GPU-attached)
+      x_mm: 386.8
+      y_mm: 51.2
+      w_mm: 16.0
+      h_mm: 68.0
+      orient: vertical
+      callout: '8'
+      tol_mm: 6
+    - id: slot13
+      kind: pcie_slot
+      label: PCIe slot 13 (HHHL, GPU-attached)
+      x_mm: 406.8
+      y_mm: 51.2
+      w_mm: 16.0
+      h_mm: 68.0
+      orient: vertical
+      callout: '8'
+      tol_mm: 6
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -8.65
+      y_mm: 108.85
+      w_mm: 17.3
+      h_mm: 217.7
+      z_mm: 3.0
+      tol_mm: 6
+      note: '[x -24.0..0.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 456.65
+      y_mm: 108.85
+      w_mm: 17.3
+      h_mm: 217.7
+      z_mm: 3.0
+      tol_mm: 6
+      note: '[x 448.0..472.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+  rear:
+    src:
+    - hpe-xd685-qs
+    inventory:
+    - kind: psu
+      label: hot-plug 3000 W PSU
+      count: 12
+    figure:
+      ref: Chassis rear view (DLC system) - B300 DLC system (callouts 1-16); Cooling loops (DLC system) - B300
+      url: https://support.hpe.com/hpesc/public/api/document/sd00005740en_us/GUID-C472B7BE-8281-4936-8D72-E04FBF812205-high.png?v=8
+      url_detail:
+      - https://support.hpe.com/hpesc/public/api/document/sd00005740en_us/GUID-3825F8FC-FACF-4616-927B-237506B7FA8F-high.png?v=8
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 1.0788
+        y: 1.084
+      scale_ref: body width (inside the rear rail strips) 483.3 px = 448 mm; figure 675 x 413 px
+      check: body height 236 px = 218.4 mm at the width scale (published 217.7, +0.7 mm); PSU pitch 74.2 mm (CRPS module 73.5 mm); OSFP opening
+        24.7 x 12.4 mm (OSFP cage ~23 x 14); OSFP and loop pairs symmetric about the centreline (223.9 vs 224 mm)
+      source:
+        key: hpe-xd685-msg
+        title: HPE ProLiant Compute XD685 Server Maintenance and Service Guide (Edition 8, Sept 2026), Chassis rear view (DLC system) and Cooling
+          loops (DLC system)
+        url: https://support.hpe.com/hpesc/public/docDisplay?docId=sd00005740en_us&page=GUID-A366BAA9-C5F2-4B94-8978-77E8504B036A.html
+        date: 2026-09
+        accessed: '2026-12-07'
+        kind: service_guide
+    method: scaled-figure
+    tol_mm: 4
+    src_3d: catalogue/models3d/specs/hpe-proliant-compute-xd685-b300-dlc.yaml
+    zones:
+    - id: z-psu
+      kind: psu_zone
+      label: PSU bank (12 x 3000 W, 2 x 6)
+      x_mm: 223.6
+      y_mm: 167
+      w_mm: 444
+      h_mm: 100
+    - id: z-osfp-l
+      kind: io_zone
+      label: OSFP tray (callout 16)
+      x_mm: 103.5
+      y_mm: 104.5
+      w_mm: 196
+      h_mm: 28
+    - id: z-osfp-r
+      kind: io_zone
+      label: OSFP tray (callout 13)
+      x_mm: 344.0
+      y_mm: 104.5
+      w_mm: 196
+      h_mm: 28
+    - id: z-gpu
+      kind: zone
+      label: GPU tray (callout 14) with GPU/NVS cooling loop connections
+      x_mm: 224
+      y_mm: 44.5
+      w_mm: 444
+      h_mm: 88
+    features:
+    - id: cpu-tube-holder
+      kind: module_bay
+      label: CPU tube holder (callout 15)
+      x_mm: 224.6
+      y_mm: 104.7
+      w_mm: 43.0
+      h_mm: 30.0
+      callout: '15'
+      tol_mm: 4
+    - id: loop-cpu-a
+      kind: liquid_connector
+      label: CPU cooling loop tube a (loop 3; flow direction not identified)
+      x_mm: 216.0
+      y_mm: 109.1
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      callout: '3'
+      tol_mm: 4
+    - id: loop-cpu-b
+      kind: liquid_connector
+      label: CPU cooling loop tube b (loop 3; flow direction not identified)
+      x_mm: 233.9
+      y_mm: 109.1
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      callout: '3'
+      tol_mm: 4
+    - id: psu1
+      kind: psu
+      label: PSU 1 (3000 W)
+      x_mm: 39.2
+      y_mm: 192.1
+      w_mm: 72.0
+      h_mm: 44.0
+      tol_mm: 4
+      note: top row; numbers from the callouts (odd top, even bottom)
+    - id: psu2
+      kind: psu
+      label: PSU 3 (3000 W)
+      x_mm: 112.9
+      y_mm: 192.1
+      w_mm: 72.0
+      h_mm: 44.0
+      tol_mm: 4
+      note: top row; numbers from the callouts (odd top, even bottom)
+    - id: psu3
+      kind: psu
+      label: PSU 5 (3000 W)
+      x_mm: 186.6
+      y_mm: 192.1
+      w_mm: 72.0
+      h_mm: 44.0
+      tol_mm: 4
+      note: top row; numbers from the callouts (odd top, even bottom)
+    - id: psu4
+      kind: psu
+      label: PSU 7 (3000 W)
+      x_mm: 260.3
+      y_mm: 192.1
+      w_mm: 72.0
+      h_mm: 44.0
+      tol_mm: 4
+      note: top row; numbers from the callouts (odd top, even bottom)
+    - id: psu5
+      kind: psu
+      label: PSU 9 (3000 W)
+      x_mm: 334.0
+      y_mm: 192.1
+      w_mm: 72.0
+      h_mm: 44.0
+      tol_mm: 4
+      note: top row; numbers from the callouts (odd top, even bottom)
+    - id: psu6
+      kind: psu
+      label: PSU 11 (3000 W)
+      x_mm: 407.7
+      y_mm: 192.1
+      w_mm: 72.0
+      h_mm: 44.0
+      tol_mm: 4
+      note: top row; numbers from the callouts (odd top, even bottom)
+    - id: psub1
+      kind: psu
+      label: PSU 2 (3000 W)
+      x_mm: 39.2
+      y_mm: 142.3
+      w_mm: 72.0
+      h_mm: 42.0
+      tol_mm: 4
+      note: bottom row
+    - id: psub2
+      kind: psu
+      label: PSU 4 (3000 W)
+      x_mm: 112.9
+      y_mm: 142.3
+      w_mm: 72.0
+      h_mm: 42.0
+      tol_mm: 4
+      note: bottom row
+    - id: psub3
+      kind: psu
+      label: PSU 6 (3000 W)
+      x_mm: 186.6
+      y_mm: 142.3
+      w_mm: 72.0
+      h_mm: 42.0
+      tol_mm: 4
+      note: bottom row
+    - id: psub4
+      kind: psu
+      label: PSU 8 (3000 W)
+      x_mm: 260.3
+      y_mm: 142.3
+      w_mm: 72.0
+      h_mm: 42.0
+      tol_mm: 4
+      note: bottom row
+    - id: psub5
+      kind: psu
+      label: PSU 10 (3000 W)
+      x_mm: 334.0
+      y_mm: 142.3
+      w_mm: 72.0
+      h_mm: 42.0
+      tol_mm: 4
+      note: bottom row
+    - id: psub6
+      kind: psu
+      label: PSU 12 (3000 W)
+      x_mm: 407.7
+      y_mm: 142.3
+      w_mm: 72.0
+      h_mm: 42.0
+      tol_mm: 4
+      note: bottom row
+    - id: psu-in1
+      kind: power_inlet
+      label: PSU inlet, top row 1
+      x_mm: 60.9
+      y_mm: 188.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+      note: inlet socket on the right of each PSU face; type not published (QuickSpecs PSU S4R02A)
+    - id: psu-in2
+      kind: power_inlet
+      label: PSU inlet, top row 2
+      x_mm: 134.6
+      y_mm: 188.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+      note: inlet socket on the right of each PSU face; type not published (QuickSpecs PSU S4R02A)
+    - id: psu-in3
+      kind: power_inlet
+      label: PSU inlet, top row 3
+      x_mm: 208.3
+      y_mm: 188.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+      note: inlet socket on the right of each PSU face; type not published (QuickSpecs PSU S4R02A)
+    - id: psu-in4
+      kind: power_inlet
+      label: PSU inlet, top row 4
+      x_mm: 282.0
+      y_mm: 188.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+      note: inlet socket on the right of each PSU face; type not published (QuickSpecs PSU S4R02A)
+    - id: psu-in5
+      kind: power_inlet
+      label: PSU inlet, top row 5
+      x_mm: 355.7
+      y_mm: 188.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+      note: inlet socket on the right of each PSU face; type not published (QuickSpecs PSU S4R02A)
+    - id: psu-in6
+      kind: power_inlet
+      label: PSU inlet, top row 6
+      x_mm: 429.4
+      y_mm: 188.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+      note: inlet socket on the right of each PSU face; type not published (QuickSpecs PSU S4R02A)
+    - id: psub-in1
+      kind: power_inlet
+      label: PSU inlet, bottom row 1
+      x_mm: 60.9
+      y_mm: 138.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+    - id: psub-in2
+      kind: power_inlet
+      label: PSU inlet, bottom row 2
+      x_mm: 134.6
+      y_mm: 138.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+    - id: psub-in3
+      kind: power_inlet
+      label: PSU inlet, bottom row 3
+      x_mm: 208.3
+      y_mm: 138.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+    - id: psub-in4
+      kind: power_inlet
+      label: PSU inlet, bottom row 4
+      x_mm: 282.0
+      y_mm: 138.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+    - id: psub-in5
+      kind: power_inlet
+      label: PSU inlet, bottom row 5
+      x_mm: 355.7
+      y_mm: 138.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+    - id: psub-in6
+      kind: power_inlet
+      label: PSU inlet, bottom row 6
+      x_mm: 429.4
+      y_mm: 138.0
+      w_mm: 20.0
+      h_mm: 24.0
+      tol_mm: 4
+    - id: osfp1
+      kind: port
+      label: OSFP 1 (GPU NIC, OSFP tray 16)
+      x_mm: 45.4
+      y_mm: 104.5
+      w_mm: 24.7
+      h_mm: 12.4
+      connector: osfp
+      tol_mm: 4
+      note: numbering left to right as seen from the rear; HPE port numbering not legible
+    - id: osfp2
+      kind: port
+      label: OSFP 2 (GPU NIC, OSFP tray 16)
+      x_mm: 84.07
+      y_mm: 104.5
+      w_mm: 24.7
+      h_mm: 12.4
+      connector: osfp
+      tol_mm: 4
+      note: numbering left to right as seen from the rear; HPE port numbering not legible
+    - id: osfp3
+      kind: port
+      label: OSFP 3 (GPU NIC, OSFP tray 16)
+      x_mm: 122.74
+      y_mm: 104.5
+      w_mm: 24.7
+      h_mm: 12.4
+      connector: osfp
+      tol_mm: 4
+      note: numbering left to right as seen from the rear; HPE port numbering not legible
+    - id: osfp4
+      kind: port
+      label: OSFP 4 (GPU NIC, OSFP tray 16)
+      x_mm: 161.41
+      y_mm: 104.5
+      w_mm: 24.7
+      h_mm: 12.4
+      connector: osfp
+      tol_mm: 4
+      note: numbering left to right as seen from the rear; HPE port numbering not legible
+    - id: osfp5
+      kind: port
+      label: OSFP 5 (GPU NIC, OSFP tray 13)
+      x_mm: 286.4
+      y_mm: 104.5
+      w_mm: 24.7
+      h_mm: 12.4
+      connector: osfp
+      tol_mm: 4
+    - id: osfp6
+      kind: port
+      label: OSFP 6 (GPU NIC, OSFP tray 13)
+      x_mm: 325.03
+      y_mm: 104.5
+      w_mm: 24.7
+      h_mm: 12.4
+      connector: osfp
+      tol_mm: 4
+    - id: osfp7
+      kind: port
+      label: OSFP 7 (GPU NIC, OSFP tray 13)
+      x_mm: 363.66
+      y_mm: 104.5
+      w_mm: 24.7
+      h_mm: 12.4
+      connector: osfp
+      tol_mm: 4
+    - id: osfp8
+      kind: port
+      label: OSFP 8 (GPU NIC, OSFP tray 13)
+      x_mm: 402.29
+      y_mm: 104.5
+      w_mm: 24.7
+      h_mm: 12.4
+      connector: osfp
+      tol_mm: 4
+    - id: loop1a
+      kind: liquid_connector
+      label: GPU cooling loop D (6), tube a
+      x_mm: 31.4
+      y_mm: 62.7
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      tol_mm: 4
+      note: loop names from 'Cooling loops (DLC system)' B300 figure; flow direction within the pair not identified
+    - id: loop2a
+      kind: liquid_connector
+      label: GPU cooling loop C (5), tube a
+      x_mm: 119.85
+      y_mm: 62.7
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      tol_mm: 4
+      note: loop names from 'Cooling loops (DLC system)' B300 figure; flow direction within the pair not identified
+    - id: loop3a
+      kind: liquid_connector
+      label: GPU cooling loop B (4), tube a
+      x_mm: 208.3
+      y_mm: 62.7
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      tol_mm: 4
+      note: loop names from 'Cooling loops (DLC system)' B300 figure; flow direction within the pair not identified
+    - id: loop4a
+      kind: liquid_connector
+      label: NVS cooling loop (2), tube a
+      x_mm: 296.75
+      y_mm: 62.7
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      tol_mm: 4
+      note: loop names from 'Cooling loops (DLC system)' B300 figure; flow direction within the pair not identified
+    - id: loop5a
+      kind: liquid_connector
+      label: GPU cooling loop A (1), tube a
+      x_mm: 385.2
+      y_mm: 62.7
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      tol_mm: 4
+      note: loop names from 'Cooling loops (DLC system)' B300 figure; flow direction within the pair not identified
+    - id: loop1b
+      kind: liquid_connector
+      label: GPU cooling loop D (6), tube b
+      x_mm: 60.8
+      y_mm: 62.7
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      tol_mm: 4
+    - id: loop2b
+      kind: liquid_connector
+      label: GPU cooling loop C (5), tube b
+      x_mm: 149.25
+      y_mm: 62.7
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      tol_mm: 4
+    - id: loop3b
+      kind: liquid_connector
+      label: GPU cooling loop B (4), tube b
+      x_mm: 237.7
+      y_mm: 62.7
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      tol_mm: 4
+    - id: loop4b
+      kind: liquid_connector
+      label: NVS cooling loop (2), tube b
+      x_mm: 326.15
+      y_mm: 62.7
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      tol_mm: 4
+    - id: loop5b
+      kind: liquid_connector
+      label: GPU cooling loop A (1), tube b
+      x_mm: 414.6
+      y_mm: 62.7
+      w_mm: 17.0
+      h_mm: 17.0
+      z_mm: 20
+      tol_mm: 4
+interfaces:
+- {name: bmc, label: mLAN, type: 1000base-t, class: bmc, mgmt_only: true, face: front}
+geometry:
+  cad:
+  - {format: STEP, url: null, access: none, note: no public HPE CAD; HPE 3D/AR product tours not checked (www.hpe.com unreachable)}
+  bim: []
+  viewer: []
+  drawings:
+  - {title: 'Front View (labelled, callouts 1-11), Internal View', src: hpe-xd685-qs, ref: QuickSpecs pages 2-3, orthographic: true, labelled: true}
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: [hpe-buy-s6y07a]
+    note: HPE Store shows quote-only
+  warranty: 3 years parts, 3 years labour, 3 years onsite NBD (QuickSpecs)
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src: [hpe-xd685-qs]
+    note: see HPE Safety and Compliance Information
+sources:
+- {key: hpe-xd685-qs, kind: product_guide, title: HPE ProLiant Compute XD685 QuickSpecs, url: 'https://www.hpe.com/psnow/doc/a00073553enw', version: Version
+    16, date: '2026-08-03', accessed: '2026-12-06', public: true, note: 'read via https://support.hpe.com/hpesc/public/api/document/a00073553enw
+    (www.hpe.com not reachable from the research host)'}
+- {key: hpe-buy-s6y07a, kind: product_page, title: 'HPE Store: ProLiant Compute XD685 (B300 direct liquid cooling, high power)', url: 'https://buy.hpe.com/us/en/compute/rack-servers/proliant-compute-xd600-servers/proliant-compute-xd600-server/hpe-proliant-compute-xd685/p/s6y07a',
+  accessed: '2026-12-06', public: true}
+- {key: hpe-docs-blocked, kind: other, title: HPE user/maintenance guides and www.hpe.com product pages, url: 'https://www.hpe.com/', accessed: '2026-12-06',
+  public: true, note: www.hpe.com (Akamai) timed out for all automated requests; user guides not located without search. Fields only in those
+    guides are not_published here.}

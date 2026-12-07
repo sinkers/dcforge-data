@@ -1,0 +1,196 @@
+# sd-dc/equipment@0.2 - Dell PowerEdge XE9785L. Generated from cited vendor pages 2026-12-06; edit freely.
+schema: sd-dc/equipment@0.2
+id: dell-poweredge-xe9785l
+category: it.gpu_server
+vendor: Dell
+model: PowerEdge XE9785L
+family: PowerEdge XE
+part_numbers: []
+aliases: []
+platform: hgx-b300
+cooling_variant: dlc
+form: 3OU ORv3 sled in Dell IR7000 rack
+status: shipping
+announced: null
+description: '3OU ORv3 direct-liquid-cooled 8-GPU sled for the Dell IR7000 rack: 2x AMD EPYC 9005 (up to 192c), NVIDIA HGX B300 (or AMD MI355X);
+  CPUs and GPUs liquid cooled; powered from the rack 33 kW power shelf via busbar.'
+lod: 0
+public: true
+confidence: published
+ru:
+  v: 3
+  conf: derived
+  src: [dell-xe9785l-shop]
+  note: 3 OU (Open Rack units, 48 mm each = 144 mm pitch); not EIA U. Generator should treat as ORv3 rack item
+mount: rack
+envelope_mm: {w: 537.0, d: 889.65, h: 140.5}
+depth_mm: 889.65
+weight_kg: 95.0
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src: [dell-xe9785l-shop]
+    note: sled draws 48-54 V DC from the rack busbar; sled power not published
+  basis: 'IR7000 rack power shelf: 33 kW (6 x 5500 W AC PSUs)'
+  psu: {count: 0, rating_w: null, redundancy: null}
+cooling: {method: dlc, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: 'B300 SXM (page: ''1200W SXM7'')', count: 8, hbm_gb: null, tdp_w: 1200}
+ports:
+- {group: east-west, count: null, connector: 'per GPU NIC (CX8 on HGX B300, connector not on page)', fabric_role: compute}
+- {group: north-south, count: null, connector: 8 x16 Gen5 FHHL (E-W) + 4 x16 Gen5 FHHL (N-S), fabric_role: converged}
+- {group: bmc, count: null, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+physical:
+  src: [dell-xe9785l-shop]
+  conf: published
+  body: {w_mm: 537.0, d_mm: 889.65, h_mm: 140.5, note: depth without fan 889.65 mm}
+  overall: {d_mm: 1047.95}
+  weight:
+    net_kg: 95.0
+    shipping_kg:
+      v: null
+      conf: not_published
+      src: [dell-xe9785l-shop]
+  rack:
+    standard: ORv3 21in
+    rail_kit: {name: Static rail for ORv3 rack, type: fixed}
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src: [dell-xe9785l-shop]
+electrical:
+  src: [dell-xe9785l-shop]
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src: [dell-xe9785l-shop, dell-docs-blocked]
+  busbar:
+    voltage_v:
+      v: 54
+      conf: estimate
+      src: [dell-xe9785l-shop]
+      note: ORv3 48-54 V busbar; Dell states 'up to 54 VDC' on XE8712/XE9712 pages of the same IR7000 rack
+    kind: ORv3
+  power_shelf:
+    item: Dell PS33 33 kW power shelf (6 x 5500 W AC PSUs)
+    count:
+      v: null
+      conf: not_published
+      src: [dell-xe9785l-shop]
+    redundancy:
+      v: null
+      conf: not_published
+      src: [dell-xe9785l-shop]
+thermal:
+  src: [dell-xe9785l-shop]
+  conf: published
+  cooling_method: dlc
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    src: [dell-xe9785l-shop]
+  fans: {count: null, note: rear fan module adds 158 mm to depth (1047.95 with fan vs 889.65 without)}
+  inlet_c:
+    v: null
+    conf: not_published
+    src: [dell-xe9785l-shop, dell-docs-blocked]
+  ashrae_class:
+    v: null
+    conf: not_published
+    src: [dell-xe9785l-shop, dell-docs-blocked]
+  liquid:
+    coolant:
+      v: null
+      conf: not_published
+      src: [dell-xe9785l-shop, dell-docs-blocked]
+    flow_lpm:
+      v: null
+      conf: not_published
+      src: [dell-xe9785l-shop, dell-docs-blocked]
+    supply_c:
+      v: null
+      conf: not_published
+      src: [dell-xe9785l-shop, dell-docs-blocked]
+    pressure_drop_kpa:
+      v: null
+      conf: not_published
+      src: [dell-xe9785l-shop, dell-docs-blocked]
+    heat_to_liquid_pct:
+      v: null
+      conf: not_published
+      src: [dell-xe9785l-shop, dell-docs-blocked]
+    connectors:
+      v: null
+      conf: not_published
+      src: [dell-xe9785l-shop, dell-docs-blocked]
+    cooled_components: [CPU, GPU, NVSwitch]
+compute:
+  cpu: {model: AMD EPYC 9005 up to 192c, count: 2, cooling: liquid}
+  memory: {dimm_slots: 24, max_gb: 6144, type: DDR5 RDIMM 6400 MT/s}
+  pcie_slots:
+  - {gen: 5, lanes: 16, form: FHHL, note: 8 x16 Gen5 FHHL (E-W) + 4 x16 Gen5 FHHL (N-S)}
+  nics:
+  - {model: OCP NIC 3.0, count: 1, form: OCP3}
+management:
+  src: [dell-xe9785l-shop]
+  conf: published
+  bmc:
+    type: iDRAC10 (Dell iDRAC)
+    firmware: iDRAC10
+    redfish: {supported: true}
+    ipmi: true
+    port: {interface: bmc, face: front, speed: 1000base-t, count: null}
+    default_credentials:
+      v: unique-per-unit
+      conf: estimate
+      src: [dell-xe9785l-shop]
+      note: 'Dell default since 14G: unique random iDRAC password printed on the system information tag (pull-out luggage tag); legacy root/calvin
+        only if ordered. Not stated on the product page; confirm in the Installation and Service Manual.'
+    credential_label: information tag (pull-out luggage tag) - per Dell convention, not verified for this model
+  buttons: []
+  leds: []
+faces:
+  front:
+    src: [dell-xe9785l-shop]
+    inventory:
+    - {kind: usb, label: USB 3.0, count: 1}
+    - {kind: video, label: Mini-DisplayPort, count: 1}
+    - {kind: usb, label: USB 2.0 Type-C, count: 1}
+    - {kind: port, label: iDRAC RJ45, count: 2}
+  rear:
+    src: [dell-xe9785l-shop]
+    inventory:
+    - {kind: other, label: 'Rear ports: N/A (per page); busbar clip and liquid quick-disconnects expected at rear', count: null}
+geometry:
+  cad:
+  - {format: STEP, url: null, access: none, note: none found}
+  bim: []
+  viewer:
+  - {kind: AR, url: 'https://content.hmxmedia.com/poweredge-xe9785l-AR/gltf/poweredge-xe9785l-AR.glb', note: 'public glTF (dell.com AR button),
+      last-modified 2025-11-28'}
+  drawings:
+  - {title: ISM front/rear views, src: dell-docs-blocked, ref: not read, orthographic: true, labelled: true}
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: [dell-xe9785l-shop]
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src: [dell-xe9785l-shop]
+sources:
+- {key: dell-xe9785l-shop, kind: product_page, title: PowerEdge XE9785L | Dell USA (Tech Specs), url: 'https://www.dell.com/en-us/shop/ipovw/poweredge-xe9785l',
+  version: Tech Specs tab, date: null, accessed: '2026-12-06', public: true}
+- {key: dell-docs-blocked, kind: other, title: 'Dell spec sheet PDFs, Technical Guides and Installation and Service Manuals (delltechnologies.com/asset,
+    dell.com/support/manuals)', url: 'https://www.dell.com/support/home/en-us?app=manuals', version: null, date: null, accessed: '2026-12-06',
+  public: true, note: 'spec-sheet and technical-guide PDFs returned HTTP 403 to automated fetch; support manual pages are JS/sign-in gated. Not
+    read; fields only in those documents are recorded not_published here, re-check by hand.'}
+- {key: dell-ar, kind: 3d_viewer, title: Dell shop AR/3D model (HMX media) for PowerEdge XE9785L, url: 'https://content.hmxmedia.com/poweredge-xe9785l-AR/gltf/poweredge-xe9785l-AR.glb',
+  version: null, date: null, accessed: '2026-12-06', public: true, note: 'public glTF binary used by the dell.com ''View in AR/3D'' button; marketing
+    mesh, not dimensioned CAD; not copied'}
+interfaces:
+- {name: bmc, label: iDRAC 1, type: 1000base-t, class: bmc, mgmt_only: true, face: front}
+- {name: bmc1, label: iDRAC 2, type: 1000base-t, class: bmc, mgmt_only: true, face: front}

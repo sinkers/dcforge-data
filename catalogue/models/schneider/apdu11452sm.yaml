@@ -1,0 +1,191 @@
+# sd-dc/equipment@0.2 - written by rack-infra research agent 2026-12-06. See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: schneider-apdu11452sm
+category: power.rack_pdu
+vendor: Schneider Electric (APC)
+model: APDU11452SM
+family: APC NetShelter Rack PDU Advanced Gen 2
+part_numbers:
+- APDU11452SM
+aliases: []
+platform: none
+cooling_variant: passive
+form: 0U vertical rack PDU
+status: shipping
+announced: null
+description: APC NetShelter Rack PDU Advanced Gen 2, Switched Metered Outlet, 3 Phase 208 V 60 A (48 A rated), 17.3 kW, 42 Outlet (North America).
+  North American 208 V 60 A delta unit (NAM availability), the usual 17.3 kW US GPU-rack PDU class; NMC3, 1 GbE.
+lod: 100
+public: true
+confidence: published
+ru: 0
+mount: 0U-rear-vertical
+envelope_mm: {w: 56, d: 75, h: 1780}
+depth_mm: 75
+weight_kg: 11.3
+power:
+  rating_kw: 17.3
+  input: IEC 60309 60 A 3P+PE, 208 V 3ph delta (3P+PE)
+  basis: vendor nominal power (IEC rating where both IEC and UL given)
+cooling: {method: passive, airflow: passive}
+ports:
+- {group: outlets, count: 42, kind: electrical}
+- {group: mgmt, count: 1, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+physical:
+  src:
+  - apc-ds-apdu11452sm
+  conf: published
+  body: {w_mm: 56, d_mm: 75, h_mm: 1780}
+  note: '0U item: h_mm is the PDU length along the rack post'
+  weight: {net_kg: 11.3}
+  rack:
+    standard: EIA-310 19in
+    mounting: '0U vertical, side/rear of rack (datasheet: Mounting location Side, position Vertical)'
+    mounting_hardware: {v: null, conf: not_published, src: [apc-ds-apdu11452sm], note: button/peg vs bracket mounting not stated on the datasheet}
+electrical:
+  src:
+  - apc-ds-apdu11452sm
+  - apc-ai-1pgr
+  conf: published
+  input_v: {v: 208, src: [apc-ds-apdu11452sm]}
+  phase: 3ph delta (3P+PE)
+  frequency_hz: 50/60
+  inlet_plug: IEC 60309 60 A 3P+PE
+  input_current_limit_a: 60
+  rated_current_a: {v: 48, note: datasheet line rated current 48 A}
+  load_capacity_va: 17300
+  rating_kw: {iec: null, ul: 17.3}
+  output_v: 200-240 V (L-N or L-L as wired)
+  cord_length_m: 3
+  pdu_type: Switched metered-by-outlet
+  outlets: {total: 42, by_type: {4-in-1 C13/C15/C19/C21: 21, C13/C15: 21}}
+  breakers: {count: {v: 6, conf: published, src: [apc-ai-1pgr]}, rating_a: {v: null, conf: not_published, src: [apc-ds-apdu11452sm, apc-ai-1pgr]}}
+  outlets_per_breaker: {v: null, conf: not_published, src: [apc-ai-1pgr], note: outlet-to-breaker map not in datasheet/one-pager; see UG outlet
+      labelling}
+  metering_accuracy: {v: null, conf: not_published, src: [apc-ds-apdu11452sm], note: not on datasheet}
+  protection: circuit breaker
+  note: Plug pin/clock position (9h for 3P+PE 208 V) not stated on the datasheet; NetBox type iec-60309-3p-e-9h assumed from the IEC 60309 convention
+    for 3P+E 200-250 V. Outlets per breaker 42/6 = 7 if evenly split (not published).
+thermal:
+  src:
+  - apc-ds-apdu11452sm
+  conf: published
+  cooling_method: passive
+  airflow: passive
+  inlet_c: {min: -5, max: 60}
+  humidity: 5-95 % RH
+  storage_c: {min: -25, max: 65}
+  altitude_m: {max: 3048, note: 0...10000 ft operating}
+management:
+  src:
+  - apc-ug-tme47353
+  conf: published
+  controller: NMC3 (Network Management Card 3, live-swappable)
+  ports:
+  - {kind: ethernet, label: 10/100/1000 Base-T Network port, count: 1}
+  - {kind: usb, label: USB-A (flash drive logs / 100 mA accessory power), count: 1}
+  - {kind: console, label: 'Console (micro-USB, cable 960-0603)', count: 1}
+  - {kind: link, label: Link 1 / Link 2 (Network Port Sharing), count: 2}
+  - {kind: sensor, label: Sensor port(s) for AP9335T/AP9335TH/NBES03xx, count: null}
+  protocols:
+  - HTTPS
+  - SSH
+  - SNMP
+  - Modbus TCP
+  - Redfish
+  - SCP
+  - FTP
+  - serial CLI
+  redfish: {supported: true}
+  default_credentials: fixed-default
+  credential_note: 'UG TME47353C: ''The default username and password for the Super User are both apc''; reset button 30 s restores defaults'
+  buttons:
+  - reset (NMC)
+  - main menu
+  - scroll
+  - select
+  front_panel_display: LCD (orientation reversible)
+faces:
+  front:
+    src:
+    - apc-ds-apdu11452sm
+    note: face = outlet face of the 0U PDU (faces into rack)
+    inventory:
+    - {kind: other, label: 4-in-1 C13/C15/C19/C21, count: 21}
+    - {kind: other, label: C13/C15, count: 21}
+    - {kind: display, label: LCD + NMC, count: 1}
+power_ports:
+- {name: inlet, label: IEC 60309 60 A 3P+PE, type: iec-60309-3p-e-9h, maximum_draw_w: 17300, feed: null}
+power_outlets:
+- {name: '1', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '2', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '3', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '4', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '5', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '6', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '7', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '8', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '9', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '10', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '11', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '12', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '13', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '14', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '15', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '16', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '17', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '18', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '19', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '20', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '21', type: iec-60320-c19, power_port: inlet, label: 4-in-1 C13/C15/C19/C21}
+- {name: '22', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '23', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '24', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '25', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '26', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '27', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '28', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '29', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '30', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '31', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '32', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '33', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '34', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '35', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '36', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '37', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '38', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '39', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '40', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '41', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+- {name: '42', type: iec-60320-c13, power_port: inlet, label: C13/C15}
+power_outlets_note: outlet numbering order, phase (feed_leg) and breaker per outlet not published in the sources read; list is by type only
+geometry:
+  cad:
+  - {format: STEP/DWG, url: 'https://www.se.com/us/en/product/APDU11452SM/', access: none, note: 'se.com product page lists datasheet, user guide,
+      instruction sheet, catalog, environmental disclosure; no CAD/BIM file found 2026-12-06; BIMobject not checked (web search unavailable)'}
+  bim: []
+  drawings: []
+  photos:
+  - {face: iso, url: 'https://www.se.com/us/en/product/APDU11452SM/', orthographic: false}
+commercial:
+  list_price: {v: null, conf: not_published}
+  warranty: 36 months (datasheet)
+compliance:
+  certifications:
+  - UL 62368-1
+  - CSA C22.2 No 62368-1
+  - FCC part 15 Subpart B
+  ip_rating: IP44
+sources:
+- {key: apc-ds-apdu11452sm, kind: datasheet, title: 'APC APDU11452SM product datasheet (APC NetShelter Rack PDU Advanced Gen 2, Switched Metered
+    Outlet, 3 Phase 208 V 60 A (48 A rated), 17.3 kW, 42 Outlet (North America))', url: 'https://www.se.com/us/en/product/download-pdf/APDU11452SM',
+  version: null, date: '2026-12-06', accessed: '2026-12-06', public: true, note: 'se.com generated datasheet, dated on download'}
+- {key: apc-pp-apdu11452sm, kind: product_page, title: Schneider Electric product page APDU11452SM, url: 'https://www.se.com/us/en/product/APDU11452SM/',
+  version: null, date: null, accessed: '2026-12-06', public: true}
+- {key: apc-ai-1pgr, kind: spec_sheet_pdf, title: APC NetShelter rPDU - AI Expansion One-Pager (High-Density Rack Power Distribution), url: 'https://download.se.com/files?p_enDocType=Catalog&p_File_Name=APC+NetShelter+rPDU+-+AI+Expansion+One-Pager.pdf&p_Doc_Ref=APCNetShelter_rPDU_AI_1pgr_EN',
+  version: APCNetShelter_rPDU_AI_1pgr_EN, date: null, accessed: '2026-12-06', public: true, note: 'model table: input, kW, plug, receptacles,
+    cord, number of breakers'}
+- {key: apc-ug-tme47353, kind: user_guide, title: NetShelter Advanced 11000 Series Rack PDU User Guide, url: 'https://download.se.com/files?p_enDocType=User+guide&p_File_Name=NS+UM+TME47353+EN.pdf&p_Doc_Ref=TME47353_EN',
+  version: TME47353C, date: '2026-04-01', accessed: '2026-12-06', public: true, note: release date given as 04/2026; covers APDU11150..APDU11452
+    ME/MO/SM/SW}

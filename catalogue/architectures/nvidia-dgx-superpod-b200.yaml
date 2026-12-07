@@ -1,0 +1,95 @@
+id: nvidia-dgx-superpod-b200
+title: NVIDIA DGX SuperPOD with DGX B200, Quantum-2 NDR InfiniBand
+publisher: NVIDIA
+doc: RA-11334-001 V08
+version: V08
+date: '2025-04-24'
+status: published
+url: https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/index.html
+su: {nodes: 32, gpus: 256, note: "one DGX slot in the fabric goes to UFM: 31/63/95/127 nodes at 1-4 SU"}
+node: {default_equipment: nvidia-dgx-b200, bf3_mode_default: nic}
+fabrics:
+- id: ib
+  role: compute
+  tech: InfiniBand NDR (QM9700, 64x 400G)
+  topology: rail-optimised
+  roles: {leaf: ib-leaf, spine: ib-spine, core: ib-core}
+  node_ports: 8
+  node_port_speed_gbps: 400
+  leaf_downlinks: 32
+  leaf_uplinks: 32
+  medium: smf
+  scaling: [{su: 1, leaf: 8, spine: 4}, {su: 2, leaf: 16, spine: 8}, {su: 3, leaf: 24, spine: 16}, {su: 4, leaf: 32, spine: 16},
+            {su: 16, leaf: 128, spine: 128, core: 64, note: "from 512 nodes a core tier: spines = leaves, core = leaves/2"}]
+- id: stor
+  role: storage
+  tech: InfiniBand QM9700
+  roles: {leaf: stor-leaf}
+  scaling: [{su: 4, leaf: 16}]
+- id: inband
+  role: inband
+  tech: SN5600 (2 spine + 2 leaf) + SN2201
+  roles: {leaf: inband-leaf, spine: inband-spine}
+  scaling: [{su: 4, leaf: 2, spine: 2}]
+fixed:
+- {role: mgmt-node, qty: 7, note: "2-socket >=24 cores, 384 GB, 4x NDR"}
+- {role: ufm, qty: 4, note: 2 compute + 2 storage}
+role_equipment: {ib-leaf: nvidia-qm9700, ib-spine: nvidia-qm9700, ib-core: nvidia-qm9700, stor-leaf: nvidia-qm9700,
+  inband-leaf: nvidia-sn5600, inband-spine: nvidia-sn5600, mgmt-node: generic-mgmt-server-1u, ufm: nvidia-ufm-appliance-3.5}
+facility:
+  rack_u: 48
+  nodes_per_rack: 2
+  compute_rack_kw: 30
+  rack_kw_stated: "RA: >25 kW at 2 per rack; DCBP-B200: 28.6 kW (2/rack, 42U min) or 57.2 kW (4/rack, 52U extreme density); 458 kW per 32-node SU; 150 CFM/kW"
+  cooling: air
+  bom_4su: {racks: 70, rpdus: 192, compute_qm9700: 48, storage_qm9700: 16, ndr_fibres: 2044, switch_twin_transceivers: 1536, system_transceivers: 508, oob_sn2201: 17}
+storage_perf_gbps: {standard: {read_per_su: 40, write_per_su: 20}, enhanced: {read_per_su: 125, write_per_su: 62}}
+software: [Mission Control, NVIDIA AI Enterprise]
+known_errors: ["Table 3 SU labels doubled", "PDF still V07"]
+sources:
+- {key: nv-sp-b200, url: "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/index.html", date: '2025-04-24'}
+- {key: nv-dcbp-b200, url: "https://docs.nvidia.com/dgx-pdf/nvidia-dgx-superpod-data-center-best-practices-with-dgx-b200.pdf", date: '2024-06-07'}
+control_plane:
+  stack:   # functions the RA's wording ties to a named tool (UFM = IB fabric, Slurm = scheduler, NMX = NVLink, ...)
+    fabric-ib: ufm
+    ai-platform: nvaie
+  source: nv-sp-b200
+  note: 'What the RA publishes for its control plane (TOOLKIT.md section 9). tools[].quote = the RA''s wording as recorded
+    in this file''s software:/fixed: entries; layers are derived in the core from catalogue/software.'
+  tools:
+  - tool: mission_control
+    quote: Mission Control
+  - tool: nvaie
+    quote: NVIDIA AI Enterprise
+  - tool: ufm
+    quote: '4 UFM: 2 compute + 2 storage'
+  hosts:
+  - host_role: control-plane
+    qty: 7
+    device_role: mgmt-node
+    services:
+    - mission_control
+    spec: 7 management nodes, 2-socket >=24 cores, 384 GB, 4x NDR
+    cpu_cores: 48
+    ram_gb: 384
+    spec_published: 2-socket >=24 cores, 384 GB, 4x NDR
+  - host_role: ufm
+    qty: 4
+    device_role: ufm
+    services:
+    - ufm
+    spec: 2 compute + 2 storage UFM
+workload:
+  classes: []
+  basis: stated, but not as training, inference or agentic
+  ra_terms:
+  - hpc
+  quotes:
+  - Designed to provide the levels of computing performance required to solve advanced computational challenges in AI, high
+    performance computing (HPC), and hybrid applications where the two are combined to improve prediction performance and
+    time-to-solution.
+  src:
+    url: https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/abstract.html
+    section: Abstract (index.html is a TOC only, RA-11334-001 V08)
+    accessed: '2026-12-07'
+  note: index.html (TOC) and abstract.html full text; keyword scan.

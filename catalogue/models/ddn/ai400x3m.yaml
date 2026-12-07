@@ -1,0 +1,222 @@
+schema: sd-dc/equipment@0.2
+id: ddn-ai400x3m
+category: it.storage.node
+vendor: DDN
+model: AI400X3M
+family: AI400X3 (EXAScaler)
+part_numbers: []
+aliases:
+- AI400X3
+- DDN EXAScaler appliance
+platform: none
+cooling_variant: air
+form: 2U appliance, active/active controllers
+status: shipping
+announced: null
+description: 'DDN AI400X3M: 2U EXAScaler (Lustre) parallel-filesystem appliance with active/active controllers, 24x 2.5in dual-port PCIe Gen5
+  NVMe (120/250/500 TB usable options), host ports 4x XDR/400GbE OSFP or 8x NDR200/200GbE QSFP112, 190 GB/s read / 110 GB/s write / 8M IOPS per
+  appliance. Validated in NVIDIA DGX SuperPOD and NCP reference designs. AI400X3M-MDS metadata variant (19 billion inodes). Two redundant C20
+  PSUs; power draw not published.'
+lod: 0
+public: true
+confidence: not_published
+ru: 2
+mount: rack
+envelope_mm:
+  w: 446
+  d: 856
+  h: 87
+depth_mm: 856
+weight_kg:
+  v: 44
+  conf: published
+  note: 98 lb empty; 49 kg (108 lb) max
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - ddn-ai400x3m-ds
+    - ddn-ai400x3m-page
+  typical_kw: null
+  basis: DDN does not publish system power or PSU rating
+  psu:
+    count: 2
+    rating_w: null
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: null
+    conf: not_published
+    src:
+    - ddn-ai400x3m-ds
+    note: usable options 120 / 250 / 500 TB
+  usable_tb:
+  - 120
+  - 250
+  - 500
+ports:
+- group: data
+  count: 4
+  speed_gbps: 400
+  connector: OSFP
+  nic: null
+  fabric_role: storage
+  note: XDR/400GbE option (per appliance)
+- group: data-alt
+  count: 8
+  speed_gbps: 200
+  connector: QSFP112
+  nic: null
+  fabric_role: storage
+  note: 'alternative: 8x NDR200/200GbE'
+physical:
+  src:
+  - ddn-ai400x3m-ds
+  conf: published
+  body:
+    w_mm: 446
+    d_mm: 856
+    h_mm: 87
+  overall:
+    w_mm: null
+    d_mm: 895
+    h_mm: 87
+    note: 33.7 in without bezel; 35.2 in overall
+  weight:
+    net_kg: 44
+    max_config_kg: 49
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name:
+        v: null
+        conf: not_published
+        src:
+        - ddn-ai400x3m-ds
+      adjust_mm:
+        min: 680
+        max: 860
+    post_spacing_mm:
+      min: 680
+      max: 860
+electrical:
+  src:
+  - ddn-ai400x3m-ds
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - ddn-ai400x3m-ds
+  psu:
+    count: 2
+    rating_w:
+      v: null
+      conf: not_published
+      src:
+      - ddn-ai400x3m-ds
+    redundancy: 1+1 (2 hot-swappable redundant)
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    inlet: iec-60320-c20
+    cord_connector: C19
+thermal:
+  src:
+  - ddn-ai400x3m-ds
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated
+  inlet_c:
+    min: 5
+    max: 35
+  inlet_derating: 1 C per 300 m above 950 m; 35 C at 950 m, 28 C at 3048 m
+  humidity: 8-80 % RH non-condensing
+compute:
+  storage:
+    data: 24x 2.5in dual-port hot-swap PCIe Gen5 NVMe
+    bays:
+    - form: 2.5in U.2/U.3
+      count: 24
+      face: front
+  note: controller CPU/memory not published ('50 % less memory per node than prior generation')
+performance:
+  read_gbs: 190
+  write_gbs: 110
+  iops_m: 8
+  rack: up to 12 PB and 192M IOPS per rack; up to 64 appliances per namespace (32 PB usable, 12 TB/s read)
+management:
+  src:
+  - ddn-ai400x3m-ds
+  conf: published
+  software: EXAScaler Management Framework (EMF); CLI, GUI, Python API; syslog/RELP, SNMP
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - ddn-ai400x3m-ds
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: none found on ddn.com 2026-12-06
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - ddn-ai400x3m-ds
+compliance:
+  certifications:
+  - IEC/EN/UL/CSA 62368-1
+  - GB4943
+  - EN 55032 Class A
+  - EN 55035
+  - EN 61000-3-2
+  - EN 61000-3-3
+  - FCC Part 15 Class A
+  - VCCI Class A
+  - ICES-003 Class A
+  - GB/T9254.1 Class A
+  - BSMI Class A
+  - RoHS
+  - REACH
+  - WEEE
+  - ErP Lot 9
+  nvidia_certified:
+    v: true
+    note: validated with NVIDIA DGX SuperPOD and NCP reference designs (DDN)
+sources:
+- key: ddn-ai400x3m-ds
+  kind: datasheet
+  title: DDN AI400X3M Data Sheet
+  url: https://www.ddn.com/download/ai400x3m-datasheet/
+  date: 2026-09-11
+  accessed: 2026-12-06
+  public: true
+  note: PDF via https://www.ddn.com/?wpdmdl=16275; created 2026-06-17, modified 2026-09-11
+- key: ddn-ai400x3m-page
+  kind: product_page
+  title: DDN AI400X3M product page
+  url: https://www.ddn.com/products/ai400x3m/
+  accessed: 2026-12-06
+  public: true

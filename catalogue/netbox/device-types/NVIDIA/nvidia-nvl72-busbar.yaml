@@ -1,0 +1,14 @@
+---
+manufacturer: NVIDIA
+model: NVL72 / MGX rack DC bus bar
+slug: nvidia-nvl72-busbar
+u_height: 0
+is_full_depth: false
+comments: 'Rear vertical DC bus bar of the NVIDIA MGX / DGX GB rack, energised by
+  the power shelves at nominal 50-51 V DC and blind-mated by every tray. NVIDIA''s
+  Hot Chips 2025 MGX rack slides give 1400 A. Supplied as part of the rack; listed
+  here so the rack ''contains'' list resolves.
+
+
+  Sources: https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf,
+  https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf'

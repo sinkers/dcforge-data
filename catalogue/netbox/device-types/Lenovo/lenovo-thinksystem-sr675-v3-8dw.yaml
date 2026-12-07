@@ -1,0 +1,18 @@
+---
+manufacturer: Lenovo
+model: ThinkSystem SR675 V3 (8-DW GPU model) / SR675i V3
+slug: lenovo-thinksystem-sr675-v3-8dw
+part_number: 7D9QCTO1WW
+u_height: 3
+is_full_depth: true
+airflow: front-to-rear
+weight: 39.0
+weight_unit: kg
+comments: '3U AMD EPYC 9004/9005 (up to 400 W) PCIe GPU server, 24 DDR5 DIMMs. 8-DW
+  GPU model takes 8x double-wide 600 W PCIe GPUs, e.g. NVIDIA RTX PRO 6000 Blackwell
+  Server Edition 96 GB (CBK8, 4X67B09287; SR675i V3 inference model ships 8 of them)
+  or H200 NVL; 6x E1.S or 4x E3.S NVMe; OCP 3.0 slot; up to 4 PCIe 5.0 x16 network
+  slots (front or rear I/O variants). Up to 4x 2600 W CFFv4 PSUs.
+
+
+  Sources: https://lenovopress.lenovo.com/lp1611-thinksystem-sr675-v3-server, https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm'

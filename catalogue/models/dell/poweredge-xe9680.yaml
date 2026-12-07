@@ -1,0 +1,357 @@
+schema: sd-dc/equipment@0.2
+id: dell-poweredge-xe9680
+category: it.gpu_server
+vendor: Dell
+model: PowerEdge XE9680
+family: PowerEdge XE
+part_numbers: []
+aliases: []
+platform: hgx-h200
+cooling_variant: air
+form: 6U chassis
+status: shipping
+announced: null
+description: 6U air-cooled 8-GPU server, 2x 4th/5th Gen Intel Xeon Scalable, NVIDIA HGX H100/H200 (also AMD MI300X, Intel Gaudi3 variants), up
+  to 10 PCIe Gen5 x16 FHHL slots for NICs. iDRAC9. US product page now redirects; en-au page still live.
+lod: 0
+public: true
+confidence: published
+ru: 6
+mount: rack
+envelope_mm:
+  w: 482.0
+  d: 995.0
+  h: 263.2
+depth_mm: 995.0
+weight_kg: 114.05
+power:
+  nameplate_kw: null
+  typical_kw: null
+  basis: max system power not on product page; PSU count not on product page
+  psu:
+    count: null
+    rating_w: 2800
+    redundancy: null
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0
+  heat_to_air_fraction: 1.0
+gpus:
+  model: H200 SXM5 141GB (H100 SXM5 80GB option)
+  count: 8
+  hbm_gb: 141
+  tdp_w: 700
+ports:
+- group: north-south
+  count: null
+  connector: PCIe FHHL (up to 10 x16 Gen5)
+  fabric_role: compute/converged
+  note: NICs are customer-selected PCIe cards
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - dell-xe9680-shop
+  conf: published
+  body:
+    w_mm: 482.0
+    d_mm: 995.0
+    h_mm: 263.2
+  overall:
+    w_mm: 482.0
+    d_mm: 1008.77
+    h_mm: 263.2
+    note: depth with bezel
+  weight:
+    net_kg: 114.05
+    note: '''up to'' (max config)'
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - dell-xe9680-shop
+      - dell-docs-blocked
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name:
+        v: null
+        conf: not_published
+        src:
+        - dell-xe9680-shop
+        - dell-docs-blocked
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - dell-xe9680-shop
+      - dell-docs-blocked
+electrical:
+  src:
+  - dell-xe9680-shop
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe9680-shop
+    - dell-docs-blocked
+  psu:
+    count:
+      v: null
+      conf: not_published
+      src:
+      - dell-xe9680-shop
+      - dell-docs-blocked
+      note: spec sheet/ISM not readable; Dell XE9680 is widely documented with 6 PSUs - verify
+    rating_w: 2800
+    efficiency: 80 PLUS Titanium
+    redundancy: redundant (scheme not on page)
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+      note: also 240 VDC
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - dell-xe9680-shop
+    cord_connector:
+      v: null
+      conf: not_published
+      src:
+      - dell-xe9680-shop
+thermal:
+  src:
+  - dell-xe9680-shop
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    src:
+    - dell-xe9680-shop
+    note: not stated; standard Dell rack server
+  airflow_cfm:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe9680-shop
+    - dell-docs-blocked
+  inlet_c:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe9680-shop
+    - dell-docs-blocked
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe9680-shop
+    - dell-docs-blocked
+  heat_to_air_w:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe9680-shop
+    note: equals system power (all air); system power not published
+  fans:
+    count: 16
+    note: up to 6 HPR gold mid-tray + up to 10 HPR gold rear (12 rear with Gaudi3); all hot swap
+    hot_swap: true
+    location: internal + rear
+compute:
+  cpu:
+    model: Intel Xeon Scalable 5th Gen (up to 64c) or 4th Gen (up to 56c)
+    count: 2
+  memory:
+    dimm_slots: 32
+    max_gb: 4096
+    type: DDR5 RDIMM up to 5600 MT/s
+  gpu_interconnect:
+    kind: NVLink 4 (HGX H100/H200)
+  storage:
+    os: BOSS-N1 2x M.2 NVMe HW RAID1
+    bays:
+    - form: 2.5in NVMe/SAS/SATA
+      count: 8
+      face: front
+    - form: E3.S NVMe (alternative)
+      count: 16
+      face: front
+  nics:
+  - model: OCP 3.0 (optional)
+    count: 1
+    form: OCP3
+  - model: 2x 1GbE LOM (optional)
+    count: 1
+    ports_each: 2
+    speed_gbps: 1
+    connector: RJ45
+    form: integrated
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 10
+management:
+  src:
+  - dell-xe9680-shop
+  conf: published
+  bmc:
+    type: iDRAC9 (Dell iDRAC)
+    firmware: iDRAC9
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+      count: 1
+    default_credentials:
+      v: unique-per-unit
+      conf: estimate
+      src:
+      - dell-xe9680-shop
+      note: 'Dell default since 14G: unique random iDRAC password printed on the system information tag (pull-out luggage tag); legacy root/calvin
+        only if ordered. Not stated on the product page; confirm in the Installation and Service Manual.'
+    credential_label: information tag (pull-out luggage tag) - per Dell convention, not verified for this model
+  buttons: []
+  leds: []
+  front_panel_display: optional LCD bezel
+faces:
+  front:
+    src:
+    - dell-xe9680-shop
+    inventory:
+    - kind: usb
+      label: iDRAC Direct (Micro-AB USB)
+      count: 1
+    - kind: usb
+      label: USB 2.0
+      count: 1
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: drive_bay
+      label: 2.5in (8) or E3.S (16)
+      count: 8
+    figure:
+      src: dell-docs-blocked
+      ref: ISM 'Front view of the system'
+      url: null
+      orthographic: true
+      labelled: true
+      note: not read
+  rear:
+    src:
+    - dell-xe9680-shop
+    inventory:
+    - kind: usb
+      label: USB 2.0
+      count: 1
+    - kind: usb
+      label: USB 3.0
+      count: 1
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: port
+      label: iDRAC9 RJ45
+      count: 1
+    - kind: pcie_slot
+      label: PCIe Gen5 x16 FHHL
+      count: 10
+    - kind: psu
+      label: 2800 W PSU
+      count: null
+    - kind: fan
+      label: rear fans
+      count: 10
+    figure:
+      src: dell-docs-blocked
+      ref: ISM 'Rear view of the system'
+      url: null
+      orthographic: true
+      labelled: true
+      note: not read
+interfaces:
+- name: bmc
+  label: iDRAC
+  type: 1000base-t
+  class: bmc
+  mgmt_only: true
+  face: rear
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: no public Dell CAD/STEP download found; Dell provides Visio-style rack stencils via third parties only (not verified)
+  bim: []
+  viewer:
+  - kind: AR
+    url: https://content.hmxmedia.com/poweredge-xe9680-rack-server-AR/gltf/poweredge-xe9680-rack-server-AR.glb
+    note: 4.9 MB glTF, last-modified 2023-09-14; USDZ alongside
+  drawings:
+  - title: Front/rear views, chassis dimensions
+    src: dell-docs-blocked
+    ref: Installation and Service Manual
+    orthographic: true
+    labelled: true
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe9680-shop
+  warranty:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe9680-shop
+  support: Dell ProSupport / ProSupport Plus (page)
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe9680-shop
+  nvidia_certified: null
+sources:
+- key: dell-xe9680-shop
+  kind: product_page
+  title: PowerEdge XE9680 | Dell Australia (Tech Specs)
+  url: https://www.dell.com/en-au/shop/ipovw/poweredge-xe9680
+  version: Tech Specs tab
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: dell-docs-blocked
+  kind: other
+  title: Dell spec sheet PDFs, Technical Guides and Installation and Service Manuals (delltechnologies.com/asset, dell.com/support/manuals)
+  url: https://www.dell.com/support/home/en-us?app=manuals
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: spec-sheet and technical-guide PDFs returned HTTP 403 to automated fetch; support manual pages are JS/sign-in gated. Not read; fields
+    only in those documents are recorded not_published here, re-check by hand.
+- key: dell-ar
+  kind: 3d_viewer
+  title: Dell shop AR/3D model (HMX media) for PowerEdge XE9680-RACK-SERVER
+  url: https://content.hmxmedia.com/poweredge-xe9680-rack-server-AR/gltf/poweredge-xe9680-rack-server-AR.glb
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: public glTF binary used by the dell.com 'View in AR/3D' button; marketing mesh, not dimensioned CAD; not copied

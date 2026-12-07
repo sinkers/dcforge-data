@@ -1,0 +1,141 @@
+# sd-dc/equipment@0.2 model file. Supermicro figures from supermicro.com datasheets/product pages (accessed 2026-12-06). See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: supermicro-in-row-cdu-2p5mw
+category: cooling.cdu.in_row
+vendor: Supermicro
+model: In-Row CDU 2.5 MW
+family: DCBBS liquid cooling
+part_numbers:
+- LCS-SNRU-2K5421K1001
+aliases: []
+platform: none
+cooling_variant: dlc
+form: in-row floor-standing CDU
+status: shipping
+announced: null
+description: Liquid-to-liquid in-row coolant distribution unit, 2.5 MW, N+1 redundant pumps, ATS and redundant PSUs, warm
+  facility water up to 45 C, touchscreen/web UI, Redfish, SNMP v2c, RESTful API, SuperCloud Composer.
+lod: 100
+public: true
+confidence: published
+ru: 0
+mount: in-row
+envelope_mm:
+  w: 1100
+  d: 1300
+  h: 2000
+depth_mm: 1300
+weight_kg:
+  v: 1646
+  conf: published
+  src:
+  - inrow-ds
+  note: 3629 lb without coolant and water
+power:
+  nameplate_kw:
+    v: 50
+    conf: published
+    src:
+    - inrow-ds
+    note: power consumption (max)
+  basis: vendor max power consumption
+capacity:
+  cooling_kw: 2500.0
+cooling:
+  method: liquid
+  airflow: null
+  liquid_fraction: null
+physical:
+  src:
+  - inrow-ds
+  conf: published
+  body:
+    w_mm: 1100
+    d_mm: 1300
+    h_mm: 2000
+  note: 43.3 x 51.2 x 78.7 in
+  weight:
+    net_kg: 1646
+    note: dry
+electrical:
+  src:
+  - inrow-ds
+  conf: published
+  max_system_w: 50000
+  psu:
+    redundancy: redundant PSUs + ATS
+    input_v:
+      v: null
+      conf: not_published
+      src:
+      - inrow-ds
+thermal:
+  src:
+  - inrow-ds
+  conf: published
+  cooling_method: liquid
+  liquid:
+    application: L2L
+    facility_supply_c:
+      max:
+        v: 45
+        conf: published
+        src:
+        - inrow-ds
+        note: '''handles warm water up to 45 C'''
+    flow_lpm:
+      nominal:
+        v: null
+        conf: not_published
+        src:
+        - inrow-ds
+    pumps: N+1 redundant
+    connectors:
+    - id: facility
+      type:
+        v: null
+        conf: not_published
+        src:
+        - inrow-ds
+management:
+  protocols:
+  - SNMP v2c
+  - Ethernet/Web UI
+  - Redfish
+  - RESTful API
+  - SuperCloud Composer
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: 'No STEP/IGES/Revit download found: product pages, Product Resources, Manuals and Quick-Reference index pages checked
+      2026-12-06; Supermicro publishes none publicly. CAD may be available on request via sales/rack integration (not confirmed).'
+  bim: []
+  viewer: []
+  drawings: []
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - inrow-ds
+sources:
+- key: inrow-ds
+  kind: datasheet
+  title: Supermicro In-Row Coolant Distribution Unit (CDU) datasheet
+  url: https://www.supermicro.com/datasheet/datasheet_In_Row_CDU.pdf
+  version: null
+  date: '2026-11-20'
+  accessed: '2026-12-06'
+  public: true
+- key: lc-page
+  kind: product_page
+  title: Supermicro Liquid Cooling (DLC-2) solutions page
+  url: https://www.supermicro.com/en/solutions/liquid-cooling
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: 'In-rack CDU: 4U, up to 250 kW, redundant pumps and PSUs, warm water to 45 C'

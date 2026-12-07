@@ -1,0 +1,18 @@
+---
+manufacturer: Inventec
+model: Artemis II Rack (NVIDIA GB300 NVL72)
+slug: inventec-artemis-ii-rack
+u_height: 48
+is_full_depth: true
+airflow: front-to-rear
+comments: 'Inventec-integrated NVIDIA GB300 NVL72 rack on the 48RU NVIDIA MGX rack:
+  18x 1RU compute trays (4 Blackwell Ultra GPUs + 2 Grace per tray, 72 GPUs / 36 Grace
+  in total), 9x 1RU NVLink switch trays, NVLink passive copper cable cartridge and
+  blind-mate manifold at the rear, 6x 1RU 33 kW power shelves (3 at each end, N+N
+  feed), 1400 A busbar, 3x 1GbE OOB management switches. ConnectX-8 SuperNICs on two
+  I/O boards per tray (E-W 800G), BlueField-3 400G N-S. Liquid cooling via sidecar
+  (L2A), in-row CDU (L2L) or an optional Inventec 4U rack-mounted CDU; leak detection.
+
+
+  Sources: https://ebg.inventec.com/en/product/Rack/Artemis/Artemis%20II%20Rack, https://ebg.inventec.com/en/solution/NVIDIA/Artemis%20II%20Rack,
+  https://ebg.inventec.com/en/tool-download/product_files/file/206'

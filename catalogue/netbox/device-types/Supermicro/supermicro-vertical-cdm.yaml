@@ -1,0 +1,14 @@
+---
+manufacturer: Supermicro
+model: Vertical Coolant Distribution Manifold (CDM)
+slug: supermicro-vertical-cdm
+u_height: 0
+is_full_depth: false
+comments: 'Vertical CDM placed at the front or back of the rack and hosed to the CDU;
+  delivers coolant to server cold-plate loops via single-handed, zero-drip quick-disconnect
+  couplings. Horizontal 1U CDMs are used at the rack front for 8-GPU servers and SuperBlade.
+  No model number, port count, connector type or dimensions published.
+
+
+  Sources: https://www.supermicro.com/solutions/Solution-Brief_Supermicro_Liquid_Cooling_Solution_Guide.pdf,
+  https://www.supermicro.com/en/solutions/liquid-cooling, https://www.supermicro.com/datasheet/datasheet_SuperCluster_B300_Front_IO.pdf'

@@ -1,0 +1,18 @@
+schema: sd-dc/equipment@0.2
+id: generic-overhead-busway
+category: power.busway
+vendor: generic
+model: Overhead busway run with tap-off units (one per row side, A or B)
+platform: none
+cooling_variant: passive
+form: hall-level busway run
+description: Placeholder for the overhead busway the generator puts over each row (A and B sides); rack PDUs and
+  power shelves are fed from its tap-off units. Rating not chosen.
+lod: 100
+public: true
+confidence: allowance
+ru: 0
+mount: overhead
+weight_kg: null
+power: {nameplate_kw: 0, basis: "passive distribution; losses not modelled"}
+sources: []

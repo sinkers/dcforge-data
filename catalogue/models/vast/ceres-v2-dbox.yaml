@@ -1,0 +1,293 @@
+schema: sd-dc/equipment@0.2
+id: vast-ceres-v2-dbox
+category: it.storage.node
+vendor: VAST Data
+model: Ceres V2 DBox (DF-30xxV2)
+family: Ceres DBox
+part_numbers:
+- DF-3015V2
+- DF-3030V2
+- DF-3060V2
+- DF-30120V2
+aliases:
+- Ceres DBox
+- VAST DBox BF3
+platform: none
+cooling_variant: air
+form: 1U storage enclosure, 2x DTray
+status: shipping
+announced: null
+description: 'VAST Ceres V2 data enclosure (DBox): 1U, 2 active/active DTrays each with a BlueField-3 (B3 E-series, 16 Arm cores) DPU card, 22x
+  E1.L QLC flash + 8x U.2 SCM, 4x 200GbE / NDR200 QSFP112 total, 2x 1600 W PSUs. Capacity SKUs: DF-3015V2 (338 TB flash / 6.4 TB SCM), DF-3030V2
+  (675 / 12), DF-3060V2 (1352 / 12), DF-30120V2 (2703 / 25.6).'
+lod: 100
+public: true
+confidence: published
+ru: 1
+mount: rack
+envelope_mm:
+  w: 482.6
+  d: 1012.85
+  h: 44.45
+  note: w = 19in rack; d = 971.85 chassis + 41 front face (derived); h = 1U nominal
+depth_mm: 971.85
+weight_kg: 29.5
+power:
+  nameplate_kw: 0.85
+  typical_kw:
+    v: 0.728
+    conf: published
+    note: upper end of 'Active 400 W to 728 W'
+  basis: 'VAST datasheet: Idle 368 W, Active 400-728 W, Max 850 W'
+  psu:
+    count: 2
+    rating_w: 1600
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: 338
+    conf: published
+    note: DF-3015V2 flash; DF-3030V2 675, DF-3060V2 1352, DF-30120V2 2703 TB (+ SCM 6.4/12/12/25.6 TB)
+ports:
+- group: data
+  count: 4
+  speed_gbps: 200
+  connector: QSFP112
+  nic: BlueField-3 (1 per DTray
+  2 ports each): null
+  fabric_role: storage-backend
+  note: 200GbE or NDR200 IB; connects to CNodes via NVMe-oF fabric
+- group: mgmt
+  count: 4
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+  note: '2x 1GbE per DTray: port 1 MGMT/IPMI, port 2 TECH; ''Management (optional)'''
+physical:
+  src:
+  - vast-ceres-v2-ds
+  conf: published
+  body:
+    w_mm:
+      v: null
+      conf: not_published
+      src:
+      - vast-ceres-v2-ds
+      note: '''19in rack'' only'
+    d_mm: 971.85
+    h_mm:
+      v: 44.45
+      conf: derived
+      note: 1U nominal
+  depth_breakdown:
+    front_of_flange_mm: 41
+    note: '''Front Face Depth: 41mm'''
+  weight:
+    net_kg: 29.5
+    max_config_kg: 29.5
+    note: 65 lb max with drives
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name:
+        v: null
+        conf: not_published
+        src:
+        - vast-ceres-v2-ds
+    rack_depth_min_mm: 1080
+    rack_depth_rec_mm: 1200
+    service_clearance_mm:
+      front: 50
+      note: minimum clearance to front door
+electrical:
+  src:
+  - vast-ceres-v2-ds
+  conf: published
+  max_system_w: 850
+  typical_system_w:
+    v: 728
+    conf: published
+    note: active range 400-728 W
+  idle_w: 368
+  psu:
+    count: 2
+    rating_w: 1600
+    efficiency: 80 PLUS Platinum
+    redundancy: 1+1
+    input_v:
+      min: 100
+      max: 240
+      kind: ac
+    max_input_a:
+      v: 10
+      note: per PSU at 180 Vac
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - vast-ceres-v2-ds
+      note: 10 A max per PSU suggests C14, not stated
+    per_psu_draw_w:
+      at_max:
+        v: 425
+        conf: derived
+        note: 850 W / 2 PSUs sharing; 850 W on one PSU after failure
+    dc_output_max_w: 1000
+  inrush_a:
+    v: 60
+    note: peak per PSU at 180 Vac
+  power_factor: '@230 Vac: 0.93 at 20 %, 0.95 at 50 %, 0.95 at 100 %'
+thermal:
+  src:
+  - vast-ceres-v2-ds
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated in datasheet
+  inlet_c:
+    min: 10
+    max: 35
+  humidity: 20-80 % RH non-condensing
+  altitude: -200 to 10,000 ft
+compute:
+  cpu:
+    model: BlueField-3 E-series, 16 Arm cores
+    count: 2
+    note: 1 per DTray
+  memory:
+    max_gb: 48
+    type: DDR5-5200 ECC, per DPU card
+  storage:
+    data: 22x E1.L 9.5 mm QLC NAND (PCIe Gen4) + 8x U.2 15 mm SCM (PCIe Gen4)
+    os: 40 GB pSLC eMMC boot + 128 GB M.2 NVMe log per card
+    bays:
+    - form: E1.L
+      count: 22
+      face: front
+    - form: U.2
+      count: 8
+  dpus:
+  - model: BlueField-3 900-9D3C6-00SV-DA0
+    count: 2
+    ports_each: 2
+    speed_gbps: 200
+    connector: QSFP112
+management:
+  src:
+  - vast-ceres-v2-ports
+  conf: published
+  bmc:
+    type: DPU/DTray management
+    port:
+      interface: enp9s0.70
+      face: rear
+      speed: 1000base-t
+    default_credentials: not_published
+faces:
+  rear:
+    src:
+    - vast-ceres-v2-ports
+    inventory:
+    - kind: module_bay
+      label: DTray 1, DTray 2
+      count: 2
+      callout: 1-2
+    - kind: psu
+      label: PSU 1, PSU 2
+      count: 2
+      callout: 3-4
+    - kind: other
+      label: Blanking plate (V2 bottom card slot)
+      count: 2
+      callout: 5,7
+    - kind: port
+      label: DNode BF-3 card 2x QSFP112
+      count: 2
+      callout: 6,8
+    - kind: port
+      label: 1GbE MGMT/IPMI (left)
+      count: 2
+      callout: '9'
+    - kind: port
+      label: 1GbE TECH (right)
+      count: 2
+      callout: '10'
+    figure:
+      src: vast-ceres-v2-ports
+      ref: Ceres V2 DBox with BlueField 3 cards in Ethernet Mode (rear, numbered)
+      orthographic: true
+      labelled: true
+  front:
+    src:
+    - vast-ceres-v2-ds
+    inventory:
+    - kind: drive_bay
+      label: E1.L
+      count: 22
+      note: inferred front; datasheet front image not labelled
+interfaces: []
+power_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: none on docs.vastdata.com 2026-12-06
+  bim: []
+  viewer: []
+  drawings:
+  - title: Rack envelope (dimensioned)
+    src: vast-ceres-v2-ds
+    ref: Rack Envelope image
+    orthographic: true
+    labelled: true
+  - title: Rear port map
+    src: vast-ceres-v2-ports
+    ref: Ceres V2 Ethernet mode
+    orthographic: true
+    labelled: true
+  photos:
+  - face: front
+    url: https://docs.vastdata.com/reference/docs/dbox-df-3015v2df-3060v2-ceres-datasheet
+    orthographic: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - vast-ceres-v2-ds
+compliance:
+  certifications:
+  - CE
+  - FCC
+  - VCCI
+  - ICES
+  - RCM
+  - UL 62368-1
+  - CAN/CSA-C22.2
+  - IEC 62368-1:2014
+  nvidia_certified: null
+sources:
+- key: vast-ceres-v2-ds
+  kind: datasheet
+  title: DBox DF-30xxxV2 Ceres Datasheet (and DF-3015V2/DF-3060V2)
+  url: https://docs.vastdata.com/reference/docs/clone-dbox-df-30xxxv2-ceres-datasheet
+  date: 2026-10-28
+  accessed: 2026-12-06
+  public: true
+- key: vast-ceres-v2-ports
+  kind: user_guide
+  title: Ceres Dbox Port Information - Ethernet
+  url: https://docs.vastdata.com/reference/docs/ceres-dbox-port-information-ethernet
+  date: 2026-10-26
+  accessed: 2026-12-06
+  public: true

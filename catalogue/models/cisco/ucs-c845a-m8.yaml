@@ -1,0 +1,270 @@
+schema: sd-dc/equipment@0.2
+id: cisco-ucs-c845a-m8
+category: it.gpu_server
+vendor: Cisco
+model: UCS C845A M8 Rack Server
+family: Cisco UCS C-Series
+part_numbers: []
+aliases:
+- C845A M8
+platform: rtx-pro-6000-bse
+cooling_variant: air
+form: 4U chassis
+status: shipping
+announced: 2025-02-11
+description: '4U NVIDIA MGX-style PCIe GPU server: 2x AMD EPYC 9005 (up to 400 W), 32 DDR5-6400 RDIMMs, 2/4/6/8 PCIe GPUs (NVIDIA RTX PRO 6000
+  / 6000D, H200 NVL, L40S, RTX PRO 4500; AMD MI210/MI350P), 4 E-W NIC slots + 1 N-S slot (ConnectX-7, BlueField-3 B3140H/B3220, AMD Pollara 400),
+  OCP 3.0 X710 2x10GBase-T, up to 20 E1.S NVMe, M.2 boot RAID. Four 3200 W 12 V CRPS PSUs (N+1), about 12.5 kW max as published (figure appears
+  shared with C885A text). GPU configurations limited to 30 C inlet.'
+lod: 100
+public: true
+confidence: published
+ru: 4
+mount: rack
+envelope_mm:
+  w: 482.6
+  d: 801.9
+  h: 175
+depth_mm: 801.9
+weight_kg: 55
+power:
+  nameplate_kw:
+    v: 9.6
+    conf: derived
+    src:
+    - c845a-hig-spec
+    note: 4x 3200 W N+1 -> 3 x 3200 = 9.6 kW bound. The spec page states 'about 12.5 kW' and '6 PSUs' in the same table, which conflicts with
+      4 PSUs N+1 and looks copied from the C885A page; not used.
+  basis: derived PSU bound; vendor text inconsistent
+  psu:
+    count: 4
+    rating_w: 3200
+    redundancy: N+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition (PCIe)
+  count: 8
+  hbm_gb: 96
+  tdp_w: null
+ports:
+- group: east-west
+  count: 4
+  speed_gbps: 400
+  connector: adapter-dependent
+  nic: ConnectX-7 / BlueField-3 B3140H / Pollara 400 (slots 9, 11, 12, 13)
+  fabric_role: compute
+- group: north-south
+  count: 1
+  speed_gbps: 200
+  connector: QSFP112
+  nic: BlueField-3 B3220 / CX-7 (slot 10)
+  fabric_role: converged
+- group: management
+  count: 2
+  speed_gbps: 10
+  connector: RJ45
+  nic: OCP 3.0 Intel X710
+  fabric_role: management
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - c845a-hig-spec
+  conf: published
+  body:
+    w_mm: 482.6
+    d_mm: 801.9
+    h_mm: 175
+    note: Cisco page lists 'Width 801.9 mm, Depth 482.6 mm' (swapped); 482.6 mm = 19 in incl. ears
+  weight:
+    net_kg: 55
+  rack:
+    standard: EIA-310 19in
+electrical:
+  src:
+  - c845a-hig-spec
+  conf: published
+  psu:
+    count: 4
+    rating_w: 3200
+    efficiency: 80 PLUS Titanium
+    redundancy: N+1
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - c845a-hig-spec
+    max_input_a: 16
+thermal:
+  src:
+  - c845a-hig-spec
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  inlet_c:
+    min: 5
+    max: 40
+    note: max 30 C for GPU configurations
+  humidity: 8-80 % RH
+  acoustics:
+    v: null
+    conf: not_published
+    src:
+    - c845a-hig-spec
+  fans:
+    count: 5
+    hot_swap: true
+    location: front
+    note: 80 mm
+compute:
+  cpu:
+    model: AMD EPYC 9005 (Turin), 32-96 cores
+    count: 2
+    tdp_w: 400
+  memory:
+    dimm_slots: 32
+    type: DDR5-6400 RDIMM
+  storage:
+    os: 2x M.2 SATA, Cisco boot RAID
+    bays:
+    - form: E1.S
+      count: 20
+      face: front
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL GPU
+    count: 8
+    face: rear
+  - gen: 5
+    lanes: 16
+    form: NIC
+    count: 5
+    face: rear
+  - form: OCP 3.0
+    count: 1
+    face: rear
+management:
+  src:
+  - c845a-hig-overview
+  conf: published
+  bmc:
+    type: AST2600 on DC-SCM (TPM)
+    redfish:
+      supported: null
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    default_credentials:
+      v: null
+      conf: not_published
+      src:
+      - c845a-hig-overview
+  buttons:
+  - power, UID, reset (front I/O panel and DC-SCM)
+faces:
+  front:
+    src:
+    - c845a-hig-overview
+    inventory:
+    - kind: drive_bay
+      label: PCIe5 E1.S NVMe
+      count: 20
+      callout: '1'
+    - kind: fan
+      label: system fans slots 1-5
+      count: 5
+      callout: 2-6
+    - kind: io_zone
+      label: front I/O panel
+      count: 1
+      callout: '7'
+    figure:
+      src: c845a-hig-overview
+      ref: Figure 4 front panel; Figure 5 drive numbering
+      url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c845am8/install/b-c845A-m8-hig/m-overview.html
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - c845a-hig-overview
+    inventory:
+    - kind: pcie_slot
+      label: GPU slots 1-4 (CPU2 via PCIe switch 2)
+      count: 4
+      callout: '1'
+    - kind: pcie_slot
+      label: GPU slots 5-8 (CPU1 via PCIe switch 1)
+      count: 4
+      callout: '2'
+    - kind: pcie_slot
+      label: NIC slots 9, 11, 12, 13 (E/W)
+      count: 4
+      callout: 3, 5, 6, 7
+    - kind: pcie_slot
+      label: NIC slot 10 (N/S, CPU1 direct)
+      count: 1
+      callout: '4'
+    - kind: psu
+      label: PSUs 12 V N+1
+      count: 4
+      callout: '8'
+    - kind: ocp_slot
+      label: OCP NIC Intel X710 2x10GbE RJ45
+      count: 1
+      callout: '9'
+    - kind: module_bay
+      label: DC-SCM
+      count: 1
+      callout: '10'
+    figure:
+      src: c845a-hig-overview
+      ref: Figure 7 rear panel; Figure 8 slot numbering
+      url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c845am8/install/b-c845A-m8-hig/m-overview.html
+      orthographic: true
+      labelled: true
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  drawings:
+  - title: Front / rear labelled
+    src: c845a-hig-overview
+    ref: Figures 4, 7, 8
+    orthographic: true
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+sources:
+- key: c845a-hig-spec
+  kind: install_guide
+  title: 'Cisco UCS C845A M8 Installation and Service Guide: Server Specifications'
+  url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c845am8/install/b-c845A-m8-hig/m-specifications.html
+  date: 2026-08-21
+  accessed: 2026-12-06
+  public: true
+- key: c845a-hig-overview
+  kind: install_guide
+  title: 'Cisco UCS C845A M8 HIG: Overview'
+  url: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/c/hw/c845am8/install/b-c845A-m8-hig/m-overview.html
+  date: 2026-08-21
+  accessed: 2026-12-06
+  public: true

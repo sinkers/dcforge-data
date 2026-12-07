@@ -1,0 +1,1405 @@
+schema: sd-dc/equipment@0.2
+id: asus-xa-nb3i-e12
+category: it.gpu_server
+vendor: ASUS
+model: XA NB3I-E12
+family: ASUS AI server (XA / ESC)
+part_numbers: []
+aliases:
+- XA NB3I-E12 NVIDIA HGX B300
+platform: hgx-b300
+cooling_variant: air
+form: 9U chassis
+status: shipping
+announced: null
+description: 9U air-cooled NVIDIA HGX B300 8-GPU server with dual Intel Xeon 6 (6700P, up to 350 W) on the Z14PN-D32/N board, 32 DDR5-6400 DIMMs,
+  8 embedded ConnectX-8 SuperNICs (8x 800G OSFP at the FRONT), up to 5 PCIe Gen5 slots (BlueField-3 at the front), 10x 2.5in NVMe, dual 10GbE,
+  ASMB12-iKVM (AST2600). Front-access I/O; the rear face carries 15 fan modules and 10 PSUs (5+5 3200 W, 54 V output, 80 PLUS Titanium).
+lod: 100
+public: true
+confidence: derived
+ru: 9
+mount: rack
+envelope_mm:
+  w: 447
+  d: 945
+  h: 394.5
+depth_mm: 945
+weight_kg: 120
+power:
+  nameplate_kw: 16.0
+  typical_kw: null
+  basis: 'derived: 5 active x 3200 W PSUs (5+5); ASUS publishes no max system power'
+  psu:
+    count: 10
+    rating_w: 3200
+    redundancy: 5+5
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B300 SXM (HGX B300)
+  count: 8
+  hbm_gb: null
+  tdp_w: null
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8 SuperNIC (embedded)
+  fabric_role: compute
+- group: north-south
+  count: null
+  speed_gbps: null
+  connector: null
+  nic: BlueField-3 DPU (PCIe
+  optional): null
+  fabric_role: converged
+- group: frontend-lan
+  count: 2
+  speed_gbps: 10
+  connector: RJ45
+  nic: Intel X710-AT2
+  fabric_role: frontend
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - um
+  - ds
+  conf: published
+  body:
+    w_mm: 447
+    d_mm: 945
+    h_mm: 394.5
+  weight:
+    net_kg:
+      v: 120
+      note: excluding CPU, DRAM and drives
+    shipping_kg:
+      v: 150
+      note: gross, incl. packaging, excl. CPU, DRAM, drives
+    lift: server tray and GPU tray each need at least two persons to remove (UM 2.1, 2.2)
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: 3U L-shelf rail kit
+      part_number: null
+      type: shelf
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - um
+electrical:
+  src:
+  - um
+  - ds
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - um
+    - ds
+    - pp
+  typical_system_w:
+    v: null
+    conf: not_published
+    src:
+    - um
+    - ds
+  psu:
+    count: 10
+    rating_w: 3200
+    rating_by_input:
+    - input: 220-240 Vac
+      w: 3200
+    efficiency: 80 PLUS Titanium
+    redundancy: 5+5
+    hot_swap: true
+    input_v:
+      min: 220
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet:
+      v: iec-60320-c20
+      conf: estimate
+      note: inlet not named in text; UM Fig 1.5 rear view shows C20-style inlets; 16 A per PSU rating
+    cord_connector:
+      v: C19
+      conf: estimate
+    inlets_per_psu: 1
+    max_input_a:
+      v: 16
+      note: Rating 220-240V~, 16A (x10), 50/60Hz
+    per_psu_draw_w:
+      at_max:
+        v: 1600
+        conf: derived
+        note: 'upper bound: 5 x 3200 W active capacity / 10 load-sharing PSUs; 3200 W per PSU after loss of one feed'
+    redundancy_note: PSU output stated as 54 V (UM 1.3)
+thermal:
+  src:
+  - um
+  - ds
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_note: fan wall at rear (UM 1.5); direction not stated explicitly, inferred from front intake/rear fans
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - um
+      - ds
+  inlet_c:
+    min: 10
+    max: 35
+  humidity: non-operating 20-90 % RH non-condensing
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - um
+    - ds
+  acoustics: null
+  fans:
+    count: 21
+    hot_swap: true
+    location: rear
+    note: 15 x 8080 GPU fan modules (rear face) + 6 x 6056 system fan modules (DS callouts 9, 10)
+compute:
+  cpu:
+    model: Intel Xeon 6 (6700P series)
+    count: 2
+    tdp_w: 350
+  memory:
+    dimm_slots: 32
+    max_gb: 8192
+    type: DDR5-6400 RDIMM / 3DS RDIMM
+    note: up to 4 TB per CPU
+  gpu_interconnect:
+    kind: NVLink 5 (NVSwitch)
+    bandwidth_gbps: null
+    note: 1800 GB/s GPU-to-GPU per product page
+  storage:
+    data: '10x 2.5in NVMe Gen5 hot-swap (SKU2: bays 1-2 need RAID card)'
+    bays:
+    - form: U.2 2.5in
+      count: 10
+      face: front
+  nics:
+  - model: ConnectX-8 SuperNIC
+    count: 8
+    ports_each: 1
+    speed_gbps: 800
+    connector: OSFP
+    form: integrated
+  - model: Intel X710-AT2
+    count: 1
+    ports_each: 2
+    speed_gbps: 10
+    connector: RJ45
+    form: integrated
+  dpus:
+  - model: BlueField-3
+    count: null
+    note: PCIe Gen5 x16 front slot for BF3 (UM front callout 2)
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    count: 4
+    note: SKU1/SKU2
+  - gen: 5
+    lanes: 16
+    count: 1
+    note: SKU2 RAID slot; RAID card links at Gen4 x8
+management:
+  src:
+  - um
+  - bmcug
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: ASMB12-iKVM (ASUS)
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: front
+      speed: 1000base-t
+    shared_nic: false
+    default_credentials: fixed-default
+    credential_label: 'ASMB12-iKVM (Intel) UM: admin/admin or Administrator/superuser, change forced at first login'
+  buttons:
+  - Power switch/LED (front)
+  - Location switch/LED (front)
+  leds:
+  - Message LED
+  - Port80/Q-Code LED
+  - LAN 1-2 LEDs
+faces:
+  front:
+    src:
+    - um
+    inventory:
+    - kind: port
+      label: OSFP connectors (CX-8, 800G)
+      count: 8
+      callout: '1'
+    - kind: pcie_slot
+      label: PCIe Gen5 x16 slot for BF3 cards
+      count: 2
+      callout: '2'
+      note: callout 2 appears twice in figure
+    - kind: pcie_slot
+      label: PCIe Gen5 x16 slot for RAID cards
+      count: 1
+      callout: '3'
+    - kind: drive_bay
+      label: 2.5in hot-swap storage bays
+      count: 10
+      callout: '4'
+    - kind: port
+      label: 10GbE LAN ports (RJ45)
+      count: 2
+      callout: '5'
+    - kind: usb
+      label: USB 5Gbps ports
+      count: 2
+      callout: '6'
+    - kind: pcie_slot
+      label: PCIe Gen5 x16 slot
+      count: 2
+      callout: '7'
+      note: callout 7 appears twice in figure
+    - kind: button
+      label: Power switch/LED
+      count: 1
+      callout: '8'
+    - kind: port
+      label: DM (dedicated management) LAN port
+      count: 1
+      callout: '9'
+    - kind: button
+      label: Location switch/LED
+      count: 1
+      callout: '10'
+    - kind: video
+      label: VGA port
+      count: 1
+      callout: '11'
+    - kind: led
+      label: Port 80/Q-Code LED
+      count: 1
+      callout: '12'
+    - kind: led
+      label: Message LED
+      count: 1
+      callout: '13'
+    - kind: port
+      label: Debug port
+      count: 1
+      callout: '14'
+    figure:
+      ref: 1.4 Front panel features (p.1-5)
+      orthographic: true
+      labelled: true
+      url: https://dlcdnets.asus.com/pub/ASUS/server/XA%20NB3I-E12/Manual/E28915_XA_NB3I-E12_UM_V4_WEB.pdf
+      px_per_mm:
+        x: 5.0917
+        y: 5.0748
+      scale_ref: 600 dpi raster; body between ears 2276 px = 447 mm; height 2002 px = 394.5 mm
+      check: height at sx 393.2 mm (-1.3); bay pitch 17.4 mm; rear figure width agrees 0.3 %
+      source:
+        key: asus-um-v4
+        title: ASUS XA NB3I-E12 User Manual E28915 V4
+        url: https://dlcdnets.asus.com/pub/ASUS/server/XA%20NB3I-E12/Manual/E28915_XA_NB3I-E12_UM_V4_WEB.pdf
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: scaled-figure
+    tol_mm: 2
+    src_3d: catalogue/models3d/specs/asus-xa-nb3i-e12.yaml
+    zones:
+    - id: z-gpu
+      kind: zone
+      label: GPU tray front (perforated intake)
+      x_mm: 223.5
+      y_mm: 279.4
+      w_mm: 447.0
+      h_mm: 230.2
+    - id: z-osfp
+      kind: io_zone
+      label: OSFP strip (8x ConnectX-8)
+      x_mm: 223.8
+      y_mm: 213.8
+      w_mm: 371.8
+      h_mm: 26.0
+    - id: z-mb
+      kind: io_zone
+      label: 'Server (motherboard) tray: PCIe, NVMe, LAN, USB, controls'
+      x_mm: 223.5
+      y_mm: 82.2
+      w_mm: 447.0
+      h_mm: 164.3
+    - id: z-drives
+      kind: drive_zone
+      label: 2.5in NVMe bays 1-10
+      x_mm: 222.7
+      y_mm: 81.5
+      w_mm: 188.2
+      h_mm: 84.9
+    features:
+    - id: osfp1
+      kind: port
+      label: OSFP 1 (800G, ConnectX-8)
+      x_mm: 60.7
+      y_mm: 211.8
+      w_mm: 24.9
+      h_mm: 12.2
+      connector: osfp
+      port: ib0
+      callout: '1'
+      tol_mm: 2
+      note: OSFP numbering left-to-right assumed (not printed in the figure)
+    - id: osfp2
+      kind: port
+      label: OSFP 2 (800G, ConnectX-8)
+      x_mm: 106.4
+      y_mm: 211.8
+      w_mm: 24.9
+      h_mm: 12.2
+      connector: osfp
+      port: ib1
+      callout: '1'
+      tol_mm: 2
+      note: OSFP numbering left-to-right assumed (not printed in the figure)
+    - id: osfp3
+      kind: port
+      label: OSFP 3 (800G, ConnectX-8)
+      x_mm: 154.2
+      y_mm: 211.8
+      w_mm: 24.9
+      h_mm: 12.2
+      connector: osfp
+      port: ib2
+      callout: '1'
+      tol_mm: 2
+      note: OSFP numbering left-to-right assumed (not printed in the figure)
+    - id: osfp4
+      kind: port
+      label: OSFP 4 (800G, ConnectX-8)
+      x_mm: 199.9
+      y_mm: 211.8
+      w_mm: 24.9
+      h_mm: 12.2
+      connector: osfp
+      port: ib3
+      callout: '1'
+      tol_mm: 2
+      note: OSFP numbering left-to-right assumed (not printed in the figure)
+    - id: osfp5
+      kind: port
+      label: OSFP 5 (800G, ConnectX-8)
+      x_mm: 247.9
+      y_mm: 211.8
+      w_mm: 24.9
+      h_mm: 12.2
+      connector: osfp
+      port: ib4
+      callout: '1'
+      tol_mm: 2
+      note: OSFP numbering left-to-right assumed (not printed in the figure)
+    - id: osfp6
+      kind: port
+      label: OSFP 6 (800G, ConnectX-8)
+      x_mm: 293.2
+      y_mm: 211.8
+      w_mm: 24.9
+      h_mm: 12.2
+      connector: osfp
+      port: ib5
+      callout: '1'
+      tol_mm: 2
+      note: OSFP numbering left-to-right assumed (not printed in the figure)
+    - id: osfp7
+      kind: port
+      label: OSFP 7 (800G, ConnectX-8)
+      x_mm: 341.3
+      y_mm: 211.8
+      w_mm: 24.9
+      h_mm: 12.2
+      connector: osfp
+      port: ib6
+      callout: '1'
+      tol_mm: 2
+      note: OSFP numbering left-to-right assumed (not printed in the figure)
+    - id: osfp8
+      kind: port
+      label: OSFP 8 (800G, ConnectX-8)
+      x_mm: 386.5
+      y_mm: 211.8
+      w_mm: 24.9
+      h_mm: 12.2
+      connector: osfp
+      port: ib7
+      callout: '1'
+      tol_mm: 2
+      note: OSFP numbering left-to-right assumed (not printed in the figure)
+    - id: pcie1
+      kind: pcie_slot
+      label: PCIe Gen5 x16 slot for BF3 cards (left)
+      x_mm: 35.7
+      y_mm: 71.5
+      w_mm: 14.3
+      h_mm: 95.0
+      callout: '2'
+      tol_mm: 2
+      note: id pcie1..5 left-to-right; ASUS slot numbers not printed in the figure
+    - id: pcie2
+      kind: pcie_slot
+      label: PCIe Gen5 x16 slot (left)
+      x_mm: 76.4
+      y_mm: 71.5
+      w_mm: 14.3
+      h_mm: 95.0
+      callout: '7'
+      tol_mm: 2
+      note: id pcie1..5 left-to-right; ASUS slot numbers not printed in the figure
+    - id: pcie3
+      kind: pcie_slot
+      label: PCIe Gen5 x16 slot for RAID cards
+      x_mm: 97.2
+      y_mm: 71.5
+      w_mm: 14.3
+      h_mm: 95.0
+      callout: '3'
+      tol_mm: 2
+      note: id pcie1..5 left-to-right; ASUS slot numbers not printed in the figure
+    - id: pcie4
+      kind: pcie_slot
+      label: PCIe Gen5 x16 slot for BF3 cards (right)
+      x_mm: 375.1
+      y_mm: 71.5
+      w_mm: 14.3
+      h_mm: 95.0
+      callout: '2'
+      tol_mm: 2
+      note: id pcie1..5 left-to-right; ASUS slot numbers not printed in the figure
+    - id: pcie5
+      kind: pcie_slot
+      label: PCIe Gen5 x16 slot (right)
+      x_mm: 416.2
+      y_mm: 71.5
+      w_mm: 14.3
+      h_mm: 95.0
+      callout: '7'
+      tol_mm: 2
+      note: id pcie1..5 left-to-right; ASUS slot numbers not printed in the figure
+    - id: bay1
+      kind: drive_bay
+      label: 2.5in hot-swap NVMe bay 1
+      x_mm: 141.8
+      y_mm: 81.2
+      w_mm: 16.7
+      h_mm: 77.2
+      callout: '4'
+      tol_mm: 2
+      note: bay numbering left-to-right assumed
+    - id: bay2
+      kind: drive_bay
+      label: 2.5in hot-swap NVMe bay 2
+      x_mm: 159.3
+      y_mm: 81.2
+      w_mm: 16.7
+      h_mm: 77.2
+      callout: '4'
+      tol_mm: 2
+      note: bay numbering left-to-right assumed
+    - id: bay3
+      kind: drive_bay
+      label: 2.5in hot-swap NVMe bay 3
+      x_mm: 176.8
+      y_mm: 81.2
+      w_mm: 16.7
+      h_mm: 77.2
+      callout: '4'
+      tol_mm: 2
+      note: bay numbering left-to-right assumed
+    - id: bay4
+      kind: drive_bay
+      label: 2.5in hot-swap NVMe bay 4
+      x_mm: 194.4
+      y_mm: 81.2
+      w_mm: 16.7
+      h_mm: 77.2
+      callout: '4'
+      tol_mm: 2
+      note: bay numbering left-to-right assumed
+    - id: bay5
+      kind: drive_bay
+      label: 2.5in hot-swap NVMe bay 5
+      x_mm: 211.9
+      y_mm: 81.2
+      w_mm: 16.7
+      h_mm: 77.2
+      callout: '4'
+      tol_mm: 2
+      note: bay numbering left-to-right assumed
+    - id: bay6
+      kind: drive_bay
+      label: 2.5in hot-swap NVMe bay 6
+      x_mm: 236.5
+      y_mm: 81.2
+      w_mm: 16.7
+      h_mm: 77.2
+      callout: '4'
+      tol_mm: 2
+      note: bay numbering left-to-right assumed
+    - id: bay7
+      kind: drive_bay
+      label: 2.5in hot-swap NVMe bay 7
+      x_mm: 253.5
+      y_mm: 81.2
+      w_mm: 16.7
+      h_mm: 77.2
+      callout: '4'
+      tol_mm: 2
+      note: bay numbering left-to-right assumed
+    - id: bay8
+      kind: drive_bay
+      label: 2.5in hot-swap NVMe bay 8
+      x_mm: 270.6
+      y_mm: 81.2
+      w_mm: 16.7
+      h_mm: 77.2
+      callout: '4'
+      tol_mm: 2
+      note: bay numbering left-to-right assumed
+    - id: bay9
+      kind: drive_bay
+      label: 2.5in hot-swap NVMe bay 9
+      x_mm: 287.7
+      y_mm: 81.2
+      w_mm: 16.7
+      h_mm: 77.2
+      callout: '4'
+      tol_mm: 2
+      note: bay numbering left-to-right assumed
+    - id: bay10
+      kind: drive_bay
+      label: 2.5in hot-swap NVMe bay 10
+      x_mm: 304.8
+      y_mm: 81.2
+      w_mm: 16.7
+      h_mm: 77.2
+      callout: '4'
+      tol_mm: 2
+      note: bay numbering left-to-right assumed
+    - id: lan1
+      kind: port
+      label: 10GbE LAN 1 (RJ45)
+      x_mm: 353.5
+      y_mm: 67.0
+      w_mm: 12.2
+      h_mm: 14.4
+      connector: rj45
+      port: lan1
+      callout: '5'
+      tol_mm: 2
+      note: upper = LAN 1 assumed
+    - id: lan2
+      kind: port
+      label: 10GbE LAN 2 (RJ45)
+      x_mm: 353.5
+      y_mm: 51.8
+      w_mm: 12.2
+      h_mm: 14.4
+      connector: rj45
+      port: lan2
+      callout: '5'
+      tol_mm: 2
+    - id: usb1
+      kind: usb
+      label: USB 5Gbps 1
+      x_mm: 350.6
+      y_mm: 108.0
+      w_mm: 6.3
+      h_mm: 14.2
+      orient: vertical
+      connector: usb-a
+      callout: '6'
+      tol_mm: 2
+    - id: usb2
+      kind: usb
+      label: USB 5Gbps 2
+      x_mm: 350.6
+      y_mm: 86.5
+      w_mm: 6.3
+      h_mm: 14.2
+      orient: vertical
+      connector: usb-a
+      callout: '6'
+      tol_mm: 2
+    - id: pwr
+      kind: button
+      label: Power switch/LED
+      x_mm: 151.6
+      y_mm: 21.1
+      w_mm: 12.4
+      h_mm: 12.4
+      shape: round
+      z_mm: 1
+      colour: green
+      callout: '8'
+      tol_mm: 2
+    - id: dm-lan
+      kind: port
+      label: DM (dedicated management) LAN port, ASMB12-iKVM
+      x_mm: 170.7
+      y_mm: 22.5
+      w_mm: 17.7
+      h_mm: 15.8
+      connector: rj45
+      port: bmc
+      callout: '9'
+      tol_mm: 2
+    - id: loc
+      kind: button
+      label: Location switch/LED
+      x_mm: 188.5
+      y_mm: 21.1
+      w_mm: 12.4
+      h_mm: 12.4
+      shape: round
+      z_mm: 1
+      colour: blue
+      callout: '10'
+      tol_mm: 2
+    - id: vga
+      kind: video
+      label: VGA port
+      x_mm: 258.3
+      y_mm: 22.5
+      w_mm: 18.7
+      h_mm: 8.9
+      connector: vga
+      callout: '11'
+      tol_mm: 2
+    - id: qcode
+      kind: display
+      label: Port 80/Q-Code LED
+      x_mm: 286.0
+      y_mm: 21.9
+      w_mm: 16.7
+      h_mm: 12.8
+      callout: '12'
+      tol_mm: 2
+    - id: msg-led
+      kind: led
+      label: Message LED
+      x_mm: 297.9
+      y_mm: 15.4
+      w_mm: 3.0
+      h_mm: 3.0
+      callout: '13'
+      tol_mm: 2
+    - id: debug
+      kind: port
+      label: Debug port
+      x_mm: 350.4
+      y_mm: 36.7
+      w_mm: 6.3
+      h_mm: 6.3
+      shape: round
+      callout: '14'
+      tol_mm: 2
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -8.9
+      y_mm: 197.25
+      w_mm: 17.8
+      h_mm: 394.5
+      z_mm: 3.0
+      tol_mm: 2
+      note: '[x -18.7..0.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 455.9
+      y_mm: 197.25
+      w_mm: 17.8
+      h_mm: 394.5
+      z_mm: 3.0
+      tol_mm: 2
+      note: '[x 447.0..465.7 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+  rear:
+    src:
+    - um
+    inventory:
+    - kind: fan
+      label: System fans (8080 modules, 3 rows x 5)
+      count: 15
+      callout: '1'
+    - kind: psu
+      label: Redundant power supply units (2 rows x 5)
+      count: 10
+      callout: '2'
+    figure:
+      ref: 1.5 Rear panel features (p.1-6)
+      orthographic: true
+      labelled: true
+      url: https://dlcdnets.asus.com/pub/ASUS/server/XA%20NB3I-E12/Manual/E28915_XA_NB3I-E12_UM_V4_WEB.pdf
+      px_per_mm:
+        x: 5.0761
+        y: 5.0773
+      scale_ref: 600 dpi raster; body width 2269 px = 447 mm
+      check: height at sx 394.6 mm (+0.1); fan module 80.8 mm (8080 fans); PSU 39.4 mm high
+      source:
+        key: asus-um-v4
+        title: ASUS XA NB3I-E12 User Manual E28915 V4
+        url: https://dlcdnets.asus.com/pub/ASUS/server/XA%20NB3I-E12/Manual/E28915_XA_NB3I-E12_UM_V4_WEB.pdf
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: scaled-figure
+    tol_mm: 3
+    src_3d: catalogue/models3d/specs/asus-xa-nb3i-e12.yaml
+    zones:
+    - id: z-top
+      kind: zone
+      label: Top cover plate
+      x_mm: 223.5
+      y_mm: 380.9
+      w_mm: 447.0
+      h_mm: 27.2
+    - id: z-fans
+      kind: fan_zone
+      label: Fan wall (15x 8080)
+      x_mm: 223.8
+      y_mm: 242.4
+      w_mm: 418.4
+      h_mm: 249.9
+    - id: z-psu
+      kind: psu_zone
+      label: PSU bay (2x5)
+      x_mm: 223.6
+      y_mm: 50.5
+      w_mm: 418.8
+      h_mm: 81.5
+    features:
+    - id: fan1
+      kind: fan
+      label: System fan 1 (8080)
+      x_mm: 54.8
+      y_mm: 326.9
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan2
+      kind: fan
+      label: System fan 2 (8080)
+      x_mm: 138.9
+      y_mm: 326.9
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan3
+      kind: fan
+      label: System fan 3 (8080)
+      x_mm: 223.8
+      y_mm: 326.9
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan4
+      kind: fan
+      label: System fan 4 (8080)
+      x_mm: 308.5
+      y_mm: 326.9
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan5
+      kind: fan
+      label: System fan 5 (8080)
+      x_mm: 393.2
+      y_mm: 326.9
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan6
+      kind: fan
+      label: System fan 6 (8080)
+      x_mm: 54.8
+      y_mm: 242.3
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan7
+      kind: fan
+      label: System fan 7 (8080)
+      x_mm: 138.9
+      y_mm: 242.3
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan8
+      kind: fan
+      label: System fan 8 (8080)
+      x_mm: 223.8
+      y_mm: 242.3
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan9
+      kind: fan
+      label: System fan 9 (8080)
+      x_mm: 308.5
+      y_mm: 242.3
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan10
+      kind: fan
+      label: System fan 10 (8080)
+      x_mm: 393.2
+      y_mm: 242.3
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan11
+      kind: fan
+      label: System fan 11 (8080)
+      x_mm: 54.8
+      y_mm: 158.0
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan12
+      kind: fan
+      label: System fan 12 (8080)
+      x_mm: 138.9
+      y_mm: 158.0
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan13
+      kind: fan
+      label: System fan 13 (8080)
+      x_mm: 223.8
+      y_mm: 158.0
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan14
+      kind: fan
+      label: System fan 14 (8080)
+      x_mm: 308.5
+      y_mm: 158.0
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan15
+      kind: fan
+      label: System fan 15 (8080)
+      x_mm: 393.2
+      y_mm: 158.0
+      w_mm: 76.8
+      h_mm: 80.8
+      callout: '1'
+      tol_mm: 3
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: psu1
+      kind: psu
+      label: PSU 1 (3200 W, 54 V)
+      x_mm: 51.8
+      y_mm: 71.5
+      w_mm: 75.3
+      h_mm: 39.4
+      callout: '2'
+      tol_mm: 3
+      note: PSU numbering top row then bottom row, left-to-right as seen from the rear, assumed
+      psu_slot: 1
+    - id: psu1-inlet
+      kind: power_inlet
+      label: PSU 1 inlet (C20)
+      x_mm: 70.1
+      y_mm: 72.1
+      w_mm: 22.5
+      h_mm: 29.5
+      orient: vertical
+      connector: c20
+      port: PSU1
+      tol_mm: 3
+      note: 'drawn as a vertical C20-style inlet; inlet type is conf: estimate in the model file'
+    - id: psu2
+      kind: psu
+      label: PSU 2 (3200 W, 54 V)
+      x_mm: 145.8
+      y_mm: 71.5
+      w_mm: 75.3
+      h_mm: 39.4
+      callout: '2'
+      tol_mm: 3
+      note: PSU numbering top row then bottom row, left-to-right as seen from the rear, assumed
+      psu_slot: 2
+    - id: psu2-inlet
+      kind: power_inlet
+      label: PSU 2 inlet (C20)
+      x_mm: 162.7
+      y_mm: 72.1
+      w_mm: 22.5
+      h_mm: 29.5
+      orient: vertical
+      connector: c20
+      port: PSU2
+      tol_mm: 3
+      note: 'drawn as a vertical C20-style inlet; inlet type is conf: estimate in the model file'
+    - id: psu3
+      kind: psu
+      label: PSU 3 (3200 W, 54 V)
+      x_mm: 224.6
+      y_mm: 71.5
+      w_mm: 75.3
+      h_mm: 39.4
+      callout: '2'
+      tol_mm: 3
+      note: PSU numbering top row then bottom row, left-to-right as seen from the rear, assumed
+      psu_slot: 3
+    - id: psu3-inlet
+      kind: power_inlet
+      label: PSU 3 inlet (C20)
+      x_mm: 242.3
+      y_mm: 72.1
+      w_mm: 22.5
+      h_mm: 29.5
+      orient: vertical
+      connector: c20
+      port: PSU3
+      tol_mm: 3
+      note: 'drawn as a vertical C20-style inlet; inlet type is conf: estimate in the model file'
+    - id: psu4
+      kind: psu
+      label: PSU 4 (3200 W, 54 V)
+      x_mm: 301.6
+      y_mm: 71.5
+      w_mm: 75.3
+      h_mm: 39.4
+      callout: '2'
+      tol_mm: 3
+      note: PSU numbering top row then bottom row, left-to-right as seen from the rear, assumed
+      psu_slot: 4
+    - id: psu4-inlet
+      kind: power_inlet
+      label: PSU 4 inlet (C20)
+      x_mm: 320.3
+      y_mm: 72.1
+      w_mm: 22.5
+      h_mm: 29.5
+      orient: vertical
+      connector: c20
+      port: PSU4
+      tol_mm: 3
+      note: 'drawn as a vertical C20-style inlet; inlet type is conf: estimate in the model file'
+    - id: psu5
+      kind: psu
+      label: PSU 5 (3200 W, 54 V)
+      x_mm: 395.2
+      y_mm: 71.5
+      w_mm: 75.3
+      h_mm: 39.4
+      callout: '2'
+      tol_mm: 3
+      note: PSU numbering top row then bottom row, left-to-right as seen from the rear, assumed
+      psu_slot: 5
+    - id: psu5-inlet
+      kind: power_inlet
+      label: PSU 5 inlet (C20)
+      x_mm: 413.1
+      y_mm: 72.1
+      w_mm: 22.5
+      h_mm: 29.5
+      orient: vertical
+      connector: c20
+      port: PSU5
+      tol_mm: 3
+      note: 'drawn as a vertical C20-style inlet; inlet type is conf: estimate in the model file'
+    - id: psu6
+      kind: psu
+      label: PSU 6 (3200 W, 54 V)
+      x_mm: 51.8
+      y_mm: 29.3
+      w_mm: 75.3
+      h_mm: 39.4
+      callout: '2'
+      tol_mm: 3
+      note: PSU numbering top row then bottom row, left-to-right as seen from the rear, assumed
+      psu_slot: 6
+    - id: psu6-inlet
+      kind: power_inlet
+      label: PSU 6 inlet (C20)
+      x_mm: 70.1
+      y_mm: 30.7
+      w_mm: 22.5
+      h_mm: 29.5
+      orient: vertical
+      connector: c20
+      port: PSU6
+      tol_mm: 3
+      note: 'drawn as a vertical C20-style inlet; inlet type is conf: estimate in the model file'
+    - id: psu7
+      kind: psu
+      label: PSU 7 (3200 W, 54 V)
+      x_mm: 145.8
+      y_mm: 29.3
+      w_mm: 75.3
+      h_mm: 39.4
+      callout: '2'
+      tol_mm: 3
+      note: PSU numbering top row then bottom row, left-to-right as seen from the rear, assumed
+      psu_slot: 7
+    - id: psu7-inlet
+      kind: power_inlet
+      label: PSU 7 inlet (C20)
+      x_mm: 162.7
+      y_mm: 30.7
+      w_mm: 22.5
+      h_mm: 29.5
+      orient: vertical
+      connector: c20
+      port: PSU7
+      tol_mm: 3
+      note: 'drawn as a vertical C20-style inlet; inlet type is conf: estimate in the model file'
+    - id: psu8
+      kind: psu
+      label: PSU 8 (3200 W, 54 V)
+      x_mm: 224.6
+      y_mm: 29.3
+      w_mm: 75.3
+      h_mm: 39.4
+      callout: '2'
+      tol_mm: 3
+      note: PSU numbering top row then bottom row, left-to-right as seen from the rear, assumed
+      psu_slot: 8
+    - id: psu8-inlet
+      kind: power_inlet
+      label: PSU 8 inlet (C20)
+      x_mm: 242.3
+      y_mm: 30.7
+      w_mm: 22.5
+      h_mm: 29.5
+      orient: vertical
+      connector: c20
+      port: PSU8
+      tol_mm: 3
+      note: 'drawn as a vertical C20-style inlet; inlet type is conf: estimate in the model file'
+    - id: psu9
+      kind: psu
+      label: PSU 9 (3200 W, 54 V)
+      x_mm: 301.6
+      y_mm: 29.3
+      w_mm: 75.3
+      h_mm: 39.4
+      callout: '2'
+      tol_mm: 3
+      note: PSU numbering top row then bottom row, left-to-right as seen from the rear, assumed
+      psu_slot: 9
+    - id: psu9-inlet
+      kind: power_inlet
+      label: PSU 9 inlet (C20)
+      x_mm: 320.3
+      y_mm: 30.7
+      w_mm: 22.5
+      h_mm: 29.5
+      orient: vertical
+      connector: c20
+      port: PSU9
+      tol_mm: 3
+      note: 'drawn as a vertical C20-style inlet; inlet type is conf: estimate in the model file'
+    - id: psu10
+      kind: psu
+      label: PSU 10 (3200 W, 54 V)
+      x_mm: 395.2
+      y_mm: 29.3
+      w_mm: 75.3
+      h_mm: 39.4
+      callout: '2'
+      tol_mm: 3
+      note: PSU numbering top row then bottom row, left-to-right as seen from the rear, assumed
+      psu_slot: 10
+    - id: psu10-inlet
+      kind: power_inlet
+      label: PSU 10 inlet (C20)
+      x_mm: 413.1
+      y_mm: 30.7
+      w_mm: 22.5
+      h_mm: 29.5
+      orient: vertical
+      connector: c20
+      port: PSU10
+      tol_mm: 3
+      note: 'drawn as a vertical C20-style inlet; inlet type is conf: estimate in the model file'
+    - id: psu-bar1
+      kind: handle
+      label: PSU cage centre bar 1 (unlabelled in the figure)
+      x_mm: 99.3
+      y_mm: 50.4
+      w_mm: 16.7
+      h_mm: 80.8
+      tol_mm: 3
+    - id: psu-bar2
+      kind: handle
+      label: PSU cage centre bar 2 (unlabelled in the figure)
+      x_mm: 348.5
+      y_mm: 50.4
+      w_mm: 16.7
+      h_mm: 80.8
+      tol_mm: 3
+interfaces:
+- name: ib0
+  label: OSFP 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+  face: front
+- name: ib1
+  label: OSFP 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+  face: front
+- name: ib2
+  label: OSFP 3
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+  face: front
+- name: ib3
+  label: OSFP 4
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+  face: front
+- name: ib4
+  label: OSFP 5
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+  face: front
+- name: ib5
+  label: OSFP 6
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+  face: front
+- name: ib6
+  label: OSFP 7
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+  face: front
+- name: ib7
+  label: OSFP 8
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  nic:
+    model: ConnectX-8
+  face: front
+- name: lan1
+  label: 10GbE LAN 1
+  type: 10gbase-t
+  group: frontend-lan
+  class: en-frontend
+  speed_gbps: 10
+  face: front
+- name: lan2
+  label: 10GbE LAN 2
+  type: 10gbase-t
+  group: frontend-lan
+  class: en-frontend
+  speed_gbps: 10
+  face: front
+- name: bmc
+  label: DM LAN
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+power_ports:
+- name: PSU1
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU2
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU3
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU4
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU5
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU6
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU7
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU8
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU9
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU10
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: no CAD on servers.asus.com product page or ASUS support download list (manuals API) 2026-12-06
+  bim: []
+  viewer: []
+  drawings:
+  - title: Front panel (numbered callouts 1-14)
+    src: um
+    ref: section 1.4
+    orthographic: true
+    labelled: true
+  - title: Rear panel (fans, PSUs)
+    src: um
+    ref: section 1.5
+    orthographic: true
+    labelled: true
+  - title: Exploded component view (callouts 1-10)
+    src: ds
+    ref: page 1
+    orthographic: false
+    labelled: true
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: null
+  support: null
+compliance:
+  certifications:
+  - BSMI
+  - CE
+  - FCC Class B
+  nvidia_certified: null
+sources:
+- key: pp
+  kind: product_page
+  title: XA NB3I-E12 product page
+  url: https://servers.asus.com/products/servers/gpu-servers/XA-NB3I-E12
+  version: null
+  date: null
+  accessed: 2026-12-06
+  public: true
+- key: ds
+  kind: datasheet
+  title: XA NB3I-E12 NVIDIA HGX B300 datasheet (AC) V1
+  url: https://dlcdnets.asus.com/pub/ASUS/server/XA%20NB3I-E12/DataSheet/Datasheet_XA_NB3I-E12_NVIDIA_HGX_B300_AC_V1.pdf
+  version: V1
+  date: null
+  accessed: 2026-12-06
+  public: true
+- key: um
+  kind: user_guide
+  title: XA NB3I-E12 User Manual (English)
+  url: https://dlcdnets.asus.com/pub/ASUS/server/XA%20NB3I-E12/Manual/E28915_XA_NB3I-E12_UM_V4_WEB.pdf
+  version: E28915 V4
+  date: 2026-11-11
+  accessed: 2026-12-06
+  public: true
+- key: bmcug
+  kind: user_guide
+  title: ASMB12-iKVM for Intel User Manual
+  url: https://dlcdnets.asus.com/pub/ASUS/server/RS700-E12-RS4U/Manual/E26428_ASMB12-iKVM_Intel_UM_WEB.pdf
+  version: E26428
+  date: 2025-09-01
+  accessed: 2026-12-06
+  public: true

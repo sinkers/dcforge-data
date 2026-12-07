@@ -1,0 +1,231 @@
+id: lenovo-gb300-nvl72-rack
+title: Lenovo ThinkSystem GB300 NVL72 rack (assembled)
+lod: 300
+lod_note: 'OEM build of the NVIDIA MGX NVL72 reference: Lenovo GB300 compute trays (LP2357 figures), NVIDIA NVLink switch trays and 33 kW power
+  shelves (Lenovo uses the reference trays), 2x SN2201 management ToR. U order follows the NVIDIA reference rack figure (estimate +/-1 U; Lenovo
+  publishes no U map). Rear busbar/manifolds as in nvidia-dgx-gb300-nvl72.'
+aliases: []
+sources:
+- key: lp2357
+  kind: product_guide
+  title: Lenovo Press LP2357 ThinkSystem GB300 NVL72
+  url: https://lenovopress.lenovo.com/lp2357.pdf
+  accessed: '2026-12-07'
+- key: gb-ug-rack
+  kind: user_guide
+  title: 'NVIDIA DGX GB200/GB300 User Guide, Hardware: DGX GB300 rack configuration (front of four racks)'
+  url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-rack-configuration-gb300.png
+  accessed: '2026-12-07'
+assembly:
+  frame: lenovo-gb300-nvl72-rack-frame
+  items:
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 35
+    name: CT01
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 34
+    name: CT02
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 33
+    name: CT03
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 32
+    name: CT04
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 31
+    name: CT05
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 30
+    name: CT06
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 29
+    name: CT07
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 28
+    name: CT08
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 27
+    name: CT09
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 26
+    name: CT10
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 16
+    name: CT11
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 15
+    name: CT12
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 14
+    name: CT13
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 13
+    name: CT14
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 12
+    name: CT15
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 11
+    name: CT16
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 10
+    name: CT17
+    role: compute-tray
+  - item: lenovo-gb300-nvl72-compute-tray
+    u: 9
+    name: CT18
+    role: compute-tray
+  - item: nvidia-nvlink-switch-tray
+    u: 25
+    name: NVS1
+    role: nvlink-switch-tray
+  - item: nvidia-nvlink-switch-tray
+    u: 24
+    name: NVS2
+    role: nvlink-switch-tray
+  - item: nvidia-nvlink-switch-tray
+    u: 23
+    name: NVS3
+    role: nvlink-switch-tray
+  - item: nvidia-nvlink-switch-tray
+    u: 22
+    name: NVS4
+    role: nvlink-switch-tray
+  - item: nvidia-nvlink-switch-tray
+    u: 21
+    name: NVS5
+    role: nvlink-switch-tray
+  - item: nvidia-nvlink-switch-tray
+    u: 20
+    name: NVS6
+    role: nvlink-switch-tray
+  - item: nvidia-nvlink-switch-tray
+    u: 19
+    name: NVS7
+    role: nvlink-switch-tray
+  - item: nvidia-nvlink-switch-tray
+    u: 18
+    name: NVS8
+    role: nvlink-switch-tray
+  - item: nvidia-nvlink-switch-tray
+    u: 17
+    name: NVS9
+    role: nvlink-switch-tray
+  - item: nvidia-sn2201
+    u: 42
+    name: TOR1
+    role: mgmt-tor
+  - item: nvidia-sn2201
+    u: 41
+    name: TOR2
+    role: mgmt-tor
+  - item: generic-blanking-panel-1u
+    u: 1
+    name: BLANK-U1
+    role: blank
+  - item: generic-blanking-panel-1u
+    u: 2
+    name: BLANK-U2
+    role: blank
+  - item: generic-blanking-panel-1u
+    u: 3
+    name: BLANK-U3
+    role: blank
+  - item: generic-blanking-panel-1u
+    u: 4
+    name: BLANK-U4
+    role: blank
+  - item: generic-blanking-panel-1u
+    u: 40
+    name: BLANK-U40
+    role: blank
+  - item: generic-blanking-panel-1u
+    u: 43
+    name: BLANK-U43
+    role: blank
+  - item: generic-blanking-panel-1u
+    u: 44
+    name: BLANK-U44
+    role: blank
+  - item: generic-blanking-panel-1u
+    u: 45
+    name: BLANK-U45
+    role: blank
+  - item: generic-blanking-panel-1u
+    u: 46
+    name: BLANK-U46
+    role: blank
+  - item: generic-blanking-panel-1u
+    u: 47
+    name: BLANK-U47
+    role: blank
+  - item: generic-blanking-panel-1u
+    u: 48
+    name: BLANK-U48
+    role: blank
+  - item: nvidia-nvl72-rack-manifold
+    u: 1
+    x_mm: 73.8
+    y_mm: 890
+    name: MANIFOLD-SUPPLY
+    role: manifold
+  - item: nvidia-nvl72-rack-manifold
+    u: 1
+    x_mm: 477.1
+    y_mm: 890
+    name: MANIFOLD-RETURN
+    role: manifold
+  - item: nvidia-nvl72-busbar
+    u: 1
+    x_mm: 276.3
+    y_mm: 860
+    name: BUSBAR
+    role: busbar
+  - item: nvidia-nvl72-power-shelf-33kw
+    u: 39
+    name: PS1
+    role: power-shelf
+  - item: nvidia-nvl72-power-shelf-33kw
+    u: 38
+    name: PS2
+    role: power-shelf
+  - item: nvidia-nvl72-power-shelf-33kw
+    u: 37
+    name: PS3
+    role: power-shelf
+  - item: nvidia-nvl72-power-shelf-33kw
+    u: 36
+    name: PS4
+    role: power-shelf
+  - item: nvidia-nvl72-power-shelf-33kw
+    u: 8
+    name: PS5
+    role: power-shelf
+  - item: nvidia-nvl72-power-shelf-33kw
+    u: 7
+    name: PS6
+    role: power-shelf
+  - item: nvidia-nvl72-power-shelf-33kw
+    u: 6
+    name: PS7
+    role: power-shelf
+  - item: nvidia-nvl72-power-shelf-33kw
+    u: 5
+    name: PS8
+    role: power-shelf

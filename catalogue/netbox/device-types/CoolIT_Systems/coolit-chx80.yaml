@@ -1,0 +1,12 @@
+---
+manufacturer: CoolIT Systems
+model: CHx80
+slug: coolit-chx80
+u_height: 4
+is_full_depth: false
+comments: 'CoolIT CHx80 rack-based liquid-to-liquid CDU, 80 kW in 4U at the top or
+  bottom of a standard 19in rack, ''up to 100 high-TDP servers''; N+1 pumps and N+1
+  power supplies; leak detection; ASHRAE W17 to W+ facility water.
+
+
+  Sources: https://www.coolitsystems.com/cdu-product/chx80/, https://www.coolitsystems.com/products-services/data-center-products/cooling-distribution-units/'

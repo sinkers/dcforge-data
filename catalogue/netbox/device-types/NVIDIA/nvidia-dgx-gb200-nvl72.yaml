@@ -1,0 +1,23 @@
+---
+manufacturer: NVIDIA
+model: DGX GB200 NVL72 (rack)
+slug: nvidia-dgx-gb200-nvl72
+u_height: 48
+is_full_depth: true
+airflow: front-to-rear
+weight: 1472.0
+weight_unit: kg
+comments: 'NVIDIA DGX GB200 rack-scale system: one 72-GPU NVLink domain in one MGX
+  rack. 18x 1RU compute trays (each 2 Grace CPUs + 4 B200 GPUs, 4x ConnectX-7 400G
+  OSFP, 2x BlueField-3), 9x 1RU NVLink switch trays joined through a passive copper
+  NVLink cable-cartridge spine at the rear, 2x management ToR Ethernet switches, 8x
+  33 kW power shelves feeding a ~50-51 V DC bus bar, blind-mate liquid-cooling manifolds
+  at the rear (GPUs and CPUs liquid cooled, NICs/storage/PSUs air cooled). All network
+  ports at the front (cold aisle). Rack power approximately 120 kW.
+
+
+  Sources: https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf,
+  https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/_downloads/238ab33ee345a7241fc2f15eedc2ff6c/RA11338001-DSPGB200-ReferenceArch.pdf,
+  https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf,
+  https://www.nvidia.com/en-us/data-center/dgx-gb200/, https://www.theregister.com/on-prem/2024/03/21/a-closer-look-at-nvidias-120kw-dgx-gb200-nvl72-rack-system/912087,
+  https://www.hpe.com/int/en/collaterals/collateral.a50009224enw.html'

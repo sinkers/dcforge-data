@@ -1,0 +1,418 @@
+schema: sd-dc/equipment@0.2
+id: lenovo-thinksystem-sr680a-v3-b200
+category: it.gpu_server
+vendor: Lenovo
+model: ThinkSystem SR680a V3 with B200
+family: ThinkSystem V3
+part_numbers:
+- 7DM9CTO1WW
+aliases:
+- SR680a V3 B200
+- 7DM9
+platform: hgx-b200
+cooling_variant: air
+form: 8U chassis
+status: shipping
+announced: null
+description: 'Air-cooled 8U HGX B200 server: 2x 5th Gen Intel Xeon Scalable (Emerald Rapids, up to 350 W), 32 DDR5 RDIMM slots, eight B200 1000
+  W SXM6 GPUs (180 GB HBM3e). All cabled I/O at the FRONT: 8x PCIe 5.0 x16 FHHL GPU Direct slots (up to 8 NICs, e.g. ConnectX-7 NDR400 OSFP or
+  BlueField-3 B3140H), 2x upper PCIe 5.0 x16 FHHL slots (BlueField-3 B3220 user/control plane or management NIC), 16x 2.5in NVMe bays, XCC2 RJ45,
+  USB and VGA. Rear has only 8x 3200 W PSUs (N+N, C20) and 15 fans. Machine type 7DM9 (separate product guide from the H100/H200 SR680a V3, 7DHE).'
+lod: 100
+public: true
+confidence: derived
+ru: 8
+mount: rack
+envelope_mm:
+  w: 447
+  d: 943
+  h: 351
+depth_mm: 943
+weight_kg: 116
+power:
+  nameplate_kw:
+    v: 12.8
+    conf: derived
+    src:
+    - lp2247
+    note: 'upper bound: 8x 3200 W N+N -> 4 x 3200 W = 12.8 kW must carry the load. Lenovo publishes no max system power (DCSC / Capacity Planner).'
+  typical_kw:
+    v: null
+    conf: not_published
+    src:
+    - lp2247
+  basis: derived PSU-capacity bound (8x 3200 W N+N); vendor max not published
+  psu:
+    count: 8
+    rating_w: 3200
+    redundancy: N+N (4+4)
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B200 SXM6
+  count: 8
+  hbm_gb: 180
+  tdp_w: 1000
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 400
+  connector: OSFP or QSFP112 (adapter-dependent)
+  nic: ConnectX-7 NDR400 OSFP 1-port, BlueField-3 B3140H, or others in 8 front GPU Direct slots
+  fabric_role: compute
+- group: north-south
+  count: 2
+  speed_gbps: 200
+  connector: QSFP112
+  nic: BlueField-3 B3220 2x200G (upper slots 9-10)
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - lp2247
+  conf: published
+  body:
+    w_mm: 447
+    d_mm: 943
+    h_mm: 351
+  overall:
+    w_mm: 483
+    d_mm:
+      v: 989
+      conf: derived
+      note: Ze 71 + Zc 918
+    h_mm: 351
+  depth_breakdown:
+    behind_flange_mm: 908
+    front_of_flange_mm: 35
+    handles_mm:
+      v: 10
+      conf: derived
+      note: Zc 918 - Zb 908
+    bezel_mm:
+      v: 36
+      conf: derived
+      note: Ze 71 - Zd 35
+  depth_note: 'Table 31: Xa 483, Xb 447, Xc 447, Ya 351, Za 861, Zb 908, Zc 918, Zd 35, Ze 71. Body 943 = Zd 35 + Zb 908.'
+  weight:
+    net_kg: 116
+    max_config_kg: 116
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - lp2247
+    lift: on-site material lift required for single-person service (Genie Lift GL-8)
+  shipping:
+    w_mm: 600
+    d_mm: 1200
+    h_mm: 740
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: ThinkSystem Toolless Fixed Rail Kit (L-shaped shelf)
+      part_number: 4XF7A16545
+      feature_code: A4AA
+      type: shelf
+      adjust_mm:
+        min: 613
+        max: 774
+    post_spacing_mm:
+      min: 613
+      max: 774
+    flange_setback_mm:
+      v: 35
+      conf: derived
+      note: Zd
+    cable_mgmt_arm: not supported
+    max_per_rack: 5 per 42U or 48U rack
+electrical:
+  src:
+  - lp2247
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - lp2247
+  psu:
+    count: 8
+    rating_w: 3200
+    rating_by_input:
+    - input: 200-240 Vac
+      w: 3200
+    - input: 100-127 Vac
+      w: null
+      note: not supported
+    part_numbers:
+    - 4P57A88623 3200W 230V Titanium CRPS Premium
+    - 4P57A89417 3200W 230V/115V Titanium CRPS Premium
+    efficiency: 80 PLUS Titanium
+    redundancy: N+N
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    input_v_alt: 180-300 Vdc (China only)
+    phase: 1ph
+    inlet: iec-60320-c20
+    cord_connector: C19
+    inlets_per_psu: 1
+    max_input_a: 16
+    input_current_note: '4P57A88623: 16 A @200-240 Vac, 14.5 A @240 Vdc'
+    per_psu_draw_w:
+      at_max:
+        v: 1600
+        conf: derived
+        note: 12.8 kW bound / 8 PSUs sharing; 3200 W each with one feed lost
+thermal:
+  src:
+  - lp2247
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_cfm:
+    max: 1835
+    note: all fans at full speed
+  inlet_c:
+    min: 10
+    max: 35
+  inlet_derating: 1 C per 300 m above 900 m; max 3050 m
+  humidity: 8-80 % RH, dew point 21 C max
+  ashrae_class: A2
+  ashrae_note: A2 most configurations; A3/A4 and H1 depending on configuration
+  acoustics:
+    v: null
+    conf: not_published
+    src:
+    - lp2247
+  fans:
+    count: 19
+    redundancy: N+1 rotor
+    hot_swap: true
+    location: front and rear
+    note: 2x front 80 mm dual-rotor (CPU shuttle) + 15x rear 80 mm dual-rotor (GPU) + 2x 40 mm auxiliary by PSUs + 1 per PSU
+compute:
+  cpu:
+    model: 5th Gen Intel Xeon Scalable (Emerald Rapids)
+    count: 2
+    tdp_w: 350
+  memory:
+    dimm_slots: 32
+    max_gb: 4096
+    type: DDR5-5600 RDIMM (1DPC), 4400 at 2DPC
+  gpu_interconnect:
+    kind: NVLink 5 (HGX B200)
+    bandwidth_gbps: 1800
+  storage:
+    os: 2x M.2 22110 NVMe internal, Intel VROC RAID
+    data: 16x 2.5in PCIe 5.0 NVMe hot-swap (max 245.76 TB)
+    bays:
+    - form: 2.5in NVMe
+      count: 16
+      face: front
+  nics:
+  - model: ConnectX-7 NDR400 OSFP 1-port (4XC7A95508) or BlueField-3 B3140H (4XC7A93809) etc.
+    count: 8
+    ports_each: 1
+    speed_gbps: 400
+    connector: OSFP/QSFP112
+    form: PCIe
+  dpus:
+  - model: BlueField-3 B3220 VPI 2x200G (4XC7B08942)
+    count: 2
+    ports_each: 2
+    speed_gbps: 200
+    connector: QSFP112
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 8
+    face: front
+    note: GPU Direct, slots 1-8
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 2
+    face: front
+    note: upper slots 9-10 via rear IO riser C1F3
+management:
+  src:
+  - lp2247
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: XClarity Controller 2 (XCC2); optional XCC2 Platinum (7S0X000KWW)
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: front
+      speed: 1000base-t
+    default_credentials:
+      v: fixed-default
+      conf: published
+      src:
+      - xcc-login
+      note: XCC default USERID / PASSW0RD (zero), change advised
+    credential_label: front information pull-out tab (network access tag) shows MAC/network info
+  buttons:
+  - 'front operator panel: power, ID'
+  leds:
+  - 3x status LEDs beside front mgmt port; front operator panel LEDs; PSU input/output/error LEDs
+  front_panel_display: pull-out LCD diagnostics panel
+faces:
+  front:
+    src:
+    - lp2247
+    inventory:
+    - kind: pcie_slot
+      label: PCIe 5.0 x16 slots for networking (GPU Direct)
+      count: 8
+      note: bottom row
+    - kind: pcie_slot
+      label: PCIe 5.0 x16 slot (upper)
+      count: 2
+      note: top left and top right, figure shows 'Not used' blanks
+    - kind: drive_bay
+      label: hot-swap NVMe 2.5in
+      count: 16
+    - kind: fan
+      label: hot-swap front fans
+      count: 2
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: usb
+      label: USB 2.0 (XCC local mgmt)
+      count: 1
+    - kind: usb
+      label: USB 3 (5 Gb/s)
+      count: 1
+    - kind: port
+      label: Mgmt RJ45 (XCC2)
+      count: 1
+    - kind: led
+      label: status LEDs
+      count: 3
+    - kind: display
+      label: pull-out diagnostics panel
+      count: 1
+    figure:
+      src: lp2247
+      ref: Figure 2. Front view (p.5)
+      url: https://lenovopress.lenovo.com/lp2247.pdf
+      orthographic: true
+      labelled: true
+  rear:
+    src:
+    - lp2247
+    inventory:
+    - kind: psu
+      label: hot-swap power supplies
+      count: 8
+    - kind: fan
+      label: auxiliary hot-swap fans (40 mm)
+      count: 2
+      note: either end of PSU row
+    - kind: fan
+      label: hot-swap rear fans
+      count: 15
+    figure:
+      src: lp2247
+      ref: Figure 3. Rear view (p.6)
+      url: https://lenovopress.lenovo.com/lp2247.pdf
+      orthographic: true
+      labelled: true
+interfaces: []
+power_ports:
+- name: PSU1
+  type: iec-60320-c20
+  face: rear
+- name: PSU2
+  type: iec-60320-c20
+  face: rear
+- name: PSU3
+  type: iec-60320-c20
+  face: rear
+- name: PSU4
+  type: iec-60320-c20
+  face: rear
+- name: PSU5
+  type: iec-60320-c20
+  face: rear
+- name: PSU6
+  type: iec-60320-c20
+  face: rear
+- name: PSU7
+  type: iec-60320-c20
+  face: rear
+- name: PSU8
+  type: iec-60320-c20
+  face: rear
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: none public found 2026-12-06
+  bim: []
+  viewer:
+  - kind: 3D viewer
+    url: https://lenovopress.lenovo.com/lp2247-thinksystem-sr680a-v3-with-b200
+    note: guide links '360 View / Full 3D Tour'
+  drawings:
+  - title: Front view, labelled
+    src: lp2247
+    ref: Figure 2
+    orthographic: true
+    labelled: true
+  - title: Rear view, labelled
+    src: lp2247
+    ref: Figure 3
+    orthographic: true
+    labelled: true
+  - title: Enclosure dimensions
+    src: lp2247
+    ref: Figure 8 + Table 31
+    orthographic: true
+    labelled: true
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: 3-year CRU + onsite 9x5 NBD (7DM9)
+  support: Lenovo Premier upgrades; GPU-related onsite SLAs apply after problem determination
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    note: LP2247 regulatory list not transcribed
+sources:
+- key: lp2247
+  kind: product_guide
+  title: Lenovo ThinkSystem SR680a V3 with B200 Product Guide (LP2247)
+  url: https://lenovopress.lenovo.com/lp2247-thinksystem-sr680a-v3-with-b200
+  version: LP2247
+  date: 2026-04-14
+  accessed: 2026-12-06
+  public: true
+  note: date from Lenovo Press listing (updated 14 Apr 2026)
+- key: xcc-login
+  kind: user_guide
+  title: 'Lenovo XClarity Controller user guide: Logging in'
+  url: https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm
+  accessed: 2026-12-06
+  public: true
+  note: XCC3 page; XCC2 uses the same USERID/PASSW0RD default

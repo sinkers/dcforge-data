@@ -1,0 +1,48 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: dell-poweredge-xe9810
+category: it.rack.lpx
+vendor: Dell
+model: PowerEdge XE9810 (Groq 3 LPU rack-scale inference)
+family: PowerEdge XE
+part_numbers: []
+aliases: []
+platform: groq3-lpx
+cooling_variant: dlc
+form: rack-scale, 16 direct-liquid-cooled compute trays
+status: announced
+announced: '2026-10-21'
+description: 'Dell''s first Groq 3 LPU rack-scale inference system: 16 DLC compute trays. LPU count, power and full configuration not published. Availability
+  Q1 CY27.'
+lod: 0
+public: true
+confidence: published
+ru:
+  v: null
+  conf: not_published
+  src:
+  - sr-dell-berlin
+mount: floor
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - sr-dell-berlin
+  basis: not published
+cooling:
+  method: dlc
+contains:
+- item: Groq 3 LPU compute tray (DLC)
+  qty: 16
+  u: null
+workload_roles:
+- decode
+sources:
+- key: sr-dell-berlin
+  kind: press
+  title: 'StorageReview: Dell AI Factory with NVIDIA, PowerEdge M9882 Vera CPU rack, XE9810 Groq 3 (GTC Berlin)'
+  date: '2026-10-21'
+  url: https://www.storagereview.com/news/dell-ai-factory-nvidia-poweredge-m9882-vera-cpu-rack-xe9810-groq-3-gtc-berlin
+  accessed: '2026-12-07'
+  public: true

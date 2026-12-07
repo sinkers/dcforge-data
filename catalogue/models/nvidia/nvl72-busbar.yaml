@@ -1,0 +1,537 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-nvl72-busbar
+category: power.busbar
+vendor: NVIDIA
+model: NVL72 / MGX rack DC bus bar
+family: MGX
+part_numbers: []
+aliases: ["MGX 1400 A bus bar"]
+platform: gb200-nvl72
+platforms_also: [gb300-nvl72, hgx-b300]
+cooling_variant: passive
+form: "rear vertical bus bar, part of the MGX rack"
+status: shipping
+description: >-
+  Rear vertical DC bus bar of the NVIDIA MGX / DGX GB rack, energised by the power shelves at nominal
+  50-51 V DC and blind-mated by every tray. NVIDIA's Hot Chips 2025 MGX rack slides give 1400 A. Supplied as
+  part of the rack; listed here so the rack 'contains' list resolves.
+lod: 0
+public: true
+confidence: published
+ru: 0
+mount: 0U-rear-vertical
+envelope_mm: {w: null, d: null, h: null}
+weight_kg: {v: 31, conf: published, src: [ocp-mgx], note: "OCP MGX spec 1.0 p.40 and 1.2.0 p.37 6.3: 'The busbar should have a typical weight of 31 kg.' (spec target, not a measured product)"}
+power:
+  nameplate_kw: {v: 70.7, conf: derived, note: "1400 A x 50.5 V = 70.7 kW per bus bar - arithmetic only; rack draws ~120 kW, so the rack may carry more than one bus bar segment/feed - NVIDIA does not say"}
+  basis: derived
+electrical:
+  src: [hc2025, gb-ug]
+  conf: published
+  busbar: {voltage_v: {v: 50.5, note: "50-51 V DC nominal (user guide 1.4)"}, kind: NVL, current_a: 1400}
+geometry:
+  drawings: [{title: "Rack rear exploded view with power bus bar", src: gb-ug, ref: "Fig. 3", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-rack-rear.png", orthographic: false, labelled: true}]
+sources:
+  - {key: ocp-mgx, kind: spec_sheet_pdf, title: "OCP MGX Accelerated Computing Rack and Trays Specification 1.0 (p.40) and 1.2.0 (p.37, 6.3)", url: "https://www.opencompute.org/wp-content/uploads/2026/10/MGX-Accelerated-Computing-Rack-and-Trays-Specification-1.2.0-Final.pdf", version: "1.2.0", date: 2026-10-06, accessed: 2026-12-07, public: true, note: "1.0: https://www.opencompute.org/documents/mgx-accelerated-computing-rack-and-trays-specification-101024-pdf (2024-08-29)"}
+  - {key: hc2025, kind: other, title: "Hot Chips 2025 tutorial 'Case Study: NVIDIA GB200/300' (MGX rack: 1400A bus bar)", url: "https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf", date: 2025-08-24, accessed: 2026-12-06, public: true}
+  - {key: gb-ug, kind: user_guide, title: "NVIDIA DGX GB Rack Scale Systems User Guide, 1.1/1.4", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf", date: 2026-09-17, accessed: 2026-12-06, public: true}
+faces:
+  front:
+    method: estimate
+    tol_mm: 15
+    src_3d: catalogue/models3d/specs/nvidia-nvl72-busbar.yaml
+    zones:
+    - id: z-bar
+      kind: zone
+      label: Bus bar cover (rear-door side)
+      x_mm: 25
+      y_mm: 1066.8
+      w_mm: 50
+      h_mm: 2133.6
+    features: []
+  rear:
+    method: estimate
+    tol_mm: 10
+    src_3d: catalogue/models3d/specs/nvidia-nvl72-busbar.yaml
+    zones: []
+    features:
+    - id: clip-u1
+      kind: other
+      label: Clip engagement zone U1
+      x_mm: 25.0
+      y_mm: 25.5
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u2
+      kind: other
+      label: Clip engagement zone U2
+      x_mm: 25.0
+      y_mm: 69.95
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u3
+      kind: other
+      label: Clip engagement zone U3
+      x_mm: 25.0
+      y_mm: 114.4
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u4
+      kind: other
+      label: Clip engagement zone U4
+      x_mm: 25.0
+      y_mm: 158.85
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u5
+      kind: other
+      label: Clip engagement zone U5
+      x_mm: 25.0
+      y_mm: 203.3
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u6
+      kind: other
+      label: Clip engagement zone U6
+      x_mm: 25.0
+      y_mm: 247.75
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u7
+      kind: other
+      label: Clip engagement zone U7
+      x_mm: 25.0
+      y_mm: 292.2
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u8
+      kind: other
+      label: Clip engagement zone U8
+      x_mm: 25.0
+      y_mm: 336.65
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u9
+      kind: other
+      label: Clip engagement zone U9
+      x_mm: 25.0
+      y_mm: 381.1
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u10
+      kind: other
+      label: Clip engagement zone U10
+      x_mm: 25.0
+      y_mm: 425.55
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u11
+      kind: other
+      label: Clip engagement zone U11
+      x_mm: 25.0
+      y_mm: 470.0
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u12
+      kind: other
+      label: Clip engagement zone U12
+      x_mm: 25.0
+      y_mm: 514.45
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u13
+      kind: other
+      label: Clip engagement zone U13
+      x_mm: 25.0
+      y_mm: 558.9
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u14
+      kind: other
+      label: Clip engagement zone U14
+      x_mm: 25.0
+      y_mm: 603.35
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u15
+      kind: other
+      label: Clip engagement zone U15
+      x_mm: 25.0
+      y_mm: 647.8
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u16
+      kind: other
+      label: Clip engagement zone U16
+      x_mm: 25.0
+      y_mm: 692.25
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u17
+      kind: other
+      label: Clip engagement zone U17
+      x_mm: 25.0
+      y_mm: 736.7
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u18
+      kind: other
+      label: Clip engagement zone U18
+      x_mm: 25.0
+      y_mm: 781.15
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u19
+      kind: other
+      label: Clip engagement zone U19
+      x_mm: 25.0
+      y_mm: 825.6
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u20
+      kind: other
+      label: Clip engagement zone U20
+      x_mm: 25.0
+      y_mm: 870.05
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u21
+      kind: other
+      label: Clip engagement zone U21
+      x_mm: 25.0
+      y_mm: 914.5
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u22
+      kind: other
+      label: Clip engagement zone U22
+      x_mm: 25.0
+      y_mm: 958.95
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u23
+      kind: other
+      label: Clip engagement zone U23
+      x_mm: 25.0
+      y_mm: 1003.4
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u24
+      kind: other
+      label: Clip engagement zone U24
+      x_mm: 25.0
+      y_mm: 1047.85
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u25
+      kind: other
+      label: Clip engagement zone U25
+      x_mm: 25.0
+      y_mm: 1092.3
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u26
+      kind: other
+      label: Clip engagement zone U26
+      x_mm: 25.0
+      y_mm: 1136.75
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u27
+      kind: other
+      label: Clip engagement zone U27
+      x_mm: 25.0
+      y_mm: 1181.2
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u28
+      kind: other
+      label: Clip engagement zone U28
+      x_mm: 25.0
+      y_mm: 1225.65
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u29
+      kind: other
+      label: Clip engagement zone U29
+      x_mm: 25.0
+      y_mm: 1270.1
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u30
+      kind: other
+      label: Clip engagement zone U30
+      x_mm: 25.0
+      y_mm: 1314.55
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u31
+      kind: other
+      label: Clip engagement zone U31
+      x_mm: 25.0
+      y_mm: 1359.0
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u32
+      kind: other
+      label: Clip engagement zone U32
+      x_mm: 25.0
+      y_mm: 1403.45
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u33
+      kind: other
+      label: Clip engagement zone U33
+      x_mm: 25.0
+      y_mm: 1447.9
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u34
+      kind: other
+      label: Clip engagement zone U34
+      x_mm: 25.0
+      y_mm: 1492.35
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u35
+      kind: other
+      label: Clip engagement zone U35
+      x_mm: 25.0
+      y_mm: 1536.8
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u36
+      kind: other
+      label: Clip engagement zone U36
+      x_mm: 25.0
+      y_mm: 1581.25
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u37
+      kind: other
+      label: Clip engagement zone U37
+      x_mm: 25.0
+      y_mm: 1625.7
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u38
+      kind: other
+      label: Clip engagement zone U38
+      x_mm: 25.0
+      y_mm: 1670.15
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u39
+      kind: other
+      label: Clip engagement zone U39
+      x_mm: 25.0
+      y_mm: 1714.6
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u40
+      kind: other
+      label: Clip engagement zone U40
+      x_mm: 25.0
+      y_mm: 1759.05
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u41
+      kind: other
+      label: Clip engagement zone U41
+      x_mm: 25.0
+      y_mm: 1803.5
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u42
+      kind: other
+      label: Clip engagement zone U42
+      x_mm: 25.0
+      y_mm: 1847.95
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u43
+      kind: other
+      label: Clip engagement zone U43
+      x_mm: 25.0
+      y_mm: 1892.4
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u44
+      kind: other
+      label: Clip engagement zone U44
+      x_mm: 25.0
+      y_mm: 1936.85
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u45
+      kind: other
+      label: Clip engagement zone U45
+      x_mm: 25.0
+      y_mm: 1981.3
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u46
+      kind: other
+      label: Clip engagement zone U46
+      x_mm: 25.0
+      y_mm: 2025.75
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u47
+      kind: other
+      label: Clip engagement zone U47
+      x_mm: 25.0
+      y_mm: 2070.2
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed
+    - id: clip-u48
+      kind: other
+      label: Clip engagement zone U48
+      x_mm: 25.0
+      y_mm: 2114.65
+      w_mm: 26.0
+      h_mm: 33.0
+      tol_mm: 10
+      conf: estimate
+      note: tray clip size/height from LP2357 Fig. 4; clip zone at every U assumed

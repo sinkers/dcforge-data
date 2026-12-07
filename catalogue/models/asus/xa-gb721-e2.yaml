@@ -1,0 +1,146 @@
+schema: sd-dc/equipment@0.2
+id: asus-xa-gb721-e2
+category: it.rack.nvl
+vendor: ASUS
+model: XA GB721-E2
+family: ASUS AI POD
+part_numbers: []
+aliases: ["ASUS AI POD"]
+platform: gb300-nvl72
+cooling_variant: hybrid
+form: "48RU NVIDIA MGX rack (integrated)"
+status: shipping
+announced: null
+description: >-
+  ASUS AI POD with NVIDIA GB300 NVL72: 48RU NVIDIA MGX-compliant rack with 18 XA NMB3N-E1 1U compute trays (2
+  GB300 superchips, 4 CX-8 800G OSFP each), 9 NVIDIA NVLink switch trays, 6 or 8 x 33 kW power shelves (8 for
+  6+2), 1400 A rear busbar, rack manifold, 4 NVLink cable cartridges, 2 (+1 optional) SN2201 1GbE switches. PG25
+  liquid cooling via FD83 couplings to a liquid-to-air sidecar or liquid-to-liquid CDU. U positions from UM 2.5
+  cabling tables.
+lod: 100
+public: true
+confidence: derived
+
+ru: 48
+mount: floor
+envelope_mm: {w: 600, d: 1159, h: 2300}
+depth_mm: 1159
+weight_kg: {v: 1600, conf: published, note: "~1,600 kg net; ~1,900 kg gross"}
+power:
+  nameplate_kw: {v: 198, conf: derived, note: "power-shelf capacity, not rack draw: 6 x 33 kW active shelves (6+2). ASUS publishes no rack max/typical power"}
+  typical_kw: null
+  basis: "derived from 6 x 33 kW power shelves; capacity not consumption"
+  psu: {count: 8, rating_w: 33000, redundancy: "6+2 (8 shelves) or 6 shelves without redundancy"}
+cooling: {method: hybrid, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: "B300 (GB300 superchip)", count: 72, hbm_gb: 288, tdp_w: null, note: "per-GPU HBM derived from per-superchip memory in UM 1.2.1 / 2 GPUs"}
+ports:
+  - {group: east-west, count: 72, speed_gbps: 800, connector: OSFP, nic: "ConnectX-8 (4 per compute tray x 18)", fabric_role: compute}
+  - {group: north-south, count: 18, speed_gbps: 400, connector: null, nic: "BlueField-3 B3240 (1 per compute tray)", fabric_role: converged}
+  - {group: bmc, count: null, speed_gbps: 1, connector: RJ45, nic: "rack SN2201 switches aggregate tray BMC/BF3 BMC/PXE", fabric_role: oob}
+contains:
+  - {item: asus-xa-nmb3n-e1, qty: 18, u: [37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 18, 17, 16, 15, 14, 13, 12, 11], note: "1U compute tray, 2 superchips per tray; 10 above and 8 below the NVLink switch trays"}
+  - {item: nvidia-nvlink-switch-tray, qty: 9, u: [27, 26, 25, 24, 23, 22, 21, 20, 19], note: "NVIDIA NVLink switch tray"}
+  - {item: nvidia-sn2201, qty: 2, u: [46, 45], note: "1GbE BMC/BF3 management switches; optional third SN2201 as OS switch"}
+  - {item: asus-33kw-power-shelf, qty: 8, u: [42, 41, 40, 39, 9, 8, 7, 6], note: "6 standard + 2 optional (6+2); 1U each"}
+  - {item: rack-busbar-1400a, qty: 1, note: "rear 1400 A busbar"}
+  - {item: rack-manifold, qty: 1, note: "liquid manifold"}
+  - {item: nvidia-cable-cartridge, qty: 4, note: "rear NVLink spine cartridges"}
+
+physical:
+  src: [um]
+  conf: published
+  overall: {w_mm: 600, d_mm: 1159, h_mm: 2300, note: "UM 1.1.1 'Dimensions 2300mm x 600mm x 1159mm' (with casters); read as H x W x D"}
+  weight:
+    net_kg: {v: 1600, conf: published, note: "UM V6 PDF p.12 (printed p.1-2) 1.1.1 'Net weight ~1,600kg'; dry by inference: ships with only 'a residual amount of nitrogen gas and PG25 coolant which must be removed' (2.1.2, printed p.2-10)"}
+    shipping_kg: {v: 1900, conf: published, note: "'Gross weight ~1,900kg' (crated)"}
+    operating_kg: {v: null, conf: not_published, src: [um], note: "coolant volume not published; tray flow 'Up to 8 LPM @ 45°C' (1.2.1)"}
+    coolant_l: {v: null, conf: not_published, src: [um]}
+    components_kg: {v: {compute_tray_net: 28, compute_tray_gross: 32}, conf: published, note: "XA NMB3N-E1 tray, UM PDF p.15 (printed p.1-5) 1.2.1 'Net weight 28kg / Gross weight 32kg'; datasheets (2025-05-12, 2025-09-04) say 'Gross Weight 28 kg' - conflict, manual preferred"}
+    basis: "UM 1.1.1 'Net weight ~1,600kg / Gross weight ~1,900kg / Dimensions 2300mm x 600mm x 1159mm (with casters)'"
+    lift: "shipped in crate with ramp; 4 persons to slide rack down ramp (UM 2.1.1)"
+  floor_load:
+    footprint_mm: {w: 600, d: 1159}
+    footprint_m2: 0.695
+    distributed_kg_m2: {v: 2301, conf: derived, note: "1600 / (0.600 x 1.159) = 2301 kg/m2 dry (22.6 kPa), footprint only"}
+    supports: {count: 4, kind: caster+leveller, conf: estimate, note: "dimensions quoted 'with casters'"}
+    point_load_kg: {v: 533, conf: derived, note: "1600 / 3 (NVIDIA DG-11301-001 Table 17 convention); /4 = 400 kg"}
+    required_floor_kg_m2: {v: null, conf: not_published, src: [um]}
+    seismic: {v: "seismic brackets fitted for shipping, removed at unboxing (UM 2.1.1 step 9); no in-service bracing figure", conf: published}
+  shipping: {pallet: "crate with ramp door, seismic brackets (UM 2.1.1)"}
+  rack:
+    standard: MGX rack
+    rack_depth_min_mm: null
+electrical:
+  src: [um]
+  conf: published
+  max_system_w: {v: null, conf: not_published, src: [um]}
+  busbar: {voltage_v: {v: 50, note: "tray input 50 V via rack busbar"}, kind: NVL, current_a: 1400}
+  power_shelf: {item: asus-33kw-power-shelf, count: 8, redundancy: "6+2 (8 shelves) or 6 (N)"}
+  psu:
+    input_v: {v: null, conf: not_published, src: [um], note: "power-shelf AC input voltage/inlet not given in UM"}
+thermal:
+  src: [um]
+  conf: published
+  cooling_method: hybrid
+  airflow: front-to-rear
+  inlet_c: {min: 10, max: 40, note: "compute tray operating temperature (UM 1.2.1)"}
+  ashrae_class: {v: null, conf: not_published, src: [um]}
+  liquid:
+    coolant: PG25
+    supply_c: {min: 25, max: 40, note: "compute tray inlet coolant temperature"}
+    flow_lpm: {nominal: {v: 144, conf: derived, note: "18 trays x up to 8 LPM @ 45 C per tray; excludes NVLink switch trays"}}
+    max_pressure_kpa: {v: 500, note: "5 bar (72 psi) max operating pressure, compute tray"}
+    heat_to_liquid_pct: {v: null, conf: not_published, src: [um]}
+    connectors:
+      - {id: lq-supply, type: "FD83 coupling (blue inlet hose)", location: rear}
+      - {id: lq-return, type: "FD83 coupling (red outlet hose)", location: rear}
+      - {id: lq-drain, type: "UQD04 quick-disconnect outlet (drain), x2 left/right", location: rear}
+    cdu: "connects to liquid-to-air sidecar CDU or liquid-to-liquid in-line CDU (UM 2.1.3)"
+    cooled_components: [GPU, CPU]
+compute:
+  cpu: {model: "NVIDIA Grace (in GB300)", count: 36}
+  gpu_interconnect: {kind: NVLink 5, switch: "9 NVLink switch trays"}
+management:
+  src: [um]
+  conf: published
+  bmc: {type: "per tray (ASMB11-iKVM optional on compute tray)", redfish: {supported: true}, default_credentials: {v: fixed-default, note: "UM 4.1: BMC console default username sysadmin / password superuser"}}
+faces:
+  front:
+    src: [um]
+    inventory:
+      - {kind: other, label: "NVIDIA SN2201 1GbE switch (BMC/BF3 mgmt)", count: 2}
+      - {kind: other, label: "NVIDIA SN2201 1GbE switch (optional, OS)", count: 1}
+      - {kind: psu, label: "33kW power shelf (3 + 1 optional, upper)", count: 4}
+      - {kind: module_bay, label: "XA NMB3N-E1 compute tray (upper)", count: 10}
+      - {kind: module_bay, label: "NVIDIA NVLink switch tray", count: 9}
+      - {kind: module_bay, label: "XA NMB3N-E1 compute tray (lower)", count: 8}
+      - {kind: psu, label: "33kW power shelf (3 + 1 optional, lower)", count: 4}
+    figure: {src: um, ref: "1.1.2 Front view", url: "https://dlcdnets.asus.com/pub/ASUS/server/XA%20GB721-E2/Manual/E28914_XA_GB721-E2_UM_V6_WEB.pdf", orthographic: true, labelled: true}
+  rear:
+    src: [um]
+    inventory:
+      - {kind: other, label: "1400A rack busbar", count: 1}
+      - {kind: other, label: "NVIDIA cable cartridges", count: 4}
+      - {kind: liquid_connector, label: "Air vent valves (left/right)", count: 2}
+      - {kind: liquid_connector, label: "Quick disconnect outlets (drain, UQD04)", count: 2}
+      - {kind: liquid_connector, label: "Inlet (blue) / outlet (red) hoses with FD83 couplings", count: 2}
+    figure: {src: um, ref: "1.1.3 Rear view; 2.1.2 coolant system figures", url: "https://dlcdnets.asus.com/pub/ASUS/server/XA%20GB721-E2/Manual/E28914_XA_GB721-E2_UM_V6_WEB.pdf", orthographic: true, labelled: true}
+liquid_ports:
+  - {name: supply, type: FD83, direction: in, face: rear}
+  - {name: return, type: FD83, direction: out, face: rear}
+geometry:
+  cad: [{format: STEP, url: null, access: none, note: "no CAD/BIM on ASUS support download list 2026-12-06"}]
+  bim: []
+  viewer: []
+  drawings:
+    - {title: "Rack front view with tray stack labels; rear view", src: um, ref: "1.1.2, 1.1.3", orthographic: true, labelled: true}
+    - {title: "Management cabling port maps (SN2201 to tray U positions)", src: um, ref: "2.5", orthographic: false, labelled: true}
+  photos: []
+commercial:
+  list_price: {v: null, conf: not_published}
+compliance:
+  certifications: []
+  nvidia_certified: null
+sources:
+  - {key: um, kind: user_guide, title: "XA GB721-E2 User Manual (English)", url: "https://dlcdnets.asus.com/pub/ASUS/server/XA%20GB721-E2/Manual/E28914_XA_GB721-E2_UM_V6_WEB.pdf", version: "E28914 V6", date: 2026-11-10, accessed: 2026-12-06, public: true}
+  - {key: redfish, kind: other, title: "XA GB721-E2 BMC Redfish API manual", url: "https://dlcdnets.asus.com/pub/ASUS/server/XA%20GB721-E2/Manual/E27713_XA_GB721-E2_BMC_Redfish_API_v0.02_WEB.pdf", version: "E27713 v0.02", date: 2026-01-09, accessed: 2026-12-06, public: true}

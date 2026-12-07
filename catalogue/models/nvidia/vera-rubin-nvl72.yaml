@@ -1,0 +1,179 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: nvidia-vera-rubin-nvl72
+category: it.rack.nvl
+vendor: NVIDIA
+model: Vera Rubin NVL72 (rack)
+family: Vera Rubin
+part_numbers: []
+aliases: []
+platform: vr-nvl72
+cooling_variant: dlc
+form: 48U MGX rack (third-generation MGX NVL72 design; RA sample layouts use the 'MGX 1.2' liquid-cooled DC-busbar rack)
+status: shipping
+announced: '2026-03-16'
+description: 'Rack-scale system: 18 compute trays (each 2 Vera CPUs + 4 Rubin GPUs, 8 ConnectX-9 SuperNICs, 1 BlueField-4 B4240V), 9 NVLink 6 switch trays
+  (4 NVSwitch ASICs each), 2 SN2201 OOB switches on the DC busbar, four 110 kW power shelves (six 18.3 kW PSUs each). NVIDIA markets it as a ''Rack-Scale
+  Agentic AI Supercomputer''; the Vera Rubin NVL72 RA uses it for training, inference and agentic AI. Rack TDP ''up to 227kW''.'
+lod: 0
+public: true
+confidence: published
+ru: 48
+mount: floor
+envelope_mm:
+  v: null
+  conf: not_published
+  src:
+  - nv-vr-ra-sys
+  - nv-vr-page
+  note: rack dimensions not in the RA or product page
+weight_kg:
+  v: null
+  conf: not_published
+  src:
+  - nv-vr-ra-sys
+  - nv-vr-page
+  - ocp-mgx12
+  - lp2527
+  note: 'No vendor whole-rack figure (NVIDIA VR RA system and data-centre pages, DGX VR user guide 2026-11-05, Lenovo LP2527 checked 2026-12-07).
+    Ceilings: OCP MGX 1.2 rack "supports an IT payload up to 4000lbs" (1,814 kg, p.17 5.2); Vertiv MGX v1.2 rack static rating 1,815 kg.
+    Lenovo LP2527 p.33: empty 48U MGX rack 185 kg, compute tray 29 kg, switch tray 17 kg. Third-party ~4,000 lb (Hashrate Index 2026-03-20,
+    TIKR/SemiAnalysis 2026-11-20) - unsourced, not adopted. Plan at 1,814 kg payload + 185 kg rack = ~2,000 kg (allowance) until published.'
+physical:
+  weight:
+    net_kg: {v: null, conf: not_published, src: [lp2527, ocp-mgx12]}
+    rack_empty_kg: {v: 185, conf: published, src: [lp2527]}
+    components_kg: {v: {compute_tray: 29, nvlink_switch_tray: 17, mgmt_switch_sn2201: 11.39}, conf: published, src: [lp2527]}
+  floor_load:
+    footprint_mm: {w: 600, d: 1068}
+    footprint_m2: 0.641
+    distributed_kg_m2: {v: 3120, conf: allowance, note: "(1814 + 185) / 0.6408 = 3,120 kg/m2 (30.6 kPa) at the MGX 1.2 payload ceiling"}
+    point_load_kg: {v: 666, conf: allowance, note: "1999 / 3"}
+    rack_rating_kg: {v: 1815, conf: published, src: [vertiv-mgx], note: "Vertiv MGX v1.2 'for Vera Rubin designs' static load rating 1815 kg"}
+    seismic: 'OCP MGX 1.2 5.2.2 keeps the ORv3 rear hole pattern for seismic bracing'
+power:
+  nameplate_kw:
+    v: 227
+    conf: published
+    src:
+    - nv-vr-ra-sys
+    note: 'RA: ''The rack requires up to 227kW Thermal Design Power'''
+  typical_kw: null
+  basis: RA rack TDP 227 kW. Power-shelf capacity 4 x 110 kW = 440 kW (derived); shelf redundancy not published.
+  psu:
+    count: 24
+    rating_w: 18300
+    redundancy: null
+    note: four 110 kW power shelves, each with six 18.3 kW PSUs plus bulk capacitors (RA)
+cooling:
+  method: dlc
+  airflow: null
+  liquid_fraction:
+    v: null
+    conf: not_published
+    src:
+    - nv-vr-ra-sys
+    note: RA says 'liquid cooled'; product page lists 45 C inlet without tying it to a column
+  note: integrated tray-level and rack-level leak detection (RA)
+gpus:
+  model: Rubin (2 dies per package)
+  count: 72
+  hbm_gb: 288
+  tdp_w:
+    v: null
+    conf: not_published
+    src:
+    - nv-vr-ra-sys
+ports:
+- group: east-west
+  count: 144
+  speed_gbps: 800
+  connector: OSFP (dual-port 1.6T cages, 72 cages)
+  nic: ConnectX-9
+  fabric_role: compute
+  note: 18 trays x 8 x 800GbE, 4 per plane per tray (RA logical architecture)
+- group: north-south
+  count: 36
+  speed_gbps: 400
+  connector: QSFP112
+  nic: BlueField-4 B4240V (18 dual-port)
+  fabric_role: converged
+- group: bmc
+  count: 63
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+  note: 36 from trays (host BMC + DPU BMC) + 27 from 9 NVLink switch trays (3 each); RA BOM lists 67 Cat6 per rack incl. the in-rack switches
+contains:
+- item: nvidia-vera-rubin-compute-tray
+  qty: 18
+  u: null
+- item: NVLink 6 switch tray (4 NVSwitch ASICs, 288 ports, NVOS)
+  qty: 9
+  u: null
+- item: 110 kW power shelf (6 x 18.3 kW PSU)
+  qty: 4
+  u: null
+- item: nvidia-sn2201
+  qty: 2
+  u: null
+  note: DC-powered from the busbar in this rack
+contains_note: U positions not published in the RA.
+compute:
+  src:
+  - nv-vr-page
+  - nv-vr-ra-sys
+  conf: published
+  cpu:
+    model: Vera (88 Olympus cores, 176 threads)
+    count: 36
+  memory:
+    max_gb: 54000
+    type: LPDDR5X SOCAMM
+    note: 54 TB per rack
+  gpu_interconnect:
+    kind: NVLink 6
+    note: 'product page: 216 TB/s rack, 3 TB/s per GPU; RA logical page: 3600 GB/s bi-directional per GPU; RA system page: 216 TB/s aggregate (figures as
+      published)'
+  hbm_total: 20.7 TB HBM4, 1,400 TB/s (product page)
+  perf: 3,600 PF NVFP4 inference (sparse), 2,520 PF NVFP4 training (dense) (product page)
+workload_roles:
+- training
+- prefill
+- decode
+- agentic-inference
+sources:
+- {key: ocp-mgx12, kind: spec_sheet_pdf, title: "OCP MGX Accelerated Computing Rack and Trays Specification 1.2.0", url: "https://www.opencompute.org/wp-content/uploads/2026/10/MGX-Accelerated-Computing-Rack-and-Trays-Specification-1.2.0-Final.pdf", version: "1.2.0", date: 2026-10-06, accessed: 2026-12-07, public: true, note: "p.17 5.2 IT payload up to 4000 lb; p.18 5.2.2 seismic; p.37 busbar 31 kg"}
+- {key: lp2527, kind: product_guide, title: "Lenovo NVIDIA Vera Rubin NVL72 Product Guide (LP2527)", url: "https://lenovopress.lenovo.com/lp2527.pdf", date: 2026-12-02, accessed: 2026-12-07, public: true, note: "p.33 rack 185 kg; p.12/33 trays"}
+- {key: vertiv-mgx, kind: datasheet, title: "Vertiv Open Rack MGX data sheet SL-80496", url: "https://www.vertiv.com/49912c/globalassets/shared/vertiv-mgxrack_data-sheet_emea_english_sl-80496_rev0426.pdf", version: "Rev.01-10/26", accessed: 2026-12-07, public: true, note: "p.3 MGX v1.2 static 1815 kg"}
+- key: nv-vr-ra-sys
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: System Hardware'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-logical
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Network Logical Architecture'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/network-logical-architecture
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-dc
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Data Center Design'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/data-center-design
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-page
+  kind: product_page
+  title: NVIDIA Vera Rubin NVL72 product page
+  url: https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/
+  accessed: '2026-12-07'
+  public: true
+- key: nv-gtc26-pr
+  kind: press
+  title: NVIDIA Vera Rubin Opens Agentic AI Frontier (press release, GTC 2026)
+  date: '2026-03-16'
+  url: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Vera-Rubin-Opens-Agentic-AI-Frontier/
+  accessed: '2026-12-07'
+  public: true

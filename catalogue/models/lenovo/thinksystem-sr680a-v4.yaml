@@ -1,0 +1,1327 @@
+schema: sd-dc/equipment@0.2
+id: lenovo-thinksystem-sr680a-v4
+category: it.gpu_server
+vendor: Lenovo
+model: ThinkSystem SR680a V4
+family: ThinkSystem V4
+part_numbers:
+- 7DMKCTO1WW
+aliases:
+- SR680a V4
+- 7DMK
+platform: hgx-b300
+cooling_variant: air
+form: 8U chassis
+status: shipping
+announced: null
+description: 'Air-cooled 8U HGX B300 NVL8 server: 2x Intel Xeon 6700P (Granite Rapids, up to 350 W), 32 DDR5 RDIMM slots, eight B300 1100 W SXM
+  GPUs (288 GB HBM3e each) with eight ConnectX-8 switches integrated on the GPU board feeding 8x front OSFP 800 Gb/s cages, 4x front PCIe 5.0
+  x16 FHHL slots + 1 OCP 3.0 slot, 8x front 2.5in NVMe bays, 2x front hot-swap M.2. All cabled I/O is at the FRONT (rear has only 8 PSUs and 15
+  fans). Eight hot-swap PSUs: 3200 W AC (C20 inlet, N+1) or 3800 W HVAC/HVDC (Anderson 2007G inlet, N+1 or N+N above 249 Vac). XClarity Controller
+  3 (XCC3, AST2600) with Redfish. Lenovo does not publish a maximum system power figure; it points to the DCSC configurator and Lenovo Capacity
+  Planner.'
+lod: 100
+public: true
+confidence: derived
+ru: 8
+mount: rack
+envelope_mm:
+  w: 447
+  d: 924
+  h: 351
+depth_mm: 924
+weight_kg: 124.7
+power:
+  nameplate_kw:
+    v: 16.0
+    conf: derived
+    src:
+    - lp2264
+    note: 'upper bound, not a vendor max: 3200 W AC PSUs are N+1 with 6 installed, so the system load cannot exceed 5 x 3200 W = 16.0 kW. Lenovo
+      publishes no max system power (use Capacity Planner / DCSC).'
+  typical_kw:
+    v: null
+    conf: not_published
+    src:
+    - lp2264
+  basis: derived PSU-capacity bound (6x 3200 W N+1); vendor max not published
+  psu:
+    count: 8
+    rating_w: 3200
+    redundancy: N+1 (3200 W AC); N+1 or N+N (3800 W HVAC/HVDC)
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B300 SXM (HGX B300 NVL8)
+  count: 8
+  hbm_gb: 288
+  tdp_w: 1100
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8 (integrated on HGX board)
+  fabric_role: compute
+- group: north-south
+  count: null
+  speed_gbps: null
+  connector: 4x PCIe 5.0 x16 FHHL slots (adapter-dependent, e.g. BlueField-3)
+  fabric_role: converged
+- group: ocp
+  count: 1
+  speed_gbps: null
+  connector: OCP 3.0 slot (PCIe 5.0 x16), adapter-dependent
+  fabric_role: management
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - lp2264
+  conf: published
+  body:
+    w_mm: 447
+    d_mm: 924
+    h_mm: 351
+  overall:
+    w_mm: 483
+    d_mm:
+      v: 988
+      conf: derived
+      note: Ze 71 mm (forwardmost feature to flange) + Zc 917 mm (flange to PSU handle)
+    h_mm: 351
+  depth_breakdown:
+    behind_flange_mm: 889
+    front_of_flange_mm: 35
+    handles_mm:
+      v: 28
+      conf: derived
+      note: Zc 917 - Zb 889
+    bezel_mm:
+      v: 36
+      conf: derived
+      note: Ze 71 - Zd 35 (forwardmost feature beyond flange)
+  depth_note: 'Table 35: Xa 483 (over EIA flanges), Xb 447 (rail mating), Xc 447, Ya 351, Za 861 (flange to rearmost I/O surface), Zb 889 (flange
+    to rear of body), Zc 917 (flange to PSU handle), Zd 35 (front of flange to flange mating surface), Ze 71 (forwardmost feature to flange)'
+  weight:
+    net_kg: 124.7
+    max_config_kg: 124.7
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - lp2264
+    lift: on-site material lift required for single-person service (Genie Lift GL-8 option 4XF7B02087)
+  shipping:
+    w_mm: 600
+    d_mm: 1200
+    h_mm: 740
+    pallet: null
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: ThinkSystem Toolless Fixed Rail Kit (L-shaped shelf
+      no slide): null
+      part_number: 4XF7A16545
+      feature_code: A4AA
+      type: shelf
+      adjust_mm:
+        min: 613
+        max: 774
+    rack_depth_min_mm: null
+    post_spacing_mm:
+      min: 613
+      max: 774
+    flange_setback_mm:
+      v: 35
+      conf: derived
+      note: chassis front face is Zd = 35 mm in front of the flange mating surface
+    cable_mgmt_arm: not supported
+    max_per_rack: 5 per 42U or 48U rack (vendor configuration rule)
+    note: rail length 613 mm closed; flange thickness 2.0-3.3 mm; square or round holes; in-rack maintenance not supported; lift handles (AUMY)
+      CTO
+electrical:
+  src:
+  - lp2264
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - lp2264
+    note: Lenovo directs to DCSC / Capacity Planner
+  typical_system_w:
+    v: null
+    conf: not_published
+    src:
+    - lp2264
+  psu:
+    count: 8
+    count_options:
+    - 6
+    - 8
+    rating_w: 3200
+    rating_by_input:
+    - input: 200 Vac (3200 W AC PSU 4P57A89417)
+      w: 2700
+    - input: 230-240 Vac (3200 W AC PSU)
+      w: 3200
+    - input: 100-127 Vac
+      w: null
+      note: not supported in this server (115 V column = No)
+    - input: 200 Vac (3800 W HVAC/HVDC PSU 4P57B06189)
+      w: 2900
+    - input: 230 Vac / 240 Vdc (3800 W PSU)
+      w: 3200
+    - input: 277 Vac / 336-380 Vdc (3800 W PSU)
+      w: 3800
+    efficiency: 80 PLUS Titanium
+    redundancy: 'N+1 (3200 W AC, 6 or 8 PSUs); 3800 W HVAC: N+1, or N+N with 8 PSUs and input above 249 Vac / 260 Vdc'
+    redundancy_note: field upgrade from 3200 W to 3800 W PSUs not supported; zero-output (cold redundancy) mode not supported
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    input_v_alt: '3800 W PSU: 200-277 Vac or 240-380 Vdc'
+    phase: 1ph
+    inlet: iec-60320-c20
+    cord_connector: C19
+    inlet_alt:
+      psu: 3800 W HVAC/HVDC
+      inlet: Anderson 2007G
+      cords: C20-to-2007G jumper (CGHL 2 m, CGHM 3 m) or 2316G-to-2007G line cord
+    inlets_per_psu: 1
+    max_input_a: 15.3
+    input_current_note: '3200 W: 15 A @200 V, 15.3 A @230 V, 14.5 A @240 V; 3800 W: 16 A @200 V, 15.3 A @230 V, 14.4 A @277 V, 10.9 A @380 Vdc'
+    per_psu_draw_w:
+      at_max:
+        v: 2286
+        conf: derived
+        note: 16.0 kW bound / 7 active PSUs (8 installed, one failed); 2000 W with all 8 sharing
+  power_cords_supplied: model dependent; CTO can deselect. C19-C20 rack jumpers 4L67A86677..81 (0.5-4.3 m)
+thermal:
+  src:
+  - lp2264
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_cfm:
+    max: 1777
+    note: all fans at full speed
+  inlet_c:
+    min: 10
+    max: 35
+  inlet_derating: 1 C per 300 m above 900 m; max altitude 3050 m
+  humidity: 8-80 % RH, max dew point 21 C (A2)
+  ashrae_class: A2
+  acoustics:
+    v: null
+    conf: not_published
+    src:
+    - lp2264
+  fans:
+    count: 21
+    redundancy: N+1 rotor
+    hot_swap: true
+    location: front and rear
+    note: 6x front 60 mm dual-rotor (CPU shuttle, 20.9k rpm peak) + 15x rear 80 mm dual-rotor (GPU, 19.5k rpm peak) + 1 fan in each PSU
+compute:
+  cpu:
+    model: Intel Xeon 6700P (Granite Rapids), up to 86 cores
+    count: 2
+    tdp_w: 350
+  memory:
+    dimm_slots: 32
+    max_gb: 4096
+    type: DDR5-6400 RDIMM (1DPC), 5200 at 2DPC
+  gpu_interconnect:
+    kind: NVLink 5 (HGX B300 NVL8)
+    bandwidth_gbps: 1800
+  storage:
+    os: 2x M.2 hot-swap, front, integrated RAID
+    data: 8x 2.5in PCIe 5.0 NVMe hot-swap (max 122.88 TB)
+    bays:
+    - form: 2.5in U.2/U.3 NVMe
+      count: 8
+      face: front
+    - form: M.2 hot-swap
+      count: 2
+      face: front
+  nics:
+  - model: ConnectX-8 (integrated on HGX B300 board)
+    count: 8
+    ports_each: 1
+    speed_gbps: 800
+    connector: OSFP
+    form: integrated
+  dpus:
+  - model: adapter-dependent in 4x front FHHL slots (e.g. BlueField-3 B3220/B3240 per DCSC)
+    count: null
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 4
+    face: front
+  - gen: 5
+    lanes: 16
+    form: OCP 3.0
+    count: 1
+    face: front
+management:
+  src:
+  - lp2264
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: XClarity Controller 3 (XCC3), XCC3 Premier included
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: front
+      speed: 1000base-t
+    shared_nic:
+      v: true
+      note: OCP slot can share a port with XCC (NC-SI) per Lenovo OCP adapter notes; dedicated front RJ45 standard
+    default_credentials:
+      v: fixed-default
+      conf: published
+      src:
+      - xcc3-login
+      note: XCC ships with user USERID / PASSW0RD (zero), Supervisor; Lenovo advises change; forced change depends on account policy. Network
+        access tag (pull-out tab) carries MAC/network info, not a unique password.
+    credential_label: 'front information pull-out tab (network access tag): MAC address and network data'
+  buttons:
+  - 'front operator panel: power button with LED, ID button with LED'
+  leds:
+  - 'front operator panel: power (green), ID (blue), system error (yellow), OCP network (green); 3x status LEDs by mgmt port; PSU: output/fault
+    and input LEDs'
+  front_panel_display: pull-out LCD diagnostics panel (status, alerts, VPD, XCC network info)
+faces:
+  front:
+    src:
+    - lp2264
+    inventory:
+    - kind: port
+      label: OSFP 800G cages to ConnectX-8 GPU Direct switches
+      count: 8
+    - kind: pcie_slot
+      label: PCIe 5.0 x16 FHHL slots
+      count: 4
+    - kind: ocp_slot
+      label: OCP slot (PCIe 5.0 x16)
+      count: 1
+    - kind: drive_bay
+      label: 2.5in hot-swap NVMe
+      count: 8
+    - kind: drive_bay
+      label: hot-swap M.2
+      count: 2
+    - kind: fan
+      label: front hot-swap fans
+      count: 6
+    - kind: port
+      label: Mgmt RJ45 (XCC)
+      count: 1
+    - kind: usb
+      label: USB 3 (5 Gb/s), one for XCC access
+      count: 4
+      note: figure shows 2 by VGA + 2 below OCP
+    - kind: video
+      label: VGA (figure) / Mini DisplayPort (spec table)
+      count: 1
+      note: figure label and spec table disagree
+    - kind: led
+      label: status LEDs
+      count: 3
+    - kind: label
+      label: pull-out info tab (network access tag)
+      count: 1
+    - kind: display
+      label: pull-out LCD diagnostics panel
+      count: 1
+    figure:
+      ref: Front view (callouts 1-12) + integrated diagnostics panel
+      url: https://pubs.lenovo.com/sr680a-v4/sr680av4-165-fv-450.png
+      url_detail: https://pubs.lenovo.com/sr680a-v4/sr680av4-168-led-250.png
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 3.7069
+        y: 3.7179
+      scale_ref: body between ears 1657 px = 447 mm; height 1305 px = 351 mm
+      check: over ears 485.8 mm vs Xa 483 (+2.8); OSFP cage 23.7 mm (~23); bay pitch 17.8 mm; aniso 0.3 %
+      source:
+        key: lnv-pubs-front
+        title: 'ThinkSystem SR680a V4 User Guide: Front view'
+        url: https://pubs.lenovo.com/sr680a-v4/server_front_view
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: scaled-figure
+    tol_mm: 2
+    src_3d: catalogue/models3d/specs/lenovo-thinksystem-sr680a-v4.yaml
+    zones:
+    - id: z-fans
+      kind: fan_zone
+      label: Front fan cage (6x 60 mm)
+      x_mm: 223.8
+      y_mm: 308.0
+      w_mm: 425.4
+      h_mm: 75.3
+    - id: z-io
+      kind: io_zone
+      label: 'CPU shuttle I/O: OCP, VGA, USB, XCC, PCIe, M.2, diagnostics'
+      x_mm: 223.5
+      y_mm: 207.1
+      w_mm: 447.0
+      h_mm: 126.4
+    - id: z-drives
+      kind: drive_zone
+      label: 2.5in NVMe bays 0-7
+      x_mm: 84.2
+      y_mm: 185.8
+      w_mm: 147.8
+      h_mm: 81.3
+    - id: z-osfp
+      kind: io_zone
+      label: OSFP cages 9-16 (GPU board ConnectX-8)
+      x_mm: 223.0
+      y_mm: 114.2
+      w_mm: 343.4
+      h_mm: 44.4
+    - id: z-gpu
+      kind: zone
+      label: GPU tray front (perforated intake)
+      x_mm: 223.5
+      y_mm: 70.6
+      w_mm: 447.0
+      h_mm: 141.2
+    features:
+    - id: fan1
+      kind: fan
+      label: Front fan 1 (60 mm dual-rotor)
+      x_mm: 53.0
+      y_mm: 307.3
+      w_mm: 63.9
+      h_mm: 65.9
+      tol_mm: 2
+      note: numbering left-to-right assumed; the figure does not number the fans
+    - id: fan2
+      kind: fan
+      label: Front fan 2 (60 mm dual-rotor)
+      x_mm: 121.3
+      y_mm: 307.3
+      w_mm: 63.9
+      h_mm: 65.9
+      tol_mm: 2
+      note: numbering left-to-right assumed; the figure does not number the fans
+    - id: fan3
+      kind: fan
+      label: Front fan 3 (60 mm dual-rotor)
+      x_mm: 189.5
+      y_mm: 307.3
+      w_mm: 63.9
+      h_mm: 65.9
+      tol_mm: 2
+      note: numbering left-to-right assumed; the figure does not number the fans
+    - id: fan4
+      kind: fan
+      label: Front fan 4 (60 mm dual-rotor)
+      x_mm: 257.8
+      y_mm: 307.3
+      w_mm: 63.9
+      h_mm: 65.9
+      tol_mm: 2
+      note: numbering left-to-right assumed; the figure does not number the fans
+    - id: fan5
+      kind: fan
+      label: Front fan 5 (60 mm dual-rotor)
+      x_mm: 326.0
+      y_mm: 307.3
+      w_mm: 63.9
+      h_mm: 65.9
+      tol_mm: 2
+      note: numbering left-to-right assumed; the figure does not number the fans
+    - id: fan6
+      kind: fan
+      label: Front fan 6 (60 mm dual-rotor)
+      x_mm: 394.3
+      y_mm: 307.3
+      w_mm: 63.9
+      h_mm: 65.9
+      tol_mm: 2
+      note: numbering left-to-right assumed; the figure does not number the fans
+    - id: diag-panel
+      kind: display
+      label: Integrated diagnostics panel (pull-out LCD)
+      x_mm: 397.6
+      y_mm: 261.3
+      w_mm: 64.2
+      h_mm: 11.6
+      callout: '2'
+      tol_mm: 2
+    - id: pwr
+      kind: button
+      label: Power button with power status LED
+      x_mm: 377.4
+      y_mm: 261.2
+      w_mm: 12.7
+      h_mm: 7.0
+      shape: obround
+      z_mm: 1
+      colour: green
+      callout: F2-1
+      tol_mm: 2
+    - id: led-net
+      kind: led
+      label: Network activity LED
+      x_mm: 385.8
+      y_mm: 261.2
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: green
+      callout: F2-2
+      tol_mm: 2
+    - id: id-btn
+      kind: button
+      label: System ID button with ID LED
+      x_mm: 398.2
+      y_mm: 261.2
+      w_mm: 5.4
+      h_mm: 5.4
+      z_mm: 1
+      colour: blue
+      callout: F2-3
+      tol_mm: 2
+    - id: led-err
+      kind: led
+      label: System error LED
+      x_mm: 407.1
+      y_mm: 261.2
+      w_mm: 3.0
+      h_mm: 3.0
+      colour: yellow
+      callout: F2-4
+      tol_mm: 2
+    - id: m2-0
+      kind: drive_bay
+      label: M.2 bay 0
+      x_mm: 375.5
+      y_mm: 234.8
+      w_mm: 36.1
+      h_mm: 19.4
+      callout: '3'
+      tol_mm: 2
+    - id: m2-1
+      kind: drive_bay
+      label: M.2 bay 1
+      x_mm: 413.8
+      y_mm: 234.8
+      w_mm: 36.1
+      h_mm: 19.4
+      callout: '3'
+      tol_mm: 2
+    - id: pcie2
+      kind: pcie_slot
+      label: PCIe 5.0 x16 FHHL slot 2
+      x_mm: 268.7
+      y_mm: 209.9
+      w_mm: 13.5
+      h_mm: 103.0
+      callout: '4'
+      tol_mm: 2
+    - id: pcie3
+      kind: pcie_slot
+      label: PCIe 5.0 x16 FHHL slot 3
+      x_mm: 289.2
+      y_mm: 209.9
+      w_mm: 13.5
+      h_mm: 103.0
+      callout: '4'
+      tol_mm: 2
+    - id: pcie4
+      kind: pcie_slot
+      label: PCIe 5.0 x16 FHHL slot 4
+      x_mm: 309.7
+      y_mm: 209.9
+      w_mm: 13.5
+      h_mm: 103.0
+      callout: '4'
+      tol_mm: 2
+    - id: pcie5
+      kind: pcie_slot
+      label: PCIe 5.0 x16 FHHL slot 5
+      x_mm: 330.2
+      y_mm: 209.9
+      w_mm: 13.5
+      h_mm: 103.0
+      callout: '4'
+      tol_mm: 2
+    - id: osfp9
+      kind: port
+      label: OSFP 9 (800G, ConnectX-8)
+      x_mm: 78.8
+      y_mm: 109.3
+      w_mm: 23.7
+      h_mm: 10.5
+      connector: osfp
+      callout: '5'
+      tol_mm: 2
+      note: Lenovo labels the cages OSFP 9..16 (LP2264 Fig 2); interfaces[] is empty in the model file
+    - id: osfp10
+      kind: port
+      label: OSFP 10 (800G, ConnectX-8)
+      x_mm: 111.4
+      y_mm: 109.3
+      w_mm: 23.7
+      h_mm: 10.5
+      connector: osfp
+      callout: '5'
+      tol_mm: 2
+      note: Lenovo labels the cages OSFP 9..16 (LP2264 Fig 2); interfaces[] is empty in the model file
+    - id: osfp11
+      kind: port
+      label: OSFP 11 (800G, ConnectX-8)
+      x_mm: 144.1
+      y_mm: 109.3
+      w_mm: 23.7
+      h_mm: 10.5
+      connector: osfp
+      callout: '5'
+      tol_mm: 2
+      note: Lenovo labels the cages OSFP 9..16 (LP2264 Fig 2); interfaces[] is empty in the model file
+    - id: osfp12
+      kind: port
+      label: OSFP 12 (800G, ConnectX-8)
+      x_mm: 176.7
+      y_mm: 109.3
+      w_mm: 23.7
+      h_mm: 10.5
+      connector: osfp
+      callout: '5'
+      tol_mm: 2
+      note: Lenovo labels the cages OSFP 9..16 (LP2264 Fig 2); interfaces[] is empty in the model file
+    - id: osfp13
+      kind: port
+      label: OSFP 13 (800G, ConnectX-8)
+      x_mm: 270.3
+      y_mm: 109.3
+      w_mm: 23.7
+      h_mm: 10.5
+      connector: osfp
+      callout: '5'
+      tol_mm: 2
+      note: Lenovo labels the cages OSFP 9..16 (LP2264 Fig 2); interfaces[] is empty in the model file
+    - id: osfp14
+      kind: port
+      label: OSFP 14 (800G, ConnectX-8)
+      x_mm: 302.9
+      y_mm: 109.3
+      w_mm: 23.7
+      h_mm: 10.5
+      connector: osfp
+      callout: '5'
+      tol_mm: 2
+      note: Lenovo labels the cages OSFP 9..16 (LP2264 Fig 2); interfaces[] is empty in the model file
+    - id: osfp15
+      kind: port
+      label: OSFP 15 (800G, ConnectX-8)
+      x_mm: 335.6
+      y_mm: 109.3
+      w_mm: 23.7
+      h_mm: 10.5
+      connector: osfp
+      callout: '5'
+      tol_mm: 2
+      note: Lenovo labels the cages OSFP 9..16 (LP2264 Fig 2); interfaces[] is empty in the model file
+    - id: osfp16
+      kind: port
+      label: OSFP 16 (800G, ConnectX-8)
+      x_mm: 368.2
+      y_mm: 109.3
+      w_mm: 23.7
+      h_mm: 10.5
+      connector: osfp
+      callout: '5'
+      tol_mm: 2
+      note: Lenovo labels the cages OSFP 9..16 (LP2264 Fig 2); interfaces[] is empty in the model file
+    - id: usb3
+      kind: usb
+      label: USB 3.2 Gen 1 (5 Gb/s) 3
+      x_mm: 171.8
+      y_mm: 194.6
+      w_mm: 7.0
+      h_mm: 12.6
+      orient: vertical
+      connector: usb-a
+      callout: '6'
+      tol_mm: 2
+    - id: usb4
+      kind: usb
+      label: USB 3.2 Gen 1 (5 Gb/s) 4, XCC management
+      x_mm: 171.8
+      y_mm: 172.4
+      w_mm: 7.0
+      h_mm: 12.6
+      orient: vertical
+      connector: usb-a
+      callout: '7'
+      tol_mm: 2
+    - id: bay0
+      kind: drive_bay
+      label: 2.5in NVMe bay 0
+      x_mm: 23.5
+      y_mm: 186.0
+      w_mm: 15.9
+      h_mm: 71.8
+      callout: '8'
+      tol_mm: 2
+    - id: bay1
+      kind: drive_bay
+      label: 2.5in NVMe bay 1
+      x_mm: 41.3
+      y_mm: 186.0
+      w_mm: 15.9
+      h_mm: 71.8
+      callout: '8'
+      tol_mm: 2
+    - id: bay2
+      kind: drive_bay
+      label: 2.5in NVMe bay 2
+      x_mm: 58.9
+      y_mm: 186.0
+      w_mm: 15.9
+      h_mm: 71.8
+      callout: '8'
+      tol_mm: 2
+    - id: bay3
+      kind: drive_bay
+      label: 2.5in NVMe bay 3
+      x_mm: 76.7
+      y_mm: 186.0
+      w_mm: 15.9
+      h_mm: 71.8
+      callout: '8'
+      tol_mm: 2
+    - id: bay4
+      kind: drive_bay
+      label: 2.5in NVMe bay 4
+      x_mm: 94.6
+      y_mm: 186.0
+      w_mm: 15.9
+      h_mm: 71.8
+      callout: '8'
+      tol_mm: 2
+    - id: bay5
+      kind: drive_bay
+      label: 2.5in NVMe bay 5
+      x_mm: 112.4
+      y_mm: 186.0
+      w_mm: 15.9
+      h_mm: 71.8
+      callout: '8'
+      tol_mm: 2
+    - id: bay6
+      kind: drive_bay
+      label: 2.5in NVMe bay 6
+      x_mm: 130.2
+      y_mm: 186.0
+      w_mm: 15.9
+      h_mm: 71.8
+      callout: '8'
+      tol_mm: 2
+    - id: bay7
+      kind: drive_bay
+      label: 2.5in NVMe bay 7
+      x_mm: 148.0
+      y_mm: 186.0
+      w_mm: 15.9
+      h_mm: 71.8
+      callout: '8'
+      tol_mm: 2
+    - id: ocp
+      kind: ocp_slot
+      label: OCP 3.0 slot 1 (PCIe 5.0 x16)
+      x_mm: 95.6
+      y_mm: 252.2
+      w_mm: 77.4
+      h_mm: 17.5
+      callout: '9'
+      tol_mm: 2
+      note: adapter-dependent; the figure shows a 4-port adapter
+    - id: vga
+      kind: video
+      label: VGA
+      x_mm: 169.4
+      y_mm: 253.4
+      w_mm: 18.9
+      h_mm: 9.4
+      connector: vga
+      callout: '10'
+      tol_mm: 2
+      note: LP2264 spec table says Mini DisplayPort; both figures show VGA
+    - id: usb1
+      kind: usb
+      label: USB 3.2 Gen 1 (5 Gb/s) 1
+      x_mm: 197.2
+      y_mm: 259.6
+      w_mm: 13.5
+      h_mm: 5.9
+      connector: usb-a
+      callout: '11'
+      tol_mm: 2
+    - id: usb2
+      kind: usb
+      label: USB 3.2 Gen 1 (5 Gb/s) 2
+      x_mm: 197.2
+      y_mm: 249.9
+      w_mm: 13.5
+      h_mm: 5.9
+      connector: usb-a
+      callout: '11'
+      tol_mm: 2
+    - id: xcc
+      kind: port
+      label: XCC system management port (1GbE RJ45)
+      x_mm: 215.3
+      y_mm: 254.4
+      w_mm: 18.9
+      h_mm: 14.0
+      connector: rj45
+      port: bmc
+      callout: '12'
+      tol_mm: 2
+      note: management.bmc.port.interface = bmc (no interfaces[] entry yet)
+    - id: led-st1
+      kind: led
+      label: Status LED 1 (by XCC port)
+      x_mm: 226.9
+      y_mm: 257.9
+      w_mm: 3.0
+      h_mm: 3.0
+      tol_mm: 2
+      note: three LEDs (LP2264 'ID ! RoT'); individual meaning not in the figure
+    - id: led-st2
+      kind: led
+      label: Status LED 2 (by XCC port)
+      x_mm: 230.9
+      y_mm: 257.9
+      w_mm: 3.0
+      h_mm: 3.0
+      tol_mm: 2
+      note: three LEDs (LP2264 'ID ! RoT'); individual meaning not in the figure
+    - id: led-st3
+      kind: led
+      label: Status LED 3 (by XCC port)
+      x_mm: 235.0
+      y_mm: 257.9
+      w_mm: 3.0
+      h_mm: 3.0
+      tol_mm: 2
+      note: three LEDs (LP2264 'ID ! RoT'); individual meaning not in the figure
+    - id: info-tab
+      kind: label
+      label: Pull-out information tab (network access tag)
+      x_mm: 28.6
+      y_mm: 244.8
+      w_mm: 37.2
+      h_mm: 2.7
+      tol_mm: 3
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -8.9
+      y_mm: 175.5
+      w_mm: 17.8
+      h_mm: 351.0
+      z_mm: 3.0
+      tol_mm: 2
+      note: '[x -18.0..0.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 455.9
+      y_mm: 175.5
+      w_mm: 17.8
+      h_mm: 351.0
+      z_mm: 3.0
+      tol_mm: 2
+      note: '[x 447.0..465.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+  rear:
+    src:
+    - lp2264
+    inventory:
+    - kind: psu
+      label: hot-swap power supplies
+      count: 8
+      note: top row; C20 (3200 W) or 2007G (3800 W) inlet
+    - kind: fan
+      label: hot-swap rear fans 80 mm
+      count: 15
+      note: 3 rows x 5
+    figure:
+      ref: Figure 3. Rear view (p.8)
+      url: https://lenovopress.lenovo.com/lp2264.pdf
+      orthographic: true
+      labelled: true
+      px_per_mm:
+        x: 2.1141
+        y: 2.1197
+      scale_ref: body width 945 px = 447 mm; height 744 px = 351 mm
+      check: height at sx = 351.9 mm (+0.9); PSU pitch 42.1 mm (40 mm modules); rear fan 85.6 mm (80 mm fans)
+      source:
+        key: lp2264-pdf
+        title: Lenovo Press LP2264 ThinkSystem SR680a V4 Product Guide (PDF)
+        url: https://lenovopress.lenovo.com/lp2264.pdf
+        accessed: '2026-12-07'
+        kind: product_guide
+    method: scaled-figure
+    tol_mm: 3
+    src_3d: catalogue/models3d/specs/lenovo-thinksystem-sr680a-v4.yaml
+    zones:
+    - id: z-psu
+      kind: psu_zone
+      label: PSU bay (8x)
+      x_mm: 223.5
+      y_mm: 309.5
+      w_mm: 337.2
+      h_mm: 80.2
+    - id: z-fans
+      kind: fan_zone
+      label: Rear fan wall (15x 80 mm)
+      x_mm: 226.1
+      y_mm: 132.3
+      w_mm: 440.0
+      h_mm: 254.3
+    features:
+    - id: psu1
+      kind: psu
+      label: PSU 1 (3200 W AC)
+      x_mm: 75.9
+      y_mm: 310.0
+      w_mm: 40.2
+      h_mm: 74.5
+      tol_mm: 3
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 1
+    - id: psu1-inlet
+      kind: power_inlet
+      label: PSU 1 inlet (C20)
+      x_mm: 75.9
+      y_mm: 330.7
+      w_mm: 31.0
+      h_mm: 24.0
+      connector: c20
+      port: PSU1
+      tol_mm: 3
+      size_note: 'outline from connector standard: IEC 60320 C20 inlet face, approx.'
+    - id: psu2
+      kind: psu
+      label: PSU 2 (3200 W AC)
+      x_mm: 118.0
+      y_mm: 310.0
+      w_mm: 40.2
+      h_mm: 74.5
+      tol_mm: 3
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 2
+    - id: psu2-inlet
+      kind: power_inlet
+      label: PSU 2 inlet (C20)
+      x_mm: 118.0
+      y_mm: 330.7
+      w_mm: 31.0
+      h_mm: 24.0
+      connector: c20
+      port: PSU2
+      tol_mm: 3
+      size_note: 'outline from connector standard: IEC 60320 C20 inlet face, approx.'
+    - id: psu3
+      kind: psu
+      label: PSU 3 (3200 W AC)
+      x_mm: 160.1
+      y_mm: 310.0
+      w_mm: 40.2
+      h_mm: 74.5
+      tol_mm: 3
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 3
+    - id: psu3-inlet
+      kind: power_inlet
+      label: PSU 3 inlet (C20)
+      x_mm: 160.1
+      y_mm: 330.7
+      w_mm: 31.0
+      h_mm: 24.0
+      connector: c20
+      port: PSU3
+      tol_mm: 3
+      size_note: 'outline from connector standard: IEC 60320 C20 inlet face, approx.'
+    - id: psu4
+      kind: psu
+      label: PSU 4 (3200 W AC)
+      x_mm: 202.2
+      y_mm: 310.0
+      w_mm: 40.2
+      h_mm: 74.5
+      tol_mm: 3
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 4
+    - id: psu4-inlet
+      kind: power_inlet
+      label: PSU 4 inlet (C20)
+      x_mm: 202.2
+      y_mm: 330.7
+      w_mm: 31.0
+      h_mm: 24.0
+      connector: c20
+      port: PSU4
+      tol_mm: 3
+      size_note: 'outline from connector standard: IEC 60320 C20 inlet face, approx.'
+    - id: psu5
+      kind: psu
+      label: PSU 5 (3200 W AC)
+      x_mm: 244.5
+      y_mm: 310.0
+      w_mm: 40.2
+      h_mm: 74.5
+      tol_mm: 3
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 5
+    - id: psu5-inlet
+      kind: power_inlet
+      label: PSU 5 inlet (C20)
+      x_mm: 244.5
+      y_mm: 330.7
+      w_mm: 31.0
+      h_mm: 24.0
+      connector: c20
+      port: PSU5
+      tol_mm: 3
+      size_note: 'outline from connector standard: IEC 60320 C20 inlet face, approx.'
+    - id: psu6
+      kind: psu
+      label: PSU 6 (3200 W AC)
+      x_mm: 286.9
+      y_mm: 310.0
+      w_mm: 40.2
+      h_mm: 74.5
+      tol_mm: 3
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 6
+    - id: psu6-inlet
+      kind: power_inlet
+      label: PSU 6 inlet (C20)
+      x_mm: 286.9
+      y_mm: 330.7
+      w_mm: 31.0
+      h_mm: 24.0
+      connector: c20
+      port: PSU6
+      tol_mm: 3
+      size_note: 'outline from connector standard: IEC 60320 C20 inlet face, approx.'
+    - id: psu7
+      kind: psu
+      label: PSU 7 (3200 W AC)
+      x_mm: 329.0
+      y_mm: 310.0
+      w_mm: 40.2
+      h_mm: 74.5
+      tol_mm: 3
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 7
+    - id: psu7-inlet
+      kind: power_inlet
+      label: PSU 7 inlet (C20)
+      x_mm: 329.0
+      y_mm: 330.7
+      w_mm: 31.0
+      h_mm: 24.0
+      connector: c20
+      port: PSU7
+      tol_mm: 3
+      size_note: 'outline from connector standard: IEC 60320 C20 inlet face, approx.'
+    - id: psu8
+      kind: psu
+      label: PSU 8 (3200 W AC)
+      x_mm: 371.1
+      y_mm: 310.0
+      w_mm: 40.2
+      h_mm: 74.5
+      tol_mm: 3
+      note: PSU numbering left-to-right as seen from the rear assumed
+      psu_slot: 8
+    - id: psu8-inlet
+      kind: power_inlet
+      label: PSU 8 inlet (C20)
+      x_mm: 371.1
+      y_mm: 330.7
+      w_mm: 31.0
+      h_mm: 24.0
+      connector: c20
+      port: PSU8
+      tol_mm: 3
+      size_note: 'outline from connector standard: IEC 60320 C20 inlet face, approx.'
+    - id: vent-l
+      kind: vent
+      label: Vent left of PSUs
+      x_mm: 28.6
+      y_mm: 304.8
+      w_mm: 45.0
+      h_mm: 70.7
+      tol_mm: 3
+    - id: vent-r
+      kind: vent
+      label: Vent right of PSUs
+      x_mm: 420.1
+      y_mm: 304.8
+      w_mm: 42.5
+      h_mm: 70.7
+      tol_mm: 3
+    - id: rfan1
+      kind: fan
+      label: Rear fan 1 (80 mm dual-rotor)
+      x_mm: 49.0
+      y_mm: 218.0
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan2
+      kind: fan
+      label: Rear fan 2 (80 mm dual-rotor)
+      x_mm: 136.5
+      y_mm: 218.0
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan3
+      kind: fan
+      label: Rear fan 3 (80 mm dual-rotor)
+      x_mm: 225.4
+      y_mm: 218.0
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan4
+      kind: fan
+      label: Rear fan 4 (80 mm dual-rotor)
+      x_mm: 314.3
+      y_mm: 218.0
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan5
+      kind: fan
+      label: Rear fan 5 (80 mm dual-rotor)
+      x_mm: 402.5
+      y_mm: 218.0
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan6
+      kind: fan
+      label: Rear fan 6 (80 mm dual-rotor)
+      x_mm: 49.0
+      y_mm: 133.7
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan7
+      kind: fan
+      label: Rear fan 7 (80 mm dual-rotor)
+      x_mm: 136.5
+      y_mm: 133.7
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan8
+      kind: fan
+      label: Rear fan 8 (80 mm dual-rotor)
+      x_mm: 225.4
+      y_mm: 133.7
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan9
+      kind: fan
+      label: Rear fan 9 (80 mm dual-rotor)
+      x_mm: 314.3
+      y_mm: 133.7
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan10
+      kind: fan
+      label: Rear fan 10 (80 mm dual-rotor)
+      x_mm: 402.5
+      y_mm: 133.7
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan11
+      kind: fan
+      label: Rear fan 11 (80 mm dual-rotor)
+      x_mm: 49.0
+      y_mm: 48.1
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan12
+      kind: fan
+      label: Rear fan 12 (80 mm dual-rotor)
+      x_mm: 136.5
+      y_mm: 48.1
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan13
+      kind: fan
+      label: Rear fan 13 (80 mm dual-rotor)
+      x_mm: 225.4
+      y_mm: 48.1
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan14
+      kind: fan
+      label: Rear fan 14 (80 mm dual-rotor)
+      x_mm: 314.3
+      y_mm: 48.1
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+    - id: rfan15
+      kind: fan
+      label: Rear fan 15 (80 mm dual-rotor)
+      x_mm: 402.5
+      y_mm: 48.1
+      w_mm: 84.2
+      h_mm: 81.1
+      tol_mm: 3
+      note: numbering left-to-right, top-to-bottom assumed
+interfaces: []
+power_ports:
+- name: PSU1
+  label: PSU 1
+  type: iec-60320-c20
+  face: rear
+- name: PSU2
+  label: PSU 2
+  type: iec-60320-c20
+  face: rear
+- name: PSU3
+  label: PSU 3
+  type: iec-60320-c20
+  face: rear
+- name: PSU4
+  label: PSU 4
+  type: iec-60320-c20
+  face: rear
+- name: PSU5
+  label: PSU 5
+  type: iec-60320-c20
+  face: rear
+- name: PSU6
+  label: PSU 6
+  type: iec-60320-c20
+  face: rear
+- name: PSU7
+  label: PSU 7
+  type: iec-60320-c20
+  face: rear
+- name: PSU8
+  label: PSU 8
+  type: iec-60320-c20
+  face: rear
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: no public CAD on Lenovo Press or pubs.lenovo.com found 2026-12-06
+  bim: []
+  viewer:
+  - kind: 3D viewer
+    url: https://lenovopress.lenovo.com/3dtours/sr680a-v4
+    note: Lenovo Press '360 View / Full 3D Tour' interactive model
+  drawings:
+  - title: Front view, labelled
+    src: lp2264
+    ref: Figure 2
+    orthographic: true
+    labelled: true
+  - title: Rear view, labelled
+    src: lp2264
+    ref: Figure 3
+    orthographic: true
+    labelled: true
+  - title: Enclosure dimensions (Xa-Ze side/top definition drawing)
+    src: lp2264
+    ref: Figure 9 + Table 35
+    orthographic: true
+    labelled: true
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: 3-year CRU and onsite limited warranty, 9x5 NBD (machine type 7DMK)
+  support: Lenovo Premier upgrades 4 h / 2 h response, 6 h fix, 1-2 year extensions
+  configurator: Lenovo Data Center Solution Configurator (DCSC); Lenovo Capacity Planner for power
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    note: regulatory compliance list in LP2264 not transcribed
+  nvidia_certified: null
+sources:
+- key: lp2264
+  kind: product_guide
+  title: Lenovo ThinkSystem SR680a V4 Server Product Guide (LP2264)
+  url: https://lenovopress.lenovo.com/lp2264-thinksystem-sr680a-v4-server
+  version: LP2264
+  date: 2026-10-05
+  accessed: 2026-12-06
+  public: true
+- key: xcc3-login
+  kind: user_guide
+  title: 'Lenovo XClarity Controller 3 user guide: Logging in to the XClarity Controller'
+  url: https://pubs.lenovo.com/xcc3/dw1lm_t_loggingintotheimm
+  version: null
+  date: null
+  accessed: 2026-12-06
+  public: true
+- key: lp-3dtour
+  kind: 3d_viewer
+  title: 'Lenovo Press 3D Tour: ThinkSystem SR680a V4'
+  url: https://lenovopress.lenovo.com/3dtours/sr680a-v4
+  version: null
+  date: null
+  accessed: 2026-12-06
+  public: true

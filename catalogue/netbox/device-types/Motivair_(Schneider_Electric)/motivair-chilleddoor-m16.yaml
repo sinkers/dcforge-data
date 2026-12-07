@@ -1,0 +1,14 @@
+---
+manufacturer: Motivair (Schneider Electric)
+model: ChilledDoor M16
+slug: motivair-chilleddoor-m16
+u_height: 0
+is_full_depth: false
+airflow: front-to-rear
+comments: 'Active rear-door heat exchanger (EC fans) for 750-800 mm wide, 48U-60U
+  racks; 75 kW nominal at 75 F room, 55-65 F water; 5 hot-swappable EC fans, individual
+  fan-fail sensing, leak prevention/detection, top or bottom water connections.
+
+
+  Sources: https://www.motivaircorp.com/uploads/files/brochures/CHILLEDDOOR%20Motivair%20by%20SE.pdf,
+  https://www.motivaircorp.com/products/chilleddoor/'

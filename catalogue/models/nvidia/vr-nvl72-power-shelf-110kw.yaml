@@ -1,0 +1,19 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-vr-nvl72-power-shelf-110kw
+category: power.power_shelf
+vendor: NVIDIA
+model: Vera Rubin NVL72 110 kW power shelf (6 x 18.3 kW PSUs)
+platform: vr-nvl72
+cooling_variant: air
+form: power shelf in the VR NVL72 rack (height not published)
+status: announced
+description: Power shelf of the Vera Rubin NVL72 rack as the NVIDIA VR NVL72 RA describes it (four per rack, each six 18.3 kW PSUs plus bulk capacitors). Added by stream A so the rack can be drawn; only RA facts.
+lod: 0
+public: true
+confidence: published
+ru: {v: null, conf: not_published, src: [nv-vr-ra-sys], note: "shelf height not published; the generator draws 1U (estimate)"}
+weight_kg: {v: null, conf: not_published, src: [nv-vr-ra-sys]}
+power: {nameplate_kw: {v: 110, conf: published, src: [nv-vr-ra-sys], note: "110 kW per shelf (RA)"}, basis: "RA shelf capacity", psu: {count: 6, rating_w: 18300}}
+electrical: {src: [nv-vr-ra-sys], conf: published, psu: {count: 6, rating_w: 18300, redundancy: {v: null, conf: not_published, src: [nv-vr-ra-sys]}}}
+sources:
+- {key: nv-vr-ra-sys, kind: ra_doc, title: "NVIDIA RA, Vera Rubin NVL72 AI Factory (system hardware)", url: "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/", accessed: '2026-12-07', public: true, note: "as recorded in equipment/models/nvidia/vera-rubin-nvl72.yaml contains[]"}

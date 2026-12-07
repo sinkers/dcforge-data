@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sd-dc/ref-arch/architecture@0.1",
+  "title": "GPU cluster reference architecture (ref-arch)",
+  "type": "object",
+  "required": ["id", "title", "publisher", "su", "node", "fabrics", "sources"],
+  "properties": {
+    "id": {"type": "string"}, "title": {"type": "string"}, "publisher": {"type": "string"},
+    "version": {"type": ["string", "null"]}, "date": {"type": ["string", "null"]},
+    "status": {"enum": ["published", "derived", "provisional"]},
+    "scale": {"type": "object"},
+    "su": {"type": "object", "required": ["nodes"], "properties": {"nodes": {"type": "integer"}, "gpus": {"type": "integer"}}},
+    "node": {"type": "object", "required": ["default_equipment"]},
+    "fabrics": {"type": "array", "items": {"type": "object", "required": ["id", "role", "roles"], "properties": {
+      "id": {"type": "string"}, "role": {"enum": ["compute", "converged", "storage", "inband", "oob", "nvlink"]},
+      "tech": {"type": "string"}, "topology": {"type": "string"}, "variant": {"type": ["string", "null"]},
+      "roles": {"type": "object"}, "node_ports": {"type": "integer"}, "node_port_speed_gbps": {"type": "number"},
+      "leaf_downlinks": {"type": "integer"}, "leaf_uplinks": {"type": "integer"}, "spine_radix": {"type": "integer"},
+      "leaf_per_su": {"type": "integer"}, "scaling": {"type": "array"}}}},
+    "fixed": {"type": "array"}, "role_equipment": {"type": "object"},
+    "rack_templates": {"type": "array"}, "facility": {"type": "object"},
+    "management": {"type": "object"}, "storage": {"type": "object"}, "software": {"type": "array"},
+    "integrator_choices": {"type": "array"}, "sources": {"type": "array", "minItems": 1}
+  }
+}

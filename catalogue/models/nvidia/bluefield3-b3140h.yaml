@@ -1,0 +1,149 @@
+# sd-dc/equipment@0.2 - NVIDIA BlueField-3 B3140H. Written by research agent nvidia-net 2026-12-06. See ../../SCHEMA.md.
+schema: sd-dc/equipment@0.2
+id: nvidia-bluefield3-b3140h
+category: it.network.dpu
+vendor: NVIDIA
+model: BlueField-3 B3140H
+family: BlueField-3 SuperNIC
+part_numbers: [900-9D3D4-00EN-HA0, 900-9D3D4-00NN-HA0]
+aliases: []
+platform: none
+cooling_variant: air
+form: HHHL PCIe card
+status: shipping
+announced: null
+description: 'BlueField-3 SuperNIC B3140H: HHHL single-slot, 1x QSFP112 up to 400 Gb/s, PCIe Gen5 x16, E-Series 8 Arm A78 cores 505/2000 MHz,
+  16 GB DDR5-5200 single channel + 40 GB pSLC eMMC + 128 GB SSD, integrated BMC with 1GbE RJ45 OOB port, NC-SI 20-pin. 1x QSFP112: 1x400G default,
+  2x200G or 4x100G split (Ethernet). 900-9D3D4-00EN-HA0 crypto enabled, 00NN crypto disabled; both integrated BMC. Role: north-south / storage
+  SuperNIC in HGX B200/B300 and GB200/GB300 compute trays.'
+lod: 0
+public: true
+confidence: published
+ru: 0
+mount: card
+envelope_mm: {w: 68.9, d: 167.65, h: null}
+depth_mm: 167.65
+weight_kg: null
+power: {nameplate_kw: 0.075, typical_kw: null, basis: 'DERIVED upper bound: card has no external power connector, so it is limited to the 75 W
+    PCIe CEM x16 slot budget; real max is in NVOnline product specs', psu: null}
+cooling: {method: air, airflow: passive, liquid_fraction: null}
+ports:
+- {group: north-south, count: 1, speed_gbps: 400, connector: QSFP112, fabric_role: converged}
+- {group: bmc, count: 1, speed_gbps: 1, connector: RJ45, fabric_role: oob, note: 1GbE BASE-T OOB; via integrated BMC}
+physical:
+  src: [bf3-ug]
+  conf: published
+  card: {height_mm: 68.9, length_mm: 167.65, form_factor: HHHL PCIe card, slot_width: single-slot}
+  bracket: tall bracket 120.5 x 21.95 mm shipped; short bracket 80.22 x 22.83 mm included
+  weight:
+    net_kg:
+      v: null
+      conf: not_published
+      src: [bf3-ug]
+  heatsink_mm: 139.6 x 92.7 x 10.2 mm
+electrical:
+  src: [bf3-ug]
+  conf: published
+  max_system_w:
+    v: 75
+    conf: derived
+    src: [bf3-ug]
+    note: no ATX connector -> PCIe x16 slot limit 75 W (PCIe CEM); actual not public
+  typical_system_w:
+    v: null
+    conf: not_published
+    src: [bf3-ug]
+    note: electrical/thermal specs only in NVOnline 'BlueField-3 Networking Platform Product Specifications'
+  voltage: 12 V (+3.3 V aux)
+  aux_power: none (slot powered)
+thermal:
+  src: [bf3-ug]
+  conf: published
+  cooling_method: air
+  airflow: passive
+  airflow_note: passive heatsink, relies on server airflow; required LFM is in the NVOnline product specifications (not public)
+  inlet_c: {min: 0, max: 55}
+  humidity: 10-85 % RH operating
+  altitude_m_max: 3050
+compute:
+  soc: E-Series 8 Arm A78 cores 505/2000 MHz
+  memory: 16 GB DDR5-5200 single channel + 40 GB pSLC eMMC + 128 GB SSD
+  host_interface: PCIe Gen5 x16 (32 GT/s), Gen4/3/2/1.1 compatible
+  nics:
+  - {model: BlueField-3 B3140H, count: 1, ports_each: 1, speed_gbps: 400, connector: QSFP112, form: HHHL}
+  protocols: InfiniBand NDR/NDR200/HDR/HDR100/EDR/FDR/SDR; Ethernet 400/200/100/50/25/10G
+management:
+  src: [bf3-ug]
+  conf: published
+  bmc:
+    type: integrated BlueField BMC
+    firmware: NVIDIA BlueField BMC (OpenBMC-based)
+    redfish:
+      supported: {v: true, note: BlueField BMC docs at networking-docs.nvidia.com/bluefieldbmc (not read in detail)}
+    port: {interface: oob_net0, face: rear, speed: 1000base-t}
+    default_credentials:
+      v: null
+      conf: not_published
+      src: [bf3-ug]
+      note: see BlueField BMC docs
+  nc_si: 20-pin NC-SI connector for host BMC connectivity
+  usb: 4-pin RA USB (OS image loading)
+  leds: [one bi-colour (yellow/green) LED per network port, 1GbE OOB link/activity LEDs]
+faces:
+  rear:
+    src: [bf3-ug]
+    inventory:
+    - {kind: port, label: QSFP112, count: 1}
+    - {kind: port, label: 1GbE OOB RJ45, count: 1}
+    - {kind: led, label: port LEDs, count: 1}
+    figure: {src: bf3-ug, ref: 'Supported Interfaces: layout and interface information (component/print side) figures with numbered callouts',
+      url: 'https://networking-docs.nvidia.com/bf3dpu/supported-interfaces', orthographic: true, labelled: true}
+interfaces:
+- name: p0
+  label: Port 1 (QSFP112)
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  lanes: 4
+  face: rear
+  nic: {model: BlueField-3 B3140H}
+  os_names: {bf-arm: p0, ubuntu-doca: mlx5_0}
+  note: BlueField Arm-side uplink netdevs are p0/p1 (DOCA BFB convention, not stated in bf3-ug); host-side RDMA device mlx5_N order depends on
+    the host. SCHEMA.md host naming bf<card>p<port> applies when placed in a server
+- name: oob_net0
+  label: 1GbE OOB MGMT (RJ45)
+  type: 1000base-t
+  group: bmc
+  class: dpu-oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: rear
+  os_names: {bf-arm: oob_net0, bmc: bmc}
+  note: 'bf3-ug: ''1GbE OOB Management can be performed via the integrated BMC''; the same RJ45 serves Arm OOB (oob_net0, DOCA convention) and
+    the BMC'
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - {format: STEP, url: null, access: on-request, note: no public 3D model for NVIDIA adapter cards found on networking-docs.nvidia.com (2026-12-06);
+      mechanical drawings via NVOnline/partner channel}
+  bim: []
+  viewer: []
+  photos: []
+  drawings:
+  - {title: 'Board layout, component and print side, numbered interface callouts', src: bf3-ug, ref: Supported Interfaces, orthographic: true,
+    labelled: true}
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: [bf3-ug]
+compliance:
+  certifications: [CB, cTUVus, CE, FCC, VCCI, ICES, RCM, RoHS]
+regulatory_model: D3D4
+sources:
+- {key: bf3-ug, kind: user_guide, title: NVIDIA BlueField-3 Networking Platform User Guide, url: 'https://networking-docs.nvidia.com/bf3dpu/',
+  version: null, date: null, accessed: '2026-12-06', public: true, note: 'sections: ordering part numbers, supported-interfaces, hardware-installation
+    (external power), specifications; electrical/thermal detail is only in the NVOnline ''BlueField-3 Product Specifications'''}

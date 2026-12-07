@@ -1,0 +1,14 @@
+---
+manufacturer: QCT (Quanta Cloud Technology)
+model: QuantaGrid S74G-2U
+slug: qct-quantagrid-s74g-2u
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+comments: '2U air-cooled NVIDIA MGX server with one GH200 Grace Hopper Superchip (72-core
+  Grace + H100 96 GB HBM3, up to 480 GB LPDDR5X, 1000 W), 3 FHFL DW Gen5 slots, 4
+  E1.S, 1+1 2000 W PSUs. Used as login/admin node in QCT AI POD.
+
+
+  Sources: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-S74G-2U,
+  https://www.qct.io/Download/index, https://go.qct.io/qct-ai-pod/'

@@ -1,0 +1,358 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-nvl72-power-shelf-33kw
+category: power.power_shelf
+vendor: NVIDIA
+model: DGX power shelf 33 kW (6x 5.5 kW PSU)
+family: DGX / MGX
+part_numbers: []
+aliases: ["NVL72 power shelf", "DGX GB200 power shelf", "DGX B300 power shelf"]
+platform: gb200-nvl72
+platforms_also: [gb300-nvl72, hgx-b300]
+cooling_variant: air
+form: "power shelf in MGX/NVL rack, feeds rack DC bus bar"
+status: shipping
+description: >-
+  NVIDIA DGX power shelf used in DGX GB200/GB300 NVL72 racks (8 per rack) and DGX B300 busbar MGX racks
+  (4 per rack): six air-cooled 5.5 kW PSUs, 33 kW per shelf, converting AC from power whips (remote power
+  panel) to nominal 50-51 V DC on the rack bus bar. Power-management board with BMC RJ45 at the front; RJ45
+  ports at the rear daisy-chain shelves for power brake and current sharing.
+lod: 0
+public: true
+confidence: estimate
+ru: {v: 1, conf: estimate, src: [gb-ug], note: "RU not stated in NVIDIA docs; shelf height in the rack figures and the brief's '1U' agree"}
+mount: rack
+envelope_mm: {w: null, d: null, h: null}
+depth_mm: {v: null, conf: not_published, src: [gb-ug, gb200-ra]}
+weight_kg: {v: null, conf: not_published, src: [gb-ug, gb200-ra, lp2357-w], note: "not published by NVIDIA, Lenovo (dims 448 x 718.5 x 43.6 mm only), ASUS, HPE, Dell or Flex (checked 2026-12-07). Lenovo rack 1,580 kg less known parts (882.8 kg) leaves ~697 kg for 8 shelves + busbar + manifolds + cartridges + cabling (derived residual, not a shelf weight)"}
+power:
+  rating_kw: 33
+  nameplate_kw: 33
+  basis: "6 x 5.5 kW PSUs = 33 kW per shelf (user guide 1.4, SuperPOD RAs)"
+  psu: {count: 6, rating_w: 5500, redundancy: "N+N across 8 shelves (GB user guide) / N within shelf set (GB200 and B300 RAs)"}
+cooling: {method: air, airflow: front-to-rear}
+electrical:
+  src: [gb-ug, gb200-ra, b300-ra]
+  conf: published
+  output: {voltage_v: {v: 50.5, note: "nominal 50-51 V DC"}, kind: "rack bus bar"}
+  output_current_a: {v: 653, conf: derived, note: "33000 W / 50.5 V = 653 A per shelf"}
+  input: {v: null, conf: not_published, src: [gb-ug], note: "AC input via power whips from a remote power panel; voltage, phase and connector not published"}
+  psu: {count: 6, rating_w: 5500, hot_swap: true, efficiency: {v: null, conf: not_published, src: [gb-ug]}}
+  input_kw: {v: 33, note: "'required input power of 33kW per power shelf'"}
+thermal:
+  src: [gb-ug]
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+management:
+  src: [gb200-ra]
+  conf: published
+  bmc: {port: {interface: bmc, face: front, speed: 1000base-t}, redfish: {supported: null}, default_credentials: not_published}
+  notes: "power shelves are on ipminet; rear RJ45 daisy chain for power brake and current sharing"
+faces:
+  front:
+    src:
+    - gb-ug
+    inventory:
+    - kind: module_bay
+      label: Power management board (BMC RJ45, reset/indicator)
+      count: 1
+    - kind: psu
+      label: 5.5 kW power supplies
+      count: 6
+    - kind: led
+      label: PSU status LEDs (2 per PSU, from figure)
+      count: 12
+    figure:
+      ref: Fig. 15 Power Shelf
+      url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-power-shelf.png
+      px_per_mm:
+        x: 3.9554
+        y: 3.945
+      scale_ref: body width 448 mm (LP2357) = 1772 px (x 133-1905, ears excluded)
+      check: height 172 px = 43.49 mm vs 43.6 (-0.11 mm, 0.3 %); PSU pitch 70.21 mm x 6 = 421.3 mm + 21 mm PMB + 5.7 mm end wall = 448
+      source:
+        key: nv-gb-ug-ps
+        title: NVIDIA DGX GB Rack Scale Systems User Guide, Fig. 15 Power Shelf
+        url: https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-power-shelf.png
+        accessed: '2026-12-07'
+        kind: user_guide
+    method: scaled-figure
+    tol_mm: 2.5
+    src_3d: catalogue/models3d/specs/nvidia-nvl72-power-shelf-33kw.yaml
+    zones:
+    - id: z-psu
+      kind: psu_zone
+      label: 6x 5.5 kW PSU
+      x_mm: 231.4
+      y_mm: 21.8
+      w_mm: 421.3
+      h_mm: 43.6
+    features:
+    - id: pmb
+      kind: module_bay
+      label: Power management board
+      x_mm: 10.5
+      y_mm: 21.8
+      w_mm: 21.0
+      h_mm: 43.6
+      tol_mm: 2.5
+    - id: bmc
+      kind: port
+      label: PMB BMC RJ45
+      x_mm: 10.7
+      y_mm: 23.3
+      w_mm: 10.9
+      h_mm: 15.7
+      orient: vertical
+      connector: rj45
+      port: bmc
+      tol_mm: 2.5
+    - id: pmb-button
+      kind: button
+      label: PMB reset/indicator (red)
+      x_mm: 13.8
+      y_mm: 8.9
+      w_mm: 2.0
+      h_mm: 2.0
+      shape: round
+      colour: red
+      tol_mm: 2.5
+    - id: psu1
+      kind: psu
+      label: PSU 1 (5.5 kW)
+      x_mm: 56.1
+      y_mm: 21.6
+      w_mm: 70.2
+      h_mm: 43.2
+      tol_mm: 2.5
+    - id: psu2
+      kind: psu
+      label: PSU 2 (5.5 kW)
+      x_mm: 126.31
+      y_mm: 21.6
+      w_mm: 70.2
+      h_mm: 43.2
+      tol_mm: 2.5
+    - id: psu3
+      kind: psu
+      label: PSU 3 (5.5 kW)
+      x_mm: 196.52
+      y_mm: 21.6
+      w_mm: 70.2
+      h_mm: 43.2
+      tol_mm: 2.5
+    - id: psu4
+      kind: psu
+      label: PSU 4 (5.5 kW)
+      x_mm: 266.73
+      y_mm: 21.6
+      w_mm: 70.2
+      h_mm: 43.2
+      tol_mm: 2.5
+    - id: psu5
+      kind: psu
+      label: PSU 5 (5.5 kW)
+      x_mm: 336.94
+      y_mm: 21.6
+      w_mm: 70.2
+      h_mm: 43.2
+      tol_mm: 2.5
+    - id: psu6
+      kind: psu
+      label: PSU 6 (5.5 kW)
+      x_mm: 407.15
+      y_mm: 21.6
+      w_mm: 70.2
+      h_mm: 43.2
+      tol_mm: 2.5
+    - id: psu1-led-a
+      kind: led
+      label: PSU 1 LED (upper)
+      x_mm: 25.8
+      y_mm: 37.9
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu2-led-a
+      kind: led
+      label: PSU 2 LED (upper)
+      x_mm: 96.01
+      y_mm: 37.9
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu3-led-a
+      kind: led
+      label: PSU 3 LED (upper)
+      x_mm: 166.22
+      y_mm: 37.9
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu4-led-a
+      kind: led
+      label: PSU 4 LED (upper)
+      x_mm: 236.43
+      y_mm: 37.9
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu5-led-a
+      kind: led
+      label: PSU 5 LED (upper)
+      x_mm: 306.64
+      y_mm: 37.9
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu6-led-a
+      kind: led
+      label: PSU 6 LED (upper)
+      x_mm: 376.85
+      y_mm: 37.9
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu1-led-b
+      kind: led
+      label: PSU 1 LED (lower)
+      x_mm: 25.8
+      y_mm: 30.2
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu2-led-b
+      kind: led
+      label: PSU 2 LED (lower)
+      x_mm: 96.01
+      y_mm: 30.2
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu3-led-b
+      kind: led
+      label: PSU 3 LED (lower)
+      x_mm: 166.22
+      y_mm: 30.2
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu4-led-b
+      kind: led
+      label: PSU 4 LED (lower)
+      x_mm: 236.43
+      y_mm: 30.2
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu5-led-b
+      kind: led
+      label: PSU 5 LED (lower)
+      x_mm: 306.64
+      y_mm: 30.2
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: psu6-led-b
+      kind: led
+      label: PSU 6 LED (lower)
+      x_mm: 376.85
+      y_mm: 30.2
+      w_mm: 2.5
+      h_mm: 2.5
+      tol_mm: 2.5
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -8.65
+      y_mm: 21.8
+      w_mm: 17.3
+      h_mm: 43.6
+      z_mm: 3.0
+      tol_mm: 3
+      note: '[x -28.0..0.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 456.65
+      y_mm: 21.8
+      w_mm: 17.3
+      h_mm: 43.6
+      z_mm: 3.0
+      tol_mm: 3
+      note: '[x 448.0..476.0 clamped to the EIA-310 482.6 mm panel width so the item sits between the rails]'
+  rear:
+    src:
+    - gb200-ra
+    inventory:
+    - kind: port
+      label: RJ45 power-brake / current-sharing daisy chain
+      count: null
+    - kind: power_inlet
+      label: AC input (power whip)
+      count: null
+    - kind: other
+      label: Bus bar output connection
+      count: 1
+    method: scaled-figure
+    tol_mm: 3
+    src_3d: catalogue/models3d/specs/nvidia-nvl72-power-shelf-33kw.yaml
+    zones: []
+    features:
+    - id: ac-in
+      kind: power_inlet
+      label: Power whip connector (AC input, 7 contacts)
+      x_mm: 112.0
+      y_mm: 19.9
+      w_mm: 92.2
+      h_mm: 14.4
+      z_mm: 0.5
+      tol_mm: 3
+    - id: busbar-clip
+      kind: other
+      label: Busbar connector (- / +)
+      x_mm: 224.3
+      y_mm: 21.9
+      w_mm: 26.9
+      h_mm: 42.6
+      tol_mm: 3
+    - id: rj45-chain-1
+      kind: port
+      label: RJ-45 current-sharing daisy chain (upper)
+      x_mm: 405.2
+      y_mm: 33.8
+      w_mm: 16.8
+      h_mm: 11.4
+      connector: rj45
+      tol_mm: 3
+    - id: rj45-chain-2
+      kind: port
+      label: RJ-45 current-sharing daisy chain (lower)
+      x_mm: 405.2
+      y_mm: 18.4
+      w_mm: 16.8
+      h_mm: 11.4
+      connector: rj45
+      tol_mm: 3
+    figure:
+      ref: Lenovo GB300 NVL72 docs, Figure 1 Power shelf rear view (line drawing, 1803 x 281)
+      url: https://pubs.lenovo.com/gb300-nvl72/wgb300-026-rv-400.png
+      px_per_mm: 3.7188
+      scale_ref: body width 448 mm = 1666 px (x 68.5-1734.5; rear lifting/mounting tabs outside)
+      check: body height 162 px (y 117-279) = 43.56 mm vs 43.6; busbar connector centre 224.3 mm vs W/2 224; RJ45 jack 16.8 mm wide (15-16)
+      source:
+        key: lnv-docs-psrear
+        title: 'Lenovo GB300 NVL72 documentation: Power shelf rear view'
+        url: https://pubs.lenovo.com/gb300-nvl72/power_shelf_rear_view
+        accessed: '2026-12-07'
+        kind: user_guide
+interfaces:
+  - {name: bmc, label: BMC, type: 1000base-t, group: bmc, class: bmc, mgmt_only: true, face: front}
+geometry:
+  cad: [{format: STEP, url: null, access: none, note: "none found"}]
+  drawings: [{title: "Power shelf front", src: gb-ug, ref: "Fig. 15", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-power-shelf.png", orthographic: true, labelled: true}]
+sources:
+  - {key: lp2357-w, kind: product_guide, title: "Lenovo NVIDIA GB300 NVL72 Rack Scale AI Product Guide (LP2357)", url: "https://lenovopress.lenovo.com/lp2357.pdf", date: 2026-08-30, accessed: 2026-12-07, public: true, note: "p.12 compute tray 29 kg, p.13 switch tray 17 kg, p.36 power shelf 448 x 718.5 x 43.6 mm no weight"}
+  - {key: gb-ug, kind: user_guide, title: "NVIDIA DGX GB Rack Scale Systems User Guide, 1.4 Power Shelves", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf", date: 2026-09-17, accessed: 2026-12-06, public: true}
+  - {key: gb200-ra, kind: ra_doc, title: "NVIDIA DGX SuperPOD RA featuring DGX GB200, 3.1.3 DGX Power Shelves", url: "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/_downloads/238ab33ee345a7241fc2f15eedc2ff6c/RA11338001-DSPGB200-ReferenceArch.pdf", date: 2025-09-03, accessed: 2026-12-06, public: true}
+  - {key: b300-ra, kind: ra_doc, title: "NVIDIA SuperPOD DGX B300 DC Busbar RA (RA11337001), 2.1.1", url: "https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300/latest/_downloads/5fe4960ce43a21f33d6a5919d57bd583/RA11337001-DSPB300-ReferenceArch.pdf", date: 2025-08-01, accessed: 2026-12-06, public: true}

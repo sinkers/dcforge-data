@@ -1,0 +1,517 @@
+{
+ "id": "generic-rack-42u-800x1200",
+ "title": "Generic 42U rack cabinet, 800 W x 1200 D x 2000 H mm",
+ "vendor": "generic",
+ "category": "it.rack",
+ "ru": 0,
+ "lod": 200,
+ "lod_note": "Generic EIA-310 19in cabinet frame for assembling racks: corner posts, top/base frames, front and rear mounting rails (450 mm opening), side panels (translucent), U marks every 5 U. No doors. Dimensions are typical catalogue values (e.g. APC NetShelter SX AR3300-series 42U: 2000 mm high), not one vendor's drawing.",
+ "tolerance_mm": null,
+ "tolerance_min_mm": null,
+ "method": [],
+ "estimated": true,
+ "sources": [
+  {
+   "key": "eia-310",
+   "kind": "other",
+   "title": "EIA/ECA-310-E cabinet, rack, panel standard: 19 in (482.6 mm) panel, 450 mm opening, 465.1 mm hole pitch, 1U = 44.45 mm",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "spec": "catalogue/models3d/specs/generic-rack-42u-800x1200.yaml",
+ "model_file": null,
+ "aliases": [
+  "rack-42u-800x1200"
+ ],
+ "flange_setback_mm": null,
+ "mount": null,
+ "frame": "glTF: metres, Y up, front face in z=0 facing -Z, origin front-bottom-left of the body; root node model_root = scale 0.001 + rotation (0,0.7071,0.7071,0) applied to device-frame mm (SCHEMA.md 5.1: X right seen from front, Y rear, Z up), so the body spans x = -W..0, y = 0..H, z = 0..D",
+ "bbox_mm": {
+  "W": 800.0,
+  "D": 1200.0,
+  "H": 2000.0,
+  "box": [
+   0,
+   0,
+   0,
+   800.0,
+   1200.0,
+   2000.0
+  ]
+ },
+ "generated": "2026-12-07",
+ "notes": null,
+ "warnings": [],
+ "files": {
+  "glb": "model.glb",
+  "step": "model.step",
+  "3d_front_png": "3d-front.png",
+  "3d_rear_png": "3d-rear.png"
+ },
+ "rack": {
+  "u": 42,
+  "u1_z_mm": 90.0,
+  "rail_front_y_mm": 120.0,
+  "rail_rear_y_mm": 900.0,
+  "post_mm": 45,
+  "opening_x0_mm": 175.0,
+  "opening_w_mm": 450.0,
+  "top_u_z_mm": 1956.9,
+  "zero_u_channels": {
+   "rear_left_x_mm": [
+    45.0,
+    158.7
+   ],
+   "rear_right_x_mm": [
+    641.3,
+    755.0
+   ]
+  }
+ },
+ "nodes": {
+  "part:post-fl": {
+   "id": "post-fl",
+   "kind": "frame",
+   "bbox_mm": [
+    0.0,
+    0.0,
+    0.0,
+    45.0,
+    45.0,
+    2000.0
+   ]
+  },
+  "part:post-fr": {
+   "id": "post-fr",
+   "kind": "frame",
+   "bbox_mm": [
+    755.0,
+    0.0,
+    0.0,
+    800.0,
+    45.0,
+    2000.0
+   ]
+  },
+  "part:post-rl": {
+   "id": "post-rl",
+   "kind": "frame",
+   "bbox_mm": [
+    0.0,
+    1155.0,
+    0.0,
+    45.0,
+    1200.0,
+    2000.0
+   ]
+  },
+  "part:post-rr": {
+   "id": "post-rr",
+   "kind": "frame",
+   "bbox_mm": [
+    755.0,
+    1155.0,
+    0.0,
+    800.0,
+    1200.0,
+    2000.0
+   ]
+  },
+  "part:base-front": {
+   "id": "base-front",
+   "kind": "frame",
+   "bbox_mm": [
+    45.0,
+    0.0,
+    0.0,
+    755.0,
+    45.0,
+    45.0
+   ]
+  },
+  "part:base-rear": {
+   "id": "base-rear",
+   "kind": "frame",
+   "bbox_mm": [
+    45.0,
+    1155.0,
+    0.0,
+    755.0,
+    1200.0,
+    45.0
+   ]
+  },
+  "part:base-left": {
+   "id": "base-left",
+   "kind": "frame",
+   "bbox_mm": [
+    0.0,
+    45.0,
+    0.0,
+    45.0,
+    1155.0,
+    45.0
+   ]
+  },
+  "part:base-right": {
+   "id": "base-right",
+   "kind": "frame",
+   "bbox_mm": [
+    755.0,
+    45.0,
+    0.0,
+    800.0,
+    1155.0,
+    45.0
+   ]
+  },
+  "part:top-front": {
+   "id": "top-front",
+   "kind": "frame",
+   "bbox_mm": [
+    45.0,
+    0.0,
+    1955.0,
+    755.0,
+    45.0,
+    2000.0
+   ]
+  },
+  "part:top-rear": {
+   "id": "top-rear",
+   "kind": "frame",
+   "bbox_mm": [
+    45.0,
+    1155.0,
+    1955.0,
+    755.0,
+    1200.0,
+    2000.0
+   ]
+  },
+  "part:top-left": {
+   "id": "top-left",
+   "kind": "frame",
+   "bbox_mm": [
+    0.0,
+    45.0,
+    1955.0,
+    45.0,
+    1155.0,
+    2000.0
+   ]
+  },
+  "part:top-right": {
+   "id": "top-right",
+   "kind": "frame",
+   "bbox_mm": [
+    755.0,
+    45.0,
+    1955.0,
+    800.0,
+    1155.0,
+    2000.0
+   ]
+  },
+  "part:roof": {
+   "id": "roof",
+   "kind": "panel",
+   "bbox_mm": [
+    0.0,
+    0.0,
+    1998.0,
+    800.0,
+    1200.0,
+    2000.0
+   ]
+  },
+  "part:rail-front-left": {
+   "id": "rail-front-left",
+   "kind": "rail",
+   "bbox_mm": [
+    158.7,
+    120.0,
+    90.0,
+    175.0,
+    140.0,
+    1956.9
+   ]
+  },
+  "part:rail-front-right": {
+   "id": "rail-front-right",
+   "kind": "rail",
+   "bbox_mm": [
+    625.0,
+    120.0,
+    90.0,
+    641.3,
+    140.0,
+    1956.9
+   ]
+  },
+  "part:strut-front-l-90": {
+   "id": "strut-front-l-90",
+   "kind": "frame",
+   "bbox_mm": [
+    45.0,
+    120.0,
+    90.0,
+    158.7,
+    140.0,
+    120.0
+   ]
+  },
+  "part:strut-front-r-90": {
+   "id": "strut-front-r-90",
+   "kind": "frame",
+   "bbox_mm": [
+    641.3,
+    120.0,
+    90.0,
+    755.0,
+    140.0,
+    120.0
+   ]
+  },
+  "part:strut-front-l-1926": {
+   "id": "strut-front-l-1926",
+   "kind": "frame",
+   "bbox_mm": [
+    45.0,
+    120.0,
+    1926.9,
+    158.7,
+    140.0,
+    1956.9
+   ]
+  },
+  "part:strut-front-r-1926": {
+   "id": "strut-front-r-1926",
+   "kind": "frame",
+   "bbox_mm": [
+    641.3,
+    120.0,
+    1926.9,
+    755.0,
+    140.0,
+    1956.9
+   ]
+  },
+  "part:rail-rear-left": {
+   "id": "rail-rear-left",
+   "kind": "rail",
+   "bbox_mm": [
+    158.7,
+    900.0,
+    90.0,
+    175.0,
+    920.0,
+    1956.9
+   ]
+  },
+  "part:rail-rear-right": {
+   "id": "rail-rear-right",
+   "kind": "rail",
+   "bbox_mm": [
+    625.0,
+    900.0,
+    90.0,
+    641.3,
+    920.0,
+    1956.9
+   ]
+  },
+  "part:strut-rear-l-90": {
+   "id": "strut-rear-l-90",
+   "kind": "frame",
+   "bbox_mm": [
+    45.0,
+    900.0,
+    90.0,
+    158.7,
+    920.0,
+    120.0
+   ]
+  },
+  "part:strut-rear-r-90": {
+   "id": "strut-rear-r-90",
+   "kind": "frame",
+   "bbox_mm": [
+    641.3,
+    900.0,
+    90.0,
+    755.0,
+    920.0,
+    120.0
+   ]
+  },
+  "part:strut-rear-l-1926": {
+   "id": "strut-rear-l-1926",
+   "kind": "frame",
+   "bbox_mm": [
+    45.0,
+    900.0,
+    1926.9,
+    158.7,
+    920.0,
+    1956.9
+   ]
+  },
+  "part:strut-rear-r-1926": {
+   "id": "strut-rear-r-1926",
+   "kind": "frame",
+   "bbox_mm": [
+    641.3,
+    900.0,
+    1926.9,
+    755.0,
+    920.0,
+    1956.9
+   ]
+  },
+  "part:side-left": {
+   "id": "side-left",
+   "kind": "panel",
+   "bbox_mm": [
+    0.0,
+    45.0,
+    45.0,
+    1.5,
+    1155.0,
+    1955.0
+   ]
+  },
+  "part:side-right": {
+   "id": "side-right",
+   "kind": "panel",
+   "bbox_mm": [
+    798.5,
+    45.0,
+    45.0,
+    800.0,
+    1155.0,
+    1955.0
+   ]
+  },
+  "part:u-mark-1": {
+   "id": "u-mark-1",
+   "kind": "u_mark",
+   "label": "U1",
+   "bbox_mm": [
+    158.7,
+    119.4,
+    90.0,
+    167.0,
+    120.0,
+    92.0
+   ]
+  },
+  "part:u-mark-6": {
+   "id": "u-mark-6",
+   "kind": "u_mark",
+   "label": "U6",
+   "bbox_mm": [
+    158.7,
+    119.4,
+    312.2,
+    167.0,
+    120.0,
+    314.2
+   ]
+  },
+  "part:u-mark-11": {
+   "id": "u-mark-11",
+   "kind": "u_mark",
+   "label": "U11",
+   "bbox_mm": [
+    158.7,
+    119.4,
+    534.5,
+    167.0,
+    120.0,
+    536.5
+   ]
+  },
+  "part:u-mark-16": {
+   "id": "u-mark-16",
+   "kind": "u_mark",
+   "label": "U16",
+   "bbox_mm": [
+    158.7,
+    119.4,
+    756.8,
+    167.0,
+    120.0,
+    758.8
+   ]
+  },
+  "part:u-mark-21": {
+   "id": "u-mark-21",
+   "kind": "u_mark",
+   "label": "U21",
+   "bbox_mm": [
+    158.7,
+    119.4,
+    979.0,
+    167.0,
+    120.0,
+    981.0
+   ]
+  },
+  "part:u-mark-26": {
+   "id": "u-mark-26",
+   "kind": "u_mark",
+   "label": "U26",
+   "bbox_mm": [
+    158.7,
+    119.4,
+    1201.2,
+    167.0,
+    120.0,
+    1203.2
+   ]
+  },
+  "part:u-mark-31": {
+   "id": "u-mark-31",
+   "kind": "u_mark",
+   "label": "U31",
+   "bbox_mm": [
+    158.7,
+    119.4,
+    1423.5,
+    167.0,
+    120.0,
+    1425.5
+   ]
+  },
+  "part:u-mark-36": {
+   "id": "u-mark-36",
+   "kind": "u_mark",
+   "label": "U36",
+   "bbox_mm": [
+    158.7,
+    119.4,
+    1645.8,
+    167.0,
+    120.0,
+    1647.8
+   ]
+  },
+  "part:u-mark-41": {
+   "id": "u-mark-41",
+   "kind": "u_mark",
+   "label": "U41",
+   "bbox_mm": [
+    158.7,
+    119.4,
+    1868.0,
+    167.0,
+    120.0,
+    1870.0
+   ]
+  }
+ },
+ "triangles": 432,
+ "feature_count": 0,
+ "faces": {}
+}

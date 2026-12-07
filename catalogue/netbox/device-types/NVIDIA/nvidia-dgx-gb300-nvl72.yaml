@@ -1,0 +1,18 @@
+---
+manufacturer: NVIDIA
+model: DGX GB300 NVL72 (rack)
+slug: nvidia-dgx-gb300-nvl72
+u_height: 48
+is_full_depth: true
+airflow: front-to-rear
+comments: 'NVIDIA DGX GB300 rack-scale system: one 72-GPU Blackwell Ultra NVLink domain
+  in one MGX rack. 18x 1RU compute trays (each 2 Grace CPUs + 4 Blackwell Ultra GPUs,
+  4x ConnectX-8 800G OSFP, 1x BlueField-3 dual-port), 9x 1RU NVLink switch trays,
+  2x management ToR switches, 8 power shelves (4 top, 4 bottom per Fig. 2) on a DC
+  bus bar, blind-mate liquid manifolds at the rear. NVIDIA''s user guide gives ''approximately
+  120 kW'' for DGX GB rack systems without a GB300-specific figure.
+
+
+  Sources: https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf,
+  https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S5.Norton.pdf,
+  https://www.nvidia.com/en-us/data-center/dgx-gb300/'

@@ -1,0 +1,16 @@
+---
+manufacturer: QCT (Quanta Cloud Technology)
+model: QuantaGrid D75E-4U
+slug: qct-quantagrid-d75e-4u
+u_height: 4
+is_full_depth: true
+airflow: front-to-rear
+comments: '4U air-cooled NVIDIA MGX PCIe GPU server, dual Intel Xeon 6 (350 W). SKU#2
+  (PCIe switch) takes 8 double-width 600 W GPUs (RTX PRO 6000 Blackwell Server Edition,
+  H200 NVL, L40S; or Intel Gaudi 3), SKU#1 takes 4. 3+1 2700/3200 W Titanium PSUs,
+  10 dual-rotor fans, 12 or 24 E1.S bays. QCT''s named RTX PRO server.
+
+
+  Sources: https://www.qct.io/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-D75E-4U,
+  https://www.qct.io/Download/index, https://www.qct.io/Press-Releases/index/PR/Server/QCT-RTX-PRO-Server-Powers-Enterprise-AI-Factory-Transformation/3/0,
+  https://www.qct.io/Press-Releases/index/PR/Server/QCT-Brings-Extensive-Line-up-of-NVIDIA-Accelerated-Infrastructure-to-COMPUTEX-2025/3/0'

@@ -1,0 +1,137 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-rtx-pro-6000-blackwell-server-edition
+category: it.gpu
+vendor: NVIDIA
+model: RTX PRO 6000 Blackwell Server Edition
+family: RTX PRO
+part_numbers:
+- 900-2G153-xx00-xxx (NVPN, board PG153 SKU 210)
+aliases:
+- RTX PRO 6000 BSE
+- RTX PRO 6000 Server Edition
+platform: rtx-pro-6000-bse
+cooling_variant: passive
+form: PCIe card, FHFL 10.5 in, dual-slot, passive
+status: shipping
+announced: 2025-03-18
+description: Passively cooled FHFL dual-slot PCIe Gen5 x16 Blackwell GPU for servers (RTX PRO Servers are built by OEMs; NVIDIA publishes no system
+  spec of its own, so the card is recorded). 96 GB GDDR7 ECC, 1,597 GB/s, 600 W max board power (300-600 W configurable; 450 W mode when the 16-pin
+  cable is strapped for 450 W), one PCIe CEM5 16-pin (12V-2x6 / 12VHPWR) auxiliary connector on the east edge, bidirectional heat sink, MIG up
+  to 4 instances, no NVLink, 4x DisplayPort 2.1b.
+lod: 0
+public: true
+confidence: published
+ru: 0
+mount: card
+envelope_mm:
+  w:
+    v: 40.6
+    conf: derived
+    note: dual-slot = 2 x 20.32 mm PCIe slot pitch
+  d:
+    v: 266.7
+    conf: derived
+    note: 10.5 in length
+  h:
+    v: 111.2
+    conf: derived
+    note: full height 4.376 in per PCIe CEM; NVIDIA comparison table quoted as 4.4 in
+depth_mm:
+  v: 266.7
+  conf: derived
+  note: 10.5 in
+weight_kg:
+  v: 1.194
+  note: board only, excluding bracket, extender and bridge
+power:
+  nameplate_kw: 0.6
+  basis: Total board power 600 W max (default, 600 W strap); min 300 W
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition
+  count: 1
+  memory_gb: 96
+  memory_type: GDDR7
+  tdp_w: 600
+electrical:
+  src:
+  - rtx-pb
+  conf: published
+  max_system_w: 600
+  power_modes:
+  - '600 W strap: 300-600 W (default 600)'
+  - '450 W strap: 300-450 W (default 450)'
+  aux_connector:
+    type: PCIe CEM5 16-pin (12VHPWR / 12V-2x6)
+    count: 1
+    location: east edge of board
+thermal:
+  src:
+  - rtx-pb
+  conf: published
+  cooling_method: passive
+  airflow: mixed
+  airflow_note: 'bidirectional heat sink: left-to-right or right-to-left through the card; host provides airflow'
+  min_airflow_cfm:
+  - inlet_c: 25
+    cfm: 43
+  - inlet_c: 30
+    cfm: 51
+  - inlet_c: 35
+    cfm: 65
+  - inlet_c: 40
+    cfm: 84
+  - inlet_c: 45
+    cfm: 125
+  min_airflow_note: 'Table 3-1: fully ducted airflow through heat sink, qualification reference not absolute spec'
+compute:
+  src:
+  - rtx-pb
+  - nv-rtx
+  conf: published
+  gpu:
+    cuda_cores: 24064
+    rt_cores: 188
+    memory: 96 GB GDDR7 ECC, 512-bit, 1,597 GB/s
+    fp4_pflops: 4
+    clocks: 1,852 base / 2,430 boost MHz
+  pcie: PCIe Gen5 x16 (also Gen5 x8)
+  nvlink: false
+  mig: up to 4 instances
+  vgpu: SR-IOV 48 VFs; vGPU 19.0+
+  display: 4x DisplayPort 2.1b
+geometry:
+  drawings:
+  - title: PCIe card dimensions
+    src: rtx-pb
+    ref: Figure 4-1
+    url: https://www.pny.com/en-eu/file%20library/professional/rtx-pro-6000-server-product-brief.pdf
+    orthographic: true
+    labelled: true
+  - title: Power connector placement
+    src: rtx-pb
+    ref: Figure 4-2/4-3
+    orthographic: true
+    labelled: true
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: none found
+sources:
+- key: rtx-pb
+  kind: spec_sheet_pdf
+  title: NVIDIA RTX PRO 6000 Blackwell Server Edition GPU Accelerator Product Brief SP-12355-001_v02 (NVIDIA document, copy hosted by PNY)
+  url: https://www.pny.com/en-eu/file%20library/professional/rtx-pro-6000-server-product-brief.pdf
+  version: SP-12355-001_v02
+  date: 2025-06-01
+  accessed: 2026-12-06
+  public: true
+- key: nv-rtx
+  kind: product_page
+  title: NVIDIA RTX PRO 6000 Blackwell Server Edition product page
+  url: https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/
+  accessed: 2026-12-06
+  public: true
+cooling:
+  method: passive
+  airflow: mixed

@@ -1,0 +1,1946 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-dgx-b300
+category: it.gpu_server
+vendor: NVIDIA
+model: DGX B300 (AC / PSU version)
+family: DGX
+part_numbers: []
+aliases:
+- DGX B300 PSU
+- DGX B300 AC/PDU
+platform: hgx-b300
+cooling_variant: air
+form: 10U chassis
+status: shipping
+announced: 2025-03-18
+description: 'NVIDIA''s own 10U air-cooled 8-GPU Blackwell Ultra system, AC/PDU version: 8x B300 (288 GB each, 2.3 TB), 2x NVSwitch (NVLink 5),
+  2x Intel Xeon Platinum 6776P, 2 TB DDR5 (up to 4 TB), 8x ConnectX-8 800G (one OSFP each, in the GPU tray, PCIe Gen6 to GPUs), 2x BlueField-3
+  dual-port 400G, 12x PSU N+N with 12 C20 inlets at the rear. All I/O and the PSUs are at the FRONT (PSUs front-loaded, power connections at rear);
+  all 20 fans are rear-accessible. A separate DC busbar version exists (file nvidia-dgx-b300-busbar).'
+lod: 100
+public: true
+confidence: published
+ru: 10
+mount: rack
+envelope_mm:
+  w: 482.6
+  d: 904.2
+  h: 442
+depth_mm: 904.2
+weight_kg: 168
+power:
+  nameplate_kw: 14.5
+  typical_kw: null
+  basis: Physical and Operational Specifications 'Power consumption 14.5 kW'; Power Specifications table says '15 kW system max'
+  psu:
+    count: 12
+    rating_w: 3200
+    redundancy: N+N (6+6)
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0
+  heat_to_air_fraction: 1.0
+gpus:
+  model: B300 SXM (Blackwell Ultra)
+  count: 8
+  hbm_gb: 288
+  tdp_w: null
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 800
+  connector: OSFP
+  nic: ConnectX-8
+  fabric_role: compute
+  note: each OSFP can run as 2 ports (P1 left / P2 right) per port table
+- group: north-south
+  count: 4
+  speed_gbps: 400
+  connector: QSFP112
+  nic: BlueField-3 (2 dual-port)
+  fabric_role: converged
+- group: host-mgmt
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: inband
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - b300-ug
+  conf: published
+  body:
+    w_mm: 482.6
+    d_mm: 904.2
+    h_mm: 442
+  dims_note: System size (H x W x L) 17.4 x 19 x 35.74 in (442 x 482.6 x 904.2 mm)
+  weight:
+    net_kg: 168
+    shipping_kg: 207.6
+    lift: lift required; 370.38 lb
+  shipping:
+    w_mm: 711
+    d_mm: 1178
+    h_mm: 1065
+    pallet: package 41.93 x 28 x 46.38 in
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: DGX B300 rack mount kit (shelf type, prongs for square or round holes, clips + 4 sets of screws)
+      part_number:
+        v: null
+        conf: not_published
+        src:
+        - b300-sm
+      type: shelf
+      adjust_mm:
+        min: 737
+        max: 889
+        note: 29-35 in between posts (service manual 16.1)
+    post_spacing_mm:
+      min: 737
+      max: 889
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - b300-sm
+    mount_note: kit acts as a shelf; motherboard and GPU trays slide out on internal rails; system fixed in rack
+electrical:
+  src:
+  - b300-ug
+  conf: published
+  max_system_w:
+    v: 14500
+    note: spec table 14.5 kW; power table '15 kW system max'
+  typical_system_w:
+    v: null
+    conf: not_published
+    src:
+    - b300-ug
+  heat_output_btu_h: 49476
+  psu:
+    count: 12
+    rating_w:
+      v: 3200
+      note: spec table '12 x 3.2 kW'; Power Specifications table says '3.3 kW @ 200-240 V, 16 A' - vendor inconsistency
+    rating_by_input:
+    - input: 200-240 Vac, 16 A, 50-60 Hz
+      w: 3300
+    efficiency:
+      v: null
+      conf: not_published
+      src:
+      - b300-ug
+    redundancy: N+N
+    redundancy_note: minimum 6 PSUs required for N+N; boots with >= 3 PSUs; < 3 only BMC available
+    hot_swap: true
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet: iec-60320-c20
+    cord_connector: C19
+    inlets_per_psu: 1
+    max_input_a: 16
+    per_psu_draw_w:
+      at_max:
+        v: 1208
+        conf: derived
+        note: 14500 W / 12 PSUs = 1208 W; with one feed (6 PSUs) lost 14500/6 = 2417 W
+  power_cords_supplied: 12x locking power cords C19/C20, 250 VAC 20 A, 1200 mm
+thermal:
+  src:
+  - b300-ug
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_cfm:
+    max: null
+    typical: 1500
+    note: '''Airflow @70% PWM: PSU 1500 CFM'''
+  inlet_c:
+    min: 10
+    max: 35
+  humidity:
+    v: null
+    conf: not_published
+    src:
+    - b300-ug
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - b300-ug
+  heat_to_air_w:
+    v: 14500
+    conf: derived
+    note: 49,476 BTU/hr / 3.412 = 14,500 W
+  acoustics:
+    v: null
+    conf: not_published
+    src:
+    - b300-ug
+    note: acoustic power row present but blank; hearing protection mandatory per service manual
+  fans:
+    count: 20
+    hot_swap: true
+    location: rear
+compute:
+  src:
+  - b300-ug
+  conf: published
+  cpu:
+    model: Intel Xeon Platinum 6776P
+    count: 2
+    tdp_w: null
+  memory:
+    default_gb: 2048
+    max_gb: 4096
+    type: DDR5 RDIMM (128 GB DIMMs for 4 TB)
+  gpu_interconnect:
+    kind: NVLink 5
+    switch: 2x 5th-gen NVSwitch
+  storage:
+    os: 2x 1.92 TB M.2 NVMe on OCP carrier
+    data: 8x 3.84 TB E1.S NVMe SED
+    bays:
+    - form: E1.S
+      count: 8
+      face: front
+  nics:
+  - model: ConnectX-8
+    count: 8
+    ports_each: 1
+    speed_gbps: 800
+    connector: OSFP
+    form: integrated in GPU tray (PCIe Gen6)
+  dpus:
+  - model: BlueField-3 dual-port
+    count: 2
+    ports_each: 2
+    speed_gbps: 400
+    connector: QSFP112
+management:
+  src:
+  - b300-ug
+  - b300-bmc
+  - b300-redfish
+  - b300-fb
+  conf: published
+  bmc:
+    type: DC-SCM module (replaceable) containing the BMC
+    firmware: NVIDIA DGX BMC
+    redfish:
+      supported: true
+      note: enabled by default in BMC and BIOS
+    ipmi: true
+    port:
+      interface: bmc
+      face: front
+      speed: 1000base-t
+    shared_nic: false
+    default_credentials: set-at-first-boot
+    credential_note: DGX OS first-boot wizard creates admin user for system, BMC and GRUB; BMC password 13-20 chars
+  buttons:
+  - front power button/status LED
+  - front UID button/LED
+  - DC-SCM power button
+  - DC-SCM UID button
+  - DC-SCM BMC reset button
+  leds:
+  - fault LED (amber)
+  - BMC RJ45 speed/activity LEDs
+  - fan module LEDs (rear)
+  - PSU status LEDs
+faces:
+  front:
+    src:
+    - b300-ug
+    conf: published
+    method: scaled-figure
+    inventory:
+    - kind: psu
+      label: AC power supplies (front-loaded)
+      count: 12
+    - kind: label
+      label: Pull-out tab with system serial number
+      count: 1
+    - kind: port
+      label: OSFP cluster ports OSFP1-OSFP8 (800G, GPU tray)
+      count: 8
+    - kind: drive_bay
+      label: 3.84 TB E1.S NVMe SED
+      count: 8
+    - kind: pcie_slot
+      label: Slot 1 BlueField-3 DPU (2x QSFP112 + RJ45)
+      count: 1
+    - kind: pcie_slot
+      label: Slot 2 BlueField-3 DPU (2x QSFP112 + RJ45)
+      count: 1
+    - kind: module_bay
+      label: OCP carrier with 2x M.2 boot drives
+      count: 1
+    - kind: module_bay
+      label: DC-SCM module
+      count: 1
+    - kind: usb
+      label: USB
+      count: 1
+    - kind: video
+      label: MiniDP
+      count: 1
+    - kind: port
+      label: BMC RJ45
+      count: 1
+    - kind: port
+      label: LAN RJ45
+      count: 1
+    - kind: serial
+      label: Serial port
+      count: 1
+    - kind: button
+      label: Power button / status LED
+      count: 1
+    - kind: button
+      label: UID button / LED
+      count: 1
+    - kind: button
+      label: BMC reset button
+      count: 1
+    - kind: led
+      label: Fault LED
+      count: 1
+    - kind: other
+      label: Rack attachment screws
+      count: 8
+    figure:
+      src: b300-ug
+      url: https://docs.nvidia.com/dgx/dgxb300-user-guide/_images/dgx-b300-front-view-ac.png
+      url_detail:
+      - https://docs.nvidia.com/dgx/dgxb300-user-guide/_images/dgx-b300-port-view.png
+      - https://docs.nvidia.com/dgx/dgxb300-user-guide/_images/dgx-b300-osfpport-view.png
+      px_per_mm:
+        x: 0.7568
+        y: 0.7692
+      detail_px_per_mm:
+      - 1.36
+      - 1.293
+      scale_ref: body height 340 px = 442 mm (published); body width 336 px = 444 mm (derived)
+      check: OSFP opening 23.2 mm (module 22.58); lower tray 68.9 vs 69.1 mm across figures
+    tol_mm: 3
+    src_3d: catalogue/models3d/specs/nvidia-dgx-b300.yaml
+    zones:
+    - id: z-psu
+      kind: psu_zone
+      label: AC power supplies (12)
+      x_mm: 222.0
+      y_mm: 393.9
+      w_mm: 444.0
+      h_mm: 91.0
+    - id: z-gpu
+      kind: zone
+      label: GPU tray (intake mesh)
+      x_mm: 222.0
+      y_mm: 223.6
+      w_mm: 444.0
+      h_mm: 249.6
+    - id: z-osfp
+      kind: io_zone
+      label: GPU tray OSFP row
+      x_mm: 222.0
+      y_mm: 85.8
+      w_mm: 444.0
+      h_mm: 26.0
+    - id: z-io
+      kind: io_zone
+      label: BlueField-3 slots, E1.S, DC-SCM I/O
+      x_mm: 222.0
+      y_mm: 34.5
+      w_mm: 444.0
+      h_mm: 68.9
+    features:
+    - id: psu0
+      kind: psu
+      label: AC power supply (3.3 kW), position 0
+      x_mm: 43.2
+      y_mm: 418.6
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU0
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 0
+    - id: psu1
+      kind: psu
+      label: AC power supply (3.3 kW), position 1
+      x_mm: 116.4
+      y_mm: 418.6
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU1
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 1
+    - id: psu2
+      kind: psu
+      label: AC power supply (3.3 kW), position 2
+      x_mm: 189.6
+      y_mm: 418.6
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU2
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 2
+    - id: psu3
+      kind: psu
+      label: AC power supply (3.3 kW), position 3
+      x_mm: 262.8
+      y_mm: 418.6
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU3
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 3
+    - id: psu4
+      kind: psu
+      label: AC power supply (3.3 kW), position 4
+      x_mm: 336.0
+      y_mm: 418.6
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU4
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 4
+    - id: psu5
+      kind: psu
+      label: AC power supply (3.3 kW), position 5
+      x_mm: 409.2
+      y_mm: 418.6
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU5
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 5
+    - id: psu6
+      kind: psu
+      label: AC power supply (3.3 kW), position 6
+      x_mm: 43.2
+      y_mm: 373.1
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU6
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 6
+    - id: psu7
+      kind: psu
+      label: AC power supply (3.3 kW), position 7
+      x_mm: 116.4
+      y_mm: 373.1
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU7
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 7
+    - id: psu8
+      kind: psu
+      label: AC power supply (3.3 kW), position 8
+      x_mm: 189.6
+      y_mm: 373.1
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU8
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 8
+    - id: psu9
+      kind: psu
+      label: AC power supply (3.3 kW), position 9
+      x_mm: 262.8
+      y_mm: 373.1
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU9
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 9
+    - id: psu10
+      kind: psu
+      label: AC power supply (3.3 kW), position 10
+      x_mm: 336.0
+      y_mm: 373.1
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU10
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 10
+    - id: psu11
+      kind: psu
+      label: AC power supply (3.3 kW), position 11
+      x_mm: 409.2
+      y_mm: 373.1
+      w_mm: 70.0
+      h_mm: 42.9
+      port: PSU11
+      tol_mm: 4
+      note: PSU0..PSU11 order assumed left-to-right, top row first; the service manual ch. 4 location diagram is authoritative
+      psu_slot: 11
+    - id: serial-tab
+      kind: label
+      label: Pull-out tab with system serial number
+      x_mm: 251.1
+      y_mm: 345.8
+      w_mm: 20.0
+      h_mm: 5.0
+      tol_mm: 5
+    - id: osfp1
+      kind: port
+      label: OSFP1 (800G, ConnectX-8)
+      x_mm: 44.5
+      y_mm: 85.1
+      w_mm: 23.2
+      h_mm: 13.0
+      connector: osfp
+      port: ib0
+      tol_mm: 3
+    - id: osfp2
+      kind: port
+      label: OSFP2 (800G, ConnectX-8)
+      x_mm: 74.1
+      y_mm: 85.1
+      w_mm: 23.2
+      h_mm: 13.0
+      connector: osfp
+      port: ib1
+      tol_mm: 3
+    - id: osfp3
+      kind: port
+      label: OSFP3 (800G, ConnectX-8)
+      x_mm: 103.8
+      y_mm: 85.1
+      w_mm: 23.2
+      h_mm: 13.0
+      connector: osfp
+      port: ib2
+      tol_mm: 3
+    - id: osfp4
+      kind: port
+      label: OSFP4 (800G, ConnectX-8)
+      x_mm: 133.5
+      y_mm: 85.1
+      w_mm: 23.2
+      h_mm: 13.0
+      connector: osfp
+      port: ib3
+      tol_mm: 3
+    - id: osfp5
+      kind: port
+      label: OSFP5 (800G, ConnectX-8)
+      x_mm: 315.2
+      y_mm: 85.1
+      w_mm: 23.2
+      h_mm: 13.0
+      connector: osfp
+      port: ib4
+      tol_mm: 3
+    - id: osfp6
+      kind: port
+      label: OSFP6 (800G, ConnectX-8)
+      x_mm: 344.8
+      y_mm: 85.1
+      w_mm: 23.2
+      h_mm: 13.0
+      connector: osfp
+      port: ib5
+      tol_mm: 3
+    - id: osfp7
+      kind: port
+      label: OSFP7 (800G, ConnectX-8)
+      x_mm: 374.5
+      y_mm: 85.1
+      w_mm: 23.2
+      h_mm: 13.0
+      connector: osfp
+      port: ib6
+      tol_mm: 3
+    - id: osfp8
+      kind: port
+      label: OSFP8 (800G, ConnectX-8)
+      x_mm: 404.2
+      y_mm: 85.1
+      w_mm: 23.2
+      h_mm: 13.0
+      connector: osfp
+      port: ib7
+      tol_mm: 3
+    - id: s1-rj45
+      kind: port
+      label: Slot 1 BlueField-3 OOB 1GbE RJ45
+      x_mm: 55.3
+      y_mm: 55.5
+      w_mm: 15.0
+      h_mm: 13.5
+      connector: rj45
+      tol_mm: 3
+    - id: s1-p1
+      kind: port
+      label: Slot 1 BlueField-3 port 1 (QSFP112)
+      x_mm: 92.1
+      y_mm: 55.5
+      w_mm: 19.5
+      h_mm: 10.0
+      connector: qsfp112
+      port: bf1p1
+      tol_mm: 3
+    - id: s1-p2
+      kind: port
+      label: Slot 1 BlueField-3 port 2 (QSFP112)
+      x_mm: 114.2
+      y_mm: 55.5
+      w_mm: 19.5
+      h_mm: 10.0
+      connector: qsfp112
+      port: bf1p2
+      tol_mm: 3
+    - id: s2-rj45
+      kind: port
+      label: Slot 2 BlueField-3 OOB 1GbE RJ45
+      x_mm: 326.3
+      y_mm: 55.5
+      w_mm: 15.0
+      h_mm: 13.5
+      connector: rj45
+      tol_mm: 3
+    - id: s2-p1
+      kind: port
+      label: Slot 2 BlueField-3 port 1 (QSFP112)
+      x_mm: 364.2
+      y_mm: 55.5
+      w_mm: 19.5
+      h_mm: 10.0
+      connector: qsfp112
+      port: bf2p1
+      tol_mm: 3
+    - id: s2-p2
+      kind: port
+      label: Slot 2 BlueField-3 port 2 (QSFP112)
+      x_mm: 386.2
+      y_mm: 55.5
+      w_mm: 19.5
+      h_mm: 10.0
+      connector: qsfp112
+      port: bf2p2
+      tol_mm: 3
+    - id: ocp-m2
+      kind: module_bay
+      label: OCP carrier with 2x M.2 boot NVMe (1.92 TB each)
+      x_mm: 75.6
+      y_mm: 13.2
+      w_mm: 132.4
+      h_mm: 14.7
+      tol_mm: 3
+    - id: ocp-screw
+      kind: latch
+      label: OCP carrier thumbscrew
+      x_mm: 134.4
+      y_mm: 13.2
+      w_mm: 8.0
+      h_mm: 8.0
+      shape: round
+      tol_mm: 3
+    - id: pwr
+      kind: button
+      label: Power button / status LED
+      x_mm: 310.6
+      y_mm: 10.8
+      w_mm: 6.0
+      h_mm: 6.0
+      shape: round
+      colour: green
+      tol_mm: 3
+    - id: uid
+      kind: button
+      label: UID button / LED
+      x_mm: 318.8
+      y_mm: 10.8
+      w_mm: 6.0
+      h_mm: 6.0
+      shape: round
+      colour: blue
+      tol_mm: 3
+    - id: bmc-reset
+      kind: button
+      label: BMC reset button
+      x_mm: 327.4
+      y_mm: 10.8
+      w_mm: 4.0
+      h_mm: 4.0
+      shape: round
+      colour: black
+      tol_mm: 3
+    - id: serial
+      kind: serial
+      label: Serial port (DC-SCM)
+      x_mm: 336.6
+      y_mm: 7.4
+      w_mm: 8.0
+      h_mm: 4.0
+      port: con0
+      tol_mm: 3
+      note: small-form serial connector; type not stated
+    - id: bmc
+      kind: port
+      label: BMC 1GbE RJ45
+      x_mm: 351.7
+      y_mm: 15.1
+      w_mm: 16.5
+      h_mm: 14.0
+      connector: rj45
+      port: bmc
+      tol_mm: 3
+    - id: usb
+      kind: usb
+      label: USB
+      x_mm: 369.7
+      y_mm: 12.5
+      w_mm: 13.0
+      h_mm: 6.0
+      connector: usb-a
+      tol_mm: 3
+    - id: minidp
+      kind: video
+      label: MiniDP video port
+      x_mm: 385.9
+      y_mm: 11.0
+      w_mm: 8.0
+      h_mm: 5.0
+      connector: mini-dp
+      tol_mm: 3
+    - id: lan
+      kind: port
+      label: LAN RJ45 (in-band host management)
+      x_mm: 401.3
+      y_mm: 14.7
+      w_mm: 16.5
+      h_mm: 14.0
+      connector: rj45
+      port: eno1
+      tol_mm: 3
+    - id: e1s0
+      kind: drive_bay
+      label: E1.S NVMe cache drive 0 (3.84 TB SED)
+      x_mm: 172.6
+      y_mm: 45.2
+      w_mm: 14.5
+      h_mm: 33.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: bay numbering left-to-right assumed
+    - id: e1s1
+      kind: drive_bay
+      label: E1.S NVMe cache drive 1 (3.84 TB SED)
+      x_mm: 188.1
+      y_mm: 45.2
+      w_mm: 14.5
+      h_mm: 33.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: bay numbering left-to-right assumed
+    - id: e1s2
+      kind: drive_bay
+      label: E1.S NVMe cache drive 2 (3.84 TB SED)
+      x_mm: 204.2
+      y_mm: 45.2
+      w_mm: 14.5
+      h_mm: 33.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: bay numbering left-to-right assumed
+    - id: e1s3
+      kind: drive_bay
+      label: E1.S NVMe cache drive 3 (3.84 TB SED)
+      x_mm: 219.7
+      y_mm: 45.2
+      w_mm: 14.5
+      h_mm: 33.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: bay numbering left-to-right assumed
+    - id: e1s4
+      kind: drive_bay
+      label: E1.S NVMe cache drive 4 (3.84 TB SED)
+      x_mm: 235.8
+      y_mm: 45.2
+      w_mm: 14.5
+      h_mm: 33.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: bay numbering left-to-right assumed
+    - id: e1s5
+      kind: drive_bay
+      label: E1.S NVMe cache drive 5 (3.84 TB SED)
+      x_mm: 251.3
+      y_mm: 45.2
+      w_mm: 14.5
+      h_mm: 33.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: bay numbering left-to-right assumed
+    - id: e1s6
+      kind: drive_bay
+      label: E1.S NVMe cache drive 6 (3.84 TB SED)
+      x_mm: 266.7
+      y_mm: 45.2
+      w_mm: 14.5
+      h_mm: 33.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: bay numbering left-to-right assumed
+    - id: e1s7
+      kind: drive_bay
+      label: E1.S NVMe cache drive 7 (3.84 TB SED)
+      x_mm: 282.9
+      y_mm: 45.2
+      w_mm: 14.5
+      h_mm: 33.0
+      orient: vertical
+      connector: e1s-15
+      tol_mm: 3
+      note: bay numbering left-to-right assumed
+    - id: rack-screw1
+      kind: other
+      label: Rack attachment screw
+      x_mm: -13.2
+      y_mm: 403.6
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      tol_mm: 4
+      on_ear: true
+    - id: rack-screw2
+      kind: other
+      label: Rack attachment screw
+      x_mm: -13.2
+      y_mm: 286.0
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      tol_mm: 4
+      on_ear: true
+    - id: rack-screw3
+      kind: other
+      label: Rack attachment screw
+      x_mm: -13.2
+      y_mm: 152.8
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      tol_mm: 4
+      on_ear: true
+    - id: rack-screw4
+      kind: other
+      label: Rack attachment screw
+      x_mm: -13.2
+      y_mm: 36.4
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      tol_mm: 4
+      on_ear: true
+    - id: rack-screw5
+      kind: other
+      label: Rack attachment screw
+      x_mm: 457.2
+      y_mm: 403.6
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      tol_mm: 4
+      on_ear: true
+    - id: rack-screw6
+      kind: other
+      label: Rack attachment screw
+      x_mm: 457.2
+      y_mm: 286.0
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      tol_mm: 4
+      on_ear: true
+    - id: rack-screw7
+      kind: other
+      label: Rack attachment screw
+      x_mm: 457.2
+      y_mm: 152.8
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      tol_mm: 4
+      on_ear: true
+    - id: rack-screw8
+      kind: other
+      label: Rack attachment screw
+      x_mm: 457.2
+      y_mm: 36.4
+      w_mm: 9.0
+      h_mm: 9.0
+      shape: round
+      tol_mm: 4
+      on_ear: true
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left)
+      x_mm: -9.65
+      y_mm: 221.0
+      w_mm: 19.3
+      h_mm: 442.0
+      z_mm: 3.0
+      tol_mm: 4
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right)
+      x_mm: 453.65
+      y_mm: 221.0
+      w_mm: 19.3
+      h_mm: 442.0
+      z_mm: 3.0
+      tol_mm: 4
+  rear:
+    src:
+    - b300-ug
+    conf: published
+    method: scaled-figure
+    inventory:
+    - kind: power_inlet
+      label: Power inlets (C20)
+      count: 12
+    - kind: fan
+      label: Hot-swappable fans
+      count: 20
+    figure:
+      src: b300-ug
+      url: https://docs.nvidia.com/dgx/dgxb300-user-guide/_images/dgx-b300-rear-view-ac.png
+      px_per_mm:
+        x: 0.7568
+        y: 0.7579
+      scale_ref: body height 335 px = 442 mm; width 336 px = 444 mm
+      check: C20 inlet housing 29 x 20.5 mm; inlet pitch 69 mm
+    tol_mm: 4
+    src_3d: catalogue/models3d/specs/nvidia-dgx-b300.yaml
+    zones:
+    - id: z-inlets
+      kind: psu_zone
+      label: Power inlets (12x C20)
+      x_mm: 222.0
+      y_mm: 395.9
+      w_mm: 444.0
+      h_mm: 89.7
+    - id: z-fans
+      kind: fan_zone
+      label: Fan wall (20 hot-swap fans)
+      x_mm: 222.0
+      y_mm: 173.5
+      w_mm: 444.0
+      h_mm: 347.0
+    features:
+    - id: inlet0
+      kind: power_inlet
+      label: PSU 0 power inlet (C20)
+      x_mm: 50.2
+      y_mm: 416.3
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU0
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu0-rear
+      kind: psu
+      label: PSU 0 rear (inlet side)
+      x_mm: 39.3
+      y_mm: 416.3
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet1
+      kind: power_inlet
+      label: PSU 1 power inlet (C20)
+      x_mm: 119.2
+      y_mm: 416.3
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU1
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu1-rear
+      kind: psu
+      label: PSU 1 rear (inlet side)
+      x_mm: 108.3
+      y_mm: 416.3
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet2
+      kind: power_inlet
+      label: PSU 2 power inlet (C20)
+      x_mm: 188.2
+      y_mm: 416.3
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU2
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu2-rear
+      kind: psu
+      label: PSU 2 rear (inlet side)
+      x_mm: 177.3
+      y_mm: 416.3
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet3
+      kind: power_inlet
+      label: PSU 3 power inlet (C20)
+      x_mm: 257.2
+      y_mm: 416.3
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU3
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu3-rear
+      kind: psu
+      label: PSU 3 rear (inlet side)
+      x_mm: 246.2
+      y_mm: 416.3
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet4
+      kind: power_inlet
+      label: PSU 4 power inlet (C20)
+      x_mm: 326.1
+      y_mm: 416.3
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU4
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu4-rear
+      kind: psu
+      label: PSU 4 rear (inlet side)
+      x_mm: 315.2
+      y_mm: 416.3
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet5
+      kind: power_inlet
+      label: PSU 5 power inlet (C20)
+      x_mm: 395.1
+      y_mm: 416.3
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU5
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu5-rear
+      kind: psu
+      label: PSU 5 rear (inlet side)
+      x_mm: 384.2
+      y_mm: 416.3
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet6
+      kind: power_inlet
+      label: PSU 6 power inlet (C20)
+      x_mm: 50.2
+      y_mm: 375.0
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU6
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu6-rear
+      kind: psu
+      label: PSU 6 rear (inlet side)
+      x_mm: 39.3
+      y_mm: 375.0
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet7
+      kind: power_inlet
+      label: PSU 7 power inlet (C20)
+      x_mm: 119.2
+      y_mm: 375.0
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU7
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu7-rear
+      kind: psu
+      label: PSU 7 rear (inlet side)
+      x_mm: 108.3
+      y_mm: 375.0
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet8
+      kind: power_inlet
+      label: PSU 8 power inlet (C20)
+      x_mm: 188.2
+      y_mm: 375.0
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU8
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu8-rear
+      kind: psu
+      label: PSU 8 rear (inlet side)
+      x_mm: 177.3
+      y_mm: 375.0
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet9
+      kind: power_inlet
+      label: PSU 9 power inlet (C20)
+      x_mm: 257.2
+      y_mm: 375.0
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU9
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu9-rear
+      kind: psu
+      label: PSU 9 rear (inlet side)
+      x_mm: 246.2
+      y_mm: 375.0
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet10
+      kind: power_inlet
+      label: PSU 10 power inlet (C20)
+      x_mm: 326.1
+      y_mm: 375.0
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU10
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu10-rear
+      kind: psu
+      label: PSU 10 rear (inlet side)
+      x_mm: 315.2
+      y_mm: 375.0
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: inlet11
+      kind: power_inlet
+      label: PSU 11 power inlet (C20)
+      x_mm: 395.1
+      y_mm: 375.0
+      w_mm: 29.0
+      h_mm: 20.5
+      connector: c20
+      port: PSU11
+      tol_mm: 4
+      note: 'PSU-to-inlet mapping assumed by position (rear view mirrors the front: confirm with the service manual)'
+    - id: psu11-rear
+      kind: psu
+      label: PSU 11 rear (inlet side)
+      x_mm: 384.2
+      y_mm: 375.0
+      w_mm: 66.1
+      h_mm: 38.3
+      tol_mm: 4
+    - id: fan1
+      kind: fan
+      label: Hot-swap fan 1
+      x_mm: 52.5
+      y_mm: 300.8
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan1-led
+      kind: led
+      label: Fan 1 status LED
+      x_mm: 86.6
+      y_mm: 339.7
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan2
+      kind: fan
+      label: Hot-swap fan 2
+      x_mm: 138.8
+      y_mm: 300.8
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan2-led
+      kind: led
+      label: Fan 2 status LED
+      x_mm: 172.8
+      y_mm: 339.7
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan3
+      kind: fan
+      label: Hot-swap fan 3
+      x_mm: 225.0
+      y_mm: 300.8
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan3-led
+      kind: led
+      label: Fan 3 status LED
+      x_mm: 259.0
+      y_mm: 339.7
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan4
+      kind: fan
+      label: Hot-swap fan 4
+      x_mm: 311.2
+      y_mm: 300.8
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan4-led
+      kind: led
+      label: Fan 4 status LED
+      x_mm: 345.2
+      y_mm: 339.7
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan5
+      kind: fan
+      label: Hot-swap fan 5
+      x_mm: 397.4
+      y_mm: 300.8
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan5-led
+      kind: led
+      label: Fan 5 status LED
+      x_mm: 431.4
+      y_mm: 339.7
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan6
+      kind: fan
+      label: Hot-swap fan 6
+      x_mm: 52.5
+      y_mm: 214.9
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan6-led
+      kind: led
+      label: Fan 6 status LED
+      x_mm: 86.6
+      y_mm: 253.9
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan7
+      kind: fan
+      label: Hot-swap fan 7
+      x_mm: 138.8
+      y_mm: 214.9
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan7-led
+      kind: led
+      label: Fan 7 status LED
+      x_mm: 172.8
+      y_mm: 253.9
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan8
+      kind: fan
+      label: Hot-swap fan 8
+      x_mm: 225.0
+      y_mm: 214.9
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan8-led
+      kind: led
+      label: Fan 8 status LED
+      x_mm: 259.0
+      y_mm: 253.9
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan9
+      kind: fan
+      label: Hot-swap fan 9
+      x_mm: 311.2
+      y_mm: 214.9
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan9-led
+      kind: led
+      label: Fan 9 status LED
+      x_mm: 345.2
+      y_mm: 253.9
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan10
+      kind: fan
+      label: Hot-swap fan 10
+      x_mm: 397.4
+      y_mm: 214.9
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan10-led
+      kind: led
+      label: Fan 10 status LED
+      x_mm: 431.4
+      y_mm: 253.9
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan11
+      kind: fan
+      label: Hot-swap fan 11
+      x_mm: 52.5
+      y_mm: 129.0
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan11-led
+      kind: led
+      label: Fan 11 status LED
+      x_mm: 86.6
+      y_mm: 168.0
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan12
+      kind: fan
+      label: Hot-swap fan 12
+      x_mm: 138.8
+      y_mm: 129.0
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan12-led
+      kind: led
+      label: Fan 12 status LED
+      x_mm: 172.8
+      y_mm: 168.0
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan13
+      kind: fan
+      label: Hot-swap fan 13
+      x_mm: 225.0
+      y_mm: 129.0
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan13-led
+      kind: led
+      label: Fan 13 status LED
+      x_mm: 259.0
+      y_mm: 168.0
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan14
+      kind: fan
+      label: Hot-swap fan 14
+      x_mm: 311.2
+      y_mm: 129.0
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan14-led
+      kind: led
+      label: Fan 14 status LED
+      x_mm: 345.2
+      y_mm: 168.0
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan15
+      kind: fan
+      label: Hot-swap fan 15
+      x_mm: 397.4
+      y_mm: 129.0
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan15-led
+      kind: led
+      label: Fan 15 status LED
+      x_mm: 431.4
+      y_mm: 168.0
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan16
+      kind: fan
+      label: Hot-swap fan 16
+      x_mm: 52.5
+      y_mm: 43.1
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan16-led
+      kind: led
+      label: Fan 16 status LED
+      x_mm: 86.6
+      y_mm: 82.1
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan17
+      kind: fan
+      label: Hot-swap fan 17
+      x_mm: 138.8
+      y_mm: 43.1
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan17-led
+      kind: led
+      label: Fan 17 status LED
+      x_mm: 172.8
+      y_mm: 82.1
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan18
+      kind: fan
+      label: Hot-swap fan 18
+      x_mm: 225.0
+      y_mm: 43.1
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan18-led
+      kind: led
+      label: Fan 18 status LED
+      x_mm: 259.0
+      y_mm: 82.1
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan19
+      kind: fan
+      label: Hot-swap fan 19
+      x_mm: 311.2
+      y_mm: 43.1
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan19-led
+      kind: led
+      label: Fan 19 status LED
+      x_mm: 345.2
+      y_mm: 82.1
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+    - id: fan20
+      kind: fan
+      label: Hot-swap fan 20
+      x_mm: 397.4
+      y_mm: 43.1
+      w_mm: 82.6
+      h_mm: 79.2
+      tol_mm: 4
+      note: fan numbering left-to-right, top-to-bottom assumed
+    - id: fan20-led
+      kind: led
+      label: Fan 20 status LED
+      x_mm: 431.4
+      y_mm: 82.1
+      w_mm: 2.5
+      h_mm: 2.5
+      colour: amber
+      tol_mm: 4
+interfaces:
+- name: ib0
+  label: OSFP1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  breakout:
+    max: 2
+    child_names:
+    - OSFP1 P1 Left
+    - OSFP1 P2 Right
+  nic:
+    model: ConnectX-8
+    pci: ed:00.0
+  face: front
+  os_names:
+    ubuntu-doca: eno13np0 / enp237s0f0np0 (Ethernet default)
+    infiniband: ibo13 / ibp237s0
+    rdma: mlx5_22
+    p2: enp237s0f1np1
+- name: ib1
+  label: OSFP2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  breakout:
+    max: 2
+  nic:
+    model: ConnectX-8
+    pci: '97:00.0'
+  face: front
+  os_names:
+    ubuntu-doca: eno10np0 / enp151s0f0np0
+    infiniband: ibo10 / ibp151s0
+    rdma: mlx5_14
+    p2: enp151s0f1np1
+- name: ib2
+  label: OSFP3
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  breakout:
+    max: 2
+  nic:
+    model: ConnectX-8
+    pci: dc:00.0
+  face: front
+  os_names:
+    ubuntu-doca: eno12np0 / enp220s0f0np0
+    infiniband: ibo12 / ibp220s0
+    rdma: mlx5_20
+    p2: enp220s0f1np1
+- name: ib3
+  label: OSFP4
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  breakout:
+    max: 2
+  nic:
+    model: ConnectX-8
+    pci: b9:00.0
+  face: front
+  os_names:
+    ubuntu-doca: eno11np0 / enp185s0f0np0
+    infiniband: ibo11 / ibp185s0
+    rdma: mlx5_16
+    p2: enp185s0f1np1
+- name: ib4
+  label: OSFP5
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  breakout:
+    max: 2
+  nic:
+    model: ConnectX-8
+    pci: '17:00.0'
+  face: front
+  os_names:
+    ubuntu-doca: eno6np0 / enp23s0f0np0
+    infiniband: ibo6 / ibp23s0
+    rdma: mlx5_0
+    p2: enp23s0f1np1
+- name: ib5
+  label: OSFP6
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  breakout:
+    max: 2
+  nic:
+    model: ConnectX-8
+    pci: '70:00.0'
+  face: front
+  os_names:
+    ubuntu-doca: eno9np0 / enp112s0f0np0
+    infiniband: ibo9 / ibp112s0
+    rdma: mlx5_12
+    p2: enp112s0f1np1
+- name: ib6
+  label: OSFP7
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  breakout:
+    max: 2
+  nic:
+    model: ConnectX-8
+    pci: '39:00.0'
+  face: front
+  os_names:
+    ubuntu-doca: eno7np0 / enp57s0f0np0
+    infiniband: ibo7 / ibp57s0
+    rdma: mlx5_6
+    p2: enp57s0f1np1
+- name: ib7
+  label: OSFP8
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  breakout:
+    max: 2
+  nic:
+    model: ConnectX-8
+    pci: 5f:00.0
+  face: front
+  os_names:
+    ubuntu-doca: eno8np0 / enp95s0f0np0
+    infiniband: ibo8 / ibp95s0
+    rdma: mlx5_10
+    p2: enp95s0f1np1
+- name: bf1p1
+  label: Slot 1 Port 1
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-storage
+  speed_gbps: 400
+  nic:
+    model: BlueField-3
+    slot: '1'
+    pci: cc:00.0
+  face: front
+  os_names:
+    ubuntu-doca: ibp204s0f0
+    ethernet: enp204s0f0np0
+    rdma: mlx5_18
+- name: bf1p2
+  label: Slot 1 Port 2
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  nic:
+    model: BlueField-3
+    slot: '1'
+    pci: cc:00.1
+  face: front
+  os_names:
+    ubuntu-doca: enp204s0f1np1
+    infiniband: ibp204s0f1
+    rdma: mlx5_19
+- name: bf2p1
+  label: Slot 2 Port 1
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-storage
+  speed_gbps: 400
+  nic:
+    model: BlueField-3
+    slot: '2'
+    pci: '53:00.0'
+  face: front
+  os_names:
+    ubuntu-doca: ibp83s0f0
+    ethernet: enp83s0f0np0
+    rdma: mlx5_8
+- name: bf2p2
+  label: Slot 2 Port 2
+  type: 400gbase-x-qsfp112
+  group: north-south
+  class: en-frontend
+  speed_gbps: 400
+  nic:
+    model: BlueField-3
+    slot: '2'
+    pci: '53:00.1'
+  face: front
+  os_names:
+    ubuntu-doca: enp83s0f1np1
+    infiniband: ibp83s0f1
+    rdma: mlx5_9
+- name: eno1
+  label: LAN
+  type: 1000base-t
+  group: host-mgmt
+  class: en-frontend
+  speed_gbps: 1
+  face: front
+  note: on-board, pci 2a:00.0
+- name: bmc
+  label: BMC port
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+interfaces_note: ib<n> names are sd-dc generated (label order); NVIDIA default OS mode for the ConnectX-8 ports is Ethernet (eno*np0), IB optional
+  (ibo*). GPU rail mapping not published for B300.
+power_ports:
+- name: PSU0
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU1
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU2
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU3
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU4
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU5
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU6
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU7
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU8
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU9
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU10
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+- name: PSU11
+  type: iec-60320-c20
+  maximum_draw_w: 3300
+  allocated_draw_w: 1208
+  face: rear
+power_ports_note: BMC/nvsm name PSUs PSU0..PSU11 (service manual ch. 4, with a location diagram); A/B feed assignment not published
+console_ports:
+- name: con0
+  type: rj-45
+  label: Serial port (DC-SCM)
+  face: front
+  note: connector type read from figure, not stated in text
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: none found on docs.nvidia.com / nvidia.com DGX pages 2026-12-06
+  bim: []
+  viewer: []
+  drawings:
+  - title: Front view, AC
+    src: b300-ug
+    ref: Front View of DGX B300 with AC Power Supplies
+    url: https://docs.nvidia.com/dgx/dgxb300-user-guide/_images/dgx-b300-front-view-ac.png
+    orthographic: true
+    labelled: true
+  - title: Rear view, AC
+    src: b300-ug
+    ref: Rear View of DGX B300 with AC Power Inlets
+    url: https://docs.nvidia.com/dgx/dgxb300-user-guide/_images/dgx-b300-rear-view-ac.png
+    orthographic: true
+    labelled: true
+  - title: DC-SCM / motherboard I/O
+    src: b300-ug
+    ref: Motherboard Connections and Controls
+    url: https://docs.nvidia.com/dgx/dgxb300-user-guide/_images/dgx-b300-port-view.png
+    orthographic: true
+    labelled: true
+  - title: GPU tray OSFP ports
+    src: b300-ug
+    ref: DGX B300 Port Description
+    url: https://docs.nvidia.com/dgx/dgxb300-user-guide/_images/dgx-b300-osfpport-view.png
+    orthographic: true
+    labelled: true
+  - title: Exploded view, AC
+    src: b300-ug
+    ref: Exploded View of DGX B300 with AC Power Components
+    url: https://docs.nvidia.com/dgx/dgxb300-user-guide/_images/dgx-b300-ac-exploded-view.png
+    orthographic: false
+    labelled: null
+  photos:
+  - face: iso
+    url: https://docs.nvidia.com/dgx/dgxb300-user-guide/_images/dgx-b300-physical-specs.png
+    orthographic: false
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  support: NVIDIA Enterprise Support (contract)
+compliance:
+  src:
+  - b300-compliance
+  conf: published
+  certifications:
+  - FCC Class A
+  - cTUVus (TUV Rheinland NRTL)
+  - ISED CAN ICES(A)
+  - CE
+  - RCM (Australia/NZ)
+  - Brazil
+  - VCCI Class A
+  - KC
+  - China
+  - BSMI Taiwan
+  - EAC
+  - Israel
+  - BIS India
+  - South Africa
+sources:
+- key: b300-ug
+  kind: user_guide
+  title: NVIDIA DGX B300 System User Guide - Introduction to NVIDIA DGX B300 System
+  url: https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html
+  date: 2026-11-10
+  accessed: 2026-12-06
+  public: true
+- key: b300-sm
+  kind: service_guide
+  title: NVIDIA DGX B300 Service Manual (PDF), ch. 4 PSU, ch. 16 Rack Mount Kit
+  url: https://docs.nvidia.com/dgx/dgxb300-service-manual/dgxb300-service-manual.pdf
+  date: 2026-04-30
+  accessed: 2026-12-06
+  public: true
+- key: b300-bmc
+  kind: user_guide
+  title: DGX B300 User Guide - Using the BMC
+  url: https://docs.nvidia.com/dgx/dgxb300-user-guide/bmc.html
+  accessed: 2026-12-06
+  public: true
+- key: b300-redfish
+  kind: user_guide
+  title: DGX B300 User Guide - Redfish APIs Support
+  url: https://docs.nvidia.com/dgx/dgxb300-user-guide/redfish-api-supp.html
+  accessed: 2026-12-06
+  public: true
+- key: b300-fb
+  kind: user_guide
+  title: DGX B300 User Guide - First Boot Setup
+  url: https://docs.nvidia.com/dgx/dgxb300-user-guide/first-boot-setup.html
+  accessed: 2026-12-06
+  public: true
+- key: b300-compliance
+  kind: user_guide
+  title: DGX B300 User Guide - Compliance
+  url: https://docs.nvidia.com/dgx/dgxb300-user-guide/compliance.html
+  accessed: 2026-12-06
+  public: true

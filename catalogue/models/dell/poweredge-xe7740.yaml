@@ -1,0 +1,294 @@
+schema: sd-dc/equipment@0.2
+id: dell-poweredge-xe7740
+category: it.gpu_server
+vendor: Dell
+model: PowerEdge XE7740
+family: PowerEdge XE
+part_numbers: []
+aliases: []
+platform: rtx-pro-6000-bse
+cooling_variant: air
+form: 4U chassis
+status: shipping
+announced: null
+description: 4U air-cooled PCIe GPU server, 2x Intel Xeon 6 (up to 86c), 8 double-wide FHFL 600 W GPUs (RTX PRO 6000 Blackwell Server Edition
+  class), plus 8 PCIe Gen5 x16 slots. iDRAC.
+lod: 0
+public: true
+confidence: published
+ru: 4
+mount: rack
+envelope_mm:
+  w: 482.0
+  d: 886.73
+  h: 174.3
+depth_mm: 886.73
+weight_kg: 71.35
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe7740-shop
+  basis: not published on page
+  psu:
+    count: null
+    rating_w: 3200
+    redundancy: null
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0
+  heat_to_air_fraction: 1.0
+gpus:
+  model:
+    v: RTX PRO 6000 Blackwell Server Edition (8x DW 600 W PCIe Gen5 x16)
+    conf: derived
+    src:
+    - dell-xe7740-shop
+    note: page lists '8x PCIe Gen5 x16 DW up to 600W'; RTX PRO 6000 BSE is a 600 W DW card and Dell announced it for this chassis, but the page
+      does not name it
+  count: 8
+  hbm_gb: 96
+  tdp_w: 600
+ports:
+- group: north-south
+  count: 8
+  connector: PCIe Gen5 x16 slots (in addition to GPU slots)
+  fabric_role: converged
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - dell-xe7740-shop
+  conf: published
+  body:
+    w_mm: 482.0
+    d_mm: 886.73
+    h_mm: 174.3
+  overall:
+    d_mm: 899.56
+    note: with bezel
+  weight:
+    net_kg: 71.35
+    shipping_kg:
+      v: null
+      conf: not_published
+      src:
+      - dell-xe7740-shop
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: Generic tool-less stab-in sliding rail
+      type: sliding
+      note: square-hole and unthreaded round-hole 4-post; full extension
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - dell-xe7740-shop
+electrical:
+  src:
+  - dell-xe7740-shop
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe7740-shop
+    - dell-docs-blocked
+  psu:
+    count:
+      v: null
+      conf: not_published
+      src:
+      - dell-xe7740-shop
+      - dell-docs-blocked
+    rating_w: 3200
+    efficiency: 80 PLUS Titanium
+    input_v:
+      min: 200
+      max: 240
+      kind: ac
+      note: also 240 VDC
+    inlet:
+      v: null
+      conf: not_published
+      src:
+      - dell-xe7740-shop
+    cord_connector:
+      v: null
+      conf: not_published
+      src:
+      - dell-xe7740-shop
+thermal:
+  src:
+  - dell-xe7740-shop
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    src:
+    - dell-xe7740-shop
+  fans:
+    count: 20
+    note: up to 4 dual-fan HPR platinum modules mid-tray + up to 12 HPR platinum front fans
+    location: front + internal
+  inlet_c:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe7740-shop
+    - dell-docs-blocked
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe7740-shop
+    - dell-docs-blocked
+  heat_to_air_w:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe7740-shop
+compute:
+  cpu:
+    model: Intel Xeon 6 up to 86c
+    count: 2
+  memory:
+    dimm_slots: 32
+    max_gb: 4096
+    type: DDR5 RDIMM 6400 MT/s
+  storage:
+    os: BOSS-N1 DC-MHS 2x M.2 RAID1
+    bays:
+    - form: E3.S Gen5 NVMe
+      count: 8
+      face: front
+  nics:
+  - model: OCP NIC 3.0
+    count: 1
+    form: OCP3
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    count: 8
+    note: plus 16 internal GPU slots (DW x8 or SW x16)
+management:
+  src:
+  - dell-xe7740-shop
+  conf: published
+  bmc:
+    type: iDRAC10 (Dell iDRAC)
+    firmware: iDRAC10
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+      count: 1
+    default_credentials:
+      v: unique-per-unit
+      conf: estimate
+      src:
+      - dell-xe7740-shop
+      note: 'Dell default since 14G: unique random iDRAC password printed on the system information tag (pull-out luggage tag); legacy root/calvin
+        only if ordered. Not stated on the product page; confirm in the Installation and Service Manual.'
+    credential_label: information tag (pull-out luggage tag) - per Dell convention, not verified for this model
+  buttons: []
+  leds: []
+faces:
+  front:
+    src:
+    - dell-xe7740-shop
+    inventory:
+    - kind: usb
+      label: USB 2.0 Type-A
+      count: 1
+    - kind: usb
+      label: USB 2.0 Type-A (iDRAC Direct)
+      count: 1
+    - kind: video
+      label: Mini-DisplayPort (optional)
+      count: 1
+    - kind: drive_bay
+      label: E3.S
+      count: 8
+    - kind: fan
+      label: front fans
+      count: 12
+  rear:
+    src:
+    - dell-xe7740-shop
+    inventory:
+    - kind: port
+      label: iDRAC RJ45
+      count: 1
+    - kind: video
+      label: VGA
+      count: 1
+    - kind: usb
+      label: USB 3.1 Type-A
+      count: 2
+    - kind: pcie_slot
+      label: PCIe Gen5 x16
+      count: 8
+    - kind: ocp_slot
+      label: OCP NIC
+      count: 1
+    - kind: psu
+      label: 3200 W PSU
+      count: null
+interfaces:
+- name: bmc
+  label: iDRAC
+  type: 1000base-t
+  class: bmc
+  mgmt_only: true
+  face: rear
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+  viewer:
+  - kind: AR
+    url: null
+    note: AR button on page; URL not resolved
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe7740-shop
+compliance:
+  certifications:
+    v: null
+    conf: not_published
+    src:
+    - dell-xe7740-shop
+sources:
+- key: dell-xe7740-shop
+  kind: product_page
+  title: PowerEdge XE7740 | Dell USA (Tech Specs)
+  url: https://www.dell.com/en-us/shop/ipovw/poweredge-xe7740
+  version: Tech Specs tab
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: dell-docs-blocked
+  kind: other
+  title: Dell spec sheet PDFs, Technical Guides and Installation and Service Manuals (delltechnologies.com/asset, dell.com/support/manuals)
+  url: https://www.dell.com/support/home/en-us?app=manuals
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: spec-sheet and technical-guide PDFs returned HTTP 403 to automated fetch; support manual pages are JS/sign-in gated. Not read; fields
+    only in those documents are recorded not_published here, re-check by hand.

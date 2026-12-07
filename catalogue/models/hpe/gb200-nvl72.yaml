@@ -1,0 +1,42 @@
+schema: sd-dc/equipment@0.2
+id: hpe-gb200-nvl72
+category: it.rack.nvl
+vendor: HPE
+model: NVIDIA GB200 NVL72 by HPE
+family: NVIDIA NVL system
+part_numbers: []
+aliases: [HPE GB200 NVL72]
+platform: gb200-nvl72
+cooling_variant: hybrid
+form: 48U rack-scale system (NVIDIA MGX rack)
+status: shipping
+announced: 2025-02-13
+description: >-
+  HPE build of the NVIDIA GB200 NVL72 rack (18 compute trays, 9 NVLink switch trays, power shelves on a DC bus bar,
+  direct liquid cooling). Added by stream F (rack weight) for its fully loaded weight; only the weight and
+  dimensions were read, from search-index text because hpe.com does not answer automated fetches.
+lod: 0
+public: true
+confidence: estimate
+ru: 48
+mount: floor
+envelope_mm: {w: 600, d: 1068, h: 2495}
+depth_mm: 1068
+weight_kg: {v: 1471.9, conf: estimate, src: [hpe-gb200-qs], note: "QuickSpecs 'Fully Loaded (with PGW)' ~3245 lb = 1471.9 kg (operating, with propylene glycol water); read from search-index excerpt of the HPE page, not the document itself"}
+gpus: {model: B200 (GB200 Superchip), count: 72, hbm_gb: null, tdp_w: null}
+physical:
+  src: [hpe-gb200-qs]
+  conf: estimate
+  body: {w_mm: 600, d_mm: 1068, h_mm: 2495}
+  weight:
+    net_kg: {v: null, conf: not_published, src: [hpe-gb200-qs]}
+    operating_kg: {v: 1471.9, conf: estimate, note: "3245 lb 'Fully Loaded (with PGW)', search-index excerpt"}
+    basis: "Fully Loaded (with PGW): 3245 lbs (search-index excerpt of the QuickSpecs page)"
+  floor_load:
+    footprint_mm: {w: 600, d: 1068}
+    footprint_m2: 0.641
+    distributed_kg_m2: {v: 2297, conf: derived, note: "1471.9 / 0.6408 m2"}
+    point_load_kg: {v: 491, conf: derived, note: "1471.9 / 3 (NVIDIA DG-11301-001 Table 17 convention)"}
+    required_floor_kg_m2: {v: null, conf: not_published, src: [hpe-gb200-qs]}
+sources:
+  - {key: hpe-gb200-qs, kind: product_guide, title: "NVIDIA GB200 NVL72 by HPE QuickSpecs (a50009224enw)", url: "https://www.hpe.com/il/en/collaterals/collateral.a50009224enw.html", accessed: 2026-12-07, public: true, note: "hpe.com timed out to automated fetch; figures from the search engine's excerpt of this page (also cited earlier in nvidia/dgx-gb200-nvl72.yaml). Re-check by hand."}

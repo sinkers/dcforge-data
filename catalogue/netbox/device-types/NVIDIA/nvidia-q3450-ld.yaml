@@ -1,0 +1,478 @@
+---
+manufacturer: NVIDIA
+model: Quantum-X800 Q3450-LD (Quantum-X Photonics)
+slug: nvidia-q3450-ld
+part_number: 920-9B36M-00MX-8ES
+u_height: 4
+is_full_depth: true
+airflow: front-to-rear
+weight: 57.2
+weight_unit: kg
+comments: '4U co-packaged-optics (Quantum-X Photonics) XDR InfiniBand switch: 144x
+  800 Gb/s XDR ports presented on MPO connectors (no switch-side pluggable transceivers;
+  replaceable external laser sources), FNM port, 85 % liquid / 15 % air cooled (2
+  fans), 4x UQD04 liquid ports, 2 DGX-compliant DC busbar connectors (40-60 V), NVOS.
+  Manual text is inconsistent on connector count: specifications say ''144 MPO connectors'',
+  cable-installation says ''each [MPO] connector supports two independent 4-lane XDR
+  ports ... sw1p143/sw1p144 (72nd MPO connector)''.
+
+
+  Sources: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/, https://dam-cdn.nvd.orangelogic.com/AssetLink/35m40gksfm2l23257j071cjd655b37w0.pdf'
+interfaces:
+- name: sw1p1
+  label: MPO port 1
+  type: 800gbase-x-osfp
+- name: sw1p2
+  label: MPO port 2
+  type: 800gbase-x-osfp
+- name: sw1p3
+  label: MPO port 3
+  type: 800gbase-x-osfp
+- name: sw1p4
+  label: MPO port 4
+  type: 800gbase-x-osfp
+- name: sw1p5
+  label: MPO port 5
+  type: 800gbase-x-osfp
+- name: sw1p6
+  label: MPO port 6
+  type: 800gbase-x-osfp
+- name: sw1p7
+  label: MPO port 7
+  type: 800gbase-x-osfp
+- name: sw1p8
+  label: MPO port 8
+  type: 800gbase-x-osfp
+- name: sw1p9
+  label: MPO port 9
+  type: 800gbase-x-osfp
+- name: sw1p10
+  label: MPO port 10
+  type: 800gbase-x-osfp
+- name: sw1p11
+  label: MPO port 11
+  type: 800gbase-x-osfp
+- name: sw1p12
+  label: MPO port 12
+  type: 800gbase-x-osfp
+- name: sw1p13
+  label: MPO port 13
+  type: 800gbase-x-osfp
+- name: sw1p14
+  label: MPO port 14
+  type: 800gbase-x-osfp
+- name: sw1p15
+  label: MPO port 15
+  type: 800gbase-x-osfp
+- name: sw1p16
+  label: MPO port 16
+  type: 800gbase-x-osfp
+- name: sw1p17
+  label: MPO port 17
+  type: 800gbase-x-osfp
+- name: sw1p18
+  label: MPO port 18
+  type: 800gbase-x-osfp
+- name: sw1p19
+  label: MPO port 19
+  type: 800gbase-x-osfp
+- name: sw1p20
+  label: MPO port 20
+  type: 800gbase-x-osfp
+- name: sw1p21
+  label: MPO port 21
+  type: 800gbase-x-osfp
+- name: sw1p22
+  label: MPO port 22
+  type: 800gbase-x-osfp
+- name: sw1p23
+  label: MPO port 23
+  type: 800gbase-x-osfp
+- name: sw1p24
+  label: MPO port 24
+  type: 800gbase-x-osfp
+- name: sw1p25
+  label: MPO port 25
+  type: 800gbase-x-osfp
+- name: sw1p26
+  label: MPO port 26
+  type: 800gbase-x-osfp
+- name: sw1p27
+  label: MPO port 27
+  type: 800gbase-x-osfp
+- name: sw1p28
+  label: MPO port 28
+  type: 800gbase-x-osfp
+- name: sw1p29
+  label: MPO port 29
+  type: 800gbase-x-osfp
+- name: sw1p30
+  label: MPO port 30
+  type: 800gbase-x-osfp
+- name: sw1p31
+  label: MPO port 31
+  type: 800gbase-x-osfp
+- name: sw1p32
+  label: MPO port 32
+  type: 800gbase-x-osfp
+- name: sw1p33
+  label: MPO port 33
+  type: 800gbase-x-osfp
+- name: sw1p34
+  label: MPO port 34
+  type: 800gbase-x-osfp
+- name: sw1p35
+  label: MPO port 35
+  type: 800gbase-x-osfp
+- name: sw1p36
+  label: MPO port 36
+  type: 800gbase-x-osfp
+- name: sw1p37
+  label: MPO port 37
+  type: 800gbase-x-osfp
+- name: sw1p38
+  label: MPO port 38
+  type: 800gbase-x-osfp
+- name: sw1p39
+  label: MPO port 39
+  type: 800gbase-x-osfp
+- name: sw1p40
+  label: MPO port 40
+  type: 800gbase-x-osfp
+- name: sw1p41
+  label: MPO port 41
+  type: 800gbase-x-osfp
+- name: sw1p42
+  label: MPO port 42
+  type: 800gbase-x-osfp
+- name: sw1p43
+  label: MPO port 43
+  type: 800gbase-x-osfp
+- name: sw1p44
+  label: MPO port 44
+  type: 800gbase-x-osfp
+- name: sw1p45
+  label: MPO port 45
+  type: 800gbase-x-osfp
+- name: sw1p46
+  label: MPO port 46
+  type: 800gbase-x-osfp
+- name: sw1p47
+  label: MPO port 47
+  type: 800gbase-x-osfp
+- name: sw1p48
+  label: MPO port 48
+  type: 800gbase-x-osfp
+- name: sw1p49
+  label: MPO port 49
+  type: 800gbase-x-osfp
+- name: sw1p50
+  label: MPO port 50
+  type: 800gbase-x-osfp
+- name: sw1p51
+  label: MPO port 51
+  type: 800gbase-x-osfp
+- name: sw1p52
+  label: MPO port 52
+  type: 800gbase-x-osfp
+- name: sw1p53
+  label: MPO port 53
+  type: 800gbase-x-osfp
+- name: sw1p54
+  label: MPO port 54
+  type: 800gbase-x-osfp
+- name: sw1p55
+  label: MPO port 55
+  type: 800gbase-x-osfp
+- name: sw1p56
+  label: MPO port 56
+  type: 800gbase-x-osfp
+- name: sw1p57
+  label: MPO port 57
+  type: 800gbase-x-osfp
+- name: sw1p58
+  label: MPO port 58
+  type: 800gbase-x-osfp
+- name: sw1p59
+  label: MPO port 59
+  type: 800gbase-x-osfp
+- name: sw1p60
+  label: MPO port 60
+  type: 800gbase-x-osfp
+- name: sw1p61
+  label: MPO port 61
+  type: 800gbase-x-osfp
+- name: sw1p62
+  label: MPO port 62
+  type: 800gbase-x-osfp
+- name: sw1p63
+  label: MPO port 63
+  type: 800gbase-x-osfp
+- name: sw1p64
+  label: MPO port 64
+  type: 800gbase-x-osfp
+- name: sw1p65
+  label: MPO port 65
+  type: 800gbase-x-osfp
+- name: sw1p66
+  label: MPO port 66
+  type: 800gbase-x-osfp
+- name: sw1p67
+  label: MPO port 67
+  type: 800gbase-x-osfp
+- name: sw1p68
+  label: MPO port 68
+  type: 800gbase-x-osfp
+- name: sw1p69
+  label: MPO port 69
+  type: 800gbase-x-osfp
+- name: sw1p70
+  label: MPO port 70
+  type: 800gbase-x-osfp
+- name: sw1p71
+  label: MPO port 71
+  type: 800gbase-x-osfp
+- name: sw1p72
+  label: MPO port 72
+  type: 800gbase-x-osfp
+- name: sw1p73
+  label: MPO port 73
+  type: 800gbase-x-osfp
+- name: sw1p74
+  label: MPO port 74
+  type: 800gbase-x-osfp
+- name: sw1p75
+  label: MPO port 75
+  type: 800gbase-x-osfp
+- name: sw1p76
+  label: MPO port 76
+  type: 800gbase-x-osfp
+- name: sw1p77
+  label: MPO port 77
+  type: 800gbase-x-osfp
+- name: sw1p78
+  label: MPO port 78
+  type: 800gbase-x-osfp
+- name: sw1p79
+  label: MPO port 79
+  type: 800gbase-x-osfp
+- name: sw1p80
+  label: MPO port 80
+  type: 800gbase-x-osfp
+- name: sw1p81
+  label: MPO port 81
+  type: 800gbase-x-osfp
+- name: sw1p82
+  label: MPO port 82
+  type: 800gbase-x-osfp
+- name: sw1p83
+  label: MPO port 83
+  type: 800gbase-x-osfp
+- name: sw1p84
+  label: MPO port 84
+  type: 800gbase-x-osfp
+- name: sw1p85
+  label: MPO port 85
+  type: 800gbase-x-osfp
+- name: sw1p86
+  label: MPO port 86
+  type: 800gbase-x-osfp
+- name: sw1p87
+  label: MPO port 87
+  type: 800gbase-x-osfp
+- name: sw1p88
+  label: MPO port 88
+  type: 800gbase-x-osfp
+- name: sw1p89
+  label: MPO port 89
+  type: 800gbase-x-osfp
+- name: sw1p90
+  label: MPO port 90
+  type: 800gbase-x-osfp
+- name: sw1p91
+  label: MPO port 91
+  type: 800gbase-x-osfp
+- name: sw1p92
+  label: MPO port 92
+  type: 800gbase-x-osfp
+- name: sw1p93
+  label: MPO port 93
+  type: 800gbase-x-osfp
+- name: sw1p94
+  label: MPO port 94
+  type: 800gbase-x-osfp
+- name: sw1p95
+  label: MPO port 95
+  type: 800gbase-x-osfp
+- name: sw1p96
+  label: MPO port 96
+  type: 800gbase-x-osfp
+- name: sw1p97
+  label: MPO port 97
+  type: 800gbase-x-osfp
+- name: sw1p98
+  label: MPO port 98
+  type: 800gbase-x-osfp
+- name: sw1p99
+  label: MPO port 99
+  type: 800gbase-x-osfp
+- name: sw1p100
+  label: MPO port 100
+  type: 800gbase-x-osfp
+- name: sw1p101
+  label: MPO port 101
+  type: 800gbase-x-osfp
+- name: sw1p102
+  label: MPO port 102
+  type: 800gbase-x-osfp
+- name: sw1p103
+  label: MPO port 103
+  type: 800gbase-x-osfp
+- name: sw1p104
+  label: MPO port 104
+  type: 800gbase-x-osfp
+- name: sw1p105
+  label: MPO port 105
+  type: 800gbase-x-osfp
+- name: sw1p106
+  label: MPO port 106
+  type: 800gbase-x-osfp
+- name: sw1p107
+  label: MPO port 107
+  type: 800gbase-x-osfp
+- name: sw1p108
+  label: MPO port 108
+  type: 800gbase-x-osfp
+- name: sw1p109
+  label: MPO port 109
+  type: 800gbase-x-osfp
+- name: sw1p110
+  label: MPO port 110
+  type: 800gbase-x-osfp
+- name: sw1p111
+  label: MPO port 111
+  type: 800gbase-x-osfp
+- name: sw1p112
+  label: MPO port 112
+  type: 800gbase-x-osfp
+- name: sw1p113
+  label: MPO port 113
+  type: 800gbase-x-osfp
+- name: sw1p114
+  label: MPO port 114
+  type: 800gbase-x-osfp
+- name: sw1p115
+  label: MPO port 115
+  type: 800gbase-x-osfp
+- name: sw1p116
+  label: MPO port 116
+  type: 800gbase-x-osfp
+- name: sw1p117
+  label: MPO port 117
+  type: 800gbase-x-osfp
+- name: sw1p118
+  label: MPO port 118
+  type: 800gbase-x-osfp
+- name: sw1p119
+  label: MPO port 119
+  type: 800gbase-x-osfp
+- name: sw1p120
+  label: MPO port 120
+  type: 800gbase-x-osfp
+- name: sw1p121
+  label: MPO port 121
+  type: 800gbase-x-osfp
+- name: sw1p122
+  label: MPO port 122
+  type: 800gbase-x-osfp
+- name: sw1p123
+  label: MPO port 123
+  type: 800gbase-x-osfp
+- name: sw1p124
+  label: MPO port 124
+  type: 800gbase-x-osfp
+- name: sw1p125
+  label: MPO port 125
+  type: 800gbase-x-osfp
+- name: sw1p126
+  label: MPO port 126
+  type: 800gbase-x-osfp
+- name: sw1p127
+  label: MPO port 127
+  type: 800gbase-x-osfp
+- name: sw1p128
+  label: MPO port 128
+  type: 800gbase-x-osfp
+- name: sw1p129
+  label: MPO port 129
+  type: 800gbase-x-osfp
+- name: sw1p130
+  label: MPO port 130
+  type: 800gbase-x-osfp
+- name: sw1p131
+  label: MPO port 131
+  type: 800gbase-x-osfp
+- name: sw1p132
+  label: MPO port 132
+  type: 800gbase-x-osfp
+- name: sw1p133
+  label: MPO port 133
+  type: 800gbase-x-osfp
+- name: sw1p134
+  label: MPO port 134
+  type: 800gbase-x-osfp
+- name: sw1p135
+  label: MPO port 135
+  type: 800gbase-x-osfp
+- name: sw1p136
+  label: MPO port 136
+  type: 800gbase-x-osfp
+- name: sw1p137
+  label: MPO port 137
+  type: 800gbase-x-osfp
+- name: sw1p138
+  label: MPO port 138
+  type: 800gbase-x-osfp
+- name: sw1p139
+  label: MPO port 139
+  type: 800gbase-x-osfp
+- name: sw1p140
+  label: MPO port 140
+  type: 800gbase-x-osfp
+- name: sw1p141
+  label: MPO port 141
+  type: 800gbase-x-osfp
+- name: sw1p142
+  label: MPO port 142
+  type: 800gbase-x-osfp
+- name: sw1p143
+  label: MPO port 143
+  type: 800gbase-x-osfp
+- name: sw1p144
+  label: MPO port 144
+  type: 800gbase-x-osfp
+- name: fnm1
+  label: FNM 1
+  type: 400gbase-x-osfp
+  mgmt_only: true
+- name: eth0
+  label: MGT (upper RJ45)
+  type: 1000base-t
+  mgmt_only: true
+- name: eth1
+  label: MGT (lower RJ45)
+  type: 1000base-t
+  mgmt_only: true
+power-ports:
+- name: busbar1
+  label: DC busbar 1
+  type: dc-terminal
+  maximum_draw: 4300
+- name: busbar2
+  label: DC busbar 2
+  type: dc-terminal
+  maximum_draw: 4300
+console-ports:
+- name: con0
+  label: Console
+  type: rj-45

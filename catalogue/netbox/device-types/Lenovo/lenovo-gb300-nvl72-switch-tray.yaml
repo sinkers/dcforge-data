@@ -1,0 +1,16 @@
+---
+manufacturer: Lenovo
+model: Lenovo NVIDIA GB300 NVL Switch Tray
+slug: lenovo-gb300-nvl72-switch-tray
+part_number: 7DJYCTO3WW
+u_height: 1
+is_full_depth: true
+airflow: front-to-rear
+weight: 17.0
+weight_unit: kg
+comments: '1U water-cooled NVLink switch tray (non-scalable NVL72, no front OSFP).
+  50 V busbar input; COMe management module; DisplayPort, 1x USB, 2x RJ45 1 GbE. Operating
+  water 2-50 C (W45), air 5-40 C (A3).
+
+
+  Sources: https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai'

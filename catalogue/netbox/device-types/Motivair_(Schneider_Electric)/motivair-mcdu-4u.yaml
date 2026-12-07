@@ -1,0 +1,15 @@
+---
+manufacturer: Motivair (Schneider Electric)
+model: MCDU-4U
+slug: motivair-mcdu-4u
+part_number: MCDU-4U
+u_height: 4
+is_full_depth: true
+airflow: passive
+comments: 'Motivair 4U in-rack liquid-to-liquid CDU, top or bottom of a standard 19in
+  rack, redundant pumps, PLC, 230 V 1-ph with A/B feeds. Product page quotes ''up
+  to 105 kW''; brochure table 100 kW at 32 C facility water / 45 C secondary supply.
+
+
+  Sources: https://www.motivaircorp.com/uploads/files/brochures/CDU%20Nov2026%20Motivair%20by%20SE.pdf,
+  https://www.motivaircorp.com/products/in-rack-cdu/'

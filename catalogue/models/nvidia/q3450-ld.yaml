@@ -1,0 +1,1832 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-q3450-ld
+category: it.network.switch.infiniband
+vendor: NVIDIA
+model: Quantum-X800 Q3450-LD (Quantum-X Photonics)
+family: Quantum-X800 (Quantum-3 XDR InfiniBand, co-packaged optics)
+part_numbers:
+- 920-9B36M-00MX-8ES
+aliases: []
+platform: none
+cooling_variant: hybrid
+form: 4U switch, liquid-cooled, DC busbar
+status: shipping
+announced: null
+description: '4U co-packaged-optics (Quantum-X Photonics) XDR InfiniBand switch: 144x 800 Gb/s XDR ports presented on MPO connectors (no switch-side
+  pluggable transceivers; replaceable external laser sources), FNM port, 85 % liquid / 15 % air cooled (2 fans), 4x UQD04 liquid ports, 2 DGX-compliant
+  DC busbar connectors (40-60 V), NVOS. Manual text is inconsistent on connector count: specifications say ''144 MPO connectors'', cable-installation
+  says ''each [MPO] connector supports two independent 4-lane XDR ports ... sw1p143/sw1p144 (72nd MPO connector)''.'
+lod: 100
+public: true
+confidence: published
+ru: 4
+mount: rack
+envelope_mm:
+  w: 438
+  d: 840
+  h: 175
+depth_mm: 840
+weight_kg: 57.2
+power:
+  nameplate_kw: 4.3
+  typical_kw: null
+  basis: 'xdr-um: max power with active cables 4.3 kW'
+  psu:
+    count: 0
+    rating_w: null
+    redundancy: 2 busbar connectors
+cooling:
+  method: hybrid
+  airflow: front-to-rear
+  liquid_fraction: 0.85
+  heat_to_air_fraction: 0.15
+ports:
+- group: east-west
+  count: 144
+  speed_gbps: 800
+  connector: MPO-12 APC SMF (CPO)
+  fabric_role: compute
+- group: mgmt
+  count: 1
+  speed_gbps: 400
+  connector: OSFP (FNM)
+  fabric_role: ufm
+- group: mgmt
+  count: 2
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+- group: console
+  count: 1
+  speed_gbps: null
+  connector: RJ45 RS-232
+  fabric_role: console
+roles:
+- ib-leaf
+- ib-spine
+physical:
+  src:
+  - xdr-um
+  conf: published
+  body:
+    w_mm: 438
+    d_mm: 840
+    h_mm: 175
+  weight:
+    net_kg: 57.2
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: Rail kit for NVIDIA Quantum-3 switches (King Slide) + 2 DGX ejector bars
+      part_number: 930-9SRKT-00F0-00C
+      type: sliding
+      adjust_mm:
+        min: 600
+        max: 800
+    rack_depth_min_mm: 600
+    note: ejector bars fixed with 4 M5 cage nuts each side, 10 lbf-in
+electrical:
+  src:
+  - xdr-um
+  conf: published
+  max_system_w:
+    v: 4300
+    note: max with active cables
+  typical_system_w:
+    v: null
+    conf: not_published
+    src:
+    - xdr-um
+  psu:
+    count: 0
+    input_v:
+      min: 40
+      max: 60
+      kind: dc-48v busbar
+    inlet: 2x DGX-compliant busbar connectors
+    cord_connector: DGX/NVL rack busbar
+  busbar:
+    voltage_v: 48
+    kind: NVL
+    clip: DGX-compliant busbar connector x2
+thermal:
+  src:
+  - xdr-um
+  conf: published
+  cooling_method: hybrid
+  airflow: front-to-rear
+  airflow_note: C2P for the 2 fans; 15 % of heat to air
+  inlet_c:
+    min: 5
+    max: 40
+  inlet_derating: above 900 m derate 1 C per 175 m; max 3050 m
+  humidity: 10-85 % RH non-condensing
+  acoustics:
+    dba:
+      v: null
+      conf: not_published
+      src:
+      - xdr-um
+      note: TBD
+  fans:
+    count: 2
+    hot_swap: true
+    part_number: 930-9SFAN-00RM-00H
+  liquid:
+    src:
+    - xdr-um
+    conf: published
+    coolant: PG25
+    coolant_spec: Recochem OAT PG25 (25 % propylene glycol, 75 % water); filtration 25-50 um
+    flow_lpm:
+      nominal: 4.3
+      basis: target sustained system flow; two parallel inlet/outlet pairs, each carries half
+    supply_c:
+      min: 17
+      max: 45
+    return_c_max: 55
+    pressure_drop_kpa:
+      v: 68.9
+      conf: derived
+      src:
+      - xdr-um
+      note: 10 psi at 4.3 l/min (P-Q curve, PG25 at 45 C); 10 x 6.895
+    normal_pressure_kpa: 240
+    max_pressure_kpa: 500
+    burst_pressure_kpa: 1500
+    volume_ml: 410
+    heat_to_liquid_pct:
+      v: 85
+      src:
+      - x800-ds
+      note: 'datasheet: liquid cooled (85 %), air cooled (15 %)'
+    connectors:
+    - id: lq-in-l
+      type: UQD04
+      gender: male (tray side); rack manifold BUQD04 female
+      location: rear left
+    - id: lq-in-r
+      type: UQD04
+      gender: male
+      location: rear right
+    - id: lq-out-top
+      type: UQD04
+      gender: male
+      location: rear left, upper outlet block
+    - id: lq-out-bot
+      type: UQD04
+      gender: male
+      location: rear left, lower outlet block
+    cooled_components:
+    - Quantum-3 ASIC + CPO optical engines
+    - switch board
+    note: N2-filled at shipment (>=1 psi); must be flooded before power-on
+compute:
+  cpu:
+    model: Intel Coffee Lake i3-8100H 4-core
+    count: 1
+  switch_asic:
+    model: Quantum-3 with co-packaged silicon photonics
+  throughput_tbps: 115.2
+  fru:
+  - External Laser Source 692-9IAG1-0P00IH
+management:
+  src:
+  - xdr-um
+  conf: published
+  nos:
+  - NVOS
+  bmc:
+    type:
+      v: null
+      conf: not_published
+      src:
+      - xdr-um
+    port:
+      interface: eth0
+      face: front
+faces:
+  front:
+    src:
+    - xdr-um
+    inventory:
+    - kind: port
+      label: MPO-12 APC XDR connectors
+      count:
+        v: 144
+        note: specifications table; cable-installation implies 72 connectors x 2 ports - unresolved
+    - kind: port
+      label: FNM (OSFP)
+      count: 1
+    - kind: port
+      label: MGT RJ45
+      count: 2
+    - kind: serial
+      label: Console RJ45
+      count: 1
+    - kind: usb
+      label: USB 2.0 A
+      count: 1
+    - kind: module_bay
+      label: External Laser Source (ELS) modules
+      count:
+        v: null
+        conf: not_published
+        src:
+        - xdr-um
+    figure:
+      src: xdr-um
+      ref: Introduction, 'Q3450-LD Front View'
+      url: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/introduction
+      orthographic: true
+      labelled: false
+  rear:
+    src:
+    - xdr-um
+    inventory:
+    - kind: liquid_connector
+      label: UQD04 (2 inlet, 2 outlet)
+      count: 4
+    - kind: power_inlet
+      label: DGX busbar connectors
+      count: 2
+    - kind: fan
+      label: fans
+      count: 2
+    figure:
+      src: xdr-um
+      ref: Introduction, 'Q3450-LD Rear View'; Liquid-Cooling System 3D view
+      url: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/liquid-cooling-system
+      orthographic: false
+      labelled: false
+interfaces:
+- name: sw1p1
+  label: MPO port 1
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p1
+  note: 'xdr-um: ''ports are logically labeled as sw1p1 and sw1p2 (first MPO connector) through sw1p143 and sw1p144 (72nd MPO connector)''; fixed
+    4-lane, no split. NetBox has no CPO/MPO XDR interface type; 800gbase-x-osfp used as placeholder'
+- name: sw1p2
+  label: MPO port 2
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p2
+- name: sw1p3
+  label: MPO port 3
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p3
+- name: sw1p4
+  label: MPO port 4
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p4
+- name: sw1p5
+  label: MPO port 5
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p5
+- name: sw1p6
+  label: MPO port 6
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p6
+- name: sw1p7
+  label: MPO port 7
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p7
+- name: sw1p8
+  label: MPO port 8
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p8
+- name: sw1p9
+  label: MPO port 9
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p9
+- name: sw1p10
+  label: MPO port 10
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p10
+- name: sw1p11
+  label: MPO port 11
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p11
+- name: sw1p12
+  label: MPO port 12
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p12
+- name: sw1p13
+  label: MPO port 13
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p13
+- name: sw1p14
+  label: MPO port 14
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p14
+- name: sw1p15
+  label: MPO port 15
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p15
+- name: sw1p16
+  label: MPO port 16
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p16
+- name: sw1p17
+  label: MPO port 17
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p17
+- name: sw1p18
+  label: MPO port 18
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p18
+- name: sw1p19
+  label: MPO port 19
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p19
+- name: sw1p20
+  label: MPO port 20
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p20
+- name: sw1p21
+  label: MPO port 21
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p21
+- name: sw1p22
+  label: MPO port 22
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p22
+- name: sw1p23
+  label: MPO port 23
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p23
+- name: sw1p24
+  label: MPO port 24
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p24
+- name: sw1p25
+  label: MPO port 25
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p25
+- name: sw1p26
+  label: MPO port 26
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p26
+- name: sw1p27
+  label: MPO port 27
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p27
+- name: sw1p28
+  label: MPO port 28
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p28
+- name: sw1p29
+  label: MPO port 29
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p29
+- name: sw1p30
+  label: MPO port 30
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p30
+- name: sw1p31
+  label: MPO port 31
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p31
+- name: sw1p32
+  label: MPO port 32
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p32
+- name: sw1p33
+  label: MPO port 33
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p33
+- name: sw1p34
+  label: MPO port 34
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p34
+- name: sw1p35
+  label: MPO port 35
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p35
+- name: sw1p36
+  label: MPO port 36
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p36
+- name: sw1p37
+  label: MPO port 37
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p37
+- name: sw1p38
+  label: MPO port 38
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p38
+- name: sw1p39
+  label: MPO port 39
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p39
+- name: sw1p40
+  label: MPO port 40
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p40
+- name: sw1p41
+  label: MPO port 41
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p41
+- name: sw1p42
+  label: MPO port 42
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p42
+- name: sw1p43
+  label: MPO port 43
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p43
+- name: sw1p44
+  label: MPO port 44
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p44
+- name: sw1p45
+  label: MPO port 45
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p45
+- name: sw1p46
+  label: MPO port 46
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p46
+- name: sw1p47
+  label: MPO port 47
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p47
+- name: sw1p48
+  label: MPO port 48
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p48
+- name: sw1p49
+  label: MPO port 49
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p49
+- name: sw1p50
+  label: MPO port 50
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p50
+- name: sw1p51
+  label: MPO port 51
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p51
+- name: sw1p52
+  label: MPO port 52
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p52
+- name: sw1p53
+  label: MPO port 53
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p53
+- name: sw1p54
+  label: MPO port 54
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p54
+- name: sw1p55
+  label: MPO port 55
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p55
+- name: sw1p56
+  label: MPO port 56
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p56
+- name: sw1p57
+  label: MPO port 57
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p57
+- name: sw1p58
+  label: MPO port 58
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p58
+- name: sw1p59
+  label: MPO port 59
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p59
+- name: sw1p60
+  label: MPO port 60
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p60
+- name: sw1p61
+  label: MPO port 61
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p61
+- name: sw1p62
+  label: MPO port 62
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p62
+- name: sw1p63
+  label: MPO port 63
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p63
+- name: sw1p64
+  label: MPO port 64
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p64
+- name: sw1p65
+  label: MPO port 65
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p65
+- name: sw1p66
+  label: MPO port 66
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p66
+- name: sw1p67
+  label: MPO port 67
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p67
+- name: sw1p68
+  label: MPO port 68
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p68
+- name: sw1p69
+  label: MPO port 69
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p69
+- name: sw1p70
+  label: MPO port 70
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p70
+- name: sw1p71
+  label: MPO port 71
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p71
+- name: sw1p72
+  label: MPO port 72
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p72
+- name: sw1p73
+  label: MPO port 73
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p73
+- name: sw1p74
+  label: MPO port 74
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p74
+- name: sw1p75
+  label: MPO port 75
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p75
+- name: sw1p76
+  label: MPO port 76
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p76
+- name: sw1p77
+  label: MPO port 77
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p77
+- name: sw1p78
+  label: MPO port 78
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p78
+- name: sw1p79
+  label: MPO port 79
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p79
+- name: sw1p80
+  label: MPO port 80
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p80
+- name: sw1p81
+  label: MPO port 81
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p81
+- name: sw1p82
+  label: MPO port 82
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p82
+- name: sw1p83
+  label: MPO port 83
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p83
+- name: sw1p84
+  label: MPO port 84
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p84
+- name: sw1p85
+  label: MPO port 85
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p85
+- name: sw1p86
+  label: MPO port 86
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p86
+- name: sw1p87
+  label: MPO port 87
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p87
+- name: sw1p88
+  label: MPO port 88
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p88
+- name: sw1p89
+  label: MPO port 89
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p89
+- name: sw1p90
+  label: MPO port 90
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p90
+- name: sw1p91
+  label: MPO port 91
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p91
+- name: sw1p92
+  label: MPO port 92
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p92
+- name: sw1p93
+  label: MPO port 93
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p93
+- name: sw1p94
+  label: MPO port 94
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p94
+- name: sw1p95
+  label: MPO port 95
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p95
+- name: sw1p96
+  label: MPO port 96
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p96
+- name: sw1p97
+  label: MPO port 97
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p97
+- name: sw1p98
+  label: MPO port 98
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p98
+- name: sw1p99
+  label: MPO port 99
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p99
+- name: sw1p100
+  label: MPO port 100
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p100
+- name: sw1p101
+  label: MPO port 101
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p101
+- name: sw1p102
+  label: MPO port 102
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p102
+- name: sw1p103
+  label: MPO port 103
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p103
+- name: sw1p104
+  label: MPO port 104
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p104
+- name: sw1p105
+  label: MPO port 105
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p105
+- name: sw1p106
+  label: MPO port 106
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p106
+- name: sw1p107
+  label: MPO port 107
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p107
+- name: sw1p108
+  label: MPO port 108
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p108
+- name: sw1p109
+  label: MPO port 109
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p109
+- name: sw1p110
+  label: MPO port 110
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p110
+- name: sw1p111
+  label: MPO port 111
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p111
+- name: sw1p112
+  label: MPO port 112
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p112
+- name: sw1p113
+  label: MPO port 113
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p113
+- name: sw1p114
+  label: MPO port 114
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p114
+- name: sw1p115
+  label: MPO port 115
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p115
+- name: sw1p116
+  label: MPO port 116
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p116
+- name: sw1p117
+  label: MPO port 117
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p117
+- name: sw1p118
+  label: MPO port 118
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p118
+- name: sw1p119
+  label: MPO port 119
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p119
+- name: sw1p120
+  label: MPO port 120
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p120
+- name: sw1p121
+  label: MPO port 121
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p121
+- name: sw1p122
+  label: MPO port 122
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p122
+- name: sw1p123
+  label: MPO port 123
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p123
+- name: sw1p124
+  label: MPO port 124
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p124
+- name: sw1p125
+  label: MPO port 125
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p125
+- name: sw1p126
+  label: MPO port 126
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p126
+- name: sw1p127
+  label: MPO port 127
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p127
+- name: sw1p128
+  label: MPO port 128
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p128
+- name: sw1p129
+  label: MPO port 129
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p129
+- name: sw1p130
+  label: MPO port 130
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p130
+- name: sw1p131
+  label: MPO port 131
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p131
+- name: sw1p132
+  label: MPO port 132
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p132
+- name: sw1p133
+  label: MPO port 133
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p133
+- name: sw1p134
+  label: MPO port 134
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p134
+- name: sw1p135
+  label: MPO port 135
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p135
+- name: sw1p136
+  label: MPO port 136
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p136
+- name: sw1p137
+  label: MPO port 137
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p137
+- name: sw1p138
+  label: MPO port 138
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p138
+- name: sw1p139
+  label: MPO port 139
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p139
+- name: sw1p140
+  label: MPO port 140
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p140
+- name: sw1p141
+  label: MPO port 141
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p141
+- name: sw1p142
+  label: MPO port 142
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p142
+- name: sw1p143
+  label: MPO port 143
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p143
+- name: sw1p144
+  label: MPO port 144
+  type: 800gbase-x-osfp
+  group: east-west
+  class: ib-compute
+  speed_gbps: 800
+  lanes: 4
+  face: front
+  os_names:
+    nvos: sw1p144
+- name: fnm1
+  label: FNM 1
+  type: 400gbase-x-osfp
+  group: mgmt
+  class: uplink
+  speed_gbps: 400
+  lanes: 4
+  mgmt_only: true
+  face: front
+  note: 'Fabric Network Management port: separate OSFP InfiniBand in-band port for UFM, XDR-Lite (400G) only, no NDR. NVOS/UFM name not documented
+    in the HW manual; ''fnm1'' is a generated name'
+- name: eth0
+  label: MGT (upper RJ45)
+  type: 1000base-t
+  group: mgmt
+  class: oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+  note: two RJ45 MGT ports per xdr-um interfaces matrix; the manual names them ETH0/ETH1 for Q3300-LD; eth0/eth1 assumed for the others (NVOS
+    convention), label-to-name mapping not published
+- name: eth1
+  label: MGT (lower RJ45)
+  type: 1000base-t
+  group: mgmt
+  class: oob
+  speed_gbps: 1
+  mgmt_only: true
+  face: front
+power_ports:
+- name: busbar1
+  label: DC busbar 1
+  type: dc-terminal
+  maximum_draw_w: 4300
+  face: rear
+- name: busbar2
+  label: DC busbar 2
+  type: dc-terminal
+  maximum_draw_w: 4300
+  face: rear
+console_ports:
+- name: con0
+  type: rj-45
+  label: Console
+  face: front
+liquid_ports:
+- name: lq-in-l
+  type: UQD04
+  direction: in
+  face: rear
+- name: lq-in-r
+  type: UQD04
+  direction: in
+  face: rear
+- name: lq-out-1
+  type: UQD04
+  direction: out
+  face: rear
+- name: lq-out-2
+  type: UQD04
+  direction: out
+  face: rear
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: on-request
+    note: No STEP/CAD, Revit/BIM or 3D viewer for NVIDIA switches found on networking-docs.nvidia.com, the product page or the datasheet (checked
+      2026-12-06); NVIDIA networking mechanical drawings/3D models are only via the NVIDIA sales/partner channel (NVOnline / enterprise support
+      portal); web search was unavailable to this agent, so a partner-portal offering is unverified
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: none found (BIMobject / vendor pages not searchable this session)
+  viewer: []
+  drawings:
+  - title: Front/rear renderings
+    src: xdr-um
+    ref: Introduction
+    orthographic: true
+    labelled: false
+  - title: Liquid-cooling system 3D view and P-Q curve
+    src: xdr-um
+    ref: Liquid-Cooling System
+    orthographic: false
+    labelled: false
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src:
+    - x800-ds
+  warranty:
+    v: 1 year
+    src:
+    - x800-ds
+compliance:
+  certifications:
+  - CB
+  - cTUVus
+  - CE
+  - CU
+  - FCC
+  - VCCI
+  - ICES
+  - RCM
+  - RoHS
+sources:
+- key: xdr-um
+  kind: user_guide
+  title: NVIDIA Q32xx and Q34xx XDR 800Gb/s InfiniBand Switch Systems User Manual
+  url: https://networking-docs.nvidia.com/xdrswitcheshw/1.6/
+  version: '1.6'
+  date: '2026-11-24'
+  accessed: '2026-12-06'
+  public: true
+  note: 'sections used: introduction, installation, rail kits, cable-installation (port notation), initial-power-on, interfaces, led-notifications,
+    liquid-cooling-system, specifications, accessory-and-replacement-parts'
+- key: x800-ds
+  kind: datasheet
+  title: NVIDIA Quantum-X800 InfiniBand Switches datasheet
+  url: https://dam-cdn.nvd.orangelogic.com/AssetLink/35m40gksfm2l23257j071cjd655b37w0.pdf
+  version: '5632100'
+  date: 2026-09
+  accessed: '2026-12-06'
+  public: true

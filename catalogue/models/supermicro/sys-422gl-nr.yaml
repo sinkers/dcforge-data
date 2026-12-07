@@ -1,0 +1,1044 @@
+schema: sd-dc/equipment@0.2
+id: supermicro-sys-422gl-nr
+category: it.gpu_server
+vendor: Supermicro
+model: SYS-422GL-NR
+family: GPU SuperServer (MGX)
+part_numbers:
+- SYS-422GL-NR
+aliases: []
+platform: rtx-pro-6000-bse
+cooling_variant: air
+form: 4U MGX chassis
+status: shipping
+announced: null
+description: Dual Intel Xeon 6900 (P-core, 500 W) 4U NVIDIA MGX dual-root PCIe system for up to 8x 600 W double-width GPUs
+  (RTX PRO 6000 Blackwell SE), 24 DIMMs, 8 FHFL DW + 4 FHHL (+1 HHHL) PCIe 5.0, 8 front E1.S, 4x 3200 W (3+1).
+lod: 100
+public: true
+confidence: published
+ru: 4
+mount: rack
+envelope_mm:
+  w: 438.4
+  d: 800
+  h: 176
+depth_mm: 800
+weight_kg: 22.45
+power:
+  nameplate_kw:
+    v: 9.1
+    conf: published
+    src: &id001
+    - srs-rtxpro
+    note: '''9.1kW (full load power draw)'' per SYS-422GL-NR node on SRS-48UAC-RTXPRO page; 3 x 3200 = 9600 W PSU capacity'
+  basis: vendor full-load power draw
+  typical_kw: null
+  psu:
+    count: 4
+    rating_w: 3200
+    redundancy: 3+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition
+  count: 8
+  hbm_gb: 96
+  tdp_w: 600
+ports:
+- group: east-west
+  count:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    note: add-in NICs / BlueField-3 in FHHL slots
+  speed_gbps: null
+  connector: null
+  fabric_role: compute
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - ds
+  conf: published
+  body:
+    w_mm: 438.4
+    d_mm: 800
+    h_mm: 176
+  weight:
+    net_kg: 22.45
+    shipping_kg: 43.75
+  shipping:
+    w_mm: 694
+    d_mm: 1255
+    h_mm: 495
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: null
+      part_number:
+        v: null
+        conf: not_published
+        src: &id002
+        - pp
+        note: no MCP- rail kit part listed on product page or datasheet
+      type: sliding
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - ds
+electrical:
+  src:
+  - ds
+  - pp
+  conf: published
+  max_system_w:
+    v: 9100
+    conf: published
+    src: *id001
+    note: '''9.1kW (full load power draw)'' per SYS-422GL-NR node on SRS-48UAC-RTXPRO page; 3 x 3200 = 9600 W PSU capacity'
+  psu:
+    count:
+      v: 4
+      conf: published
+      src:
+      - mnl-2804
+      note: p.208; Four 3200 W redundant power supplies (Titanium level)
+    rating_w:
+      v: 3200
+      conf: published
+      src:
+      - mnl-2804
+      note: p.208
+    rating_by_input:
+    - input: 100-127 Vac
+      w: 1000
+    - input: 200-207 Vac
+      w: 2900
+    - input: 207-220 Vac
+      w: 3000
+    - input: 220-240 Vac
+      w: 3200
+    efficiency:
+      v: Titanium level
+      conf: published
+      src:
+      - mnl-2804
+      note: p.208
+    redundancy: 3+1
+    hot_swap: true
+    input_v:
+      min: 100
+      max: 240
+      kind: ac
+    phase: 1ph
+    per_psu_draw_w:
+      at_max:
+        v: 3033
+        conf: derived
+        src: *id001
+        note: '9100 W / 3 active PSUs; with all 4 sharing: 2275 W'
+    inlet_manual:
+      v: null
+      conf: not_published
+      src:
+      - mnl-2804
+      note: p.208; inlet connector type not stated in the manual
+thermal:
+  src:
+  - ds
+  conf: published
+  cooling_method: air
+  airflow:
+    v: front-to-rear
+    conf: estimate
+    note: not stated; Supermicro GPU servers draw cold-aisle air at the front
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - ds
+      - pp
+  inlet_c:
+    min: 10
+    max: 35
+  humidity: 8-90 % RH non-condensing (operating)
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - ds
+    note: 10-35 C operating range quoted, no ASHRAE class named
+  acoustics: null
+  fans:
+    count: 10
+    hot_swap: null
+    location: null
+    note: 10x 80 mm
+  fans_manual:
+    v:
+      count: 10
+      text: null
+    conf: published
+    src:
+    - mnl-2804
+    note: p.208
+compute:
+  cpu:
+    model: Intel Xeon 6900 P-core (LGA-7529), 128C
+    count: 2
+    tdp_w: 500
+    cooling: air
+  memory:
+    dimm_slots: 24
+    max_gb: 6144
+    type: DDR5 RDIMM 6400 / MRDIMM 8800 (1DPC)
+  gpu_interconnect:
+    kind: PCIe 5.0 dual-root switch; optional NVLink bridge
+  storage:
+    os: 2x M.2 PCIe 4.0 x4 NVMe
+    bays:
+    - form: E1.S
+      count: 8
+      face: front
+  pcie_slots:
+  - gen: 5
+    lanes: 16
+    form: FHFL double-width
+    count: 8
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 4
+  - gen: 5
+    lanes: 16
+    form: HHHL (option A)
+    count: 1
+  motherboard: Super X14DBG-MAP
+  chassis: CSE-MG401TS-R0ANDFP1
+management:
+  src: *id002
+  conf: published
+  bmc:
+    type:
+      v: AST2600
+      conf: published
+      src:
+      - ds
+    firmware: Supermicro BMC (IPMI 2.0, Redfish, web UI)
+    redfish:
+      supported: true
+      src:
+      - smc-redfish
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+      conf: estimate
+    shared_nic: null
+    default_credentials:
+      v: unique-per-unit
+      conf: published
+      src:
+      - smc-bmc-pw
+      - smc-security
+      note: user ADMIN/admin with factory-unique password since Nov 2019; reset-to-ADMIN script offered
+    credential_label:
+      v: null
+      conf: not_published
+      src:
+      - smc-bmc-pw
+      note: page says a notice is in the plastic wrap and the shipping label flags it; physical label location is in the BMC
+        Unique Password Guide (not retrieved)
+  buttons:
+  - Power on/off
+  leds: []
+  software: SuperCloud Composer (SCC), Supermicro Server Manager (SSM), Supermicro Update Manager (SUM), SuperDoctor 5, SDO
+  bmc_port_manual:
+    v:
+      count: 1
+      speed: null
+      connector: null
+      location: rear
+    conf: published
+    src:
+    - mnl-2804
+    note: p.18; Dedicated IPMI LAN port
+faces:
+  front:
+    src:
+    - ds
+    - pp
+    conf: published
+    inventory:
+    - kind: drive_bay
+      label: E1.S NVMe hot-swap
+      count: 8
+    - kind: button
+      label: Power on/off
+      count: 1
+    figure:
+      src: mnl-2804
+      ref: MNL-2804 rev 1.0 p15 Figure 1-1 Front View (photo 2500 x 1516 px); p16 Figure 1-2 Control Panel
+      url: https://www.supermicro.com/manuals/superserver/4U/MNL-2804.pdf
+      orthographic: false
+      labelled: true
+      px_per_mm:
+        x: 5.525
+        y: 5.466
+      scale_ref: face corners TL (20,300) TR (2450,300) BL (28,1262) BR (2442,1262) = 438.4 x 176 mm
+      check: x 5.53 vs y 5.47 px/mm after taking the face top at y 300 (lid lip 285-318 ambiguous); E1.S carrier 14.5 mm wide (15 mm form factor);
+        fan module 84 mm (8-cm fans)
+    method: rectified-photo
+    tol_mm: 5
+    src_3d: catalogue/models3d/specs/supermicro-sys-422gl-nr.yaml
+    zones:
+    - id: z-vent-l
+      kind: zone
+      label: Vented air-intake panels (left)
+      x_mm: 84.6
+      y_mm: 130.7
+      w_mm: 166.5
+      h_mm: 83.2
+    - id: z-cp
+      kind: io_zone
+      label: Control panel module
+      x_mm: 237.7
+      y_mm: 152.7
+      w_mm: 127.6
+      h_mm: 37.5
+    - id: z-drives
+      kind: drive_zone
+      label: E1.S bays 1-8
+      x_mm: 235.0
+      y_mm: 107.9
+      w_mm: 125.8
+      h_mm: 37.5
+    - id: z-vent-r
+      kind: zone
+      label: Vented air-intake panels (right)
+      x_mm: 370.1
+      y_mm: 130.7
+      w_mm: 133.9
+      h_mm: 83.2
+    - id: z-fans
+      kind: fan_zone
+      label: Front fan modules 1-5
+      x_mm: 218.3
+      y_mm: 43.8
+      w_mm: 432.6
+      h_mm: 85.1
+    features:
+    - id: fan1
+      kind: fan
+      label: Fan module 1 (8-cm counter-rotating pair)
+      x_mm: 44.7
+      y_mm: 43.8
+      w_mm: 84.2
+      h_mm: 83.2
+      tol_mm: 5
+    - id: fan2
+      kind: fan
+      label: Fan module 2 (8-cm counter-rotating pair)
+      x_mm: 131.3
+      y_mm: 43.8
+      w_mm: 85.1
+      h_mm: 83.2
+      tol_mm: 5
+    - id: fan3
+      kind: fan
+      label: Fan module 3 (8-cm counter-rotating pair)
+      x_mm: 217.4
+      y_mm: 43.8
+      w_mm: 85.1
+      h_mm: 83.2
+      tol_mm: 5
+    - id: fan4
+      kind: fan
+      label: Fan module 4 (8-cm counter-rotating pair)
+      x_mm: 304.4
+      y_mm: 43.8
+      w_mm: 85.1
+      h_mm: 83.2
+      tol_mm: 5
+    - id: fan5
+      kind: fan
+      label: Fan module 5 (8-cm counter-rotating pair)
+      x_mm: 391.0
+      y_mm: 43.8
+      w_mm: 86.0
+      h_mm: 83.2
+      tol_mm: 5
+    - id: bay1
+      kind: drive_bay
+      label: E1.S NVMe hot-swap bay 1
+      x_mm: 180.3
+      y_mm: 107.9
+      w_mm: 14.5
+      h_mm: 35.7
+      tol_mm: 5
+    - id: bay2
+      kind: drive_bay
+      label: E1.S NVMe hot-swap bay 2
+      x_mm: 196.0
+      y_mm: 107.9
+      w_mm: 15.0
+      h_mm: 35.7
+      tol_mm: 5
+    - id: bay3
+      kind: drive_bay
+      label: E1.S NVMe hot-swap bay 3
+      x_mm: 211.4
+      y_mm: 107.9
+      w_mm: 14.5
+      h_mm: 35.7
+      tol_mm: 5
+    - id: bay4
+      kind: drive_bay
+      label: E1.S NVMe hot-swap bay 4
+      x_mm: 227.5
+      y_mm: 107.9
+      w_mm: 14.8
+      h_mm: 35.7
+      tol_mm: 5
+    - id: bay5
+      kind: drive_bay
+      label: E1.S NVMe hot-swap bay 5
+      x_mm: 243.6
+      y_mm: 107.9
+      w_mm: 14.5
+      h_mm: 35.7
+      tol_mm: 5
+    - id: bay6
+      kind: drive_bay
+      label: E1.S NVMe hot-swap bay 6
+      x_mm: 259.0
+      y_mm: 107.9
+      w_mm: 14.5
+      h_mm: 35.7
+      tol_mm: 5
+    - id: bay7
+      kind: drive_bay
+      label: E1.S NVMe hot-swap bay 7
+      x_mm: 274.4
+      y_mm: 107.9
+      w_mm: 14.5
+      h_mm: 35.7
+      tol_mm: 5
+    - id: bay8
+      kind: drive_bay
+      label: E1.S NVMe hot-swap bay 8
+      x_mm: 289.7
+      y_mm: 107.9
+      w_mm: 14.5
+      h_mm: 35.7
+      tol_mm: 5
+    - id: cp
+      kind: other
+      label: Control panel
+      x_mm: 206.1
+      y_mm: 153.6
+      w_mm: 29.9
+      h_mm: 15.6
+      tol_mm: 5
+    - id: led-pwrfail
+      kind: led
+      label: Power fail LED
+      x_mm: 194.0
+      y_mm: 158.4
+      w_mm: 1.6
+      h_mm: 2.4
+      colour: red
+      tol_mm: 5
+    - id: led-nic2
+      kind: led
+      label: NIC2 LED
+      x_mm: 198.2
+      y_mm: 158.4
+      w_mm: 1.6
+      h_mm: 2.4
+      colour: green
+      tol_mm: 5
+    - id: led-pwr
+      kind: led
+      label: Power LED
+      x_mm: 202.2
+      y_mm: 158.4
+      w_mm: 1.6
+      h_mm: 2.4
+      colour: green
+      tol_mm: 5
+    - id: led-info
+      kind: led
+      label: Information LED
+      x_mm: 194.0
+      y_mm: 148.4
+      w_mm: 1.6
+      h_mm: 2.4
+      colour: red
+      tol_mm: 5
+    - id: led-nic1
+      kind: led
+      label: NIC1 LED
+      x_mm: 198.2
+      y_mm: 148.4
+      w_mm: 1.6
+      h_mm: 2.4
+      colour: green
+      tol_mm: 5
+    - id: led-hdd
+      kind: led
+      label: Drive activity LED
+      x_mm: 202.2
+      y_mm: 148.4
+      w_mm: 1.6
+      h_mm: 2.4
+      colour: green
+      tol_mm: 5
+    - id: uid
+      kind: button
+      label: UID button
+      x_mm: 208.4
+      y_mm: 153.3
+      w_mm: 2.4
+      h_mm: 2.4
+      shape: round
+      tol_mm: 5
+    - id: pwr
+      kind: button
+      label: Power button
+      x_mm: 215.5
+      y_mm: 153.3
+      w_mm: 6.3
+      h_mm: 6.4
+      shape: round
+      colour: red
+      tol_mm: 5
+    - id: service-tag
+      kind: label
+      label: Pull-out service/asset tag (BMC password)
+      x_mm: 172.4
+      y_mm: 153.1
+      w_mm: 2.9
+      h_mm: 34.8
+      tol_mm: 5
+    - id: ear-left
+      kind: ear
+      label: Rack ear (left, generic EIA-310 flange)
+      x_mm: -11.05
+      y_mm: 88.0
+      w_mm: 22.1
+      h_mm: 176.0
+      z_mm: 3.0
+      tol_mm: 5
+      conf: estimate
+      note: ears not in the measured figure; drawn as flanges to the 482.6 mm panel width
+    - id: ear-right
+      kind: ear
+      label: Rack ear (right, generic EIA-310 flange)
+      x_mm: 449.45
+      y_mm: 88.0
+      w_mm: 22.1
+      h_mm: 176.0
+      z_mm: 3.0
+      tol_mm: 5
+      conf: estimate
+      note: ears not in the measured figure; drawn as flanges to the 482.6 mm panel width
+  rear:
+    src:
+    - ds
+    - pp
+    conf: published
+    inventory:
+    - kind: usb
+      label: USB 3.0 Type-A
+      count: 1
+    - kind: video
+      label: Mini-DP
+      count: 1
+      conf: estimate
+    - kind: port
+      label: RJ45 1GbE (AST2600 BMC)
+      count: 1
+      conf: estimate
+    - kind: psu
+      label: PSU 3200 W
+      count: 4
+      conf: estimate
+    - kind: pcie_slot
+      label: PCIe 5.0 x16 FHHL (NIC/DPU)
+      count: 4
+      conf: estimate
+    figure:
+      src: mnl-2804
+      ref: MNL-2804 rev 1.0 p18 Figure 1-3 Rear View (photo 2500 x 1125 px)
+      url: https://www.supermicro.com/manuals/superserver/4U/MNL-2804.pdf
+      orthographic: false
+      labelled: true
+      px_per_mm:
+        x: 4.405
+        y: 4.29
+      scale_ref: rear corners TL (40,205) TR (1975,205) BL (45,960) BR (1972,960) = 438.4 x 176 mm
+      check: x 4.40 vs y 4.29 px/mm; double-width slot pitch 40.6 mm (2 x 20.32 = 40.6); RJ45 16 x 13 mm
+    method: rectified-photo
+    tol_mm: 4
+    src_3d: catalogue/models3d/specs/supermicro-sys-422gl-nr.yaml
+    zones:
+    - id: z-gpu
+      kind: io_zone
+      label: GPU/expansion slots 1-9 (FHFL, double-width)
+      x_mm: 177.1
+      y_mm: 108.4
+      w_mm: 348.5
+      h_mm: 118.9
+    - id: z-low
+      kind: io_zone
+      label: Slots 10-13, IPMI, USB
+      x_mm: 177.5
+      y_mm: 22.7
+      w_mm: 349.6
+      h_mm: 43.1
+    - id: z-psu
+      kind: psu_zone
+      label: PSU 1-4 (4x 3200 W)
+      x_mm: 395.6
+      y_mm: 88.2
+      w_mm: 79.5
+      h_mm: 175.5
+    features:
+    - id: pcie8
+      kind: pcie_slot
+      label: 'Slot 8: PCIe 5.0 x16 FHFL (PLX switch-2, CPU2)'
+      x_mm: 27.0
+      y_mm: 112.2
+      w_mm: 18.2
+      h_mm: 108.9
+      tol_mm: 4
+      note: outline = one bracket; a double-width GPU also covers the bracket to its right
+    - id: pcie7
+      kind: pcie_slot
+      label: 'Slot 7: PCIe 5.0 x16 FHFL (PLX switch-2, CPU2)'
+      x_mm: 67.4
+      y_mm: 112.2
+      w_mm: 18.2
+      h_mm: 108.9
+      tol_mm: 4
+      note: outline = one bracket; a double-width GPU also covers the bracket to its right
+    - id: pcie6
+      kind: pcie_slot
+      label: 'Slot 6: PCIe 5.0 x16 FHFL (PLX switch-2, CPU2)'
+      x_mm: 108.0
+      y_mm: 112.2
+      w_mm: 18.2
+      h_mm: 108.9
+      tol_mm: 4
+      note: outline = one bracket; a double-width GPU also covers the bracket to its right
+    - id: pcie5
+      kind: pcie_slot
+      label: 'Slot 5: PCIe 5.0 x16 FHFL (PLX switch-2, CPU2)'
+      x_mm: 148.9
+      y_mm: 112.2
+      w_mm: 18.2
+      h_mm: 108.9
+      tol_mm: 4
+      note: outline = one bracket; a double-width GPU also covers the bracket to its right
+    - id: pcie4
+      kind: pcie_slot
+      label: 'Slot 4: PCIe 5.0 x16 FHFL (PLX switch-1, CPU1)'
+      x_mm: 189.7
+      y_mm: 112.2
+      w_mm: 18.2
+      h_mm: 108.9
+      tol_mm: 4
+      note: outline = one bracket; a double-width GPU also covers the bracket to its right
+    - id: pcie3
+      kind: pcie_slot
+      label: 'Slot 3: PCIe 5.0 x16 FHFL (PLX switch-1, CPU1)'
+      x_mm: 231.0
+      y_mm: 112.2
+      w_mm: 18.2
+      h_mm: 108.9
+      tol_mm: 4
+      note: outline = one bracket; a double-width GPU also covers the bracket to its right
+    - id: pcie2
+      kind: pcie_slot
+      label: 'Slot 2: PCIe 5.0 x16 FHFL (PLX switch-1, CPU1)'
+      x_mm: 271.4
+      y_mm: 112.2
+      w_mm: 18.2
+      h_mm: 108.9
+      tol_mm: 4
+      note: outline = one bracket; a double-width GPU also covers the bracket to its right
+    - id: pcie1
+      kind: pcie_slot
+      label: 'Slot 1: PCIe 5.0 x16 FHFL (PLX switch-1, CPU1)'
+      x_mm: 312.0
+      y_mm: 112.2
+      w_mm: 18.2
+      h_mm: 108.9
+      tol_mm: 4
+      note: outline = one bracket; a double-width GPU also covers the bracket to its right
+    - id: pcie9
+      kind: pcie_slot
+      label: 'Slot 9: PCIe 5.0 x16 FHFL (PLX switch-1, CPU1)'
+      x_mm: 333.4
+      y_mm: 112.2
+      w_mm: 18.2
+      h_mm: 108.9
+      tol_mm: 4
+    - id: pcie12
+      kind: pcie_slot
+      label: 'Slot 12: PCIe 5.0 x16 FHFL (PLX switch-2, CPU2)'
+      x_mm: 70.4
+      y_mm: 37.1
+      w_mm: 101.0
+      h_mm: 10.3
+      tol_mm: 4
+    - id: pcie13
+      kind: pcie_slot
+      label: 'Slot 13: PCIe 5.0 x16 FHFL (PLX switch-2, CPU2)'
+      x_mm: 70.3
+      y_mm: 15.0
+      w_mm: 101.0
+      h_mm: 12.8
+      tol_mm: 4
+    - id: pcie11
+      kind: pcie_slot
+      label: 'Slot 11: PCIe 5.0 x16 FHFL (CPU1)'
+      x_mm: 204.8
+      y_mm: 15.0
+      w_mm: 102.2
+      h_mm: 12.8
+      tol_mm: 4
+    - id: blank-11u
+      kind: other
+      label: Unnumbered vented bracket above slot 11
+      x_mm: 204.8
+      y_mm: 37.1
+      w_mm: 102.2
+      h_mm: 10.3
+      tol_mm: 4
+    - id: pcie10
+      kind: pcie_slot
+      label: 'Slot 10: PCIe 5.0 x16 LP (PLX switch-1, CPU1)'
+      x_mm: 317.7
+      y_mm: 33.1
+      w_mm: 64.3
+      h_mm: 13.1
+      tol_mm: 4
+    - id: bmc
+      kind: port
+      label: Dedicated IPMI RJ45
+      x_mm: 297.6
+      y_mm: 13.8
+      w_mm: 16.3
+      h_mm: 13.1
+      connector: rj45
+      port: bmc
+      tol_mm: 4
+    - id: usb
+      kind: usb
+      label: USB 3.0 Type-A (vertical)
+      x_mm: 312.7
+      y_mm: 15.0
+      w_mm: 6.1
+      h_mm: 15.6
+      orient: vertical
+      colour: blue
+      tol_mm: 4
+    - id: minidp
+      kind: video
+      label: Mini DisplayPort (unlabelled in Fig 1-3; identified by shape)
+      x_mm: 281.8
+      y_mm: 10.7
+      w_mm: 4.8
+      h_mm: 6.1
+      tol_mm: 4
+      note: port position measured; function not stated in MNL-2804 Fig 1-3
+    - id: psu1
+      kind: psu
+      label: 'PSU 1: 3200 W Titanium'
+      x_mm: 394.6
+      y_mm: 156.2
+      w_mm: 74.7
+      h_mm: 38.7
+      tol_mm: 4
+      note: numbered top to bottom (assumed; the manual labels the group only)
+      psu_slot: 1
+    - id: psu1-inlet
+      kind: power_inlet
+      label: PSU 1 AC inlet
+      x_mm: 412.1
+      y_mm: 156.5
+      w_mm: 23.8
+      h_mm: 32.4
+      tol_mm: 4
+      note: one IEC inlet per PSU; connector type not stated in MNL-2804 (outline measured)
+    - id: psu1-handle
+      kind: handle
+      label: PSU 1 release handle
+      x_mm: 429.0
+      y_mm: 149.8
+      w_mm: 5.0
+      h_mm: 23.5
+      colour: red
+      tol_mm: 4
+    - id: psu2
+      kind: psu
+      label: 'PSU 2: 3200 W Titanium'
+      x_mm: 394.7
+      y_mm: 113.1
+      w_mm: 74.7
+      h_mm: 40.6
+      tol_mm: 4
+      note: numbered top to bottom (assumed; the manual labels the group only)
+      psu_slot: 2
+    - id: psu2-inlet
+      kind: power_inlet
+      label: PSU 2 AC inlet
+      x_mm: 412.2
+      y_mm: 113.4
+      w_mm: 23.8
+      h_mm: 34.3
+      tol_mm: 4
+      note: one IEC inlet per PSU; connector type not stated in MNL-2804 (outline measured)
+    - id: psu2-handle
+      kind: handle
+      label: PSU 2 release handle
+      x_mm: 429.1
+      y_mm: 106.6
+      w_mm: 5.0
+      h_mm: 25.4
+      colour: red
+      tol_mm: 4
+    - id: psu3
+      kind: psu
+      label: 'PSU 3: 3200 W Titanium'
+      x_mm: 394.9
+      y_mm: 69.5
+      w_mm: 74.7
+      h_mm: 41.5
+      tol_mm: 4
+      note: numbered top to bottom (assumed; the manual labels the group only)
+      psu_slot: 3
+    - id: psu3-inlet
+      kind: power_inlet
+      label: PSU 3 AC inlet
+      x_mm: 412.4
+      y_mm: 69.8
+      w_mm: 23.8
+      h_mm: 35.2
+      tol_mm: 4
+      note: one IEC inlet per PSU; connector type not stated in MNL-2804 (outline measured)
+    - id: psu3-handle
+      kind: handle
+      label: PSU 3 release handle
+      x_mm: 429.3
+      y_mm: 63.1
+      w_mm: 5.0
+      h_mm: 26.3
+      colour: red
+      tol_mm: 4
+    - id: psu4
+      kind: psu
+      label: 'PSU 4: 3200 W Titanium'
+      x_mm: 395.0
+      y_mm: 22.7
+      w_mm: 74.7
+      h_mm: 44.1
+      tol_mm: 4
+      note: numbered top to bottom (assumed; the manual labels the group only)
+      psu_slot: 4
+    - id: psu4-inlet
+      kind: power_inlet
+      label: PSU 4 AC inlet
+      x_mm: 412.5
+      y_mm: 23.1
+      w_mm: 23.8
+      h_mm: 37.8
+      tol_mm: 4
+      note: one IEC inlet per PSU; connector type not stated in MNL-2804 (outline measured)
+    - id: psu4-handle
+      kind: handle
+      label: PSU 4 release handle
+      x_mm: 429.5
+      y_mm: 16.3
+      w_mm: 5.0
+      h_mm: 28.9
+      colour: red
+      tol_mm: 4
+interfaces:
+- name: bmc
+  label: Dedicated BMC LAN (IPMI)
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  speed_gbps: 1
+  mgmt_only: true
+  face: rear
+power_ports: []
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: 'No STEP/IGES/Revit download found: product pages, Product Resources, Manuals and Quick-Reference index pages checked
+      2026-12-06; Supermicro publishes none publicly. CAD may be available on request via sales/rack integration (not confirmed).'
+  bim:
+  - format: RFA
+    url: null
+    access: none
+    note: no Revit family found on supermicro.com 2026-12-06
+  viewer: []
+  drawings:
+  - title: User manual front/rear figures
+    src: ds
+    ref: not located
+    note: 'User manual (MNL-xxxx) not located: product pages load Resources & Downloads by script and the manuals/quick-reference
+      indexes render no model list to a fetcher; web search budget for this session was exhausted. Supermicro GPU-system manuals
+      normally carry labelled front/rear isometric figures; locate via www.supermicro.com/support/manuals (SuperServer > GPU).'
+  photos:
+  - face: iso
+    url: https://www.supermicro.com/en/products/system/gpu/4u/sys-422gl-nr
+    orthographic: false
+    note: product-page image gallery (front, rear, angled views); not dimensioned
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+    src: *id002
+  warranty: null
+  support: null
+compliance:
+  certifications: []
+  nvidia_certified: null
+notes: PSU inlet type not published; 100-127 Vac derates to 1000 W per PSU.
+sources:
+- key: ds
+  kind: datasheet
+  title: SYS-422GL-NR datasheet (generated PDF)
+  url: https://www.supermicro.com/en/products/system/datasheet/sys-422gl-nr
+  version: null
+  date: '2026-12-02'
+  accessed: '2026-12-06'
+  public: true
+  note: PDF generated by supermicro.com from the live spec table on the date shown
+- key: pp
+  kind: product_page
+  title: Supermicro SYS-422GL-NR product page
+  url: https://www.supermicro.com/en/products/system/gpu/4u/sys-422gl-nr
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: srs-rtxpro
+  kind: product_page
+  title: Supermicro SRS-48UAC-RTXPRO SuperCluster page
+  url: https://www.supermicro.com/en/products/supercluster/srs-48uac-rtxpro
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: per-node full-load power draw and per-rack estimates; 48U 750x1200 mm rack
+- key: rtx-ds
+  kind: datasheet
+  title: Supermicro Enterprise Solutions featuring NVIDIA RTX PRO Blackwell Server Edition GPUs
+  url: https://www.supermicro.com/datasheet/datasheet_Supermicro_RTX_PRO_BSE.pdf
+  version: null
+  date: '2026-03-14'
+  accessed: '2026-12-06'
+  public: true
+- key: smc-bmc-pw
+  kind: other
+  title: Supermicro BMC Unique Password Security Feature
+  url: https://www.supermicro.com/en/support/BMC_Unique_Password
+  version: null
+  date: 2019-11
+  accessed: '2026-12-06'
+  public: true
+  note: Unique pre-programmed password for BMC user admin on all new products from Nov 2019; label location detailed in a
+    separate BMC Unique Password Guide (not retrieved)
+- key: smc-security
+  kind: other
+  title: Supermicro Security Center (BMC feature matrix)
+  url: https://www.supermicro.com/en/support/security_center
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+  note: BMC Unique Password marked supported on X14, H14, X13, H13, R13, X12, H12 families
+- key: smc-redfish
+  kind: other
+  title: Supermicro Redfish Reference Guide (HTML)
+  url: https://www.supermicro.com/manuals/other/redfish-ref-guide-html
+  version: null
+  date: null
+  accessed: '2026-12-06'
+  public: true
+- key: mnl-2804
+  kind: user_guide
+  title: Supermicro SYS-422GL-NR User's Manual MNL-2804
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2804.pdf
+  version: Revision 1.0
+  accessed: '2026-12-07'
+  public: true
+  local: vendor-docs/supermicro/MNL-2804.pdf
+manual_ports:
+  v:
+  - group: InfiniBand NIC (add-on)
+    count: one OSFP per card; slots 9, 10, 12, 13
+    speed: NDR200 200Gb/s
+    connector: OSFP
+    nic: AOC-CX7660030-ST0
+    location: rear
+    quote: 'Network Adapter Card: NDR200 IB (200Gb/s) with one OSFP port'
+    page: 60
+  - group: Ethernet NIC (add-on
+    slot 11): null
+    count: 2
+    speed: 10GBase-T
+    connector: RJ45 (10GBase-T)
+    nic: AOC-STG-B2T-P (Broadcom 57416)
+    location: rear
+    page: 60
+  - group: LAN on I/O module AOM-IO-GP102-P
+    count: 1
+    speed: 1GbE
+    connector: RJ45
+    nic: null
+    location: rear
+    page: 59
+  conf: published
+  src:
+  - mnl-2804
+  note: network and expansion ports as listed in the manual (page per entry)
+gpus_manual:
+  v:
+    model: null
+    count: 8
+    quote: Slots for eight double-width, full-length GPUs
+  conf: published
+  src:
+  - mnl-2804
+  note: p.22
+manual_notes:
+  src:
+  - mnl-2804
+  notes:
+  - No dimensions in mm/in anywhere; chassis only '4U' and CSE-MG401TS.
+  - 'Expansion: 8 PCIe 5.0 x16 for GPUs, 4 for NIC (via switches), 1 for NIC/DPU (via CPU); 13 rear slots (p18, p59).'
+  - p59 text says 'four PCIe expansion slots...' contradicting the 13-slot table on the same page.
+  - Certified safety model MG401-Q32X14.

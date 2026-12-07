@@ -1,0 +1,204 @@
+schema: sd-dc/equipment@0.2
+id: supermicro-sys-421ge-nbrt-lcc
+category: it.gpu_server
+vendor: Supermicro
+model: SYS-421GE-NBRT-LCC
+part_numbers:
+- SYS-421GE-NBRT-LCC
+aliases: []
+platform: hgx-b200
+cooling_variant: dlc
+form: 4U chassis
+status: shipping
+description: 'SYS-421GE-NBRT-LCC: facts from the Supermicro user manual only (LOD 100).'
+lod: 100
+public: true
+confidence: published
+ru: 4
+mount: rack
+power:
+  nameplate_kw: null
+  basis: PSU-derived in the generator (usable PSU capacity at redundancy)
+  psu:
+    count: 4
+    rating_w: 6600
+    redundancy: 2+2
+cooling:
+  method: dlc
+  liquid_fraction: null
+ports: []
+sources:
+- key: mnl-2814
+  kind: user_guide
+  title: Supermicro SYS-421GE-NBRT-LCC User's Manual MNL-2814
+  url: https://www.supermicro.com/manuals/superserver/4U/MNL-2814.pdf
+  version: Revision 1.0a
+  accessed: '2026-12-07'
+  public: true
+  local: vendor-docs/supermicro/MNL-2814.pdf
+gpus:
+  model: NVIDIA SXM HGX B200
+  count: 8
+electrical:
+  psu:
+    count:
+      v: 4
+      conf: published
+      src:
+      - mnl-2814
+      note: p.122; PWS-6K61G-2R, 6600 W, 2+2 redundant power modules, 80Plus Titanium level
+    rating_w:
+      v: 6600
+      conf: published
+      src:
+      - mnl-2814
+      note: p.122
+    redundancy:
+      v: 2+2
+      conf: published
+      src:
+      - mnl-2814
+      note: p.122
+    rating_by_input:
+      v:
+      - input: 200-207.9 Vac
+        w: 5900
+      - input: 208-219.9 Vac
+        w: 6000
+      - input: 220-229.9 Vac
+        w: 6300
+      - input: 230-238.9 Vac
+        w: 6500
+      - input: 239-240 Vac
+        w: 6600
+      conf: published
+      src:
+      - mnl-2814
+      note: p.122
+    model:
+      v: PWS-6K61G-2R
+      conf: published
+      src:
+      - mnl-2814
+      note: p.122
+    efficiency:
+      v: 80Plus Titanium
+      conf: published
+      src:
+      - mnl-2814
+      note: p.122
+    inlet_manual:
+      v: null
+      conf: not_published
+      src:
+      - mnl-2814
+      note: p.122; inlet connector type not stated in the manual
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - mnl-2814
+    note: no maximum system power in the user manual; no maximum system power in the user manual
+physical:
+  manual_dimensions:
+    v:
+      w_mm: 449
+      h_mm: 174
+      d_mm: 895
+    conf: published
+    src:
+    - mnl-2814
+    note: p.122; 4U Rackmount, 17.6" x 6.85" x 35.25" (W x H x D), (449 x 174 x 895 mm)
+  body:
+    w_mm: 449
+    h_mm: 174
+    d_mm: 895
+envelope_mm:
+  w: 449
+  d: 895
+  h: 174
+depth_mm: 895
+thermal:
+  fans_manual:
+    v:
+      count: 5
+      text: Five 60-mm fans (p9); spec table says 'Five 6-mm fans' (typo); optional MCP-320-40308-0N fan cage for four additional
+        fans, FAN-0263L4 6-cm fan (p76)
+    conf: published
+    src:
+    - mnl-2814
+    note: p.9
+  environment_manual:
+    v:
+      operating_temp: 10-35 C (air)
+      non_operating_temp: -5 to 60 C
+      operating_rh: 8-80% non-condensing
+      non_operating_rh: 5-95% non-condensing
+      certifications: FCC, ICES, CE, VCCI, RCM, UKCA, NRTL, CB
+      safety_models: GP403LC-Q66X13, GP403LC-66 (p9)
+      page_label: 124
+    conf: published
+    src:
+    - mnl-2814
+    note: p.123
+  liquid:
+    manual_connections:
+      v:
+        leak_detection: Leakage sensor headers JLCS1-JLCS4 (p63)
+      conf: published
+      src:
+      - mnl-2814
+      note: p.24; The coolant from the chassis is circulated out to an external Coolant Distribution Unit (CDU)
+management:
+  bmc_port_manual:
+    v:
+      count: 1
+      speed: null
+      connector: RJ45 (grouped with RJ45 ports)
+      location: rear
+    conf: published
+    src:
+    - mnl-2814
+    note: p.13; Two RJ45 10GbE ports (Intel X710) and IPMI port
+manual_ports:
+  v:
+  - group: LAN
+    count: 2
+    speed: 10GbE
+    connector: RJ45
+    nic: Intel X710
+    location: rear
+    page: 13
+  - group: GPU-linked PCIe
+    count: 5
+    speed: null
+    connector: null
+    nic: not stated; rear LP slots 6-10 from PLX switch linked to GPUs (slots 1 and 10 unavailable)
+    location: rear
+    page: 13
+  - group: BlueField-3 (optional)
+    count: null
+    nic: Front BF3 NCSI and power cables offered as options (CBL-CDAT-1120-60, CBL-PWEX-1174-60)
+    location: front
+    page: 76
+  conf: published
+  src:
+  - mnl-2814
+  note: network and expansion ports as listed in the manual (page per entry)
+gpus_manual:
+  v:
+    model: NVIDIA SXM HGX B200
+    count: 8
+    page_label: 123
+  conf: published
+  src:
+  - mnl-2814
+  note: p.122
+manual_notes:
+  src:
+  - mnl-2814
+  notes:
+  - 'Contradiction: p60 says ''includes two hot-plug power supply modules''; spec table and p9/p13 say four (2+2).'
+  - Spec appendix lists eight LP slots; rear view (p13) shows 10 slots with slots 1 and 10 unavailable.
+  - Software chapter refers to X13DEG-M motherboard (p75) while spec says X13DEG-D.
+  - p124 (label 125) has general DC contamination specs (ISO 14644-1 Class 8, MERV 11/8, G1).

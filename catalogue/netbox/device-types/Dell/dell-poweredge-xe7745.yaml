@@ -1,0 +1,20 @@
+---
+manufacturer: Dell
+model: PowerEdge XE7745
+slug: dell-poweredge-xe7745
+u_height: 4
+is_full_depth: true
+airflow: front-to-rear
+weight: 68.5
+weight_unit: kg
+comments: '4U air-cooled PCIe GPU server, 2x AMD EPYC 9005 (up to 192c), 8 double-wide
+  600 W GPUs (RTX PRO 6000 Blackwell Server Edition class) or 16 single-wide, plus
+  8 PCIe Gen5 x16 slots for NICs. iDRAC10.
+
+
+  Sources: https://www.dell.com/en-us/shop/ipovw/poweredge-xe7745, https://www.dell.com/support/home/en-us?app=manuals'
+interfaces:
+- name: bmc
+  label: iDRAC
+  type: 1000base-t
+  mgmt_only: true

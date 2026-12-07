@@ -1,0 +1,21 @@
+---
+manufacturer: NVIDIA
+model: ConnectX-8 SuperNIC C8180
+slug: nvidia-connectx8-c8180
+part_number: 900-9X81E-00EX-ST0
+u_height: 0
+is_full_depth: false
+airflow: passive
+comments: 'ConnectX-8 SuperNIC C8180: HHHL PCIe card, single OSFP cage (riding heatsink,
+  flat-top modules), 800 Gb/s XDR InfiniBand (default) or 2x 400GbE, PCIe Gen6 x16
+  (+ optional x16 Gen5 via auxiliary card/MCIO harness). -ST0 Socket Direct extension,
+  -DT0 PCIe downstream-port extension, -SL0 = C8180L partner-cooled. The east-west
+  XDR NIC of HGX B300 / GB300-class servers (often integrated on the board rather
+  than this card).
+
+
+  Sources: https://networking-docs.nvidia.com/connectx8hw/'
+interfaces:
+- name: ib0
+  label: OSFP
+  type: 800gbase-x-osfp

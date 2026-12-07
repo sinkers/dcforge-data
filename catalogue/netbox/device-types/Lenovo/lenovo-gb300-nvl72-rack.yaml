@@ -1,0 +1,20 @@
+---
+manufacturer: Lenovo
+model: Lenovo NVIDIA GB300 NVL72 (rack)
+slug: lenovo-gb300-nvl72-rack
+part_number: 7DJVCTO2WW
+u_height: 48
+is_full_depth: true
+airflow: front-to-rear
+comments: 'Factory-integrated NVIDIA GB300 NVL72 in a Lenovo 48U MGX rack: 18x 1U
+  GB300 compute trays (7DLZ; 2 Grace + 4 B300 each), 9x 1U NVL switch trays (7DJY,
+  non-scalable, no OSFP), 6 (non-redundant, C5RK) or 8 (redundant, C5RJ) 1U 33 kW
+  50 V power shelves on a 1400 A centre-rear bus bar, 2x NVIDIA SN2201 management
+  ToR switches, 4 NVLink cable cartridges, rear left/right liquid manifolds (top-feed
+  CA40 or bottom-feed C5RN) with UQDB04 quick disconnects to the trays and 1in FD83
+  BSPP to the CDU. Rack TDP 135 kW, up to 155 kW peak; about 90 % of heat to liquid,
+  10 % to air. Layout (Fig. 2, top to bottom): 2 ToR, 3-4 power shelves, 10 compute,
+  9 switch, 8 compute, 3-4 power shelves.
+
+
+  Sources: https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai'

@@ -1,0 +1,49 @@
+---
+manufacturer: Supermicro
+model: SYS-222GS-NB3OT-ALC
+slug: supermicro-sys-222gs-nb3ot-alc
+part_number: SYS-222GS-NB3OT-ALC
+u_height: 2
+is_full_depth: true
+airflow: front-to-rear
+weight: 70.0
+weight_unit: kg
+comments: 'Dual Intel Xeon 6700 2-OU OCP ORv3 (21in) DLC-2 system with NVIDIA HGX
+  B300 8-GPU, powered from the 48-52 Vdc rack busbar (1400 A busbar with power shelves),
+  DC-SCM with AST2600 BMC, 8 ConnectX-8 800G OSFP, 32 DIMMs, 8 E1.S. Complete rack
+  and onsite service required.
+
+
+  Sources: https://www.supermicro.com/en/products/system/datasheet/sys-222gs-nb3ot-alc,
+  https://www.supermicro.com/en/products/system/gpu/2ou/sys-222gs-nb3ot-alc, https://www.supermicro.com/datasheet/datasheet_SuperCluster_B300_Front_IO.pdf,
+  https://www.supermicro.com/en/accelerators/nvidia, https://www.supermicro.com/en/support/BMC_Unique_Password,
+  https://www.supermicro.com/en/support/security_center, https://www.supermicro.com/manuals/other/redfish-ref-guide-html'
+interfaces:
+- name: ib0
+  label: OSFP 1
+  type: 800gbase-x-osfp
+- name: ib1
+  label: OSFP 2
+  type: 800gbase-x-osfp
+- name: ib2
+  label: OSFP 3
+  type: 800gbase-x-osfp
+- name: ib3
+  label: OSFP 4
+  type: 800gbase-x-osfp
+- name: ib4
+  label: OSFP 5
+  type: 800gbase-x-osfp
+- name: ib5
+  label: OSFP 6
+  type: 800gbase-x-osfp
+- name: ib6
+  label: OSFP 7
+  type: 800gbase-x-osfp
+- name: ib7
+  label: OSFP 8
+  type: 800gbase-x-osfp
+- name: bmc
+  label: Dedicated BMC LAN (IPMI)
+  type: 1000base-t
+  mgmt_only: true

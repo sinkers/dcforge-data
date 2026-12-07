@@ -1,0 +1,74 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: gigabyte-xv45-vc0-as1
+category: it.gpu_server
+vendor: GIGABYTE (Giga Computing)
+model: XV45-VC0-AS1 (NVIDIA Vera RTX PRO Server)
+family: GIGABYTE MGX
+part_numbers: []
+aliases: []
+platform: vera-rtx-pro
+cooling_variant: air
+form: 4U, NVIDIA MGX
+status: announced
+announced: '2026-12-01'
+description: '4U air-cooled MGX Vera RTX PRO server: Vera superchip (2 x 88 cores, 352 threads, NVLink-C2C up to 900 GB/s), 8 RTX PRO 6000 Blackwell Server
+  Edition, 16 SOCAMM slots up to 3 TB (1.5 TB per CPU) at 9,600 MT/s, 8 E1.S, PCIe Gen6 switch topology, 4 x 3200 W Titanium PSUs, 10 x 8080 fans. Vendor
+  page blocked automated fetch; facts from reprints of the release.'
+lod: 0
+public: true
+confidence: published
+ru: 4
+mount: rack
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - gb-xv45-ithome
+    note: 4 x 3200 W PSUs; redundancy scheme not published so no PSU-derived figure
+  basis: not published
+  psu:
+    count: 4
+    rating_w: 3200
+    redundancy: null
+cooling:
+  method: air
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition
+  count: 8
+  memory_gb: 96
+  tdp_w: 600
+compute:
+  src:
+  - gb-xv45-ithome
+  conf: published
+  cpu:
+    model: NVIDIA Vera
+    count: 2
+  memory:
+    dimm_slots: 16
+    max_gb: 3000
+    type: SOCAMM LPDDR5X 9600 MT/s
+  storage:
+    data: 8 x E1.S NVMe
+workload_roles:
+- small-model-inference
+- agent-sandbox
+- tool-execution
+- data-processing
+sources:
+- key: gb-xv45-pr
+  kind: press
+  title: Giga Computing Unveils New NVIDIA Vera RTX PRO Server at NVIDIA GTC D.C. (gigabyte.com returned 403; text via TechPowerUp and iThome reprints)
+  date: '2026-12-01'
+  url: https://www.techpowerup.com/355398/giga-computing-unveils-new-nvidia-vera-rtx-pro-server-at-nvidia-gtc-d-c
+  accessed: '2026-12-07'
+  public: true
+- key: gb-xv45-ithome
+  kind: press
+  title: iThome (Taiwan) reprint of the Giga Computing XV45-VC0-AS1 release
+  date: '2026-12-01'
+  url: https://www.ithome.com.tw/pr/180972
+  accessed: '2026-12-07'
+  public: true

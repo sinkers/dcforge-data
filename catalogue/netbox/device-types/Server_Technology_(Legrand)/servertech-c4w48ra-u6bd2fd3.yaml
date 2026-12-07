@@ -1,0 +1,168 @@
+---
+manufacturer: Server Technology (Legrand)
+model: C4W48RA-U6BD2FD3
+slug: servertech-c4w48ra-u6bd2fd3
+part_number: C4W48RA-U6BD2FD3
+u_height: 0
+is_full_depth: false
+airflow: passive
+comments: 'PRO4X Switched PDU, 48 outlets (24 C13 + 24 HDOT Cx), Legrand Universal
+  Input, 415 V 3-phase wye 32 A, 23 kW. Universal-input PDU: the infeed is a separately
+  ordered Legrand Universal Input cord; with DTCORD-3P32 (IEC 60309 32 A 3P+N+E wye,
+  346-415 V) it is the 22-23 kW EU/APAC class.
+
+
+  Sources: https://www.servertech.com/power-distribution-unit-pdu/switched-pdu/0u-vertical-4F18U/c4w48ra-u6bd2fd3,
+  https://www.servertech.com/ps_csv?action=index&controller=product_selector&format=csv,
+  https://www.servertech.com/products/pro4x-rack-pdu-tech-specs/, https://cdn10.servertech.com/assets/documents/documents/1139/original/STI_PRO4X_Datasheet_Update_V1318_R7.pdf?1758715770'
+power-ports:
+- name: inlet
+  label: 'Legrand Universal Input connector (cord DTCORD-3P32: IEC 60309 32 A 3PY
+    wye)'
+  type: other
+  maximum_draw: 23000
+power-outlets:
+- name: '1'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '2'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '3'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '4'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '5'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '6'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '7'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '8'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '9'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '10'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '11'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '12'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '13'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '14'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '15'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '16'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '17'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '18'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '19'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '20'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '21'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '22'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '23'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '24'
+  type: iec-60320-c13
+  power_port: inlet
+- name: '25'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '26'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '27'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '28'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '29'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '30'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '31'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '32'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '33'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '34'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '35'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '36'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '37'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '38'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '39'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '40'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '41'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '42'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '43'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '44'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '45'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '46'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '47'
+  type: iec-60320-c19
+  power_port: inlet
+- name: '48'
+  type: iec-60320-c19
+  power_port: inlet

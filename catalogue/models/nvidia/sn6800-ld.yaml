@@ -1,0 +1,63 @@
+# stream D (agentic research), 2026-12-07. Unpublished fields are null facts with conf not_published.
+schema: sd-dc/equipment@0.2
+id: nvidia-sn6800-ld
+category: it.network.switch.ethernet
+vendor: NVIDIA
+model: Spectrum-6 SN6800-LD (liquid, 4 ASIC)
+family: Spectrum-6 SN6000
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: dlc
+form: 5U switch
+status: announced
+announced: '2026-03-16'
+description: 409.6 Tb/s from 4 Spectrum-6 ASICs, 512 MMC-16 4-lane optical connectors (one lane per ASIC), up to 2,048 breakouts, integrated shuffle box
+  for multiplane, 5RU liquid-cooled with UQD8 v2, 48-60 VDC busbar power. Power not stated.
+lod: 0
+public: true
+confidence: estimate
+ru: 5
+mount: rack
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - nv-vr-ra-net
+  typical_kw: null
+  basis: RA Networking Hardware page
+cooling:
+  method: dlc
+  airflow: null
+ports:
+- group: east-west
+  count: 512
+  speed_gbps: 800
+  connector: MMC-16
+  fabric_role: compute
+  note: 4 x 200G lanes per connector
+roles:
+- leaf
+- spine
+workload_roles: []
+sources:
+- key: nv-vr-ra-net
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Networking Hardware'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/networking-hardware
+  accessed: '2026-12-07'
+  public: true
+- key: nv-vr-ra-logical
+  kind: ra_doc
+  title: 'NVIDIA Vera Rubin NVL72 AI Factory RA: Network Logical Architecture'
+  url: https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/network-logical-architecture
+  accessed: '2026-12-07'
+  public: true
+electrical:
+  src:
+  - nv-vr-ra-net
+  conf: published
+  busbar:
+    voltage_v: 48-60 VDC
+    kind: busbar

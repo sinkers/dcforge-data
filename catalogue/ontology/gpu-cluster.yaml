@@ -1,0 +1,144 @@
+# The connection ontology of a GPU cluster (HGX 8-GPU nodes and GB300 NVL72 rack-scale systems): what connects to what
+# in the data, electrical and mechanical domains. Rules only; architecture-specific counts are in overlays/<arch>.yaml.
+#
+# Classes select assets by label. tools/to_industroml.py writes those labels on every asset it exports from a layout
+# (role labels such as compute-leaf, plus property labels: bmc-managed, psu-fed, busbar-fed, liquid-cooled), and
+# tools/check_ontology.py applies the same labelling to a layout.json directly.
+#
+# Strict IndustroML-Ontology 0.2: classes and relations carry only the schema's keys and enums, so
+# industroml/ontology.py validate accepts the file. What the 0.2 format cannot say yet sits under meta.sddc:
+#   same:      both ends must be in the same rack (or row); IndustroML pairs nearest/balanced and has no such rule
+#   medium:    the physical medium where the IndustroML medium enum has no value (InfiniBand, NVLink copper, coolant)
+#   port:      physical connector at the from end
+# Multiplicity reads from : to, per asset pair (not per cable): a node with 16 rail cables to 8 leaves is N:M.
+meta:
+  format: IndustroML-Ontology
+  version: "0.2"
+  name: GPU cluster (HGX B300 / GB300 NVL72)
+  note: >-
+    sd-dc ref-arch ontology. Overlays per architecture under ontology/overlays/. Validate a generated layout with
+    tools/check_ontology.py; export a layout as an IndustroML model with tools/to_industroml.py.
+  sddc:
+    schema: sd-dc/ontology-ext@0.1
+    # layout roles each class covers (a layout's devices[].classes lists the classes of each device directly);
+    # fabric roles map by their fabric (layout.fabric_roles): compute fabric -> compute-*, any other -> ns-*
+    classes:
+      gpu-node: {roles: [gpu-node], note: "HGX node; an NVL72 system device is nvl72-system"}
+      nvl72-system: {roles: [gpu-node], note: "device with system: true"}
+      compute-tray: {roles: [compute-tray]}
+      nvlink-switch-tray: {roles: [nvlink-switch-tray]}
+      power-shelf: {roles: [power-shelf]}
+      busbar: {roles: [busbar]}
+      compute-leaf: {roles: [ew-leaf, ib-leaf]}
+      compute-spine: {roles: [ew-spine, ib-spine]}
+      ns-leaf: {roles: [conv-leaf, stor-leaf, inband-leaf, eth-leaf]}
+      ns-spine: {roles: [conv-spine, stor-spine, inband-spine, eth-spine]}
+      oob-leaf: {roles: [oob-leaf]}
+      oob-agg: {roles: [oob-agg]}
+      border: {roles: [border-leaf, border-router, firewall]}
+      storage-node: {roles: [storage-node]}
+      mgmt-node: {roles: [mgmt-node, head-node]}
+      ufm: {roles: [ufm]}
+      rack-pdu: {roles: [rack-pdu, rpdu]}
+      busway: {roles: [busway]}
+      manifold: {roles: [dlc-manifold]}
+      cdu: {roles: [cdu]}
+      patch-panel: {roles: [patch, patch-mmr, patch-ns, patch-oob-ntu]}
+      bmc-managed: {property: "every powered IT device except OOB switches and system devices"}
+      dpu-host: {property: "GPU node or tray with BlueField-3 in DPU mode"}
+      psu-fed: {property: "powered device with its own PSU cords (not inside a rack-scale system)"}
+      busbar-fed: {property: "compute or NVLink switch tray inside a rack-scale system"}
+      liquid-cooled: {property: "item whose liquid fraction > 0"}
+    relations:
+      rail:          {medium: "optical fibre or DAC/ACC (InfiniBand XDR or Spectrum-X Ethernet)", port: OSFP, fabric_role: compute}
+      rail-tray:     {medium: "optical fibre or DAC/ACC (InfiniBand XDR or Spectrum-X Ethernet)", port: OSFP, fabric_role: compute}
+      leaf-spine:    {medium: "optical fibre", port: OSFP, fabric_role: compute}
+      ns:            {medium: "optical fibre or DAC", port: QSFP112, fabric_role: "converged | storage | inband"}
+      ns-tray:       {medium: "optical fibre or DAC", port: QSFP112, fabric_role: converged}
+      ns-uplink:     {medium: "optical fibre", port: OSFP, fabric_role: "converged | storage | inband"}
+      bmc:           {same: rack, medium: "Cat6A copper", port: RJ45}
+      dpu-oob:       {same: rack, medium: "Cat6A copper", port: RJ45}
+      psu:           {same: rack, medium: "C19/C20 or C13/C14 cord", port: "IEC 60320 inlet"}
+      pdu-feed:      {same: row, medium: "busway tap-off unit and cord", port: "IEC 60309 or hard-wired"}
+      shelf-feed:    {same: row, medium: "power whip from busway tap-off or RPP"}
+      shelf-busbar:  {same: rack, medium: "50 V DC rack busbar", port: "busbar clip"}
+      tray-busbar:   {same: rack, medium: "50 V DC rack busbar", port: "rear blind-mate busbar connector"}
+      nvlink:        {same: rack, medium: "NVLink copper spine (cable cartridges)", port: "rear blind-mate"}
+      dlc:           {same: rack, medium: "coolant (TCS loop, PG25 or treated water)", port: "UQD quick disconnect"}
+      tcs:           {same: row, medium: "coolant (TCS loop)", note: "same rack for an in-rack CDU"}
+
+classes:
+  # compute
+  - { id: gpu-node,           name: GPU node (HGX 8-GPU server),     where: rack, labels: [gpu-node] }
+  - { id: nvl72-system,       name: NVL72 rack-scale system,          where: rack, labels: [nvl72-system], note: "logical node; trays are its parts" }
+  - { id: compute-tray,       name: NVL72 compute tray,               where: rack, labels: [compute-tray], note: "2 Grace + 4 GPU, 4 CX-8, 1 BF-3" }
+  - { id: nvlink-switch-tray, name: NVLink switch tray,               where: rack, labels: [nvlink-switch-tray] }
+  - { id: power-shelf,        name: Power shelf (AC to 50 V DC),      where: rack, labels: [power-shelf] }
+  - { id: busbar,             name: Rack busbar (50 V DC),            where: rack, labels: [busbar] }
+  # networks
+  - { id: compute-leaf,       name: East-west (compute) leaf,         where: hall, labels: [compute-leaf] }
+  - { id: compute-spine,      name: East-west (compute) spine,        where: hall, labels: [compute-spine] }
+  - { id: ns-leaf,            name: North-south / converged / storage leaf, where: hall, labels: [ns-leaf] }
+  - { id: ns-spine,           name: North-south / converged / storage spine, where: hall, labels: [ns-spine] }
+  - { id: oob-leaf,           name: OOB management switch,            where: rack, labels: [oob-leaf] }
+  - { id: oob-agg,            name: OOB aggregation switch,           where: hall, labels: [oob-agg] }
+  - { id: border,             name: Border router / firewall,         where: hall, labels: [border] }
+  # servers and storage
+  - { id: storage-node,       name: Storage node,                     where: rack, labels: [storage-node] }
+  - { id: mgmt-node,          name: Management / head node,           where: rack, labels: [mgmt-node] }
+  - { id: ufm,                name: UFM appliance,                    where: rack, labels: [ufm] }
+  - { id: bmc-managed,        name: Any IT device with a BMC or management port, where: rack, labels: [bmc-managed] }
+  - { id: dpu-host,           name: Node with BlueField-3 in DPU mode, where: rack, labels: [dpu-host] }
+  # electrical
+  - { id: psu-fed,            name: Any item with PSU cords,          where: rack, labels: [psu-fed] }
+  - { id: busbar-fed,         name: Tray fed from the rack busbar,    where: rack, labels: [busbar-fed] }
+  - { id: rack-pdu,           name: Rack PDU,                         where: rack, labels: [rack-pdu] }
+  - { id: busway,             name: Row busway (tap-off units),       where: hall, labels: [busway] }
+  # mechanical
+  - { id: liquid-cooled,      name: Any item with cold plates,        where: rack, labels: [liquid-cooled] }
+  - { id: manifold,           name: Rack coolant manifold,            where: rack, labels: [manifold] }
+  - { id: cdu,                name: Coolant distribution unit,        where: hall, labels: [cdu] }
+  # passive
+  - { id: patch-panel,        name: Fibre patch panel,                where: rack, labels: [patch-panel] }
+
+relations:
+  # ---- data
+  - { id: rail, domain: data, from: gpu-node, to: compute-leaf, multiplicity: "N:M", type: data_link, connector: data,
+      service: "compute rail (one port per GPU, per plane)", optional: true,
+      note: "rail-optimised: GPU k of every node in a block to the rail-k leaf of each plane" }
+  - { id: rail-tray, domain: data, from: compute-tray, to: compute-leaf, multiplicity: "N:M", type: data_link, connector: data,
+      service: "compute rail from an NVL72 tray", optional: true }
+  - { id: leaf-spine, domain: data, from: compute-leaf, to: compute-spine, multiplicity: "N:M", type: data_link, connector: data,
+      service: compute leaf uplinks, optional: true, note: "absent in single-tier designs" }
+  - { id: ns, domain: data, from: gpu-node, to: ns-leaf, multiplicity: "N:M", type: data_link, connector: data,
+      service: "north-south: storage, in-band, customer", optional: true }
+  - { id: ns-tray, domain: data, from: compute-tray, to: ns-leaf, multiplicity: "N:M", type: data_link, connector: data,
+      service: north-south from an NVL72 tray (BlueField-3), optional: true }
+  - { id: ns-uplink, domain: data, from: ns-leaf, to: ns-spine, multiplicity: "N:M", type: data_link, connector: data,
+      service: north-south leaf uplinks, optional: true }
+  - { id: storage, domain: data, from: storage-node, to: ns-leaf, multiplicity: "N:M", type: data_link, connector: data,
+      service: storage front end, optional: true, note: "the generator does not wire storage nodes yet" }
+  - { id: bmc, domain: data, from: bmc-managed, to: oob-leaf, multiplicity: "N:1", type: data_link, medium: ethernet_rj45,
+      connector: data, service: BMC / management port, from_port: bmc }
+  - { id: dpu-oob, domain: data, from: dpu-host, to: oob-leaf, multiplicity: "N:M", type: data_link, medium: ethernet_rj45,
+      connector: data, service: BlueField-3 OOB port (DPU mode), from_port: "dpu{n}-oob", optional: true }
+  - { id: oob-uplink, domain: data, from: oob-leaf, to: oob-agg, multiplicity: "N:M", type: data_link, medium: ethernet_fiber,
+      connector: data, service: OOB uplink, optional: true, note: "not wired by the generator" }
+  - { id: nvlink, domain: data, from: compute-tray, to: nvlink-switch-tray, multiplicity: "N:M", type: data_link,
+      connector: data, service: "NVLink 5 scale-up (every tray to every switch tray)", optional: true }
+  # ---- electrical
+  - { id: psu, domain: electrical, from: psu-fed, to: rack-pdu, multiplicity: "N:M", type: cable, medium: ac_lv_1ph,
+      connector: low_voltage, service: PSU cords (A/B), optional: true }
+  - { id: pdu-feed, domain: electrical, from: rack-pdu, to: busway, multiplicity: "N:1", type: cable, medium: ac_lv_3ph,
+      connector: low_voltage, service: PDU input from a busway tap-off, optional: true }
+  - { id: shelf-feed, domain: electrical, from: power-shelf, to: busway, multiplicity: "N:1", type: cable, medium: ac_lv_3ph,
+      connector: low_voltage, service: power shelf AC input, optional: true }
+  - { id: shelf-busbar, domain: electrical, from: power-shelf, to: busbar, multiplicity: "N:1", type: cable, medium: dc_lv,
+      connector: low_voltage, service: shelf DC output to the rack busbar, optional: true }
+  - { id: tray-busbar, domain: electrical, from: busbar-fed, to: busbar, multiplicity: "N:1", type: cable, medium: dc_lv,
+      connector: low_voltage, service: tray busbar clip, optional: true }
+  # ---- mechanical
+  - { id: dlc, domain: mechanical, from: liquid-cooled, to: manifold, multiplicity: "N:M", type: pipe, connector: fluid,
+      service: "cold-plate supply and return", optional: true }
+  - { id: tcs, domain: mechanical, from: manifold, to: cdu, multiplicity: "N:1", type: pipe, connector: fluid,
+      service: TCS loop, optional: true }

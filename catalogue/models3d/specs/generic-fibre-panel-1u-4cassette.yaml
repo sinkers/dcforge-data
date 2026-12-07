@@ -1,0 +1,15 @@
+id: generic-fibre-panel-1u-4cassette
+title: "Fibre panel, 1U, 4 cassettes (generic)"
+lod: 200
+lod_note: "Generic 1U enclosure with 4 MPO/LC cassette slots across the front; cassette faces as zones, adapters not modelled."
+estimated: true
+body: {w_mm: 438, d_mm: 300, h_mm: 43.7, note: "typical 1U fibre enclosure, estimate"}
+ears: {w_mm: 22.3, t_mm: 2}
+sources:
+- {key: generic, kind: other, title: "Generic allowance (catalogue/equipment/generic-fibre-panel-1u-4cassette.yaml)", accessed: "2026-12-07"}
+faces:
+  front:
+    method: estimate
+    tol_mm: 10
+    arrays:
+    - {id: "cassette{n}", label: "Cassette slot {n}", kind: module_bay, n: 4, start: 1, x0: 56, y0: 22, dx: 108, w_mm: 104, h_mm: 38, conf: estimate}

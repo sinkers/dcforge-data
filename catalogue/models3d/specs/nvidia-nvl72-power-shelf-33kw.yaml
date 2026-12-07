@@ -1,0 +1,41 @@
+id: nvidia-nvl72-power-shelf-33kw
+title: "DGX power shelf 33 kW (1U, 6x 5.5 kW PSU)"
+lod: 300
+lod_note: >-
+  Front scaled from NVIDIA user guide Fig. 15 (tol 2.5 mm); rear scaled from the Lenovo GB300 NVL72 docs orthographic
+  power-shelf rear drawing (tol 3 mm). Body from Lenovo LP2357.
+body: {w_mm: 448, d_mm: 718.5, h_mm: 43.6, note: "Lenovo LP2357 'Power Shelf' 448 x 43.6 x 718.5 mm (the NVIDIA shelf in the Lenovo GB300 NVL72 rack); NVIDIA publishes none. NVIDIA Fig. 15 scaled at 448 mm gives 43.49 mm height (-0.11)"}
+ears: {w_mm: 28, t_mm: 20, tol_mm: 3}
+sources:
+- {key: lnv-docs-psrear, kind: user_guide, title: "Lenovo GB300 NVL72 documentation: Power shelf rear view", url: "https://pubs.lenovo.com/gb300-nvl72/power_shelf_rear_view", accessed: "2026-12-07"}
+- {key: nv-gb-ug-ps, kind: user_guide, title: "NVIDIA DGX GB Rack Scale Systems User Guide, Fig. 15 Power Shelf", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-power-shelf.png", accessed: "2026-12-07"}
+- {key: lp2357, kind: product_guide, title: "Lenovo LP2357, Physical and electrical specifications (Power Shelf dimensions)", url: "https://lenovopress.lenovo.com/lp2357.pdf", accessed: "2026-12-07"}
+faces:
+  front:
+    method: scaled-figure
+    tol_mm: 2.5
+    figure: {src: nv-gb-ug-ps, ref: "Fig. 15 Power Shelf", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-power-shelf.png",
+             px_per_mm: {x: 3.9554, y: 3.945}, scale_ref: "body width 448 mm (LP2357) = 1772 px (x 133-1905, ears excluded)",
+             check: "height 172 px = 43.49 mm vs 43.6 (-0.11 mm, 0.3 %); PSU pitch 70.21 mm x 6 = 421.3 mm + 21 mm PMB + 5.7 mm end wall = 448"}
+    zones:
+    - {id: z-psu, kind: psu_zone, label: "6x 5.5 kW PSU", x_mm: 231.4, y_mm: 21.8, w_mm: 421.3, h_mm: 43.6}
+    features:
+    - {id: pmb, kind: module_bay, label: "Power management board", x_mm: 10.5, y_mm: 21.8, w_mm: 21.0, h_mm: 43.6}
+    - {id: bmc, kind: port, connector: rj45, orient: vertical, label: "PMB BMC RJ45", port: bmc, x_mm: 10.7, y_mm: 23.3, w_mm: 10.9, h_mm: 15.7}
+    - {id: pmb-button, kind: button, label: "PMB reset/indicator (red)", x_mm: 13.8, y_mm: 8.9, w_mm: 2.0, h_mm: 2.0, shape: round, colour: red}
+    arrays:
+    - {id: "psu{n}", label: "PSU {n} (5.5 kW)", kind: psu, n: 6, start: 1, x0: 56.1, y0: 21.6, dx: 70.21, w_mm: 70.2, h_mm: 43.2}
+    - {id: "psu{n}-led-a", label: "PSU {n} LED (upper)", kind: led, n: 6, start: 1, x0: 25.8, y0: 37.9, dx: 70.21, w_mm: 2.5, h_mm: 2.5}
+    - {id: "psu{n}-led-b", label: "PSU {n} LED (lower)", kind: led, n: 6, start: 1, x0: 25.8, y0: 30.2, dx: 70.21, w_mm: 2.5, h_mm: 2.5}
+  rear:
+    method: scaled-figure
+    tol_mm: 3
+    figure: {src: lnv-docs-psrear, ref: "Lenovo GB300 NVL72 docs, Figure 1 Power shelf rear view (line drawing, 1803 x 281)", url: "https://pubs.lenovo.com/gb300-nvl72/wgb300-026-rv-400.png",
+             px_per_mm: 3.7188, scale_ref: "body width 448 mm = 1666 px (x 68.5-1734.5; rear lifting/mounting tabs outside)",
+             check: "body height 162 px (y 117-279) = 43.56 mm vs 43.6; busbar connector centre 224.3 mm vs W/2 224; RJ45 jack 16.8 mm wide (15-16)"}
+    note: "Lenovo callouts: 1 power whip connector (7 contacts), 2 busbar connector (- / + blades), 3 two RJ-45 ports for daisy-chained current sharing"
+    features:
+    - {id: ac-in, kind: power_inlet, label: "Power whip connector (AC input, 7 contacts)", x_mm: 112.0, y_mm: 19.9, w_mm: 92.2, h_mm: 14.4, z_mm: 0.5}
+    - {id: busbar-clip, kind: other, label: "Busbar connector (- / +)", x_mm: 224.3, y_mm: 21.9, w_mm: 26.9, h_mm: 42.6}
+    - {id: rj45-chain-1, kind: port, connector: rj45, label: "RJ-45 current-sharing daisy chain (upper)", x_mm: 405.2, y_mm: 33.8, w_mm: 16.8, h_mm: 11.4}
+    - {id: rj45-chain-2, kind: port, connector: rj45, label: "RJ-45 current-sharing daisy chain (lower)", x_mm: 405.2, y_mm: 18.4, w_mm: 16.8, h_mm: 11.4}

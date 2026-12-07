@@ -1,0 +1,15 @@
+id: generic-horizontal-wire-manager-2u
+category: it.passive.cable_manager
+vendor: generic
+model: Horizontal wire manager, 2U
+ru: 2
+weight_kg: 2
+power:
+  nameplate_kw: 0
+confidence: allowance
+public: true
+sources:
+- key: eia-310
+  public: true
+  title: 'EIA/ECA-310-E cabinet, rack and panel standard: 1U = 44.45 mm, 19 in panel 482.6 mm'
+note: Generic 2U horizontal cable manager, no product chosen. weight_kg is a 1 kg per U planning allowance.

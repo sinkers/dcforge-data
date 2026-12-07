@@ -1,0 +1,19 @@
+---
+manufacturer: ASUS
+model: ESC NM2N721-E1
+slug: asus-esc-nm2n721-e1
+u_height: 48
+is_full_depth: true
+airflow: front-to-rear
+weight: 1600.0
+weight_unit: kg
+comments: 'ASUS AI POD with NVIDIA GB200 NVL72: 48RU NVIDIA MGX-compliant rack with
+  18 ESC NM2N-E1 1U compute trays (2 GB200 superchips each), 9 NVIDIA NVLink switch
+  trays, 6 or 8 x 33 kW power shelves (8 for 6+2), 1400 A rear busbar, rack manifold,
+  4 NVLink cable cartridges and 2 (+1 optional) SN2201 1GbE management switches. Liquid-
+  cooled compute (PG25, FD83 rack couplings to a sidecar or in-row CDU), remaining
+  heat to air. Tray U positions are not stated in this manual; the XA GB721-E2 manual
+  gives them for the same layout.
+
+
+  Sources: https://dlcdnets.asus.com/pub/ASUS/server/ESC%20NM2N721-E1/Manual/E28922_ESC_NM2N721-E1_UM_V2_WEB.pdf'

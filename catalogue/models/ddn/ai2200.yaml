@@ -1,0 +1,111 @@
+# stream G (7 Dec 2026) storage node; research in reports/2026-12-07-management-sizing-and-storage.md. Third-party
+# reports carry conf: estimate with the publisher named in the note.
+schema: sd-dc/equipment@0.2
+id: ddn-ai2200
+category: it.storage.node
+vendor: DDN
+model: AI2200
+family: EXAScaler software-defined (qualified servers)
+part_numbers: []
+aliases: []
+platform: none
+cooling_variant: air
+form: 1U server appliance, 12x U.2
+status: shipping
+announced: null
+description: 'DDN AI2200: 1U server appliance, AMD Turin (EPYC 9005), 384 GB DDR5, 12x U.2 PCIe Gen5 NVMe (sizes not published), dual-port 200GbE
+  (up to 2 NICs), 2x 850 W Platinum C14. Throughput and capacity not published.'
+lod: 0
+public: true
+confidence: not_published
+ru: 1
+mount: rack
+envelope_mm:
+  w: 447
+  d: 680
+  h: 43
+depth_mm: 680
+weight_kg:
+  v: 14.15
+  conf: published
+  src:
+  - ddn-ai2200-ds
+  note: with 12 drives; 11.79 empty
+power:
+  nameplate_kw:
+    v: null
+    conf: not_published
+    src:
+    - ddn-ai2200-ds
+    note: PSU rating 2x 850 W only
+  typical_kw: null
+  basis: not published
+  psu:
+    count: 2
+    rating_w: 850
+    redundancy: 1+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus: null
+capacity:
+  raw_tb:
+    v: null
+    conf: not_published
+    src:
+    - ddn-ai2200-ds
+  drive_bays: 12
+performance:
+  read_gbs:
+    v: null
+    conf: not_published
+    src:
+    - ddn-ai2200-ds
+    note: '''2x capacity and read performance'' vs prior generation only'
+  write_gbs:
+    v: null
+    conf: not_published
+    src:
+    - ddn-ai2200-ds
+  nvidia_cert:
+    v: not listed
+    conf: published
+    src:
+    - nv-cert-list
+ports:
+- group: data
+  count: 2
+  speed_gbps: 200
+  connector: null
+  fabric_role: storage
+  note: up to 2 NICs
+- group: mgmt
+  count: 2
+  speed_gbps: 10
+  connector: RJ45
+  fabric_role: inband-mgmt
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+sources:
+- key: ddn-ai2200-ds
+  kind: datasheet
+  title: DDN AI2200 datasheet
+  url: https://www.ddn.com/download/ai2200-datasheet
+  date: '2025-12-17'
+  accessed: '2026-12-07'
+  public: true
+  section: p2 System Details
+- key: nv-cert-list
+  kind: web
+  title: NVIDIA-Certified Storage systems list
+  url: https://docs.nvidia.com/certification-technology/certified-storage/systems-list
+  date: null
+  accessed: '2026-12-07'
+  public: true
+  section: File-based systems

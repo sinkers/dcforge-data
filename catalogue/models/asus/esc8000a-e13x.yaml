@@ -1,0 +1,532 @@
+schema: sd-dc/equipment@0.2
+id: asus-esc8000a-e13x
+category: it.gpu_server
+vendor: ASUS
+model: ESC8000A-E13X
+family: ASUS ESC8000 series (NVIDIA MGX-compatible)
+part_numbers: []
+aliases: []
+platform: rtx-pro-6000-bse
+cooling_variant: air
+form: 4U chassis
+status: shipping
+announced: null
+description: '4U air-cooled NVIDIA RTX PRO Server (MGX-compatible): 8x RTX PRO 6000 Blackwell Server Edition (up to 600 W each) on PCIe Gen6 x16
+  slots behind a ConnectX-8 SuperNIC switch board exposing 8x 400 Gb/s QSFP ports (InfiniBand or Ethernet) at the rear. Dual AMD EPYC 9005 (up
+  to 500 W), 24 DDR5-6400 DIMMs, 1 FHHL Gen5 x16 slot for BlueField-3 plus a front Gen5 x8 slot, 8x 2.5in NVMe, 2x M.2, dual 10GbE, ASMB12-iKVM,
+  3+1 3200 W PSUs.'
+lod: 100
+public: true
+confidence: derived
+ru: 4
+mount: rack
+envelope_mm:
+  w: 439.5
+  d: 800
+  h: 175
+depth_mm: 800
+weight_kg: 45
+power:
+  nameplate_kw: 9.6
+  typical_kw: null
+  basis: 'derived: 3 active x 3200 W PSUs (3+1); ASUS publishes no max system power'
+  psu:
+    count: 4
+    rating_w: 3200
+    redundancy: 3+1
+cooling:
+  method: air
+  airflow: front-to-rear
+  liquid_fraction: 0.0
+  liquid_fraction_basis: 'air-cooled: all heat to air (derived from cooling_variant)'
+  heat_to_air_fraction: 1.0
+gpus:
+  model: RTX PRO 6000 Blackwell Server Edition (PCIe, dual-slot)
+  count: 8
+  hbm_gb: null
+  tdp_w: 600
+  note: slots support up to 600 W per GPU; other GPU options per product page
+ports:
+- group: east-west
+  count: 8
+  speed_gbps: 400
+  connector: QSFP112
+  nic: ConnectX-8 SuperNIC switch board (PCIe Gen6 switch)
+  fabric_role: compute
+  note: connector named QSFP in ASUS docs; QSFP112 assumed for 400G
+- group: north-south
+  count: null
+  speed_gbps: null
+  connector: null
+  nic: BlueField-3 in FHHL Gen5 x16 slot (optional)
+  fabric_role: converged
+- group: frontend-lan
+  count: 2
+  speed_gbps: 10
+  connector: RJ45
+  nic: Intel X710-AT2
+  fabric_role: frontend
+- group: bmc
+  count: 1
+  speed_gbps: 1
+  connector: RJ45
+  fabric_role: oob
+physical:
+  src:
+  - um
+  - ds
+  conf: published
+  body:
+    w_mm: 439.5
+    d_mm: 800
+    h_mm: 175
+  weight:
+    net_kg:
+      v: 45
+    shipping_kg: 56
+  rack:
+    standard: EIA-310 19in
+    rail_kit:
+      name: 4U height full-extension ball-bearing rail kit (King Slide IYAR3I256AP6-C instruction)
+      part_number: null
+      type: sliding
+    rack_depth_min_mm:
+      v: null
+      conf: not_published
+      src:
+      - um
+      - rail
+    cable_mgmt_arm: optional CMA (instruction sheet published)
+electrical:
+  src:
+  - um
+  - ds
+  conf: published
+  max_system_w:
+    v: null
+    conf: not_published
+    src:
+    - um
+    - ds
+    - pp
+  psu:
+    count: 4
+    rating_w: 3200
+    rating_by_input:
+    - input: 220-240 Vac
+      w: 3200
+    efficiency: 80 PLUS Titanium
+    redundancy: 3+1
+    hot_swap: true
+    input_v:
+      min: 220
+      max: 240
+      kind: ac
+    phase: 1ph
+    inlet:
+      v: iec-60320-c20
+      conf: estimate
+      note: inlet type not named in text; 16 A rating per PSU and rear figure suggest C20
+    cord_connector:
+      v: C19
+      conf: estimate
+    inlets_per_psu: 1
+    max_input_a:
+      v: 16
+      note: Rating 220-240 Vac, 16A (x4) 50/60Hz
+    per_psu_draw_w:
+      at_max:
+        v: 2400
+        conf: derived
+        note: 'upper bound: 3 x 3200 W / 4 load-sharing PSUs; 3200 W per PSU with one failed'
+thermal:
+  src:
+  - um
+  - ds
+  conf: published
+  cooling_method: air
+  airflow: front-to-rear
+  airflow_note: system fans at front (UM 1.4); direction inferred
+  airflow_cfm:
+    max:
+      v: null
+      conf: not_published
+      src:
+      - um
+      - ds
+  inlet_c:
+    min: 10
+    max: 35
+    note: contact ASUS for operation above 30 C
+  humidity: non-operating 20-95 % RH non-condensing
+  ashrae_class:
+    v: null
+    conf: not_published
+    src:
+    - um
+    - ds
+  fans:
+    count: 10
+    hot_swap: true
+    location: front
+    note: 5 x 8080 system fan modules + 5 x 8080 GPU fan modules
+compute:
+  cpu:
+    model: AMD EPYC 9005
+    count: 2
+    tdp_w: 500
+  memory:
+    dimm_slots: 24
+    max_gb: 3072
+    type: DDR5-6400/5600 RDIMM
+  storage:
+    os: 2x M.2 Gen5 x4 (up to 22110)
+    data: 8x 2.5in NVMe front hot-swap
+    bays:
+    - form: 2.5in
+      count: 8
+      face: front
+  nics:
+  - model: ConnectX-8 SuperNIC switch board
+    count: 1
+    ports_each: 8
+    speed_gbps: 400
+    connector: QSFP
+    form: integrated
+  - model: Intel X710-AT2
+    count: 1
+    ports_each: 2
+    speed_gbps: 10
+    connector: RJ45
+    form: integrated
+  pcie_slots:
+  - gen: 6
+    lanes: 16
+    form: FHFL dual-slot
+    count: 8
+    note: GPU
+  - gen: 5
+    lanes: 16
+    form: FHHL
+    count: 1
+    note: NIC / BlueField-3
+  - gen: 5
+    lanes: 8
+    form: FHHL
+    count: 1
+    note: front
+management:
+  src:
+  - um
+  - bmcug
+  conf: published
+  bmc:
+    type: AST2600
+    firmware: ASMB12-iKVM (ASUS)
+    redfish:
+      supported: true
+    ipmi: true
+    port:
+      interface: bmc
+      face: rear
+      speed: 1000base-t
+    shared_nic: false
+    default_credentials: fixed-default
+    credential_label: 'ASMB12-iKVM UM: admin/admin or Administrator/superuser, password change forced at first login'
+  buttons:
+  - Power switch/LED (front, rear)
+  - Location switch/LED (front, rear)
+  - Reset switch (front)
+  - Clear CMOS switch (front)
+  leds:
+  - Message LED (front, rear)
+  - Q-Code/Port 80 LED
+  - 2x M.2 LED
+  - 2x LAN LED
+faces:
+  front:
+    src:
+    - um
+    inventory:
+    - kind: led
+      label: LAN 1 / LAN 2 LEDs
+      count: 2
+    - kind: led
+      label: M.2-1 / M.2-2 LEDs
+      count: 2
+    - kind: video
+      label: Mini DisplayPort
+      count: 1
+    - kind: usb
+      label: USB 5Gbps ports
+      count: 2
+    - kind: led
+      label: Q-code LED
+      count: 1
+    - kind: port
+      label: Debug port
+      count: 1
+    - kind: led
+      label: Msg. LED
+      count: 1
+    - kind: button
+      label: Location switch/LED
+      count: 1
+    - kind: button
+      label: Clear CMOS switch
+      count: 1
+    - kind: button
+      label: Reset switch
+      count: 1
+    - kind: button
+      label: Power switch/LED
+      count: 1
+    - kind: pcie_slot
+      label: PCIe x16 slot (Gen5 x8 link, FHHL)
+      count: 1
+    - kind: drive_bay
+      label: 2.5in storage bays 1-8
+      count: 8
+    - kind: label
+      label: Asset tag
+      count: 1
+    - kind: fan_zone
+      label: System fans
+      count: 1
+    figure:
+      src: um
+      ref: UM 1.4 (ESC8000A-E13P/E13X figure) Front panel features
+      url: https://dlcdnets.asus.com/pub/ASUS/server/ESC8000A-E13/Manual/E28925_ESC8000A-E13_Series_UM_V8_WEB.pdf
+      orthographic: true
+      labelled: true
+      note: text labels, no numbered callouts
+  rear:
+    src:
+    - um
+    inventory:
+    - kind: pcie_slot
+      label: PCIe x16 slots for GPU cards (Gen6 x16 link, FHFL)
+      count: 8
+    - kind: pcie_slot
+      label: PCIe x16 slot for NIC/BlueField cards (Gen5 x16 link, FHHL)
+      count: 1
+    - kind: port
+      label: QSFP ports/LEDs (400G, ConnectX-8 switch board)
+      count: 8
+    - kind: port
+      label: LAN ports (10GbE RJ45)
+      count: 2
+    - kind: psu
+      label: Redundant power supply units
+      count: 4
+    - kind: usb
+      label: USB 5Gbps port
+      count: 1
+    - kind: led
+      label: Message LED
+      count: 1
+    - kind: port
+      label: DM port (BMC)
+      count: 1
+    - kind: button
+      label: Location switch/LED
+      count: 1
+    - kind: button
+      label: Power switch/LED
+      count: 1
+    figure:
+      src: um
+      ref: UM 1.5 (ESC8000A-E13X figure) Rear panel features
+      url: https://dlcdnets.asus.com/pub/ASUS/server/ESC8000A-E13/Manual/E28925_ESC8000A-E13_Series_UM_V8_WEB.pdf
+      orthographic: true
+      labelled: true
+interfaces:
+- name: ib0
+  label: QSFP 1
+  type: 400gbase-x-qsfp112
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-8 switch board
+  face: rear
+- name: ib1
+  label: QSFP 2
+  type: 400gbase-x-qsfp112
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-8 switch board
+  face: rear
+- name: ib2
+  label: QSFP 3
+  type: 400gbase-x-qsfp112
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-8 switch board
+  face: rear
+- name: ib3
+  label: QSFP 4
+  type: 400gbase-x-qsfp112
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-8 switch board
+  face: rear
+- name: ib4
+  label: QSFP 5
+  type: 400gbase-x-qsfp112
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-8 switch board
+  face: rear
+- name: ib5
+  label: QSFP 6
+  type: 400gbase-x-qsfp112
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-8 switch board
+  face: rear
+- name: ib6
+  label: QSFP 7
+  type: 400gbase-x-qsfp112
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-8 switch board
+  face: rear
+- name: ib7
+  label: QSFP 8
+  type: 400gbase-x-qsfp112
+  group: east-west
+  class: ib-compute
+  speed_gbps: 400
+  nic:
+    model: ConnectX-8 switch board
+  face: rear
+- name: lan1
+  label: LAN 1
+  type: 10gbase-t
+  group: frontend-lan
+  class: en-frontend
+  speed_gbps: 10
+  face: rear
+- name: lan2
+  label: LAN 2
+  type: 10gbase-t
+  group: frontend-lan
+  class: en-frontend
+  speed_gbps: 10
+  face: rear
+- name: bmc
+  label: DM port
+  type: 1000base-t
+  group: bmc
+  class: bmc
+  speed_gbps: 1
+  mgmt_only: true
+  face: rear
+power_ports:
+- name: PSU1
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU2
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU3
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+- name: PSU4
+  type: iec-60320-c20
+  maximum_draw_w: 3200
+  face: rear
+console_ports: []
+liquid_ports: []
+geometry:
+  cad:
+  - format: STEP
+    url: null
+    access: none
+    note: no CAD on servers.asus.com or ASUS support download list 2026-12-06
+  bim: []
+  viewer: []
+  drawings:
+  - title: Front and rear panel features (series figure, per variant)
+    src: um
+    ref: UM 1.4 (ESC8000A-E13P/E13X figure), UM 1.5 (ESC8000A-E13X figure)
+    orthographic: true
+    labelled: true
+  - title: Exploded component view (numbered)
+    src: ds
+    ref: page 1
+    orthographic: false
+    labelled: true
+  photos: []
+commercial:
+  list_price:
+    v: null
+    conf: not_published
+  warranty: null
+  support: null
+compliance:
+  certifications:
+  - BSMI
+  - CB
+  - CE
+  - FCC Class A
+  - RCM
+  - VCCI
+  nvidia_certified: null
+sources:
+- key: pp
+  kind: product_page
+  title: ESC8000A-E13X product page
+  url: https://servers.asus.com/products/servers/gpu-servers/ESC8000A-E13X
+  version: null
+  date: null
+  accessed: 2026-12-06
+  public: true
+- key: ds
+  kind: datasheet
+  title: ESC8000A-E13X datasheet
+  url: https://dlcdnets.asus.com/pub/ASUS/server/ESC8000A-E13X/Datasheet/Datasheet_ESC8000A-E13X_NVIDIA_RTX_PRO_6000_V1.pdf
+  version: V1
+  date: null
+  accessed: 2026-12-06
+  public: true
+- key: um
+  kind: user_guide
+  title: ESC8000A-E13 series User Manual (English)
+  url: https://dlcdnets.asus.com/pub/ASUS/server/ESC8000A-E13/Manual/E28925_ESC8000A-E13_Series_UM_V8_WEB.pdf
+  version: E28925 V8
+  date: 2026-11-12
+  accessed: 2026-12-06
+  public: true
+- key: rail
+  kind: install_guide
+  title: 4U Height Full Extension Ball bearing Type Rail Kit Instruction
+  url: https://dlcdnets.asus.com/pub/ASUS/server/ESC8000A-E13/Manual/4U_Height_Full_Extension_Ball_bearing_Type_Rail_Kit_Instruction.pdf
+  version: null
+  date: 2026-08-13
+  accessed: 2026-12-06
+  public: true
+- key: bmcug
+  kind: user_guide
+  title: ASMB12-iKVM User Manual
+  url: https://dlcdnets.asus.com/pub/ASUS/server/RS700A-E13-RS4U/Manual/E26964_ASMB12-iKVM_AMD_UM_V2_WEB.pdf
+  version: null
+  date: 2025-09-01
+  accessed: 2026-12-06
+  public: true

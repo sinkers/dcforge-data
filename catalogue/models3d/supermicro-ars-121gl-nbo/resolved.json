@@ -1,0 +1,691 @@
+{
+ "id": "supermicro-ars-121gl-nbo",
+ "spec": "catalogue/models3d/specs/supermicro-ars-121gl-nbo.yaml",
+ "model_file": "catalogue/models/supermicro/ars-121gl-nbo.yaml",
+ "vendor": "Supermicro",
+ "model": "Supermicro ARS-121GL-NBO(-LCC) (1U GB200 NVL72 compute tray)",
+ "category": "it.gpu_server",
+ "ru": 1,
+ "W": 438.4,
+ "D": 766.0,
+ "H": 43.6,
+ "faces": {
+  "front": {
+   "method": "scaled-figure",
+   "tol_mm": 4,
+   "figure": {
+    "src": "mnl-2846",
+    "ref": "MNL-2846 rev 1.0 p9 Figure 1-1 System: Front View; p11 Figure 1-5 Front I/O Panel",
+    "url": "https://www.supermicro.com/manuals/superserver/1U/MNL-2846.pdf",
+    "orthographic": false,
+    "labelled": true,
+    "px_per_mm": {
+     "x": 4.295,
+     "y": 4.358
+    },
+    "scale_ref": "front face 31..1914 px = 438.4 mm (300 dpi page render)",
+    "check": "height 112..302 px = 44.2 mm vs 43.6; E1.S pitch 15.8 mm (15 mm carrier + wall); OSFP cage 25.1 mm wide incl. bezel"
+   },
+   "src": [
+    "mnl-2846"
+   ],
+   "conf": "derived",
+   "note": null,
+   "features": [
+    {
+     "id": "bf3l-mgmt",
+     "kind": "port",
+     "label": "BlueField-3 DPU (left) 1GbE OOB RJ45",
+     "x_mm": 35.3,
+     "y_mm": 33.3,
+     "w_mm": 15.1,
+     "h_mm": 10.6,
+     "connector": "rj45",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bf3l-led1",
+     "kind": "led",
+     "label": "BlueField-3 (left) LAN LED",
+     "x_mm": 48.7,
+     "y_mm": 30.3,
+     "w_mm": 3.3,
+     "h_mm": 3.2,
+     "shape": "round",
+     "colour": "green",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bf3l-led2",
+     "kind": "led",
+     "label": "BlueField-3 (left) BF-3 LED",
+     "x_mm": 54.7,
+     "y_mm": 30.3,
+     "w_mm": 3.3,
+     "h_mm": 3.2,
+     "shape": "round",
+     "colour": "green",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bf3l-q1",
+     "kind": "port",
+     "label": "BlueField-3 (left) 400G QSFP112 port 1",
+     "x_mm": 70.7,
+     "y_mm": 31.8,
+     "w_mm": 19.8,
+     "h_mm": 9.9,
+     "connector": "qsfp112",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bf3l-q2",
+     "kind": "port",
+     "label": "BlueField-3 (left) 400G QSFP112 port 2",
+     "x_mm": 92.7,
+     "y_mm": 31.8,
+     "w_mm": 20.5,
+     "h_mm": 9.9,
+     "connector": "qsfp112",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "cx7l-1",
+     "kind": "port",
+     "label": "ConnectX-7 OSFP card (left) 400G OSFP port 1",
+     "x_mm": 29.6,
+     "y_mm": 11.5,
+     "w_mm": 25.1,
+     "h_mm": 11.0,
+     "connector": "osfp",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "cx7l-2",
+     "kind": "port",
+     "label": "ConnectX-7 OSFP card (left) 400G OSFP port 2",
+     "x_mm": 74.7,
+     "y_mm": 11.5,
+     "w_mm": 24.2,
+     "h_mm": 11.0,
+     "connector": "osfp",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bf3r-mgmt",
+     "kind": "port",
+     "label": "BlueField-3 DPU (right) 1GbE OOB RJ45",
+     "x_mm": 336.8,
+     "y_mm": 32.1,
+     "w_mm": 17.0,
+     "h_mm": 10.6,
+     "connector": "rj45",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bf3r-led1",
+     "kind": "led",
+     "label": "BlueField-3 (right) LAN LED",
+     "x_mm": 349.5,
+     "y_mm": 30.3,
+     "w_mm": 3.3,
+     "h_mm": 3.2,
+     "shape": "round",
+     "colour": "green",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bf3r-led2",
+     "kind": "led",
+     "label": "BlueField-3 (right) BF-3 LED",
+     "x_mm": 354.8,
+     "y_mm": 30.3,
+     "w_mm": 3.3,
+     "h_mm": 3.2,
+     "shape": "round",
+     "colour": "green",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bf3r-q1",
+     "kind": "port",
+     "label": "BlueField-3 (right) 400G QSFP112 port 1",
+     "x_mm": 373.2,
+     "y_mm": 31.8,
+     "w_mm": 22.4,
+     "h_mm": 9.9,
+     "connector": "qsfp112",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bf3r-q2",
+     "kind": "port",
+     "label": "BlueField-3 (right) 400G QSFP112 port 2",
+     "x_mm": 396.5,
+     "y_mm": 31.8,
+     "w_mm": 22.4,
+     "h_mm": 9.9,
+     "connector": "qsfp112",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "cx7r-1",
+     "kind": "port",
+     "label": "ConnectX-7 OSFP card (right) 400G OSFP port 1",
+     "x_mm": 331.4,
+     "y_mm": 11.5,
+     "w_mm": 25.4,
+     "h_mm": 11.0,
+     "connector": "osfp",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "cx7r-2",
+     "kind": "port",
+     "label": "ConnectX-7 OSFP card (right) 400G OSFP port 2",
+     "x_mm": 376.9,
+     "y_mm": 11.5,
+     "w_mm": 25.6,
+     "h_mm": 11.0,
+     "connector": "osfp",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "lan1g",
+     "kind": "port",
+     "label": "1GbE LAN port (NIC card)",
+     "x_mm": 111.4,
+     "y_mm": 11.2,
+     "w_mm": 18.9,
+     "h_mm": 12.4,
+     "connector": "rj45",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bay0",
+     "kind": "drive_bay",
+     "label": "E1.S PCIe 5.0 hot-swap bay 0",
+     "x_mm": 143.9,
+     "y_mm": 21.6,
+     "w_mm": 14.9,
+     "h_mm": 41.3,
+     "form": "E1.S",
+     "bay": 0,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bay1",
+     "kind": "drive_bay",
+     "label": "E1.S PCIe 5.0 hot-swap bay 1",
+     "x_mm": 159.7,
+     "y_mm": 21.6,
+     "w_mm": 14.9,
+     "h_mm": 41.3,
+     "form": "E1.S",
+     "bay": 1,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bay2",
+     "kind": "drive_bay",
+     "label": "E1.S PCIe 5.0 hot-swap bay 2",
+     "x_mm": 175.5,
+     "y_mm": 21.6,
+     "w_mm": 14.9,
+     "h_mm": 41.3,
+     "form": "E1.S",
+     "bay": 2,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bay3",
+     "kind": "drive_bay",
+     "label": "E1.S PCIe 5.0 hot-swap bay 3",
+     "x_mm": 191.4,
+     "y_mm": 21.6,
+     "w_mm": 14.9,
+     "h_mm": 41.3,
+     "form": "E1.S",
+     "bay": 3,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bay4",
+     "kind": "drive_bay",
+     "label": "E1.S PCIe 5.0 hot-swap bay 4",
+     "x_mm": 207.2,
+     "y_mm": 21.6,
+     "w_mm": 14.9,
+     "h_mm": 41.3,
+     "form": "E1.S",
+     "bay": 4,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bay5",
+     "kind": "drive_bay",
+     "label": "E1.S PCIe 5.0 hot-swap bay 5",
+     "x_mm": 223.0,
+     "y_mm": 21.6,
+     "w_mm": 14.9,
+     "h_mm": 41.3,
+     "form": "E1.S",
+     "bay": 5,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bay6",
+     "kind": "drive_bay",
+     "label": "E1.S PCIe 5.0 hot-swap bay 6",
+     "x_mm": 238.9,
+     "y_mm": 21.6,
+     "w_mm": 14.9,
+     "h_mm": 41.3,
+     "form": "E1.S",
+     "bay": 6,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bay7",
+     "kind": "drive_bay",
+     "label": "E1.S PCIe 5.0 hot-swap bay 7",
+     "x_mm": 254.7,
+     "y_mm": 21.6,
+     "w_mm": 14.9,
+     "h_mm": 41.3,
+     "form": "E1.S",
+     "bay": 7,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "io",
+     "kind": "other",
+     "label": "Front I/O panel",
+     "x_mm": 282.2,
+     "y_mm": 21.2,
+     "w_mm": 34.9,
+     "h_mm": 42.9,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "pwr",
+     "kind": "button",
+     "label": "Power button",
+     "x_mm": 271.0,
+     "y_mm": 31.2,
+     "w_mm": 3.3,
+     "h_mm": 3.2,
+     "shape": "round",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "led-uid",
+     "kind": "led",
+     "label": "UID LED",
+     "x_mm": 281.5,
+     "y_mm": 31.2,
+     "w_mm": 3.3,
+     "h_mm": 3.2,
+     "shape": "round",
+     "colour": "blue",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "reset",
+     "kind": "button",
+     "label": "BMC reset button",
+     "x_mm": 291.5,
+     "y_mm": 31.2,
+     "w_mm": 3.3,
+     "h_mm": 3.2,
+     "shape": "round",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "bmc",
+     "kind": "port",
+     "label": "Dedicated BMC LAN RJ45",
+     "x_mm": 276.5,
+     "y_mm": 22.8,
+     "w_mm": 17.0,
+     "h_mm": 10.3,
+     "connector": "rj45",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "led-bmc1",
+     "kind": "led",
+     "label": "BMC LAN LED (left)",
+     "x_mm": 268.9,
+     "y_mm": 26.8,
+     "w_mm": 1.9,
+     "h_mm": 1.4,
+     "colour": "green",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "led-bmc2",
+     "kind": "led",
+     "label": "BMC LAN LED (right)",
+     "x_mm": 282.6,
+     "y_mm": 26.8,
+     "w_mm": 1.9,
+     "h_mm": 1.4,
+     "colour": "amber",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "usb",
+     "kind": "usb",
+     "label": "USB 3.0 Type-A",
+     "x_mm": 275.9,
+     "y_mm": 11.8,
+     "w_mm": 15.8,
+     "h_mm": 5.3,
+     "colour": "blue",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "microusb",
+     "kind": "usb",
+     "label": "Micro USB",
+     "x_mm": 291.8,
+     "y_mm": 26.4,
+     "w_mm": 9.5,
+     "h_mm": 3.2,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "led-nvl",
+     "kind": "led",
+     "label": "NVLink LED",
+     "x_mm": 294.3,
+     "y_mm": 20.7,
+     "w_mm": 2.8,
+     "h_mm": 2.8,
+     "shape": "round",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "led-fault",
+     "kind": "led",
+     "label": "System fault LED",
+     "x_mm": 294.3,
+     "y_mm": 16.5,
+     "w_mm": 2.8,
+     "h_mm": 2.8,
+     "shape": "round",
+     "colour": "red",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "minidp",
+     "kind": "video",
+     "label": "Mini DisplayPort",
+     "x_mm": 291.1,
+     "y_mm": 10.8,
+     "w_mm": 6.3,
+     "h_mm": 5.0,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "ear-left",
+     "kind": "ear",
+     "label": "Rack ear (left, generic EIA-310 flange)",
+     "x_mm": -11.05,
+     "y_mm": 21.8,
+     "w_mm": 22.1,
+     "h_mm": 43.6,
+     "z_mm": 3.0,
+     "tol_mm": 5,
+     "conf": "estimate",
+     "method": "scaled-figure",
+     "note": "ears not in the measured figure; drawn as flanges to the 482.6 mm panel width"
+    },
+    {
+     "id": "ear-right",
+     "kind": "ear",
+     "label": "Rack ear (right, generic EIA-310 flange)",
+     "x_mm": 449.45,
+     "y_mm": 21.8,
+     "w_mm": 22.1,
+     "h_mm": 43.6,
+     "z_mm": 3.0,
+     "tol_mm": 5,
+     "conf": "estimate",
+     "method": "scaled-figure",
+     "note": "ears not in the measured figure; drawn as flanges to the 482.6 mm panel width"
+    }
+   ],
+   "zones": [
+    {
+     "id": "z-net-l",
+     "kind": "io_zone",
+     "label": "BlueField-3 (upper) + CX-7 OSFP card and 1G NIC (lower), left",
+     "x_mm": 63.8,
+     "y_mm": 21.3,
+     "w_mm": 123.4,
+     "h_mm": 41.8
+    },
+    {
+     "id": "z-drives",
+     "kind": "drive_zone",
+     "label": "E1.S bays 0-7",
+     "x_mm": 199.4,
+     "y_mm": 21.6,
+     "w_mm": 126.9,
+     "h_mm": 42.2
+    },
+    {
+     "id": "z-net-r",
+     "kind": "io_zone",
+     "label": "BlueField-3 (upper) + CX-7 OSFP card (lower), right",
+     "x_mm": 369.4,
+     "y_mm": 21.3,
+     "w_mm": 133.9,
+     "h_mm": 41.8
+    }
+   ]
+  },
+  "rear": {
+   "method": "scaled-figure",
+   "tol_mm": 4,
+   "figure": {
+    "src": "mnl-2846",
+    "ref": "MNL-2846 rev 1.0 p13 Figure 1-7 System: Rear View",
+    "url": "https://www.supermicro.com/manuals/superserver/1U/MNL-2846.pdf",
+    "orthographic": false,
+    "labelled": true,
+    "px_per_mm": {
+     "x": 4.231,
+     "y": 4.22
+    },
+    "scale_ref": "rear face 45..1900 px = 438.4 mm; 106..290 px = 43.6 mm",
+    "check": "x 4.23 vs y 4.22 px/mm; NVLink pair pitch symmetric about the busbar (+/- 2 mm)"
+   },
+   "src": [
+    "mnl-2846"
+   ],
+   "conf": "derived",
+   "note": null,
+   "features": [
+    {
+     "id": "lq-l",
+     "kind": "liquid_connector",
+     "label": "Liquid cooling connection (left)",
+     "x_mm": 11.8,
+     "y_mm": 25.4,
+     "w_mm": 21.3,
+     "h_mm": 21.3,
+     "shape": "round",
+     "note": "blind-mate QD to the rack manifold; supply/return and QD type not stated in MNL-2846",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "lq-r",
+     "kind": "liquid_connector",
+     "label": "Liquid cooling connection (right)",
+     "x_mm": 426.3,
+     "y_mm": 25.4,
+     "w_mm": 21.3,
+     "h_mm": 21.3,
+     "shape": "round",
+     "note": "blind-mate QD to the rack manifold; supply/return and QD type not stated in MNL-2846",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "nvlink1",
+     "kind": "port",
+     "label": "NVLink spine connection 1 (2 cable-cartridge connectors)",
+     "x_mm": 76.5,
+     "y_mm": 12.9,
+     "w_mm": 62.2,
+     "h_mm": 14.9,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "nvlink2",
+     "kind": "port",
+     "label": "NVLink spine connection 2 (2 cable-cartridge connectors)",
+     "x_mm": 149.8,
+     "y_mm": 12.9,
+     "w_mm": 59.6,
+     "h_mm": 14.9,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "nvlink3",
+     "kind": "port",
+     "label": "NVLink spine connection 3 (2 cable-cartridge connectors)",
+     "x_mm": 289.5,
+     "y_mm": 12.9,
+     "w_mm": 62.4,
+     "h_mm": 14.9,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "nvlink4",
+     "kind": "port",
+     "label": "NVLink spine connection 4 (2 cable-cartridge connectors)",
+     "x_mm": 364.8,
+     "y_mm": 12.9,
+     "w_mm": 63.6,
+     "h_mm": 14.9,
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    },
+    {
+     "id": "busbar",
+     "kind": "power_inlet",
+     "label": "48 VDC busbar connection",
+     "x_mm": 220.6,
+     "y_mm": 19.5,
+     "w_mm": 25.8,
+     "h_mm": 34.4,
+     "note": "blind-mate busbar clip",
+     "tol_mm": 4,
+     "method": "scaled-figure"
+    }
+   ],
+   "zones": [
+    {
+     "id": "z-nvl",
+     "kind": "io_zone",
+     "label": "NVLink connections 1-4 + busbar",
+     "x_mm": 221.0,
+     "y_mm": 20.7,
+     "w_mm": 354.5,
+     "h_mm": 39.1
+    }
+   ]
+  }
+ },
+ "lod": 300,
+ "lod_note": "Front and rear scaled from MNL-2846 Fig 1-1 (p9) and Fig 1-7 (p13), front I/O from Fig 1-5 (p11); rendered from the page at 300 dpi. Every port, bay, button, LED, liquid and busbar connection at tol 4 mm (photos taken from slightly above; height scale checked against 43.6 mm). Fans are internal (8x 40 mm, not on a face). Equipment YAML has no interfaces/liquid_ports, so nothing is linked.",
+ "tolerance_mm": 5.0,
+ "tolerance_min_mm": 4.0,
+ "method": [
+  "scaled-figure"
+ ],
+ "sources": [
+  {
+   "key": "mnl-2846",
+   "kind": "user_guide",
+   "title": "Supermicro ARS-121GL-NBO-LCC User's Manual MNL-2846 rev 1.0",
+   "url": "https://www.supermicro.com/manuals/superserver/1U/MNL-2846.pdf",
+   "accessed": "2026-12-07",
+   "rev": "1.0",
+   "note": "local copy /srv/data/workspace/sd-dc/vendor-docs/supermicro/MNL-2846.pdf (index.json); figures read from the embedded images, not stored"
+  },
+  {
+   "key": "sc-gb200",
+   "title": "Supermicro NVIDIA GB200 NVL72 datasheet",
+   "url": "https://www.supermicro.com/datasheet/datasheet_SuperCluster_GB200_NVL72.pdf",
+   "date": "2025-09-12",
+   "accessed": "2026-12-06",
+   "kind": "datasheet"
+  },
+  {
+   "key": "pp",
+   "title": "Supermicro SRS-GB200-NVL72 product page",
+   "url": "https://www.supermicro.com/en/products/system/gpu/48u/srs-gb200-nvl72",
+   "accessed": "2026-12-06",
+   "kind": "product_page"
+  }
+ ],
+ "spec_sources": [
+  "mnl-2846"
+ ],
+ "aliases": [
+  "ARS-121GL-NBO-LCC"
+ ],
+ "chassis": "box",
+ "chassis_params": {},
+ "assembly": null,
+ "colour": null,
+ "notes": null,
+ "estimated": null,
+ "warnings": [],
+ "flange_setback_mm": null,
+ "mount": "rack"
+}

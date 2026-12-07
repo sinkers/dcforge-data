@@ -1,0 +1,133 @@
+schema: sd-dc/equipment@0.2
+id: nvidia-gb200-compute-tray
+category: it.gpu_server
+vendor: NVIDIA
+model: DGX GB200 compute tray
+family: DGX
+part_numbers: []
+aliases: ["GB200 NVL72 compute node", "DGX GB200 compute tray (2x GB200 Superchip)"]
+platform: gb200-nvl72
+cooling_variant: hybrid
+form: "1RU compute tray in NVL72 rack (19in RU pitch)"
+status: shipping
+announced: 2024-03-18
+description: >-
+  1RU tray of the DGX GB200 NVL72 rack: two GB200 Superchips (2 Grace CPUs + 4 B200 GPUs, NVLink-C2C) running
+  one OS instance; 4x ConnectX-7 single-port 400G OSFP (compute fabric), 2x BlueField-3 dual-port (storage +
+  in-band mgmt, each with its own BMC RJ45), 4x 3.84 TB E1.S, 1x 1.92 TB M.2 boot, BMC + HMC. GPUs and CPUs
+  liquid-cooled through cold plates fed by the rack manifolds; NICs and storage air-cooled by tray fans.
+  NVLink, power (bus bar) and liquid connect blind-mate at the rear; all network ports at the front.
+lod: 0
+public: true
+confidence: not_published
+
+ru: 1
+mount: rack
+envelope_mm: {w: null, d: null, h: null}
+depth_mm: {v: null, conf: not_published, src: [gb-ug, gb200-ra]}
+weight_kg: {v: null, conf: not_published, src: [gb-ug, gb200-ra], note: "NVIDIA none. ASUS ESC NM2N721-E1 (GB200 NVL72) datasheet 2025-02-25 p.2 says tray 'Gross Weight Kg 28 kg' (dlcdnet.asus.com DataSheet_ESC_NM2N721-E1_20250225.pdf); the same field for the GB300 tray conflicts with the ASUS manual (28 net / 32 gross), so not adopted"}
+power:
+  nameplate_kw: {v: null, conf: not_published, src: [gb-ug, gb200-ra]}
+  basis: "NVIDIA publishes rack power only (~120 kW)"
+  psu: {count: 0, rating_w: null, redundancy: "rack bus bar from power shelves"}
+cooling: {method: hybrid, airflow: front-to-rear, liquid_fraction: null}
+gpus: {model: B200 (GB200 Superchip), count: 4, hbm_gb: null, tdp_w: null}
+ports:
+  - {group: east-west, count: 4, speed_gbps: 400, connector: OSFP, nic: ConnectX-7, fabric_role: compute}
+  - {group: north-south, count: 4, speed_gbps: 400, connector: QSFP112, nic: BlueField-3 (2 dual-port), fabric_role: converged, note: "user guide says dual port 400G; RA and product page say 2x200G per BF3"}
+  - {group: bmc, count: 1, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+  - {group: dpu-oob, count: 2, speed_gbps: 1, connector: RJ45, fabric_role: oob}
+  - {group: host-mgmt, count: 1, speed_gbps: 10, connector: RJ45, fabric_role: inband, note: "'In-band 10GbE Ethernet' in figure; port table says '1 GbEthernet port LAN - Not Connected'"}
+
+physical:
+  src: [gb-ug]
+  conf: published
+  body: {w_mm: null, d_mm: null, h_mm: null}
+  dims_note: "1RU; tray dimensions and weight not published in the DGX user guide or SuperPOD RA; OCP MGX tray spec not checked"
+  rack:
+    standard: MGX rack
+    rail_kit: {name: "in-rack tray rails (part of MGX/NVL rack)", type: sliding}
+electrical:
+  src: [gb-ug]
+  conf: published
+  max_system_w: {v: null, conf: not_published, src: [gb-ug, gb200-ra]}
+  busbar: {voltage_v: {v: 50.5, note: "nominal 50-51 V DC rack bus bar"}, kind: NVL, clip: "rear blind-mate bus bar connector"}
+  psu: {count: 0}
+thermal:
+  src: [gb-ug]
+  conf: published
+  cooling_method: hybrid
+  airflow: front-to-rear
+  fans: {count: null, location: internal}
+  liquid:
+    coolant: {v: null, conf: not_published, src: [gb-ug]}
+    cooled_components: [GPU, CPU]
+    connectors: [{id: lq, type: {v: null, conf: not_published, src: [gb-ug]}, location: rear, note: "blind-mate to rack manifold"}]
+compute:
+  src: [gb-ug, gb200-ra]
+  conf: published
+  cpu: {model: NVIDIA Grace, count: 2}
+  memory: {type: LPDDR5X}
+  gpu_interconnect: {kind: "NVLink 5 via rear blind-mate connectors to cable cartridges; NVLink-C2C 900 GB/s CPU-GPU"}
+  storage: {os: "1x 1.92 TB M.2 NVMe", data: "4x 3.84 TB E1.S NVMe RAID 0", bays: [{form: E1.S, count: 4, face: front}]}
+  nics: [{model: ConnectX-7 single-port, count: 4, ports_each: 1, speed_gbps: 400, connector: OSFP}]
+  dpus: [{model: BlueField-3 dual-port, count: 2, ports_each: 2, speed_gbps: 400, connector: QSFP112}]
+management:
+  src: [gb-ug]
+  conf: published
+  bmc:
+    type: "BMC + HMC (Host Management Controller)"
+    firmware: OpenBMC
+    redfish: {supported: true, note: "user guide 6.4.1 Redfish commands for compute tray (power, BMC/HMC reset, firmware, accounts, SOL)"}
+    port: {interface: bmc, face: front, speed: 1000base-t}
+    default_credentials: fixed-default
+    credential_note: "after BMC factory reset username/password admin/admin; change forced at first login (6.4.1.10). Redfish examples use root:openBmc."
+  buttons: ["power", "UID (icons on front I/O module, from figure)"]
+faces:
+  front:
+    src: [gb-ug]
+    inventory:
+      - {kind: port, label: "Cluster networking OSFP (ConnectX-7), left bay", count: 2}
+      - {kind: port, label: "Cluster networking OSFP (ConnectX-7), right bay", count: 2}
+      - {kind: port, label: "BlueField-3 QSFP (storage / mgmt networking)", count: 4}
+      - {kind: port, label: "BlueField-3 BMC RJ45", count: 2}
+      - {kind: port, label: "In-band 10GbE Ethernet RJ45 (LAN)", count: 1}
+      - {kind: drive_bay, label: "E1.S NVMe cache", count: 4}
+      - {kind: port, label: "BMC management RJ45", count: 1}
+      - {kind: usb, label: "USB", count: 1}
+      - {kind: video, label: "DisplayPort (mini)", count: 1}
+      - {kind: serial, label: "Console", count: 1}
+      - {kind: label, label: "Pull tab", count: 1}
+    figure: {src: gb-ug, ref: "Fig. 11 DGX GB200 Compute Tray - Front view", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-compute-tray-front.png", orthographic: true, labelled: true, note: "also network-port identification figures _images/network-numbered-ports.png and _images/network-port-types.png (with OS names)"}
+  rear:
+    src: [gb-ug]
+    inventory:
+      - {kind: other, label: "NVLink blind-mate connectors to cable cartridges", count: null}
+      - {kind: power_inlet, label: "Bus bar connector", count: 1}
+      - {kind: liquid_connector, label: "Blind-mate liquid connectors", count: null}
+    figure: {src: gb200-ra, ref: "Figure 3.3 GB200 Compute Tray Rear", url: "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/dgx-superpod-components.html", orthographic: null, labelled: null}
+interfaces:
+  - {name: ib0, label: "Left Bay OSFP P3", type: 400gbase-x-osfp, group: east-west, class: ib-compute, speed_gbps: 400, nic: {model: ConnectX-7, pci: "00:03:00.0"}, face: front, os_names: {ubuntu-doca: ibp3s0, rdma: mlx5_0}}
+  - {name: ib1, label: "Left Bay OSFP P4", type: 400gbase-x-osfp, group: east-west, class: ib-compute, speed_gbps: 400, nic: {model: ConnectX-7, pci: "02:03:00.0"}, face: front, os_names: {ubuntu-doca: ibp2p3s0, rdma: mlx5_1}}
+  - {name: ib2, label: "Right Bay OSFP P3", type: 400gbase-x-osfp, group: east-west, class: ib-compute, speed_gbps: 400, nic: {model: ConnectX-7, pci: "10:03:00.0"}, face: front, os_names: {ubuntu-doca: ibp16p3s0, rdma: mlx5_4}}
+  - {name: ib3, label: "Right Bay OSFP P4", type: 400gbase-x-osfp, group: east-west, class: ib-compute, speed_gbps: 400, nic: {model: ConnectX-7, pci: "12:03:00.0"}, face: front, os_names: {ubuntu-doca: ibp11p3s0, rdma: mlx5_5}}
+  - {name: bf1p1, label: "Left Bay BF3 P1", type: 400gbase-x-qsfp112, group: north-south, class: en-storage, face: front, nic: {model: BlueField-3, pci: "06:03:00.0"}, os_names: {ubuntu-doca: enP6p3s0f0np0, rdma: mlx5_2}, note: "storagenet"}
+  - {name: bf1p2, label: "Left Bay BF3 P2", type: 400gbase-x-qsfp112, group: north-south, class: en-frontend, face: front, nic: {model: BlueField-3, pci: "06:03:00.1"}, os_names: {ubuntu-doca: enP6p3s0f1np1, rdma: mlx5_3}, note: "dgxnet"}
+  - {name: bf2p1, label: "Right Bay BF3 P1", type: 400gbase-x-qsfp112, group: north-south, class: en-storage, face: front, nic: {model: BlueField-3, pci: "16:03:00.0"}, os_names: {ubuntu-doca: enP22p3s0f0np0, rdma: mlx5_6}}
+  - {name: bf2p2, label: "Right Bay BF3 P2", type: 400gbase-x-qsfp112, group: north-south, class: en-frontend, face: front, nic: {model: BlueField-3, pci: "16:03:00.1"}, os_names: {ubuntu-doca: enP22p3s0f1np1, rdma: mlx5_7}}
+  - {name: bf1-bmc, label: "Left Bay BF3 RJ45", type: 1000base-t, group: dpu-oob, class: dpu-oob, mgmt_only: true, face: front}
+  - {name: bf2-bmc, label: "Right Bay BF3 RJ45", type: 1000base-t, group: dpu-oob, class: dpu-oob, mgmt_only: true, face: front}
+  - {name: enP5p9s0, label: LAN, type: 10gbase-t, group: host-mgmt, class: en-frontend, face: front, note: "not connected in SuperPOD design"}
+  - {name: bmc, label: "BMC", type: 1000base-t, group: bmc, class: bmc, mgmt_only: true, face: front}
+power_ports:
+  - {name: busbar, label: "rear bus bar connector", type: busbar-clip-nvl, face: rear}
+liquid_ports: []
+geometry:
+  cad: [{format: "OCP MGX tray spec drawings", url: null, access: registration, note: "NVIDIA contributed GB200 NVL72 rack and compute/switch tray designs to OCP (2024); spec document not retrieved"}]
+  drawings:
+    - {title: "Front view", src: gb-ug, ref: "Fig. 11", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-compute-tray-front.png", orthographic: true, labelled: true}
+    - {title: "Top view", src: gb-ug, ref: "Fig. 9", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/hardware-compute-tray-top.png", orthographic: true, labelled: true}
+    - {title: "Port types with OS names", src: gb-ug, ref: "Networking Fig. 3", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/_images/network-port-types.png", orthographic: null, labelled: true}
+sources:
+  - {key: gb-ug, kind: user_guide, title: "NVIDIA DGX GB Rack Scale Systems User Guide (PDF; 1.2 Compute Trays, 2.3-2.4 network ports/names, 6.4.1 Redfish)", url: "https://docs.nvidia.com/dgx/dgxgb200-user-guide/dgxgb200-user-guide.pdf", date: 2026-09-17, accessed: 2026-12-06, public: true}
+  - {key: gb200-ra, kind: ra_doc, title: "NVIDIA DGX SuperPOD RA featuring DGX GB200 (RA11338001), 3.1.1 DGX GB200 Compute Tray", url: "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/_downloads/238ab33ee345a7241fc2f15eedc2ff6c/RA11338001-DSPGB200-ReferenceArch.pdf", date: 2025-09-03, accessed: 2026-12-06, public: true}
