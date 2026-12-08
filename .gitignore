@@ -2,8 +2,8 @@
 dist/
 recheck-report.md
 fingerprints.json
-# Generated 3D outputs (rebuild with sd-dc dcforge/models3d/build.py --data .)
-catalogue/models3d/**/*.glb
+# Generated 3D outputs (rebuild with sd-dc dcforge/models3d/build.py --data .). model.glb is committed so a tagged
+# release serves the 3D views without FreeCAD in CI; STEP and preview PNGs stay local.
 catalogue/models3d/**/*.step
 catalogue/models3d/**/*.png
 __pycache__/
