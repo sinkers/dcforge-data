@@ -65,7 +65,7 @@ software: [Mission Control 2.5, NMX (NVLink), UFM, NVIDIA AI Enterprise]
 known_errors: ["'NVL32', 'NDR' and 1.2 MW SU copied from GB200", "4-SU spine count 18 suspect"]
 sources:
 - {key: nv-sp-gb300, url: "https://docs.nvidia.com/pdf/dgx-spod-gb300-ra.pdf", date: '2025-11-07'}
-- {key: nv-mc-2.5, url: "https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/nmc-introduction.html", date: '2026-11-30'}
+- {key: nv-mc-2.5, url: "https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/nmc-introduction.html", date: '2026-11-30'}
 control_plane:
   stack:
     fabric-ib: ufm
