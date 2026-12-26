@@ -152,7 +152,7 @@ control_plane:
     and OOB; K8s Management Server: 3 Nodes, connects to Inband and storage; SLURM Login Nodes, 2 Nodes, connects to Inband
     and storage''. All devices also connect to OOB 1GbE for IPMI/Redfish. No CPU/RAM/disk table for management servers.'
   other_published_layouts:
-  - source: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/overview.html
+  - source: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/overview.html
     text: 'Mission Control 2.5 Systems Administration Guide, DGX B300 (v2.1.0): 2 BCM head + 3 Run:ai mgmt + 3 admin Kubernetes
       + 2 Slurm = 10 nodes'
 workload:

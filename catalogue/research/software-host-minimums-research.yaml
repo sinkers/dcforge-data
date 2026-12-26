@@ -61,7 +61,7 @@
       disk_gb: null
       networks: []
       quote: "The control plane requires 10 nodes for each platform listed in the support matrix. ... For hardware specifications and control plane requirements, refer to the NVIDIA Mission Control Hardware Requirements Guide."
-      url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/mission-control-feature-support-matrix.html
+      url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/mission-control-feature-support-matrix.html
       version_or_date: "Mission Control 2.5.0"
     - role: BCM head nodes (DGX B300, MC v2.1.0 layout)
       count_min: 2
@@ -71,7 +71,7 @@
       disk_gb: null
       networks: ["Inband (Ethernet, 200 Gbps bonded per RA)", "OOB 1GbE IPMI/Redfish"]
       quote: "BCM Head Nodes (x86) - x2: Cluster deployment, management, and monitoring"
-      url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/overview.html
+      url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/overview.html
       version_or_date: "MC Systems Administration Guide 2.5.0, section 'DGX B300 (v2.1.0)'"
     - role: Run:ai management nodes (DGX B300)
       count_min: 3
@@ -81,7 +81,7 @@
       disk_gb: null
       networks: []
       quote: "Run:ai Management Nodes (x86) - x3: AI workload orchestration with integrated Kubernetes and common services"
-      url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/overview.html
+      url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/overview.html
       version_or_date: "MC 2.5.0 guide, DGX B300 (v2.1.0)"
     - role: Admin Kubernetes nodes (DGX B300)
       count_min: 3
@@ -91,7 +91,7 @@
       disk_gb: null
       networks: []
       quote: "Admin Kubernetes Nodes (x86) - x3: BCM-integrated infrastructure services including AHR, AJR, NetQ, and Observability Stack"
-      url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/overview.html
+      url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/overview.html
       version_or_date: "MC 2.5.0 guide, DGX B300 (v2.1.0)"
     - role: Slurm nodes (DGX B300)
       count_min: 2
@@ -101,7 +101,7 @@
       disk_gb: null
       networks: []
       quote: "Slurm Nodes (x86) - x2: Job submission interface with BCM-provisioned Slurm software"
-      url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/overview.html
+      url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/overview.html
       version_or_date: "MC 2.5.0 guide, DGX B300 (v2.1.0)"
     - role: DGX GB300 control plane (MC v2.1.0 layout)
       count_min: "2 BCM head (Arm64) + 3 admin K8s (x86) + 2 Slurm (Arm64) + 3 user K8s (Arm64) = 10"
@@ -111,7 +111,7 @@
       disk_gb: null
       networks: []
       quote: "BCM Head Nodes (Arm64) - x2 ... Admin Kubernetes Nodes (x86) - x3: BCM-integrated services including AHR, AJR, NetQ, NMX, and Observability Stack; Slurm Nodes (Arm64) - x2; User Kubernetes Nodes (Arm64) - x3"
-      url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/overview.html
+      url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/overview.html
       version_or_date: "MC 2.5.0 guide, DGX GB300 (v2.1.0)"
     - role: DGX SuperPOD B300 XDR management servers (RA-11339-001)
       count_min: "BCM 2 (HA) + K8s mgmt 3 + Slurm login 2"

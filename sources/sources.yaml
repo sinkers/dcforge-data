@@ -145,7 +145,7 @@ sources:
   title: NVIDIA Mission Control 2.5 installation guide
   publisher: NVIDIA
   version: '2026-11-30'
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/nmc-introduction.html
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/nmc-introduction.html
   access: public
 - n: 22
   key: nv-ncp-blog

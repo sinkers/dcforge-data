@@ -94,8 +94,8 @@ runs_on:
   note: '''The control plane requires 10 nodes for each platform listed in the support matrix.'' B300 layout: 2 BCM head +
     3 Run:ai mgmt + 3 admin K8s + 2 Slurm (x86); GB300: 2 BCM head (Arm64) + 3 admin K8s (x86) + 2 Slurm (Arm64) + 3 user
     K8s (Arm64)'
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/mission-control-feature-support-matrix.html
-  version_or_date: 'Mission Control 2.5.0; layouts: systems-administration-guide/2.5.0/overview.html'
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/mission-control-feature-support-matrix.html
+  version_or_date: 'Mission Control 2.5.0; layouts: systems-administration-guide/overview.html'
 runs_on_not_published: 'CPU/RAM/disk for every Mission Control role: the docs defer to the login-gated ''NVIDIA Mission Control
   Hardware Requirements Guide'' (not read)'
 sources:
@@ -191,40 +191,40 @@ sources:
   url: https://docs.nvidia.com/base-command-manager/product-manuals/11/admin/power
 - id: mission_control-1
   title: Mission Control 2.5 feature support matrix (platform limits)
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/mission-control-feature-support-matrix.html
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/mission-control-feature-support-matrix.html
 - id: mission_control-10
   title: 'Mission Control 2.5 installation guide: OpenBao'
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/gitops-components/openbao.html
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/gitops-components/openbao.html
 - id: mission_control-11
   title: Mission Control software upgrade guides
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/software-upgrade-guides.html
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/software-upgrade-guides.html
 - id: mission_control-12
   title: NVIDIA Mission Control product page
   url: https://www.nvidia.com/en-us/data-center/mission-control/
 - id: mission_control-13
   title: 'Mission Control 2.5 admin guide: software stack'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/software-stack.html
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/software-stack.html
 - id: mission_control-2
   title: Mission Control 2.5.0 release notes
   url: https://docs.nvidia.com/mission-control/docs/systems-quick-start-guide/latest/nmc-release-notes.html
 - id: mission_control-3
   title: 'Mission Control 2.5 installation guide: introduction'
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/nmc-introduction.html
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/nmc-introduction.html
 - id: mission_control-4
   title: 'Mission Control 2.5 admin guide: overview'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/overview.html
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/overview.html
 - id: mission_control-5
   title: 'Mission Control 2.5 admin guide: autonomous hardware recovery'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/autonomous-hardware-recovery.html
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/autonomous-hardware-recovery.html
 - id: mission_control-6
   title: 'Mission Control 2.5 admin guide: observability'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/observability.html
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/observability.html
 - id: mission_control-7
   title: 'Mission Control 2.5 admin guide: leak detection'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/leak-detection.html
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/leak-detection.html
 - id: mission_control-8
   title: 'Mission Control 2.5 admin guide: NVLink partition management'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/nvlink-partition-management.html
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/nvlink-partition-management.html
 - id: mission_control-9
   title: 'Mission Control 2.5 installation guide: air-gapped installation'
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/airgapped-installation/overview.html
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/airgapped-installation/overview.html

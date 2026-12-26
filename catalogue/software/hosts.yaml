@@ -20,8 +20,8 @@ tools:
   - {role: control plane total, scope: control-plane-total, count_min: 10, count_ha: 10, cpu: null, ram_gb: null, disk_gb: null,
      networks: [inband-mgmt, oob],
      note: "'The control plane requires 10 nodes for each platform listed in the support matrix.' B300 layout: 2 BCM head + 3 Run:ai mgmt + 3 admin K8s + 2 Slurm (x86); GB300: 2 BCM head (Arm64) + 3 admin K8s (x86) + 2 Slurm (Arm64) + 3 user K8s (Arm64)",
-     url: "https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/mission-control-feature-support-matrix.html",
-     version_or_date: "Mission Control 2.5.0; layouts: systems-administration-guide/2.5.0/overview.html"}
+     url: "https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/mission-control-feature-support-matrix.html",
+     version_or_date: "Mission Control 2.5.0; layouts: systems-administration-guide/overview.html"}
   not_published: "CPU/RAM/disk for every Mission Control role: the docs defer to the login-gated 'NVIDIA Mission Control Hardware Requirements Guide' (not read)"
 - tool: ufm
   hosts:

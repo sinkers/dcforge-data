@@ -226,4 +226,4 @@ sources:
   url: https://docs.nvidia.com/base-command-manager/product-manuals/11/admin/power
 - id: mission_control-1
   title: Mission Control 2.5 feature support matrix (platform limits)
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/mission-control-feature-support-matrix.html
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/mission-control-feature-support-matrix.html

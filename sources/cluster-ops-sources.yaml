@@ -1390,60 +1390,60 @@ sources:
   version_or_date: BCM 11 manual (rev Jun 2026), accessed 2026-12-06
 - id: mission_control-1
   title: Mission Control 2.5 feature support matrix (platform limits)
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/mission-control-feature-support-matrix.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/mission-control-feature-support-matrix.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-2
   title: Mission Control 2.5.0 release notes
   url: https://docs.nvidia.com/mission-control/docs/systems-quick-start-guide/latest/nmc-release-notes.html
   version_or_date: 2.5.0, last updated 2026-11-30
 - id: mission_control-3
   title: 'Mission Control 2.5 installation guide: introduction'
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/nmc-introduction.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/nmc-introduction.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-4
   title: 'Mission Control 2.5 admin guide: overview'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/overview.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/overview.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-5
   title: 'Mission Control 2.5 admin guide: autonomous hardware recovery'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/autonomous-hardware-recovery.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/autonomous-hardware-recovery.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-6
   title: 'Mission Control 2.5 admin guide: observability'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/observability.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/observability.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-7
   title: 'Mission Control 2.5 admin guide: leak detection'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/leak-detection.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/leak-detection.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-8
   title: 'Mission Control 2.5 admin guide: NVLink partition management'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/nvlink-partition-management.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/nvlink-partition-management.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-9
   title: 'Mission Control 2.5 installation guide: air-gapped installation'
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/airgapped-installation/overview.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/airgapped-installation/overview.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-10
   title: 'Mission Control 2.5 installation guide: OpenBao'
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/gitops-components/openbao.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/gitops-components/openbao.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-11
   title: Mission Control software upgrade guides
-  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/software-upgrade-guides.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/software-upgrade-guides.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-12
   title: NVIDIA Mission Control product page
   url: https://www.nvidia.com/en-us/data-center/mission-control/
   version_or_date: accessed 2026-12-06
 - id: mission_control-13
   title: 'Mission Control 2.5 admin guide: software stack'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/software-stack.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/software-stack.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: mission_control-14
   title: 'Mission Control 2.5 admin guide: out-of-band management'
-  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/2.5.0/out-of-band-management.html
-  version_or_date: 2.5, accessed 2026-12-06
+  url: https://docs.nvidia.com/mission-control/docs/systems-administration-guide/out-of-band-management.html
+  version_or_date: 2.5, accessed 2026-12-26
 - id: ufm-1
   title: NVIDIA UFM platform product page (Telemetry / Enterprise / Cyber-AI)
   url: https://www.nvidia.com/en-us/networking/infiniband/ufm/

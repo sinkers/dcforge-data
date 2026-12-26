@@ -194,7 +194,7 @@ Generated from `data/comparison.yaml` by `tools/build_comparison.py`; do not edi
 18. NVIDIA, NVIDIA Enterprise Reference Architectures overview white paper. May 2025. https://dam-cdn.nvd.orangelogic.com/AssetLink/86247t1n184elod6454b4i33e1lrw422.pdf (public)
 19. NVIDIA, Enterprise RA storage guidance (12.5 Gb/s per GPU). undated. https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/nvidia-certified-storage.html (public)
 20. NVIDIA, NVIDIA-Certified Storage. undated (2026). https://docs.nvidia.com/certification-technology/certified-storage.md (public)
-21. NVIDIA, NVIDIA Mission Control 2.5 installation guide. 2026-11-30. https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/2.5.0/nmc-introduction.html (public)
+21. NVIDIA, NVIDIA Mission Control 2.5 installation guide. 2026-11-30. https://docs.nvidia.com/mission-control/docs/nmc-software-installation-guide/nmc-introduction.html (public)
 22. NVIDIA, NVIDIA Cloud Partner reference architecture announcement. 2024-06-26. https://blogs.nvidia.com/blog/ai-cloud-providers-reference-architecture/ (public)
 23. NVIDIA, NCP Software Reference Guide, incl. Data Center Architecture. undated (2025-26). https://docs.nvidia.com/dsx/ncp/software-reference-guide/data-center-architecture.md (public)
 24. NVIDIA, NVIDIA Requirements for AI Clouds. v2.4, 2026-09-01. https://docs.nvidia.com/dsx/ncp/nvidia-requirements-for-ai-clouds/v2.4 (public)
