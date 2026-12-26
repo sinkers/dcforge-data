@@ -1,0 +1,158 @@
+# Building shell (structure + envelope) options for data halls, plant and support space.
+# Used by the dcforge site master plan (WORKFLOWS.md, entry approach 3: not implemented yet) as the "hall construction"
+# choice. Generic and vendor-neutral: no project, operator or jurisdiction-specific content.
+#
+# Ratings are RELATIVE between the options in this file and cover the SHELL ONLY (structure and envelope). Power and
+# cooling plant, which dominate cost and lead time, are out of scope here: they are modular or stick-built whatever
+# the shell. Every rating is conf: estimate (a planning judgement, not a measurement); the sources listed are a
+# reading list describing each method, not citations for the ratings.
+# Cost and lead-time figures are deliberately null until sourced from primary references (not_published).
+# Rating scale: low | medium | high (for cost: low = cheap). "n/a" = not a use this option is meant for.
+schema: sd-dc/construction-options@0.1
+collected: 2026-12-08
+rating_conf: estimate
+rating_basis: relative judgement between the options in this file, shell only
+rating_keys:
+  shell_cost: cost of structure and envelope per unit floor area (low = cheap)
+  speed: how quickly the weather-tight shell can be delivered
+  floor_load: ability to carry heavy racks, batteries and plant on the floor and structure
+  fire_inherent: fire resistance without added protection
+  thermal_acoustic: thermal mass, insulation and noise isolation
+  it_hall_fit: suitability as permanent IT white space
+  security: physical robustness of the envelope
+  serviceability: ease of moving equipment in and out and servicing plant
+  adaptability: ease of extending or reconfiguring later
+
+vocabulary:
+  prefabricated: built off site and delivered ready to install; says where the work happened, not the shape
+  modular: a self-contained unit that ships complete and bolts to others on site; every modular unit is prefabricated,
+    not every prefabricated part is modular
+  integration_ladder:   # increasing factory integration
+  - {id: component, name: Component, note: single parts (panels, frames, busway lengths)}
+  - {id: skid, name: Skid, note: equipment pre-mounted and pre-wired on a base frame (pump, power or CDU skid)}
+  - {id: module, name: Module, note: an enclosed, tested unit (e-house, cooling module, white-space pod)}
+  - {id: iso-container, name: ISO container, note: a module in a standard shipping-container envelope}
+  - {id: prefab-dc-block, name: Prefabricated data-centre block, note: a building-scale assembly of modules with shell, power and cooling}
+
+options:
+- id: precast-concrete
+  name: Precast or tilt-up concrete
+  structure: precast concrete panels and frames made in a plant, or tilt-up panels cast on the slab and lifted into place
+  uses: [it-hall, plant, office]
+  permanence: permanent
+  ratings: {shell_cost: medium, speed: medium, floor_load: high, fire_inherent: high, thermal_acoustic: high,
+            it_hall_fit: high, security: high, serviceability: medium, adaptability: low}
+  notes:
+  - Concrete is non-combustible, so fire separation needs little added protection.
+  - Large openings (plant doors, loading bays) should be designed in at the start; cutting them later is costly.
+  - Precast panels are heavy; transport distance and crane access matter. Tilt-up avoids panel transport.
+  cost_per_m2: null
+  lead_time_weeks: null
+  not_published: cost and lead time not yet sourced
+  sources:
+  - https://www.metromont.com/precast-concrete-data-centers/
+  - https://www.datacenterdynamics.com/en/marketwatch/the-case-for-total-precast-concrete-data-center-construction/
+  - https://www.compassdatacenters.com/beyond-stick-built-the-manufacturing-advantage-in-data-center-construction/
+
+- id: steel-pemb
+  name: Steel frame / pre-engineered metal building (PEMB)
+  structure: factory-fabricated steel portal frames with metal or insulated panel cladding
+  uses: [it-hall, plant, warehouse]
+  permanence: permanent
+  ratings: {shell_cost: low, speed: high, floor_load: medium, fire_inherent: low, thermal_acoustic: low,
+            it_hall_fit: high, security: medium, serviceability: high, adaptability: high}
+  notes:
+  - Long clear spans suit open halls; easy to extend by adding bays.
+  - Structural steel needs applied fire protection or rated assemblies where fire separation is required.
+  - Needs good vapour control to avoid condensation at thermal bridges.
+  cost_per_m2: null
+  lead_time_weeks: null
+  not_published: cost and lead time not yet sourced
+  sources:
+  - https://armstrongsteel.com/blog/pemb-data-centers-the-future-of-construction
+
+- id: container-modular
+  name: Containerised or prefabricated modular data centre
+  structure: factory-built ISO-container or larger modules with IT, power and cooling integrated, set on a pad
+  uses: [it-hall, edge, bridge]
+  permanence: permanent-or-temporary
+  ratings: {shell_cost: high, speed: high, floor_load: medium, fire_inherent: medium, thermal_acoustic: medium,
+            it_hall_fit: low, security: medium, serviceability: low, adaptability: medium}
+  notes:
+  - Capacity is added module by module; the narrow envelope limits clearances and is poor for people space.
+  - Cost is usually quoted turnkey (IT, power and cooling), not as a shell, so it is not comparable per floor area.
+  - Built examples are mostly single-storey container farms and edge sites; multi-storey stacking is rare.
+  cost_per_m2: null
+  lead_time_weeks: null
+  not_published: cost and lead time not yet sourced
+  sources:
+  - https://www.modular.org/2025/10/31/why-modular-data-centers-are-gaining-momentum/
+  - https://digitalpower.huawei.com/en/data-center-facility/fusiondc1000c
+  - https://www.youtube.com/watch?v=kib1XLGmsLk
+
+- id: tension-fabric
+  name: Tension-fabric structure (temporary / bridge capacity)
+  structure: membrane over a steel or aluminium frame
+  uses: [bridge, staging]
+  permanence: temporary
+  ratings: {shell_cost: low, speed: high, floor_load: low, fire_inherent: low, thermal_acoustic: low,
+            it_hall_fit: low, security: low, serviceability: high, adaptability: high}
+  notes:
+  - Fast cover for interim capacity while a permanent building is built; not a permanent IT hall.
+  - Heat rejection, fire suppression, dust and security need separate measures.
+  - Often permitted as a temporary structure, which limits how long it can stay.
+  cost_per_m2: null
+  lead_time_weeks: null
+  not_published: cost and lead time not yet sourced
+  sources:
+  - https://www.sprung.com/
+  - https://newsletter.semianalysis.com/p/the-wild-wild-west-of-lego-datacenters
+
+- id: hybrid
+  name: Hybrid (fast frame + non-combustible cladding + prefabricated MEP + white-space pods)
+  structure: steel or precast frame, precast or insulated non-combustible cladding, factory-built power and cooling
+    skids or e-houses, and prefabricated white-space pods (racks, busway, liquid-cooling manifolds)
+  uses: [it-hall, plant]
+  permanence: permanent
+  ratings: {shell_cost: medium, speed: high, floor_load: high, fire_inherent: high, thermal_acoustic: high,
+            it_hall_fit: high, security: high, serviceability: high, adaptability: medium}
+  notes:
+  - Each layer uses the method that suits it; factory work on MEP runs in parallel with site civils.
+  - Needs tighter design coordination between the shell and the prefabricated MEP interfaces.
+  layers: [structural-frame, cladding, prefab-mep, white-space-pods]
+  cost_per_m2: null
+  lead_time_weeks: null
+  not_published: cost and lead time not yet sourced
+  sources:
+  - https://www.compassdatacenters.com/news/compass-and-schneider-electric-announce-prefabricated-white-space-module-to-accelerate-data-center-delivery-timelines/
+  - https://w.media/the-prefabrication-revolution-in-data-centers/
+
+# Support space (offices, amenities): not for IT white space.
+- id: mass-timber
+  name: Mass timber (CLT / glulam)
+  structure: cross-laminated timber panels and glued-laminated beams
+  uses: [office, amenities]
+  permanence: permanent
+  ratings: {shell_cost: medium, speed: medium, floor_load: medium, fire_inherent: medium, thermal_acoustic: medium,
+            it_hall_fit: n/a, security: medium, serviceability: medium, adaptability: medium}
+  notes:
+  - Lower embodied carbon; used for office and amenity buildings, not for halls with heavy point loads or water risk.
+  cost_per_m2: null
+  lead_time_weeks: null
+  not_published: cost and lead time not yet sourced
+  sources:
+  - https://sustainability.atmeta.com/blog/2025/07/31/meta-pilots-mass-timber-for-more-sustainable-data-center-construction/
+
+- id: sips
+  name: Structural insulated panels (SIPs)
+  structure: insulating core bonded between two structural skins
+  uses: [office, amenities, light-industrial]
+  permanence: permanent
+  ratings: {shell_cost: low, speed: high, floor_load: low, fire_inherent: low, thermal_acoustic: high,
+            it_hall_fit: n/a, security: medium, serviceability: medium, adaptability: medium}
+  notes:
+  - Airtight, well-insulated envelope for small buildings; not a heavy structure.
+  cost_per_m2: null
+  lead_time_weeks: null
+  not_published: cost and lead time not yet sourced
+  sources: []
