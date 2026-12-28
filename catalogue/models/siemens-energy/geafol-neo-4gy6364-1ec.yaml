@@ -1,0 +1,62 @@
+schema: sd-dc/equipment@0.2
+id: siemens-energy-geafol-neo-4gy6364-1ec
+category: power.transformer.mv_lv
+vendor: Siemens Energy
+model: GEAFOL Neo 4GY6364-1EC, 2000 kVA 20 kV / 480 V cast-resin transformer
+family: GEAFOL Neo
+part_numbers: [4GY6364-1EC]
+form: floor-standing cast-resin transformer, IP00 (no enclosure)
+description: One built unit (Sr. B382978) as declared in its EU 548/2014 product information sheet. The sheet calls the
+  design a three-phase cast-resin rectifier transformer. Every figure below is from that sheet; nothing is estimated.
+public: true
+confidence: published
+mount: floor
+envelope_mm:   # length x width x height, "Dimensions, approximately"
+  w: {v: 1920, conf: published, src: ds, note: "length, approximate per the sheet"}
+  d: {v: 1280, conf: published, src: ds, note: "width, approximate per the sheet"}
+  h: {v: 2100, conf: published, src: ds, note: "approximate per the sheet"}
+weight_kg: {v: 4740, conf: published, src: ds, note: total mass}
+physical:
+  src: [ds]
+  conf: published
+  body: {w_mm: 1920, d_mm: 1280, h_mm: 2100}
+  weight: {net_kg: 4740, basis: "Total mass"}
+  roller_spacing_mm: 1070
+electrical:
+  src: [ds]
+  conf: published
+  rated_kva: 2000
+  frequency_hz: 50
+  vector_group: Dyn11
+  hv: {voltage_v: 20000, tappings: "±2,5; ±5%", insulation_level: "LI 95 AC 50"}
+  lv: {voltage_v: 480, insulation_level: "LI - AC 10"}
+  impedance_pct: {v: 6, conf: published, src: ds, note: "±10 %"}
+  no_load_loss_w: {v: 2340, conf: published, src: ds, note: "guaranteed, +0 %; measured 1974 W"}
+  load_loss_w: {v: 16000, conf: published, src: ds, note: "Pk120 guaranteed, +0 %; Pk75 14000 W; Pk120 measured 15174 W"}
+  winding_material: {hv: aluminium, lv: aluminium}
+thermal:
+  src: [ds]
+  conf: published
+  cooling: AN
+  temperature_rise_k: {hv: 100, lv: 100}
+  insulation_class: {hv: F, lv: F}
+  ambient_max_c: 40
+  altitude_max_m: 1000
+compliance:
+  src: [ds]
+  standards: ["IEC 60076-11:2018", "VDE 0532", "EU 548/2014 and 2019/1783 (Ecodesign)"]
+  environmental_class: E2
+  climatic_class: C2
+  fire_class: F1
+  ip: IP00
+power_ports:
+  - {name: HV, label: "HV terminals", voltage_v: 20000, phase_mode: 3-phase, kva: 2000}
+  - {name: LV, label: "LV terminals", voltage_v: 480, phase_mode: 3-phase, kva: 2000}
+sources:
+- key: ds
+  kind: datasheet
+  title: "Product information requirements according to COMMISSION REGULATION (EU) No 548/2014: type 4GY6364-1EC (Sr. B382978), GEAFOL Neo three-phase cast-resin rectifier transformer"
+  url: https://assets.siemens-energy.com/dam/21d60220-d7c1-473c-8eef-b3db0095a922/GEAFOL-Distribution-Transformer-Information-acc--to-EU-Regulation-548-2014-pdf_Original%20file.pdf
+  date: 2025-12
+  accessed: 2026-12-28
+  public: true

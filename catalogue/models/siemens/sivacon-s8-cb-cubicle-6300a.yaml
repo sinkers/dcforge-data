@@ -1,0 +1,49 @@
+schema: sd-dc/equipment@0.2
+id: siemens-sivacon-s8-cb-cubicle-6300a
+category: power.switchgear.lv
+vendor: Siemens
+model: SIVACON S8 circuit-breaker cubicle, 6,300 A (3WL1363 ACB), 1,000 mm wide
+family: SIVACON S8
+form: floor-standing LV switchboard cubicle (incoming / outgoing unit, top busbar position)
+description: One SIVACON S8 cubicle as the planning manual tabulates it, for the largest air circuit breaker (3WL1363,
+  6,300 A, busbar connection). System ratings are the switchboard's maxima; the cubicle weight is the manual's
+  orientation value. Page numbers are PDF pages.
+public: true
+confidence: published
+mount: floor
+envelope_mm:
+  w: {v: 1000, conf: published, src: pm, note: "Tab. 3/2 (PDF p. 27): 3WL1363 6,300 A, busbar connection, 3- or 4-pole"}
+  d: {v: 800, conf: published, src: pm, note: "Tab. 8/1 (PDF p. 79) 4,000-6,300 A cubicle; Tab. 2/4 (PDF p. 17) gives 800 or 1,000 mm for a 6,300 A top busbar, front connection, bottom entry"}
+  h: {v: 2200, conf: published, src: pm, note: "frame height 2,000 or 2,200 mm (Tab. 2/1, PDF p. 11); 2,200 mm in Tab. 8/1; base 100 or 200 mm optional"}
+weight_kg: {v: 915, conf: published, src: pm, note: "Tab. 8/1 (PDF p. 79), orientation value: average weight including busbar, without cable"}
+physical:
+  src: [pm]
+  conf: published
+  body: {w_mm: 1000, d_mm: 800, h_mm: 2200}
+  weight: {net_kg: 915, basis: "orientation value, including busbar, without cable (Tab. 8/1)"}
+electrical:
+  src: [pm]
+  conf: published
+  note: "Tab. 2/1, PDF p. 11, unless stated"
+  rated_operating_voltage_v: {v: 690, conf: published, src: pm, note: "up to; rated frequency 50 Hz"}
+  rated_insulation_voltage_v: 1000
+  rated_impulse_withstand_kv: 8
+  main_busbar_rated_current_a: {v: 7010, conf: published, src: pm, note: "up to (system maximum)"}
+  icw_ka_1s: {v: 150, conf: published, src: pm, note: "up to (main busbars)"}
+  ipk_ka: {v: 330, conf: published, src: pm, note: "up to (main busbars)"}
+  device_rated_current_a: {v: 6300, conf: published, src: pm, note: "3WL1363 ACB, Tab. 3/2 (PDF p. 27)"}
+compliance:
+  src: [pm]
+  standards: ["IEC 61439-2", "IEC/TR 61641 (internal arc)"]
+  internal_separation: "Form 1 to form 4 (IEC 61439-2); up to form 4 type 7 (BS EN 61439-2)"
+  ip: "ventilated up to IP43; non-ventilated IP54"
+power_ports:
+  - {name: INCOMER, label: "ACB 3WL1363", voltage_v: 690, phase_mode: 3-phase, current_a: 6300}
+sources:
+- key: pm
+  kind: planning_manual
+  title: "SIVACON S8 Technical Planning Information 10/2015, order no. IC1000-G320-A220-V3-7600"
+  url: https://cache.industry.siemens.com/dl/files/936/107113936/att_915137/v1/IC1000-G320-A220-V3-7600_Planning_Manual_SIVACON_S8.pdf
+  date: 2015-10
+  accessed: 2026-12-28
+  public: true

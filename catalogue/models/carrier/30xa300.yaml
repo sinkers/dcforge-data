@@ -1,0 +1,35 @@
+schema: sd-dc/equipment@0.2
+id: carrier-30xa300
+category: cooling.chiller
+vendor: Carrier
+model: AquaForce 30XA300 air-cooled screw chiller
+family: AquaForce 30XA
+form: packaged air-cooled chiller, outdoor
+description: Size 300 of the 30XA range, from Carrier's 30XA technical specifications page (Physical Data, "30XA Weights
+  & Dimensions"). The page gives no capacity, electrical data or efficiency for this size, so those are left empty
+  rather than estimated; the product data book (30XA-22PD) has them but could not be read here.
+public: true
+confidence: published
+mount: floor
+envelope_mm:
+  w: {v: 9555, conf: published, src: ts, note: "length 376 in"}
+  d: {v: 2236, conf: published, src: ts, note: "width 88 in"}
+  h: {v: 2300, conf: published, src: ts, note: "height 91 in"}
+weight_kg: {v: 7322, conf: published, src: ts, note: "16141 lb; for MCHX condenser coils and no pump (page notes 1-2); other coils or pumps add weight"}
+physical:
+  src: [ts]
+  conf: published
+  body: {w_mm: 9555, d_mm: 2236, h_mm: 2300}
+  weight: {net_kg: 7322, basis: "table weight, MCHX coils, no pump; the page does not say operating or shipping"}
+cooling:
+  refrigerant: {v: R-134a, conf: published, src: ts, note: "stated for the 30XA range, not per size"}
+  capacity_kw: {v: null, conf: not_published, src: ts, note: "not given for size 300 on the page; range 280-1,755 kW"}
+power:
+  nameplate_kw: {v: null, conf: not_published, src: ts, note: "electrical data not on the page"}
+sources:
+- key: ts
+  kind: product_page
+  title: "30XA Technical Specifications (AquaForce 30XA air-cooled screw chiller)"
+  url: https://www.carrier.com/us/en/commercial/chillers/30xa/technical-specifications
+  accessed: 2026-12-28
+  public: true
