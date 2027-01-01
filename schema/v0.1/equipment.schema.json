@@ -8,7 +8,6 @@
     "category",
     "vendor",
     "model",
-    "ru",
     "confidence",
     "sources"
   ],
@@ -19,7 +18,8 @@
     },
     "category": {
       "type": "string",
-      "pattern": "^(it|power|cooling)(\\.[a-z_]+)+$"
+      "pattern": "^(it|power|cooling)(\\.[a-z_]+)+$",
+      "description": "One of schema/<version>/categories.yaml (checked by scripts/check_schema.py)."
     },
     "vendor": {
       "type": "string"
@@ -44,7 +44,8 @@
     },
     "ru": {
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Rack units. Required for rack-mounted (it.*) equipment; plant may leave it out."
     },
     "mount": {
       "enum": [
@@ -183,6 +184,49 @@
               "front",
               "rear"
             ]
+          },
+          "voltage_v": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "electrical: nominal line voltage, as cable sizing names it"
+          },
+          "phase_mode": {
+            "enum": [
+              "3-phase",
+              "1-phase",
+              "dc"
+            ],
+            "description": "electrical"
+          },
+          "kva": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "electrical: rated apparent power at this port, as cable sizing names it"
+          },
+          "kw": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "electrical: rated real power at this port"
+          },
+          "current_a": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "electrical: rated current at this port"
+          },
+          "maximum_draw_w": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "electrical: NetBox's name for the maximum draw; still accepted"
           }
         }
       }
@@ -238,5 +282,24 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "pattern": "^it\\."
+          }
+        },
+        "required": [
+          "category"
+        ]
+      },
+      "then": {
+        "required": [
+          "ru"
+        ]
+      }
+    }
+  ]
 }

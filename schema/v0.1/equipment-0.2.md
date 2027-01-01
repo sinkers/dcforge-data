@@ -29,6 +29,7 @@ is regenerated from it (`tools/to_catalogue.py --check` reports differences).
 | Missing data | Omit the field, or set it to the fact `{v: null, conf: not_published, src: <where you looked>}` when the absence itself is worth recording (a reader should know we looked). Never invent. |
 | Ranges | `{min: , max: }` objects, or `_min`/`_max` field pairs where the schema names them. |
 | Identifiers | `id` = `<vendor-slug>-<model-slug>`, lower case `a-z0-9-.`; file name = model slug. |
+| Category | One of [`categories.yaml`](categories.yaml), a fixed list (0.2.2). A new category is added there in the same PR as the first item that needs it. `scripts/check_schema.py` and the equipment validator reject anything else. |
 | Dates | ISO `YYYY-MM-DD`; a document's own revision/date goes in `sources[].version` / `.date`; `accessed` = date read. |
 | Licensed content | Record figures and links. Never copy vendor PDFs, images or CAD into the repo. ASHRAE classes by name only (`A2`, `W45`). |
 
@@ -106,7 +107,7 @@ contains:                          # rack-scale and modular items only
 ## 3. Physical envelope and mounting
 
 ```yaml
-ru: 10                             # 0.1 field; 0 for 0U (PDU, manifold)
+ru: 10                             # 0.1 field; 0 for 0U (PDU, manifold). Required for it.* only (0.2.2): plant leaves it out
 mount: rack                        # 0.1: rack | 0U-rear-vertical | floor | in-row | rear-door | card (PCIe/OCP in a host)
 envelope_mm: {w: 482.2, d: 897.1, h: 444}   # 0.1 field = physical.body (incl. ears in w if the vendor quotes it so)
 depth_mm: 897.1                    # 0.1 field
@@ -335,6 +336,9 @@ interfaces:
     os_names: {ubuntu-doca: mlx5_0, nvos: null, cumulus: null}  # where they differ per OS
 power_ports:
   - {name: PSU1, label: "PS1", type: iec-60320-c20, maximum_draw_w: 3300, allocated_draw_w: 2380, feed: A, face: rear, feature: rear.r-psu1-inlet}
+  # 0.2.2: electrical ratings under cable sizing's names, so a port is a valid sizing request without translation.
+  # maximum_draw_w (NetBox) stays accepted. Each is a plain number or a fact {v, conf, src}.
+  - {name: LV-OUT, label: "LV terminals", voltage_v: 415, phase_mode: 3-phase, kva: 2500, current_a: 3478}
 console_ports:
   - {name: con0, type: rj-45, label: "Console", face: front, feature: front.f-con}
 liquid_ports:

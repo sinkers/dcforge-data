@@ -1,0 +1,48 @@
+# The fixed list of equipment categories (PLAN.md section 0.1: "a controlled vocabulary, not a free-text label").
+# Every catalogue item's `category` must be one of these. Palette grouping, view selection and crawler routing key
+# off it. Add a category here, in the same PR as the first item that needs it.
+schema: sd-dc/equipment-categories@0.1
+rack_mounted_prefixes: [it.]     # items under these take `ru`; everything else may leave it out
+categories:
+  # IT: rack-mounted or rack-scale
+  it.gpu: GPU module or board
+  it.gpu_server: GPU server
+  it.gpu_server.rack_scale: Rack-scale GPU system sold as one unit
+  it.server.cpu: CPU server
+  it.server.fabric_manager: Fabric manager appliance
+  it.server.management: Management server
+  it.storage.node: Storage node
+  it.network.dpu: DPU
+  it.network.nic: Network interface card
+  it.network.firewall: Firewall
+  it.network.router: Router
+  it.network.switch.ethernet: Ethernet switch
+  it.network.switch.ethernet.oob: Out-of-band management switch
+  it.network.switch.infiniband: InfiniBand switch
+  it.network.switch.nvlink: NVLink switch
+  it.passive.blank: Blanking panel
+  it.passive.cable_manager: Cable manager
+  it.passive.patch_panel: Patch panel
+  it.rack: Rack
+  it.rack.cpu: CPU rack system
+  it.rack.frame: Rack frame
+  it.rack.lpx: Rack (LPX)
+  it.rack.nvl: NVL rack system
+  # Power
+  power.rack_pdu: Rack PDU
+  power.power_shelf: Rack power shelf
+  power.busbar: Rack busbar
+  power.busway: Busway (busduct)
+  power.transformer.mv_lv: MV/LV distribution transformer
+  power.switchgear.mv: MV switchgear
+  power.switchgear.lv: LV switchgear or main switchboard
+  power.ups: UPS
+  power.generator: Generator set
+  # Cooling
+  cooling.cdu.in_rack: In-rack coolant distribution unit
+  cooling.cdu.in_row: In-row coolant distribution unit
+  cooling.manifold.rack: Rack coolant manifold
+  cooling.rdhx: Rear-door heat exchanger
+  cooling.chiller: Chiller
+  cooling.crah: Computer room air handler
+  cooling.dry_cooler: Dry cooler
